@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gelir Getirenler</title>
+<link rel="icon" href="icon-gelir-getirenler.png"><link rel="apple-touch-icon" href="icon-gelir-getirenler.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gelir Getirenler"><meta name="theme-color" content="#0F5E4D">
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#18222f;--mut:#667488;--line:#dde4ee;--pri:#0F5E4D;--pos:#0b7a3b;--neg:#c0392b;--r:12px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+header .t{flex:1;min-width:0}
+header b{display:block;font-size:15px;line-height:1.25}
+header small{display:block;opacity:.8;font-size:11px;margin-top:2px}
+#bUp{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:10px;font-size:19px;line-height:1;padding:7px 11px;cursor:pointer}
+.st{background:#fff;border-bottom:1px solid var(--line);color:var(--mut);font-size:11.5px;padding:5px 14px;text-align:center}
+.st.off{background:#fff6e0;color:#8a6200}.st.bad{background:#fde8e6;color:#9a2a1e}
+.wrap{max-width:760px;margin:0 auto;padding:10px 10px 30px}
+#empty{max-width:520px;margin:40px auto;text-align:center;color:var(--mut);padding:0 20px;line-height:1.6}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kpi{background:var(--card);border-radius:var(--r);padding:11px 12px;box-shadow:0 1px 2px rgba(20,40,70,.07)}
+.kpi.big{grid-column:1/-1;background:var(--pri);color:#fff}
+.kpi small{display:block;font-size:11px;opacity:.75;margin-bottom:3px}
+.kpi .v{font-size:19px;font-weight:700;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.kpi.big .v{font-size:27px}
+.kpi .s{font-size:11.5px;margin-top:2px;opacity:.85}
+.p{color:var(--pos)}.n{color:var(--neg)}.z{color:var(--mut)}
+.kpi.big .p{color:#8ff0b3}.kpi.big .n{color:#ffb1a8}
+.tabs{display:flex;gap:6px;margin:2px 0 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.tools{display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.tools input{flex:1 1 150px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;background:#fff}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink)}
+.chips button.on{background:#e3ecf7;border-color:var(--pri);color:var(--pri);font-weight:700}
+.card{background:var(--card);border-radius:var(--r);padding:10px 12px;margin-bottom:7px;box-shadow:0 1px 2px rgba(20,40,70,.07)}
+.card .h{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.rk{flex:0 0 auto;min-width:26px;height:26px;border-radius:13px;background:#e8eef6;color:var(--pri);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.card .nm{font-weight:700;font-size:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.g2 small{display:block;color:var(--mut);font-size:10.5px}
+.g2 div>span{font-weight:600;font-variant-numeric:tabular-nums}
+.sec{font-weight:700;margin:14px 2px 6px;font-size:13px;color:var(--pri)}
+.tbl{background:var(--card);border-radius:var(--r);box-shadow:0 1px 2px rgba(20,40,70,.07);overflow:hidden}
+.tr{display:grid;gap:6px;align-items:center;padding:8px 10px;border-top:1px solid #edf1f6;font-variant-numeric:tabular-nums}
+.tr:first-child{border-top:0}
+.tr.hd{background:#f3f6fa;color:var(--mut);font-size:10.5px;font-weight:600}
+.tr.tot{background:#f3f6fa;font-weight:700}
+.tr .r{text-align:right}
+.tr .nm{font-weight:600;font-size:12.5px;line-height:1.25}
+.tr .rkn{color:var(--mut);font-size:11.5px}
+.det{background:#f7f9fc;border-top:1px solid #edf1f6;padding:8px 10px 10px}
+.det .bx{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.det .bx div{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.det small{color:var(--mut);display:block;font-size:10.5px}
+.foot{color:var(--mut);font-size:11px;margin:14px 4px 0;line-height:1.5}
+#ov{position:fixed;inset:0;background:rgba(15,25,40,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:6vh 12px;overflow:auto}
+#ov[hidden],[hidden]{display:none!important}
+#ob{background:#fff;border-radius:14px;max-width:460px;width:100%;padding:16px 16px 14px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#ob h3{margin:0 0 8px;font-size:16px}
+#ob p{margin:6px 0}#ob .mut,.mut{color:var(--mut);font-size:12px}
+#ob table{border-collapse:collapse;width:100%;margin:6px 0 8px;font-size:12.5px}
+#ob td{padding:3px 0;border-bottom:1px solid #eef1f5}#ob td:last-child{text-align:right;font-weight:600}
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn:disabled{opacity:.6}
+.row{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.msg{border-radius:10px;padding:8px 11px;margin:8px 0;font-size:12.5px}.msg ul{margin:4px 0 0;padding-left:18px}
+.msg.err{background:#fde8e6;color:#8d241a}.msg.wrn{background:#fff3d6;color:#7a5600}.msg.ok{background:#e2f5e9;color:#0b6a33}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}.kpi.big{grid-column:span 2}}
+
+</style></head><body>
+<header><div class="t"><b id="ttl">Gelir Getirenler</b><small id="sub"></small></div><button id="bUp" hidden aria-label="Ayarlar" title="Ayarlar">⚙</button></header>
+<div id="st" class="st">Yükleniyor…</div>
+<div id="empty" hidden></div>
+<div class="wrap" id="app" hidden></div>
+<div id="ov" hidden><div id="ob"></div></div>
+<script>
+const EMBED={"day":"26 Kasım","sheet":"26 Kasım Tek Sayfa","notes":["1-26 Kasim 2026 birikimli; kiyas: mevcut 1-18 Kasim raporu. 18 Kasim sifirsa yuzde bos; raporda satiri olmayan Ozel No subeleri sifir islem.","Ozel No dosyasinda en gec islem tarihi 26 Kasim 2026 (Sayfa3 ozeti Sayfa1 ile mutabik); VAS ve Primli Cihaz 1-26 Kasim; 2.El dosyasi aylik toplam (gunluk kirilim yok; LEVENT SANAYI kapsam disi). Sube yazim varyantlari birlestirildi."],"b":{"on":{"lab":["26 Kasım Adet","26 Kasım Gelir","18-26 Kasım Gelir %"],"tot":{"adet":565,"gelir":1310541.6,"pct":0.5024243234375572},"rows":[[1,"İSTİNYE PARK AVM",14,388053.72,0.2661065942884573],[2,"AKASYA AVM",44,226869.88,0.442679790415468],[3,"SUADİYE",13,99614,5.837394467705402],[4,"NİŞANTAŞI CITYS AVM",14,73164,0.39174434087882815],[5,"ESKİŞEHİR 2 EYLÜL",36,35895,0.19949874686716784],[6,"ÇEMBERLİTAŞ",20,35746,0.01698483598395395],[7,"İZMİR ÇANKAYA",6,30982,null],[8,"CAPITOL AVM",17,30149,0.49518944653838526],[9,"İZMİR AGORA AVM",17,27352,0.12250174416218651],[10,"CEVAHİR AVM",44,26268,0.5172413793103448],[11,"SİRKECİ",16,25955,0.5474274131043939],[12,"ÖZDİLEK AVM",10,24776,0],[13,"BURSA YENİŞEHİR",37,22089,0.8500000000000001],[14,"HILLTOWN AVM",20,21740,1.1376597836774827],[15,"PENDİK NEOMARİN AVM",3,20597,0.9436633009342266],[16,"YALOVA",27,18519,0.5494477911646587],[17,"BAHARİYE",6,17985,6.53140703517588],[18,"KADIKÖY",1,15000,0],[19,"VAN DÖRTYOL",20,12000,0.6666666666666667],[20,"İZMİR ALSANCAK",13,11411,0.4047765603840945],[21,"ÜSKÜDAR",17,10955,0.19543867306852913],[22,"KÜÇÜKYALI",1,10000,null],[23,"BİTLİS TATVAN",14,9158,0.06973484406027342],[24,"SARIYER",3,8991,0],[25,"İZMİR KARŞIYAKA ÇARŞI",15,8955,0.6666666666666667],[26,"KÜTAHYA TAVŞANLI",12,7164,0.33333333333333326],[27,"ŞAŞKINBAKKAL",3,5991,0.5],[28,"BURSA İZNİK",10,5970,0.6666666666666667],[29,"VAN ERCİŞ ÇARŞI",10,5970,1],[30,"İZMİR KARŞIYAKA",9,5773,0.9340033500837521],[31,"ESKİŞEHİR DOKTORLAR",9,5373,0.8],[32,"BURSA HEYKEL",8,4776,0.33333333333333326],[33,"VAN ERCİŞ",8,4776,0.1428571428571428],[34,"VAN EXTRA",1,4572,0],[35,"ÜMRANİYE ÇARŞI",5,4185,0],[36,"ÜSKÜDAR ÇARŞI",5,4185,0.3991975927783351],[37,"BURSA İNEGÖL",7,4179,2.5],[38,"İZMİR BOZYAKA",5,3885,2.2537688442211055],[39,"PENDİK",4,3788,2.1725293132328307],[40,"TUZLA MARİNA",2,3494,0],[41,"KIRKLARELİ",5,3235,0.6666666666666667],[42,"GAZİOSMANPAŞA",5,2985,4],[43,"İZMİR BAYRAKLI",5,2985,0.6666666666666667],[44,"SULTANBEYLİ",5,2985,0.25],[45,"İZMİR BOSTANLI",3,2391,0.5],[46,"BURSA ORHANGAZİ",4,2388,0.33333333333333326],[47,"BURSA KENT",3,1841,1.8454404945904175],[48,"İZMİR BORNOVA",3,1791,0.5],[49,"SAMANDIRA",1,647,0],[50,"BAYRAMPAŞA",1,600,0],[51,"TEKİRDAĞ ÇERKEZKÖY",1,597,0],[52,"TEKİRDAĞ ÇORLU",1,597,0],[53,"TEKİRDAĞ ÇORLU ÇARŞI",1,597,0],[54,"TEKİRDAĞ SARAY",1,597,null]]},"vas":{"lab":["26 Kasım Ciro","18-26 Kasım Ciro %"],"tot":{"adet":null,"gelir":382116.99,"pct":0.3570459676484825},"rows":[[1,"SUADİYE",null,75400,0.4293838862559243],[2,"ŞAŞKINBAKKAL",null,24800,0.33333333333333326],[3,"AKASYA AVM",null,20450,0.2741433021806854],[4,"İSTİNYE PARK AVM",null,19150,0.6381522668947819],[5,"İZMİR KARŞIYAKA ÇARŞI",null,18380,0.3736920777279522],[6,"ÖZDİLEK AVM",null,17700,0.35632183908045967],[7,"CAPITOL AVM",null,16000,0.23076923076923084],[8,"İZMİR ALSANCAK",null,14350,0.6033519553072626],[9,"İZMİR AGORA AVM",null,10850,0.13020833333333326],[10,"CEVAHİR AVM",null,8980,0.1197007481296759],[11,"KÜÇÜKYALI",null,7370,1.2333333333333334],[12,"HILLTOWN AVM",null,6980,0.4756871035940804],[13,"YALOVA",null,6800,0.2710280373831775],[14,"BAHARİYE",null,5950,0.09174311926605494],[15,"TEKİRDAĞ ÇORLU",null,5750,0.2777777777777777],[16,"NİŞANTAŞI CITYS AVM",null,5500,0],[17,"BURSA YENİŞEHİR",null,5300,0],[18,"İZMİR KARŞIYAKA",null,4880,1.5957446808510638],[19,"SARIYER",null,4550,0.4918032786885247],[20,"ESKİŞEHİR DOKTORLAR",null,4500,0.5],[21,"VAN ERCİŞ ÇARŞI",null,4420,0.41666666666666674],[22,"KIRKLARELİ",null,4370,0.7137254901960783],[23,"VAN DÖRTYOL",null,4330,0.4778156996587031],[24,"İZMİR BORNOVA",null,4200,0.050000000000000044],[25,"SULTANBEYLİ",null,4120,0.17045454545454541],[26,"VAN ERCİŞ",null,4000,0.8181818181818181],[27,"BURSA İZNİK",null,3850,0.3508771929824561],[28,"ÇEMBERLİTAŞ",null,3740,0.05649717514124286],[29,"SİRKECİ",null,3710,0],[30,"GAZİOSMANPAŞA",null,3550,0.290909090909091],[31,"İZMİR BOZYAKA",null,3550,0.20338983050847448],[32,"BURSA HEYKEL",null,3470,0.06116207951070329],[33,"ESKİŞEHİR 2 EYLÜL",null,3460,0.2536231884057971],[34,"ÜMRANİYE ÇARŞI",null,3390,0.7564766839378239],[35,"BİTLİS TATVAN",null,3280,0.6399999999999999],[36,"BURSA ORHANGAZİ",null,3200,0.33333333333333326],[37,"TEKİRDAĞ ÇERKEZKÖY",null,3090,0.6885245901639345],[38,"ÜSKÜDAR",null,3050,1.44],[39,"TUZLA MARİNA",null,3000,0],[40,"ÜSKÜDAR ÇARŞI",null,2904,0],[41,"BURSA KENT",null,2860,0],[42,"BAYRAMPAŞA",null,2500,1.5],[43,"KADIKÖY",null,2500,0.25],[44,"TEKİRDAĞ SARAY",null,2400,0.19999999999999996],[45,"VAN EXTRA",null,2150,0.13157894736842102],[46,"İZMİR BOSTANLI",null,2100,7.4],[47,"TEKİRDAĞ ÇORLU ÇARŞI",null,1980,0.13142857142857145],[48,"PENDİK",null,1760,0],[49,"BURSA İNEGÖL",null,1610.99,0],[50,"İZMİR BAYRAKLI",null,1500,0],[51,"İZMİR ÇANKAYA",null,1500,null],[52,"KÜTAHYA TAVŞANLI",null,1282,0.8715328467153285],[53,"PENDİK NEOMARİN AVM",null,1000,0],[54,"SAMANDIRA",null,650,0]]},"pc":{"lab":["26 Kasım Adet","26 Kasım Gelir","18-26 Kasım Gelir %"],"tot":{"adet":3209,"gelir":10669681.166666003,"pct":0.4551530742213188},"rows":[[1,"SUADİYE",107,583081.136667,0.20159252670379013],[2,"ESKİŞEHİR 2 EYLÜL",112,387438.906667,0.5700148258469186],[3,"İZMİR BAYRAKLI",155,358372.19,0.5122960816001065],[4,"YALOVA",122,333162.586667,0.5442502725290654],[5,"BURSA HEYKEL",96,322886.063333,0.4349050208755101],[6,"CEVAHİR AVM",153,318004.52,0.6239291858465044],[7,"ÜMRANİYE ÇARŞI",77,304950.04,0.6616656322692751],[8,"KÜÇÜKYALI",77,304793.243333,0.5967922101367098],[9,"ŞAŞKINBAKKAL",71,299895.1,0.43280258679069594],[10,"KADIKÖY",56,298094.813333,0.634908983633578],[11,"CAPITOL AVM",84,297976.316667,0.4024522210184336],[12,"HILLTOWN AVM",63,291264.196667,0.23506705681010343],[13,"İZMİR ALSANCAK",95,288327.61,0.37748372013054765],[14,"AKASYA AVM",95,287691.256667,0.43736869830942426],[15,"ESKİŞEHİR DOKTORLAR",64,272868.063333,0.48412124399456724],[16,"BURSA KENT",58,267253.086667,0.6226059805499604],[17,"ÜSKÜDAR ÇARŞI",93,261328.353333,0.6982363630931854],[18,"İZMİR KARŞIYAKA ÇARŞI",57,247446.683333,0.35142372080527906],[19,"BAHARİYE",53,243000.803333,0.26994284474362473],[20,"ÜSKÜDAR",81,238795.646667,0.40121268523718046],[21,"İZMİR KARŞIYAKA",50,233072.146667,0.420046037497392],[22,"BURSA ORHANGAZİ",78,221644.343333,0.38857898415736725],[23,"PENDİK NEOMARİN AVM",58,219912.366667,0.2952436369010647],[24,"TEKİRDAĞ ÇORLU",72,215817.04,0.6010216451431465],[25,"SARIYER",66,205878.883333,0.1543354751732704],[26,"İSTİNYE PARK AVM",46,180669.493333,1.3084319182270803],[27,"ÖZDİLEK AVM",41,178618.65,0.40338785616782546],[28,"BURSA İZNİK",59,177512.143333,0.2689587760511032],[29,"SİRKECİ",56,175888.85,0.41836402452068366],[30,"BİTLİS TATVAN",36,160175.82,0.6326411307816822],[31,"PENDİK",44,156772.906667,0.9834502572245911],[32,"VAN EXTRA",34,156035.343333,0.31335622020243714],[33,"GAZİOSMANPAŞA",70,155663.123333,0.5031593459176706],[34,"SAMANDIRA",36,147260.966667,0.4812571968147019],[35,"VAN DÖRTYOL",35,135588.906667,0.27701303687173584],[36,"İZMİR BORNOVA",50,131931.183333,0.2561879691548339],[37,"SULTANBEYLİ",34,125342.88,0.2158929681793358],[38,"BAYRAMPAŞA",54,114539.516667,0.7152610255693115],[39,"KIRKLARELİ",43,110617.923333,1.0465332022666582],[40,"İZMİR ÇANKAYA",26,108911.483333,0.29406711202516655],[41,"TEKİRDAĞ ÇERKEZKÖY",35,105890.586667,0.7032747443169305],[42,"TUZLA MARİNA",31,103052.903333,0.40014126467576405],[43,"İZMİR AGORA AVM",35,99934.183333,1.196564391479567],[44,"İZMİR BOSTANLI",40,98270.22,0.14467012250767453],[45,"TEKİRDAĞ ÇORLU ÇARŞI",32,95832.27,1.0165081252852515],[46,"KÜTAHYA TAVŞANLI",45,90551.253333,0.6222367268199389],[47,"VAN ERCİŞ",25,82319.89,0.2964651014851911],[48,"İZMİR BOZYAKA",36,80295.296667,0.28844970631093325],[49,"BURSA YENİŞEHİR",38,77152.17,0.593063797766958],[50,"BURSA İNEGÖL",45,74955.61,0.8443612577639719],[51,"TEKİRDAĞ SARAY",18,72275.34,0.27687592552089746],[52,"VAN ERCİŞ ÇARŞI",19,63254.723333,0.20814177729941474],[53,"NİŞANTAŞI CITYS AVM",32,57499.496667,0.9762111358813863],[54,"ÇEMBERLİTAŞ",21,49912.636667,0.3169513636730339]]},"el":{"lab":["26 Kasım Alım","18-26 Kasım Alım %"],"tot":{"adet":999,"gelir":null,"pct":0.4866071428571428},"rows":[[1,"SUADİYE",81,null,0.47272727272727266],[2,"ŞAŞKINBAKKAL",43,null,0.5357142857142858],[3,"İZMİR ALSANCAK",41,null,0.3666666666666667],[4,"AKASYA AVM",39,null,0.3928571428571428],[5,"ÜSKÜDAR ÇARŞI",38,null,0.3571428571428572],[6,"BURSA HEYKEL",35,null,0.8421052631578947],[7,"İZMİR KARŞIYAKA ÇARŞI",35,null,0.3999999999999999],[8,"HILLTOWN AVM",32,null,0.1428571428571428],[9,"İZMİR AGORA AVM",31,null,0.55],[10,"SARIYER",30,null,0.5],[11,"ÜMRANİYE ÇARŞI",29,null,0.8125],[12,"CAPITOL AVM",27,null,0.42105263157894735],[13,"ESKİŞEHİR DOKTORLAR",25,null,0.7857142857142858],[14,"BAHARİYE",24,null,0.5],[15,"BURSA İZNİK",24,null,0.26315789473684204],[16,"İZMİR KARŞIYAKA",22,null,0.375],[17,"ÜSKÜDAR",22,null,0.22222222222222232],[18,"İZMİR BOSTANLI",21,null,0.3999999999999999],[19,"TEKİRDAĞ ÇORLU",21,null,0.75],[20,"İSTİNYE PARK AVM",20,null,0.8181818181818181],[21,"PENDİK NEOMARİN AVM",20,null,0.33333333333333326],[22,"VAN ERCİŞ",18,null,0.19999999999999996],[23,"YALOVA",18,null,0.2857142857142858],[24,"BURSA ORHANGAZİ",16,null,0.33333333333333326],[25,"KÜÇÜKYALI",16,null,0.6000000000000001],[26,"BİTLİS TATVAN",15,null,2],[27,"KADIKÖY",15,null,0.5],[28,"ESKİŞEHİR 2 EYLÜL",14,null,0.5555555555555556],[29,"ÖZDİLEK AVM",14,null,0.5555555555555556],[30,"CEVAHİR AVM",13,null,0.625],[31,"GAZİOSMANPAŞA",13,null,0.8571428571428572],[32,"İZMİR BAYRAKLI",13,null,1.1666666666666665],[33,"SAMANDIRA",12,null,0.7142857142857142],[34,"VAN ERCİŞ ÇARŞI",12,null,0.5],[35,"VAN EXTRA",12,null,0.5],[36,"BURSA KENT",11,null,1.2000000000000002],[37,"TEKİRDAĞ ÇERKEZKÖY",11,null,0.22222222222222232],[38,"TEKİRDAĞ ÇORLU ÇARŞI",11,null,0.5714285714285714],[39,"TUZLA MARİNA",11,null,0],[40,"İZMİR BOZYAKA",9,null,0.5],[41,"İZMİR BORNOVA",8,null,0.33333333333333326],[42,"İZMİR ÇANKAYA",8,null,0.1428571428571428],[43,"KIRKLARELİ",8,null,1],[44,"PENDİK",8,null,0.1428571428571428],[45,"TEKİRDAĞ SARAY",8,null,0.33333333333333326],[46,"VAN DÖRTYOL",7,null,1.3333333333333335],[47,"BAYRAMPAŞA",6,null,0.5],[48,"BURSA İNEGÖL",6,null,2],[49,"NİŞANTAŞI CITYS AVM",6,null,0.5],[50,"SİRKECİ",6,null,1],[51,"BURSA YENİŞEHİR",5,null,4],[52,"KÜTAHYA TAVŞANLI",4,null,0.33333333333333326],[53,"SULTANBEYLİ",4,null,0.33333333333333326],[54,"ÇEMBERLİTAŞ",1,null,0]]}}};
+'use strict';
+/* ===== ortak çekirdek ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tU=s=>String(s==null?'':s).trim().toLocaleUpperCase('tr');
+const NN=s=>tU(s).replace(/[İI]/g,'I').replace(/Ş/g,'S').replace(/Ğ/g,'G').replace(/Ü/g,'U').replace(/Ö/g,'O').replace(/Ç/g,'C');
+const HOST='capitol-a361b-default-rtdb.europe-west1.firebasedatabase.app';
+const APPKEY='23iyzpbhcsjzaz0ycvtdlbsr2z';
+const ADMIN=new URLSearchParams(location.search).get('a')==='1';
+const vurl=()=>'https://'+HOST+'/g/'+APPKEY+'/v.json';
+async function fget(){const r=await fetch(vurl(),{cache:'no-store'});if(!r.ok)throw{code:r.status};return r.json()}
+async function fput(o){const r=await fetch(vurl(),{method:'PUT',body:JSON.stringify(o)});if(!r.ok)throw{code:r.status}}
+const nf0=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0});
+const nf1=new Intl.NumberFormat('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const TL=n=>n==null?'—':nf0.format(Math.round(n))+' ₺';
+const INT=n=>n==null?'—':nf0.format(Math.round(n));
+const MN=n=>n==null?'—':nf1.format(n/1e6)+' Mn ₺';
+function PCT(p){if(p==null||!isFinite(p))return '—';const s=Math.abs(p*100).toFixed(1).replace('.',',');return (p<0?'-':'+')+s+'%'}
+const pcls=p=>p==null||!isFinite(p)?'z':(Math.abs(p)<0.0005?'z':p<0?'n':'p');
+const num=x=>typeof x==='number'&&isFinite(x);
+
+/* ---- xlsx okuyucu (zip + xml, hazır kütüphane gerekmez) ---- */
+async function readXlsx(file){
+  const buf=await file.arrayBuffer(),u8=new Uint8Array(buf),dv=new DataView(buf);
+  let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error('Bu dosya bir Excel (.xlsx) dosyası gibi görünmüyor.');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={},dec=new TextDecoder('utf-8');
+  for(let i=0;i<n;i++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lho=dv.getUint32(p+42,true);
+    files[dec.decode(u8.subarray(p+46,p+46+nl))]={method,cs,lho};p+=46+nl+el+cl;
+  }
+  async function get(name){
+    const f=files[name];if(!f)return null;const lp=f.lho,st=lp+30+dv.getUint16(lp+26,true)+dv.getUint16(lp+28,true),data=u8.subarray(st,st+f.cs);
+    if(f.method===0)return dec.decode(data);
+    if(f.method!==8)throw new Error('Desteklenmeyen sıkıştırma türü.');
+    const s=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return dec.decode(await new Response(s).arrayBuffer());
+  }
+  const X=s=>new DOMParser().parseFromString(s,'application/xml');
+  const wbx=await get('xl/workbook.xml');if(!wbx)throw new Error('Bu dosya bir Excel (.xlsx) dosyası gibi görünmüyor.');
+  const wbd=X(wbx),rels=X(await get('xl/_rels/workbook.xml.rels')),RNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const tgt={};for(const r of rels.getElementsByTagName('Relationship')){let t=r.getAttribute('Target');t=t.startsWith('/')?t.slice(1):'xl/'+t;tgt[r.getAttribute('Id')]=t}
+  const sheets=[];for(const s of wbd.getElementsByTagName('sheet')){sheets.push({name:s.getAttribute('name'),path:tgt[s.getAttributeNS(RNS,'id')],hidden:s.getAttribute('state')&&s.getAttribute('state')!=='visible'})}
+  let SS=[];const ssx=await get('xl/sharedStrings.xml');
+  if(ssx){for(const si of X(ssx).getElementsByTagName('si')){let t='';for(const ch of si.children){if(ch.localName==='t')t+=ch.textContent;else if(ch.localName==='r'){for(const q of ch.children)if(q.localName==='t')t+=q.textContent}}SS.push(t)}}
+  const colN=s=>{let n=0;for(const ch of s)n=n*26+ch.charCodeAt(0)-64;return n};
+  const cache={};
+  return{
+    names:sheets.filter(s=>!s.hidden).map(s=>s.name),
+    async sheet(name){
+      if(cache[name])return cache[name];
+      const sh=sheets.find(s=>s.name===name);if(!sh||!sh.path)throw new Error('Sayfa bulunamadı: '+name);
+      const doc=X(await get(sh.path)),cells=new Map(),errs=[];
+      for(const c of doc.getElementsByTagName('c')){
+        const m=/^([A-Z]+)(\d+)$/.exec(c.getAttribute('r')||'');if(!m)continue;
+        const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];let val;
+        if(t==='inlineStr'){val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('')}
+        else if(!v)continue;
+        else if(t==='s')val=SS[+v.textContent];
+        else if(t==='str')val=v.textContent;
+        else if(t==='b')val=v.textContent==='1';
+        else if(t==='e'){val={err:v.textContent};errs.push(c.getAttribute('r')+' '+v.textContent)}
+        else val=parseFloat(v.textContent);
+        cells.set(+m[2]*100000+colN(m[1]),val);
+      }
+      const f=(r,c)=>{const v=cells.get(r*100000+c);return v===undefined?null:v};
+      f.errs=errs;return cache[name]=f;
+    }
+  };
+}
+
+/* ---- durum / veri yükleme ---- */
+let CUR=null,ONLINE=true;
+const lsKey='ls_'+APPKEY;
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(lsKey));return o&&o.D&&APP.valid(o.D)?o:null}catch(e){return null}}
+function saveLocal(o){try{localStorage.setItem(lsKey,JSON.stringify(o))}catch(e){}}
+function fmtAt(at){if(!at)return 'ilk sürüm';try{return new Date(at).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+function setStatus(){
+  const el=$('st');if(!CUR){el.textContent=ONLINE?'Veri yok':'Bağlantı yok';el.className='st bad';return}
+  el.className='st'+(ONLINE?'':' off');
+  el.textContent=APP.statusText(CUR.D)+' · Güncelleme: '+fmtAt(CUR.at)+(ONLINE?'':' · çevrimdışı');
+}
+function paint(){setStatus();if(CUR){$('app').hidden=false;$('empty').hidden=true;APP.render(CUR.D)}else{$('app').hidden=true;$('empty').hidden=false;$('empty').innerHTML='<b>Henüz veri yok</b><br>'+(ADMIN?'Sağ üstteki ⚙ simgesinden Excel dosyasını yükleyin.':'Veri yüklendiğinde burada görünecek.')}}
+async function refresh(){
+  try{
+    const r=await fget();ONLINE=true;
+    if(r&&r.j){let D=null;try{D=JSON.parse(r.j)}catch(e){}
+      if(D&&APP.valid(D)){const o={at:r.at||0,D};if(!CUR||o.at>CUR.at||(o.at===CUR.at&&r.j!==JSON.stringify(CUR.D))){CUR=o;saveLocal(o);paint();return}}}
+    setStatus();
+  }catch(e){ONLINE=false;setStatus()}
+}
+
+/* ---- ⚙ ayarlar / Excel yükleme ---- */
+function openOv(html){$('ob').innerHTML=html;$('ov').hidden=false}
+function closeOv(){$('ov').hidden=true}
+let PENDING=null;
+function showMenu(){
+  openOv('<h3>Ayarlar</h3><p><b>Excel yükle</b><br>Güncel Excel dosyasını (.xlsx) seçin. Dosya telefonda değil, bilgisayarda Chrome veya Edge ile yüklenmelidir.</p>'+
+   '<label class="btn pri" for="fi">Excel seç…</label><input id="fi" type="file" accept=".xlsx,.xlsm" hidden>'+
+   '<p class="mut">Şu an yayında: '+(CUR?esc(APP.statusText(CUR.D))+' ('+fmtAt(CUR.at)+')':'veri yok')+'</p><div class="row"><button class="btn" id="oc">Kapat</button></div>');
+  $('oc').onclick=closeOv;
+  $('fi').onchange=async ev=>{
+    const f=ev.target.files[0];if(!f)return;
+    openOv('<h3>Okunuyor…</h3><p class="mut">'+esc(f.name)+'</p>');
+    try{
+      const wb=await readXlsx(f);const res=await APP.parse(wb,f.name);PENDING=res;
+      let h='<h3>'+(res.errors.length?'Yüklenemedi':'Özet — kontrol edin')+'</h3>'+res.preview;
+      if(res.errors.length)h+='<div class="msg err"><b>Hata</b><ul>'+res.errors.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+      if(res.warns.length)h+='<div class="msg wrn"><b>Uyarı</b><ul>'+res.warns.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+      if(!res.errors.length&&!res.warns.length)h+='<div class="msg ok">Tüm kontroller geçti.</div>';
+      h+='<div class="row">'+(res.errors.length?'':'<button class="btn pri" id="oy">Yayınla</button>')+'<button class="btn" id="oc">'+(res.errors.length?'Kapat':'Vazgeç')+'</button></div>';
+      openOv(h);$('oc').onclick=closeOv;
+      if($('oy'))$('oy').onclick=publish;
+    }catch(err){
+      openOv('<h3>Yüklenemedi</h3><div class="msg err">'+esc(err&&err.message||String(err))+'</div><div class="row"><button class="btn" id="oc">Kapat</button></div>');$('oc').onclick=closeOv;
+    }
+  };
+}
+async function publish(){
+  const D=PENDING.D;$('oy').disabled=true;$('oy').textContent='Yayınlanıyor…';
+  const o={at:Date.now(),j:JSON.stringify(D)};
+  try{
+    await fput(o);const back=await fget();
+    if(!back||back.j!==o.j)throw new Error('Yayın doğrulanamadı: sunucudaki veri gönderilenle aynı değil.');
+    CUR={at:o.at,D};saveLocal(CUR);ONLINE=true;paint();
+    openOv('<h3>Yayınlandı ✓</h3><div class="msg ok">'+esc(APP.statusText(D))+' herkese açık bağlantıda güncellendi. Kullanıcılar en geç 1 dakika içinde görür.</div><div class="row"><button class="btn pri" id="oc">Tamam</button></div>');$('oc').onclick=closeOv;
+  }catch(err){
+    const c=err&&err.code;
+    const m=c===401||c===403?'Veritabanı yazma izni vermedi (Firebase kuralları). Ayrıntı için bana yazın.':(err&&err.message&&!c?err.message:'İnternet bağlantısını kontrol edip tekrar deneyin.');
+    openOv('<h3>Yayınlanamadı</h3><div class="msg err">'+esc(m)+'</div><div class="row"><button class="btn" id="oc">Kapat</button></div>');$('oc').onclick=closeOv;
+  }
+}
+function boot(){
+  const loc=loadLocal();CUR=loc||(EMBED?{at:0,D:EMBED}:null);
+  if(ADMIN){$('bUp').hidden=false;$('bUp').onclick=showMenu}
+  $('ov').addEventListener('click',e=>{if(e.target===$('ov')&&!$('oy'))closeOv()});
+  paint();refresh();setInterval(refresh,60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+}
+
+/* ===== Gelir Getirenler ===== */
+const APP=(()=>{
+const BL=[{k:'on',t:'Özel No',s:2,m:'ag'},{k:'vas',t:'VAS',s:8,m:'g'},{k:'pc',t:'Primli Cihaz',s:13,m:'ag'},{k:'el',t:'2.El Alım',s:19,m:'a'}];
+const MON=['OCAK','ŞUBAT','MART','NİSAN','MAYIS','HAZİRAN','TEMMUZ','AĞUSTOS','EYLÜL','EKİM','KASIM','ARALIK'];
+const colL=n=>n<=26?String.fromCharCode(64+n):'A'+String.fromCharCode(64+n-26);
+function valid(D){return !!(D&&D.day&&D.b&&BL.every(b=>D.b[b.k]&&Array.isArray(D.b[b.k].rows)&&D.b[b.k].rows.length))}
+const statusText=D=>D.day+' verisi';
+const nv=x=>num(x)?x:null;
+function sheetKey(n){const m=/^\s*(\d{1,2})\s+(\S+)\s+TEK SAYFA\s*$/.exec(tU(n));if(!m)return null;const mi=MON.indexOf(m[2]);return mi<0?null:{d:+m[1],m:mi,v:mi*100+ +m[1]}}
+function readBlocks(c,er,tag){
+  const out={},hdr={};let tr=null;
+  for(let r=4;r<400;r++)if(tU(c(r,3))==='TOPLAM'){tr=r;break}
+  if(tr==null){er.push(tag+': TOPLAM satırı bulunamadı.');return null}
+  for(const b of BL){
+    if(NN(c(2,b.s))!==NN({on:'ÖZEL NO',vas:'VAS',pc:'PRİMLİ CİHAZ',el:'2.EL ALIM'}[b.k])){er.push(tag+': '+colL(b.s)+'2 hücresinde "'+b.t+'" bloğu başlığı yok (bulunan: "'+(c(2,b.s)||'boş')+'").');continue}
+    const nm=b.s+1,iA=b.m==='g'?-1:b.s+2,iG=b.m==='a'?-1:(b.m==='g'?b.s+2:b.s+3),iP=b.s+(b.m==='ag'?4:3);
+    const rows=[],seen=new Set();
+    for(let r=4;r<tr;r++){
+      const name=c(r,nm);if(name==null||String(name).trim()==='')continue;
+      const x={rank:nv(c(r,b.s)),name:String(name).trim(),adet:iA>0?nv(c(r,iA)):null,gelir:iG>0?nv(c(r,iG)):null,pct:nv(c(r,iP))};
+      if(seen.has(x.name))er.push(tag+': '+b.t+' bloğunda "'+x.name+'" tekrar ediyor.');seen.add(x.name);
+      if(iA>0&&x.adet==null)er.push(tag+': '+b.t+' / '+x.name+': adet sayı değil.');
+      if(iG>0&&x.gelir==null)er.push(tag+': '+b.t+' / '+x.name+': gelir sayı değil.');
+      rows.push(x);
+    }
+    const tot={adet:iA>0?nv(c(tr,iA)):null,gelir:iG>0?nv(c(tr,iG)):null,pct:nv(c(tr,iP))};
+    const lab=[iA,iG,iP].filter(i=>i>0).map(i=>String(c(3,i)||''));
+    out[b.k]={rows,tot,lab};
+  }
+  return{b:out,tr,notes:[c(tr+2,2),c(tr+3,2)].filter(x=>x&&String(x).trim()).map(String)};
+}
+function metric(b,x){return b.k==='el'?x.adet:x.gelir}
+async function parse(wb){
+  const er=[],wn=[];
+  const cand=wb.names.map(n=>({n,k:sheetKey(n)})).filter(x=>x.k).sort((a,b)=>b.k.v-a.k.v);
+  if(!cand.length)throw new Error('"… Kasım Tek Sayfa" biçiminde bir rapor sekmesi bulunamadı. Dosyadaki sayfalar: '+wb.names.join(', '));
+  const cur=cand[0],prevS=cand[1]||null;
+  const c=await wb.sheet(cur.n),R=readBlocks(c,er,cur.n);
+  if(!R||er.length)return{D:null,preview:'',errors:er,warns:wn};
+  // sıra / sayı kontrolleri
+  const names=BL.map(b=>R.b[b.k].rows.map(x=>x.name).sort().join('|'));
+  if(new Set(names).size!==1)er.push('Dört bloktaki şube listeleri aynı değil.');
+  const N=R.b.on.rows.length;
+  BL.forEach(b=>{const B=R.b[b.k];
+    if(B.rows.length!==N)er.push(b.t+' bloğunda '+B.rows.length+' şube var, diğerlerinde '+N+'.');
+    for(let i=1;i<B.rows.length;i++)if(metric(b,B.rows[i])>metric(b,B.rows[i-1])+1e-9){wn.push(b.t+': sıralama düşen düzende değil ('+B.rows[i-1].name+' → '+B.rows[i].name+'); Excel yeniden hesaplanmamış olabilir.');break}
+    const sA=B.rows.reduce((a,x)=>a+(x.adet||0),0),sG=B.rows.reduce((a,x)=>a+(x.gelir||0),0);
+    if(B.tot.adet!=null&&Math.abs(B.tot.adet-sA)>0.5)er.push(b.t+' TOPLAM adedi şubelerin toplamıyla uyuşmuyor.');
+    if(B.tot.gelir!=null&&Math.abs(B.tot.gelir-sG)>0.5)er.push(b.t+' TOPLAM geliri şubelerin toplamıyla uyuşmuyor.');
+  });
+  // kaynak tablo ile çapraz kontrol
+  let hr=3,col={};
+  for(let k=24;k<=32;k++){const t=NN(c(3,k));if(t)col[t]=k}
+  let srcInfo='';
+  if(!(col['KATEGORI']&&col['SUBE']&&col['ADET']&&col['GELIR SAYISAL'])){wn.push('Sayfada kaynak tablo (X:AD) bulunamadı; rakamlar kaynak veriyle çapraz kontrol edilemedi.')}
+  else{
+    const S={};let cnt=0;
+    for(let r=4;r<2000;r++){
+      const cat=c(r,col['KATEGORI']);if(cat==null||String(cat).trim()==='')break;
+      const sb=String(c(r,col['SUBE'])||'').trim(),k=String(cat).trim().toUpperCase();cnt++;
+      const a=c(r,col['ADET']),g=c(r,col['GELIR SAYISAL']);
+      const o=S[k+'|'+sb]||(S[k+'|'+sb]={a:0,g:0});o.a+=num(a)?a:0;o.g+=num(g)?g:0;
+    }
+    const map={on:'ON',vas:'VAS',pc:'PC',el:'EL'},bad=[];
+    BL.forEach(b=>{const B=R.b[b.k];B.rows.forEach(x=>{
+      const o=S[map[b.k]+'|'+x.name]||{a:0,g:0};
+      if(b.m!=='g'&&Math.abs((x.adet||0)-o.a)>0.005)bad.push(b.t+' / '+x.name+' adet: sayfa '+INT(x.adet)+', kaynak '+INT(o.a));
+      if(b.m!=='a'&&Math.abs((x.gelir||0)-o.g)>0.005)bad.push(b.t+' / '+x.name+' gelir: sayfa '+TL(x.gelir)+', kaynak '+TL(o.g));
+    });
+      const srcN=Object.keys(S).filter(k=>k.startsWith(map[b.k]+'|')).length;if(srcN!==B.rows.length)bad.push(b.t+': kaynak tabloda '+srcN+' şube, blokta '+B.rows.length);
+    });
+    if(c.errs.length)bad.push('formül hatası: '+c.errs.slice(0,3).join(', '));
+    if(bad.length)er.push('Sayfadaki rakamlar kaynak tabloyla uyuşmuyor ('+bad.length+' fark): '+bad.slice(0,4).join(' | '));
+    else srcInfo='✓ '+cnt+' kaynak satırı, 4 blok × '+N+' şube kaynak tabloyla birebir aynı';
+  }
+  // önceki sekmeyle kıyas % doğrulama
+  let cmpInfo='';
+  if(prevS&&prevS.k.m===cur.k.m){
+    const pe=[],P=readBlocks(await wb.sheet(prevS.n),pe,prevS.n);
+    if(!P)wn.push('Önceki sekme okunamadı; kıyas % doğrulanamadı.');
+    else{const bad=[];
+      BL.forEach(b=>{const PB=P.b[b.k];if(!PB)return;const pm={};PB.rows.forEach(x=>pm[x.name]=metric(b,x));
+        const chk=(nm,v,p,pc)=>{const e=(p==null||p===0)?null:v/p-1;if(!(e==null&&pc==null||(e!=null&&pc!=null&&Math.abs(e-pc)<1e-7)))bad.push(b.t+' / '+nm+': kıyas % Excel '+PCT(pc)+', hesap '+PCT(e))};
+        R.b[b.k].rows.forEach(x=>chk(x.name,metric(b,x),pm[x.name],x.pct));
+        chk('TOPLAM',metric(b,R.b[b.k].tot),metric(b,PB.tot),R.b[b.k].tot.pct)});
+      if(bad.length)er.push('Kıyas % değerleri önceki sekmeyle uyuşmuyor ('+bad.length+' fark): '+bad.slice(0,4).join(' | '));
+      else cmpInfo='✓ kıyas % değerleri '+prevS.n+' sekmesiyle yeniden hesaplandı, aynı';}
+  }else wn.push('Önceki sekme dosyada yok; kıyas % değerleri Excel\'deki hazır değerlerle alındı, yeniden hesaplanamadı.');
+  if(er.length)return{D:null,preview:'',errors:er,warns:wn};
+  const day=cur.n.replace(/\s*Tek Sayfa\s*$/i,'').trim();
+  const D={day,sheet:cur.n,notes:R.notes,b:{}};
+  BL.forEach(b=>{const B=R.b[b.k];D.b[b.k]={lab:B.lab,tot:B.tot,rows:B.rows.map(x=>[x.rank,x.name,x.adet,x.gelir,x.pct])}});
+  const rows=BL.map(b=>{const t=R.b[b.k].tot;return[b.t,(b.m==='a'?INT(t.adet)+' adet':(b.m==='g'?TL(t.gelir):INT(t.adet)+' adet · '+TL(t.gelir)))+'  '+PCT(t.pct)]});
+  const pv='<table><tr><td>Sekme</td><td>'+esc(cur.n)+'</td></tr><tr><td>Şube sayısı</td><td>'+N+'</td></tr>'+rows.map(([a,b])=>'<tr><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>').join('')+'</table>'+[srcInfo,cmpInfo].filter(Boolean).map(x=>'<div class="msg ok">'+esc(x)+'</div>').join('');
+  return{D,preview:pv,errors:er,warns:wn};
+}
+let ST={tab:'on',sort:'rank',dir:1,q:'',open:null};
+const pc=p=>'<span class="'+pcls(p)+'">'+PCT(p)+'</span>';
+function unpack(D,k){return D.b[k].rows.map(r=>({rank:r[0],name:r[1],adet:r[2],gelir:r[3],pct:r[4]}))}
+function render(D){
+  $('ttl').textContent=D.day+' · Gelir Getirenler';$('sub').textContent=(D.b.on.rows.length)+' şube · ay başından birikimli';
+  document.title='Gelir Getirenler';
+  let h='<div class="tabs">'+BL.map(b=>'<button data-t="'+b.k+'" class="'+(ST.tab===b.k?'on':'')+'">'+esc(b.t)+'</button>').join('')+'<button data-t="sb" class="'+(ST.tab==='sb'?'on':'')+'">Şube</button></div>';
+  if(ST.tab==='sb')h+='<div class="tools"><input id="q" type="search" placeholder="Şube ara…" value="'+esc(ST.q)+'"></div><div id="lst"></div>';
+  else{
+    const b=BL.find(x=>x.k===ST.tab),B=D.b[b.k],t=B.tot;
+    h+='<div class="kpis"><div class="kpi big"><small>'+esc(b.t)+' · TOPLAM</small><div class="v">'+(b.m==='a'?INT(t.adet)+' adet':TL(t.gelir))+'</div><div class="s '+pcls(t.pct)+'">'+esc(B.lab[B.lab.length-1])+': '+PCT(t.pct)+'</div></div>'+
+     (b.m==='ag'?'<div class="kpi"><small>Adet</small><div class="v">'+INT(t.adet)+'</div></div><div class="kpi"><small>Adet başı gelir</small><div class="v">'+TL(t.adet?t.gelir/t.adet:null)+'</div></div>':'')+'</div>';
+    h+='<div class="tools"><input id="q" type="search" placeholder="Şube ara…" value="'+esc(ST.q)+'"><div class="chips">'+[['rank','Sıra'],['pct','Değişim %'],['name','A-Z']].map(([k,l])=>'<button data-s="'+k+'" class="'+(ST.sort===k?'on':'')+'">'+l+(ST.sort===k?(ST.dir>0?' ↓':' ↑'):'')+'</button>').join('')+'</div></div><div class="tbl" id="lst"></div>';
+  }
+  h+='<div class="foot">'+D.notes.map(esc).join('<br>')+'</div>';
+  $('app').innerHTML=h;
+  $('app').querySelectorAll('.tabs button').forEach(x=>x.onclick=()=>{ST.tab=x.dataset.t;ST.q='';ST.open=null;render(D)});
+  $('app').querySelectorAll('.chips button').forEach(x=>x.onclick=()=>{const k=x.dataset.s;if(ST.sort===k)ST.dir=-ST.dir;else{ST.sort=k;ST.dir=1}render(D)});
+  $('q').oninput=e=>{ST.q=e.target.value;list(D)};
+  list(D);
+  document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
+}
+function list(D){
+  const q=tU(ST.q);
+  if(ST.tab==='sb'){
+    const idx={};BL.forEach(b=>unpack(D,b.k).forEach(x=>{(idx[x.name]=idx[x.name]||{})[b.k]=x}));
+    let names=Object.keys(idx).sort((a,b)=>a.localeCompare(b,'tr'));if(q)names=names.filter(n=>tU(n).includes(q));
+    $('lst').innerHTML=names.map(n=>{const o=idx[n],op=ST.open===n;return '<div class="card" style="padding:0"><div class="tr" data-n="'+esc(n)+'" style="grid-template-columns:1fr auto;cursor:pointer"><span class="nm">'+esc(n)+'</span><span class="mut">'+(op?'▲':'▼')+'</span></div>'+(op?'<div class="det"><div class="bx">'+BL.map(b=>{const x=o[b.k];return '<div><small>'+esc(b.t)+' · sıra '+x.rank+'</small>'+(b.m==='a'?'<b>'+INT(x.adet)+' adet</b>':(b.m==='g'?'<b>'+TL(x.gelir)+'</b>':'<b>'+TL(x.gelir)+'</b> <small>'+INT(x.adet)+' adet</small>'))+'<br>'+pc(x.pct)+'</div>'}).join('')+'</div></div>':'')+'</div>'}).join('')||'<div class="foot">Eşleşen şube yok.</div>';
+    $('lst').querySelectorAll('[data-n]').forEach(e=>e.onclick=()=>{ST.open=ST.open===e.dataset.n?null:e.dataset.n;list(D)});
+    return;
+  }
+  const b=BL.find(x=>x.k===ST.tab);let L=unpack(D,b.k);if(q)L=L.filter(r=>tU(r.name).includes(q));
+  const k=ST.sort,d=ST.dir;
+  if(k==='rank')L.sort((a,c)=>d*(a.rank-c.rank));else if(k==='name')L.sort((a,c)=>d*a.name.localeCompare(c.name,'tr'));
+  else L.sort((a,c)=>{const x=a.pct,y=c.pct;if(x==null&&y==null)return a.rank-c.rank;if(x==null)return 1;if(y==null)return -1;return d*(y-x)||a.rank-c.rank});
+  const B=D.b[b.k],t=B.tot;
+  const gt=b.m==='ag'?'30px 1fr 44px 82px 58px':b.m==='g'?'30px 1fr 86px 58px':'30px 1fr 60px 58px';
+  const head=b.m==='ag'?['#','Şube','Adet','Gelir','%']:b.m==='g'?['#','Şube','Ciro','%']:['#','Şube','Alım','%'];
+  const cell=r=>b.m==='ag'?'<span class="r">'+INT(r.adet)+'</span><span class="r">'+TL(r.gelir)+'</span>':b.m==='g'?'<span class="r">'+TL(r.gelir)+'</span>':'<span class="r">'+INT(r.adet)+'</span>';
+  $('lst').innerHTML='<div class="tr hd" style="grid-template-columns:'+gt+'">'+head.map((x,i)=>'<span class="'+(i>1?'r':'')+'">'+x+'</span>').join('')+'</div>'+
+   L.map(r=>'<div class="tr" style="grid-template-columns:'+gt+'"><span class="rkn">'+r.rank+'</span><span class="nm">'+esc(r.name)+'</span>'+cell(r)+'<span class="r">'+pc(r.pct)+'</span></div>').join('')+
+   '<div class="tr tot" style="grid-template-columns:'+gt+'"><span></span><span>TOPLAM</span>'+cell(t)+'<span class="r">'+pc(t.pct)+'</span></div>';
+}
+return{valid,statusText,parse,render};
+})();
+
+boot();
+</script></body></html>
