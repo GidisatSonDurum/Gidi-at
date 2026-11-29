@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2a4a"><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgAgMAAACf9p+rAAAADFBMVEW7nS4LKkoKKkoFJkuDQvp1AAADG0lEQVR42s2WT2gUVxzHP+9lMlEJdEBiEgjoUWwPOZR6CfXhUT0ktKvUBkmhiEhphx4UEeq0B8XbnOKfU2zTaNK03UIvHsQnlECLhxVC8OCh2EayK9Y9CHZnd+d5mF18b3aCeNLfbeYzv9/v/b6/93tvRIlik7xB4AGIRefdrO56jE4Jy/zd3VDis7Lt0DwQdcDAuBu+Md/JceSH/knbo/zjXvBADIrE8Zj67bTGg36187ADPi9XQIIQK26O62oVJIz4oQuSOANjO/JVzycgYXwkD6othURE43mQpgqJ0GEetPZlq+pR1hDT927fWrWHnPqnLjPhcxZoJMZ7jQ7qV7UW2DbHoxCxCIfdULNCXoSBKeHPOcA/iLkcsb1Mc7cDRjUk2bePHDANcCMTKrKACAFqmR4VG2iGJkkUQ+ugLeBD9QtQ6+srisCqw9B3aQUT939KpOzkI3i6qQiaAHWnQB8ToRk6GhFaoAUQAI8XtHC1CgD+3XV2HN+uQ3W0pg4f2MnrvHT8q7BRdUjsUJVuvCAnScfG+LWtcEE9S7T2Sexo5dFAgAKjcVclEBH1IL99/ieJfU2YKJQD2pirlxB3HtaWQgekim8H8bX5bkp3fKTVZx9MGWbs5T4DeK/bZgssAmIZgK0OSCrgh2YSxFeOiOkvJZKIp6XSsTFX3fsntZlj7ejSee120MweZH6ChYXewVnlSfFEVWkXDQ40SpvMoCl9XOzBT5t4bFu6tsSeuNejJEY3VpvvT+SBuMt/5vs/g55QQoP6XR/qzaFvfRg/FDMFR8b+8t/PpS4Avv6j5RUA1TxRZUdvHWlMLWWsoMCfVaulJgok+abxTqEk8tCWTbS6aempQCJa3ce+Qg8zyfaXE6eQtFMFYL48cjc9t6sjTx1Ju7OLL38UZhcdSB0iYV/WHGN18A5I0qiSP1p9NBKCjTwY9jUS5mt5MO2DhI0kzh3r4SBIaJsrLjiup8GDtrrQWLbeD90TMxEemFAPK/u+WR6IMtlv8djdhV8/yLSq5Qrpn+6ImD6xIyHOdO9zrtw2lqXDAOKt/JN5AQ4FCSF3LfmUAAAAAElFTkSuQmCC"><link rel="apple-touch-icon" id="ai"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Q3 SY">
+<title>Q3 Segment – SY</title>
+<style>.pv.err{color:var(--bad)}.pv{font-size:13px}
+:root{--bg:#f3f5f8;--card:#fff;--ink:#14202e;--mut:#6b7889;--line:#e3e8ee;--pri:#0b2a4a;--acc:#ffc20e;--ok:#12805c;--bad:#c23030;--okbg:#e4f5ee;--badbg:#fbeaea}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
+header{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:10px 14px calc(8px);box-shadow:0 2px 8px #0003}
+header h1{font-size:15px;margin:0 0 6px;font-weight:600;letter-spacing:.2px;display:flex;justify-content:space-between;align-items:center}
+header h1 small{font-weight:400;opacity:.7;font-size:12px}
+.sel{width:100%;padding:10px 12px;border-radius:10px;border:0;font-size:16px;font-weight:600;background:#fff;color:var(--pri)}
+nav{display:flex;gap:6px;margin-top:8px}
+nav button{flex:1;padding:8px 6px;border:0;border-radius:8px;background:#ffffff1f;color:#fff;font-size:13px;font-weight:600}
+nav button.on{background:var(--acc);color:#1b1b1b}
+main{max-width:980px;margin:0 auto;padding:12px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0000000f}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px #0000000f}
+.kpi .l{font-size:12px;color:var(--mut)}.kpi .v{font-size:26px;font-weight:700;margin-top:2px}.kpi .s{font-size:12px;color:var(--mut)}
+.seg{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.3px}
+.s-BLACK{background:#111}.s-PLATINUM{background:#6c7a92}.s-GOLD\+{background:#c38f00}.s-GOLD{background:#d9a62e}.s-SILVER{background:#98a2af}.s-BRONZE{background:#a8693a}
+.bar{display:flex;height:22px;border-radius:7px;overflow:hidden;margin:8px 0 6px}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--mut)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--ink)}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tools{display:flex;gap:8px;margin-bottom:10px}
+.tools input,.tools select{flex:1;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff;min-width:0}
+.store{display:block;width:100%;text-align:left;border:0;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 3px #0000000f;color:inherit;font:inherit}
+.store .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.store .t{font-weight:700}.store .sub{font-size:12px;color:var(--mut);margin-top:1px}
+.store .score{font-size:24px;font-weight:800;text-align:right;line-height:1}
+.store .score small{display:block;font-size:11px;font-weight:500;color:var(--mut);margin-top:3px}
+.store .an{margin-top:8px;font-size:13px;padding:6px 9px;border-radius:8px;background:#f1f4f8}
+.an.up{background:var(--okbg);color:#0d6246}.an.dn{background:var(--badbg);color:#972424}
+.pill{display:inline-block;font-size:10px;padding:1px 7px;border-radius:99px;background:#fff3cf;color:#7a5a00;margin-left:6px;font-weight:600;vertical-align:middle}
+h2{font-size:15px;margin:0 0 10px}
+.back{border:0;background:none;color:var(--pri);font-weight:600;font-size:14px;padding:4px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.3px;color:var(--mut);text-align:right;padding:6px 4px;font-weight:600;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px 4px;border-bottom:1px solid #eef1f5;text-align:right;vertical-align:top}
+td .sm{display:block;font-size:11px;color:var(--mut)}
+tr.grp td{background:#eef2f7;font-weight:700;font-size:12px;color:var(--pri);text-align:left;padding:7px 6px}
+tr.sub td:first-child{padding-left:16px;color:#3d4b5c}
+.good{color:var(--ok)}.badc{color:var(--bad)}
+.wrap{overflow-x:auto}
+.split{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.split{grid-template-columns:1fr 1fr}}
+.meter{height:10px;background:#e9edf2;border-radius:6px;overflow:hidden;margin:4px 0 10px}.meter i{display:block;height:100%}
+.opp{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eef1f5;font-size:14px}.opp b{color:var(--ok)}
+.hm td{text-align:center;font-weight:600;padding:7px 3px}.hm th{text-align:center}
+.hm td:first-child{text-align:left;font-weight:500}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+th.click{cursor:pointer}
+</style></head><body>
+<header>
+<h1><span>Q3 Segment · SY Uygulaması</span><small id="stamp"></small><button id="gear" style="display:none;background:none;border:0;color:#fff;font-size:20px;margin-left:8px">⚙</button></h1>
+<select class="sel" id="sy"></select>
+<nav><button id="n1" class="on">Mağazalarım</button><button id="n2">SY Karşılaştırma</button></nav>
+</header>
+<div id="up" style="display:none;background:#fff;padding:12px 14px;border-bottom:1px solid var(--line)"><b>Excel yükle</b><div style="font-size:12px;color:var(--mut);margin:4px 0 8px">Q3_Segment_Hepsi.xlsx dosyasını seçin. Okunduktan sonra Yayınla'ya basın.</div><input type="file" id="fi" accept=".xlsx"><div id="pv" class="pv" style="margin:8px 0"></div><button id="oy" style="display:none;padding:10px 16px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-weight:700;font-size:15px">Yayınla</button></div>
+<main id="app"><div class="card" style="text-align:center;color:var(--mut)">Yükleniyor…</div></main>
+<script>
+document.getElementById('ai').href=document.querySelector('link[rel=icon]').href;let DATA=[];let SYS=[];
+/* ===== Excel okuyucu (xlsx → veri) ===== */
+async function inflateRaw(u8){const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function zipOpen(buf){
+const dv=new DataView(buf);let e=-1;
+for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-70000);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}
+if(e<0)throw new Error('Bu bir Excel (.xlsx) dosyası değil.');
+const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const ent={};const dec=new TextDecoder();
+for(let i=0;i<n;i++){
+if(dv.getUint32(p,true)!==0x02014b50)break;
+const method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+const name=dec.decode(new Uint8Array(buf,p+46,nl));ent[name]={method,cs,off};p+=46+nl+el+cl;
+}
+return {async read(name){const x=ent[name];if(!x)return null;const nl=dv.getUint16(x.off+26,true),el=dv.getUint16(x.off+28,true);const st=x.off+30+nl+el;const raw=new Uint8Array(buf,st,x.cs);const out=x.method===0?raw:await inflateRaw(raw);return new TextDecoder().decode(out)},has:n=>!!ent[n]};
+}
+const parseXml=t=>new DOMParser().parseFromString(t,'application/xml');
+function colIdx(a){let n=0;for(const ch of a.replace(/\d/g,''))n=n*26+ch.charCodeAt(0)-64;return n-1}
+async function xlOpen(buf){
+const z=await zipOpen(buf);
+const wbx=parseXml(await z.read('xl/workbook.xml'));
+const rels=parseXml(await z.read('xl/_rels/workbook.xml.rels'));
+const rt={};for(const r of rels.getElementsByTagName('Relationship'))rt[r.getAttribute('Id')]=r.getAttribute('Target');
+const sheets={};
+for(const s of wbx.getElementsByTagName('sheet')){
+const id=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+let t=rt[id];t=t.startsWith('/')?t.slice(1):'xl/'+t;sheets[s.getAttribute('name')]=t;
+}
+const ss=[];const sx=await z.read('xl/sharedStrings.xml');
+if(sx){for(const si of parseXml(sx).getElementsByTagName('si')){let t='';for(const x of si.getElementsByTagName('t'))t+=x.textContent;ss.push(t)}}
+return {sheets,async grid(name){
+const path=sheets[name];if(!path)throw new Error('Sayfa yok: '+name);
+const doc=parseXml(await z.read(path));const rows=[];
+for(const c of doc.getElementsByTagName('c')){
+const r=c.getAttribute('r'),t=c.getAttribute('t');const ri=parseInt(r.replace(/\D/g,''))-1,ci=colIdx(r);
+let v=null;const ve=c.getElementsByTagName('v')[0];
+if(t==='inlineStr'){v=Array.from(c.getElementsByTagName('t')).map(x=>x.textContent).join('')}
+else if(ve){const tx=ve.textContent;if(t==='s')v=ss[+tx];else if(t==='str')v=tx;else if(t==='b')v=tx==='1';else if(t==='e')v=null;else v=tx===''?null:+tx}
+(rows[ri]||(rows[ri]=[]))[ci]=v;
+}
+for(let i=0;i<rows.length;i++)if(!rows[i])rows[i]=[];
+return rows;
+}};
+}
+const numOrNull=x=>(typeof x==='number'&&isFinite(x))?x:null;
+const rnd=o=>typeof o==='number'?Math.round(o*1e4)/1e4:Array.isArray(o)?o.map(rnd):(o&&typeof o==='object')?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,rnd(v)])):o;
+function sufKey(s){
+if(s.includes('Q2'))return 'q2';if(s.includes('Değişim'))return 'chg';if(s.includes('Katsayı'))return 'k';if(s.includes('Puan Dağ'))return 'pd';
+if(s.includes('Segm. & Kul'))return 'seg';if(s.includes('Kulvar Ort'))return 'kul';if(s.includes('Kulvar İçi Sıra'))return 'rank';if(s.includes('Metrik Değeri'))return 'val';return s}
+async function excelToData(buf,prog){
+const wb=await xlOpen(buf);
+if(!wb.sheets['Kontrol Düzen'])throw new Error('"Kontrol Düzen" sayfası bulunamadı. Doğru Q3 Segment dosyasını seçtiniz mi?');
+const kd=await wb.grid('Kontrol Düzen');const h1=kd[0]||[],h2=kd[1]||[];
+const width=Math.max(h1.length,h2.length);const groups=[];let cur=null;
+for(let i=7;i<width;i++){const a=h1[i],b=h2[i];if(a){cur={name:a,cols:{}};groups.push(cur)}if(b==null||cur==null)continue;cur.cols[i]=b}
+const out=[];const rows=kd.slice(2).filter(r=>r&&r[0]);
+let k=0;
+for(const r of rows){
+const code=String(r[0]);k++;if(prog)prog(k,rows.length);
+if(!wb.sheets[code])throw new Error('Bayi sayfası yok: '+code);
+const g=await wb.grid(code);const meta={};
+const labs=['Bayi Adı','Direktörlük','Bölge','İl','İlçe','Bölge Müdürü','Satış Yöneticisi','Konum'];
+for(const row of g){if(row&&labs.includes(row[0]))meta[row[0]]=row[3]}
+const s100={};
+for(const row of g){for(let c=9;c<row.length;c++){if(row[c]===':'&&c>=10&&row[c-1]){s100[row[c-1]]=row.slice(c+1,c+9);break}}}
+const metrics=groups.map(gr=>{
+const m={n:gr.name};
+for(const [c,suf] of Object.entries(gr.cols))m[sufKey(suf)]=numOrNull(r[c]);
+let vals=s100[gr.name];
+if(!vals){for(const [L,v] of Object.entries(s100)){if(L.startsWith(gr.name.slice(0,8))||gr.name.startsWith(L.slice(0,8))){vals=v;break}}}
+if(vals){m.s100=numOrNull(vals[4]);m.k100=numOrNull(vals[5])}
+return m});
+out.push({code,kulvar:r[1],segment:r[2],kulvarAdet:r[3],sira:r[4],skor:r[5],analiz:r[6],name:meta['Bayi Adı'],dir:meta['Direktörlük'],bolge:meta['Bölge'],il:meta['İl'],ilce:meta['İlçe'],bm:meta['Bölge Müdürü'],sy:meta['Satış Yöneticisi'],konum:meta['Konum'],metrics});
+}
+return rnd(out);
+}
+function validData(D){return Array.isArray(D)&&D.length>0&&D.every(d=>d&&d.code&&Array.isArray(d.metrics)&&d.metrics.some(m=>m.n==='ÜRETİM')&&d.metrics.some(m=>m.n==='KALİTE'))}
+/* ===== Firebase (REST) ===== */
+const HOST='capitol-a361b-default-rtdb.europe-west1.firebasedatabase.app';
+const KEY='6spt1tdwhc9fv66pl6ilul7hw2lv8xt6';
+const OWNER=new URLSearchParams(location.search).get('a')==='1';
+const vurl=k=>'https://'+HOST+'/g/'+k+'/v.json';
+async function fget(k){const r=await fetch(vurl(k),{cache:'no-store'});if(!r.ok)throw {code:r.status};return r.json()}
+async function fput(k,o){const r=await fetch(vurl(k),{method:'PUT',body:JSON.stringify(o)});if(!r.ok)throw {code:r.status}}
+async function zpack(s){const cs=new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'));const u=new Uint8Array(await new Response(cs).arrayBuffer());let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return 'z1:'+btoa(t)}
+async function zunpack(j){const t=atob(j.slice(3)),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+const pad2=n=>String(n).padStart(2,'0');
+let curJ='',pending=null;
+function stampTxt(at){const d=at?new Date(at):null;return '54 mağaza'.replace('54',String(DATA.length))+(d?' · yüklenme '+pad2(d.getDate())+'.'+pad2(d.getMonth()+1)+' '+pad2(d.getHours())+':'+pad2(d.getMinutes()):'')}
+async function applyJ(j,at,note){
+if(j===curJ){$('#stamp').textContent=stampTxt(at)+(note||'');return}
+let D;try{D=JSON.parse(j.slice(0,3)==='z1:'?await zunpack(j):j)}catch(e){return}
+if(!validData(D))return;curJ=j;setData(D);$('#stamp').textContent=stampTxt(at)+(note||'');
+}
+const ck='q3sy_'+KEY;
+async function load(){
+try{const x=await fget(KEY);
+if(!x){if(!DATA.length)empty(OWNER?'Henüz veri yok. Sağ üstteki ⚙ simgesinden Excel yükleyin.':'Henüz veri yayınlanmadı.');return}
+if(typeof x.j==='string'){await applyJ(x.j,x.t);try{localStorage.setItem(ck,JSON.stringify({j:x.j,t:x.t}))}catch(e){}}
+}catch(e){$('#stamp').textContent=(DATA.length?stampTxt()+' · çevrimdışı':'Çevrimdışı');if(!DATA.length)empty('Veriye ulaşılamıyor. İnternet bağlantınızı kontrol edin.')}
+}
+function empty(t){$('#app').innerHTML='<div class="card" style="text-align:center;color:var(--mut)">'+esc(t)+'</div>'}
+/* ===== Yükleme paneli (yalnızca ?a=1) ===== */
+function initOwner(){
+if(!OWNER)return;
+$('#gear').style.display='';
+$('#gear').onclick=()=>{const p=$('#up');p.style.display=p.style.display==='none'?'block':'none'};
+$('#fi').onchange=async e=>{
+const f=e.target.files[0];if(!f)return;pending=null;$('#oy').style.display='none';
+const pv=$('#pv');pv.className='pv';pv.textContent='Okunuyor…';
+try{
+const D=await excelToData(await f.arrayBuffer(),(a,b)=>{pv.textContent='Okunuyor… '+a+'/'+b});
+if(!validData(D))throw new Error('Veri okunamadı.');
+const sys=new Set(D.map(d=>syName(d.sy)));
+pending=D;pv.innerHTML='<b>'+D.length+' mağaza</b>, '+sys.size+' SY okundu. Kontrol edip Yayınla\'ya basın.';
+$('#oy').style.display='';
+}catch(err){pv.className='pv err';pv.textContent='Hata: '+(err&&err.message||err)}
+};
+$('#oy').onclick=async()=>{
+if(!pending)return;const pv=$('#pv');pv.textContent='Yayınlanıyor…';
+try{let J=JSON.stringify(pending);J=await zpack(J);if(J.length>390000)throw {code:'veri çok büyük'};
+const tm=Date.now();await fput(KEY,{t:tm,j:J});pv.className='pv';pv.innerHTML='<b>Yayınlandı.</b> Bağlantıyı açan herkes yeni veriyi görecek (en geç 1 dakikada).';pending=null;$('#oy').style.display='none';await load();
+}catch(e){pv.className='pv err';pv.textContent='Kaydedilemedi ('+(e&&e.code||'hata')+'). '+((e&&(e.code===401||e.code===403))?'Firebase kuralları yazmaya izin vermiyor.':'İnternet bağlantısını kontrol edip tekrar deneyin.')}
+};
+}
+const SEGS=['BLACK','PLATINUM','GOLD+','GOLD','SILVER','BRONZE'];
+const SEGCOL={BLACK:'#111','PLATINUM':'#6c7a92','GOLD+':'#c38f00',GOLD:'#d9a62e',SILVER:'#98a2af',BRONZE:'#a8693a'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nf=(v,d=1)=>v==null?'–':Number(v).toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const isPct=n=>/Oran|Kaliteli Abonelik/.test(n);
+const isTl=n=>/Ciro/.test(n);
+function fmt(n,v){ if(v==null)return '–'; if(isPct(n))return nf(v*100,1)+'%'; if(isTl(n))return '₺'+nf(v,0); if(Math.abs(v)>=1000)return nf(v,0); return nf(v,Math.abs(v)<10?2:1);}
+function fmtD(n,v){ if(v==null)return ''; if(isPct(n))return nf(Math.abs(v*100),1)+' pp'; if(isTl(n))return '₺'+nf(Math.abs(v),0); return nf(Math.abs(v),Math.abs(v)<10?2:1);}
+const syName=s=>(s||'—').replace(/^VEKALETEN\s+/,'');
+function prep(){DATA.forEach(d=>{d.syk=syName(d.sy);d.vek=/^VEKALETEN/.test(d.sy||'');d.pct=d.sira/d.kulvarAdet;
+const m={};d.metrics.forEach(x=>m[x.n]=x);d.m=m;
+const a=/([\d.,]+)\s*puan\s*(ile|düşerse)/.exec(d.analiz||'');d.anNum=a?parseFloat(a[1].replace(',','.')):null;d.anDir=a?(a[2]==='ile'?'up':'dn'):null;});
+SYS=[...new Set(DATA.map(d=>d.syk))].sort((a,b)=>a.localeCompare(b,'tr'));}
+const CONTRIB=['Ev İnterneti','Rekontrat Adet','Aksesuar Ciro','Cihaz Sigorta Net Ciro','Üretim Puanı'];
+const QUAL=['Hizmet Skoru','Platinum Oranı','ARPA','Kaliteli Abonelik','REKONT','SP TOPLAM ORAN'];
+const SUBS={'REKONT':['Upsell %40 Oranı','Upsell %40-%55 Oranı','Upsell %55+ Oranı'],'SP TOPLAM ORAN':['SP Low Oran','SP High Oran','SP Premium Oran','SP Super Premium Oran']};
+const DETAIL=['Refill Tekil Kişi','Tahsilat','Ev İnterneti Puan','SP Puan','PO Puan','SW Puan','Rahat Puan','PP Puan','Rahat2PO Puan','DataPO Puan','DataPP Puan','Tablet Puan','EGYG (>2.000 TL) Puan','YNT Puan'];
+const LABEL={'REKONT':'REKONT (Upsell)','SP TOPLAM ORAN':'SP Toplam Oran'};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+let state={tab:1,sy:'',seg:'ALL',q:'',sort:'sira',store:null,cmpSort:'skor'};
+const saved=(()=>{try{return localStorage.getItem('sy')}catch(e){return null}})();
+function fillSel(){const s=$('#sy');s.innerHTML=SYS.map(x=>`<option value="${esc(x)}">${esc(x)} (${DATA.filter(d=>d.syk===x).length} mağaza)</option>`).join('');
+if(!SYS.includes(state.sy))state.sy=(saved&&SYS.includes(saved))?saved:SYS[0];s.value=state.sy}
+function setData(D){DATA=D;prep();fillSel();if(state.store&&!DATA.find(d=>d.code===state.store))state.store=null;render()}
+$('#sy').onchange=e=>{state.sy=e.target.value;state.store=null;state.seg='ALL';try{localStorage.setItem('sy',state.sy)}catch(_){}render();scrollTo(0,0)};
+$('#n1').onclick=()=>{state.tab=1;state.store=null;render()};
+$('#n2').onclick=()=>{state.tab=2;render()};
+function segBadge(s){return `<span class="seg s-${esc(s)}">${esc(s)}</span>`}
+function cls(){return}
+function render(){
+if(!DATA.length)return;
+$('#n1').className=state.tab===1?'on':'';$('#n2').className=state.tab===2?'on':'';
+$('#sy').style.display=state.tab===1?'':'none';
+const el=$('#app');
+if(state.tab===2)el.innerHTML=compare();
+else if(state.store)el.innerHTML=detail(DATA.find(d=>d.code===state.store));
+else el.innerHTML=home();
+bind();
+}
+function home(){
+const all=DATA.filter(d=>d.syk===state.sy);
+const cnt={};SEGS.forEach(s=>cnt[s]=all.filter(d=>d.segment===s).length);
+const upC=all.filter(d=>d.anDir==='up'&&d.anNum!=null&&d.anNum<=1).length;
+const dnC=all.filter(d=>d.anDir==='dn'&&d.anNum!=null&&d.anNum<=1).length;
+let list=all.filter(d=>(state.seg==='ALL'||d.segment===state.seg)&&(!state.q||(d.konum+' '+d.ilce+' '+d.il+' '+d.code+' '+d.name).toLocaleLowerCase('tr').includes(state.q.toLocaleLowerCase('tr'))));
+const sorts={sira:(a,b)=>a.pct-b.pct,skor:(a,b)=>b.skor-a.skor,yak:(a,b)=>(a.anDir==='up'?a.anNum:99)-(b.anDir==='up'?b.anNum:99),risk:(a,b)=>(a.anDir==='dn'?a.anNum:99)-(b.anDir==='dn'?b.anNum:99),ad:(a,b)=>(a.ilce||'').localeCompare(b.ilce||'','tr')};
+list.sort(sorts[state.sort]);
+const bm=[...new Set(all.map(d=>d.bm))].join(', ');
+return `
+<div class="kpis">
+<div class="kpi"><div class="l">Mağaza</div><div class="v">${all.length}</div><div class="s">BM: ${esc(bm)}</div></div>
+<div class="kpi"><div class="l">Ortalama Skor</div><div class="v">${nf(avg(all.map(d=>d.skor)),1)}</div><div class="s">Tüm SY ort: ${nf(avg(DATA.map(d=>d.skor)),1)}</div></div>
+<div class="kpi"><div class="l">Yükselmeye yakın</div><div class="v good">${upC}</div><div class="s">≤ 1 puan kaldı</div></div>
+<div class="kpi"><div class="l">Düşme riski</div><div class="v badc">${dnC}</div><div class="s">≤ 1 puan tampon</div></div>
+</div>
+<div class="card"><h2>Segment dağılımı</h2>
+<div class="bar">${SEGS.filter(s=>cnt[s]).map(s=>`<div style="flex:${cnt[s]};background:${SEGCOL[s]}">${cnt[s]}</div>`).join('')}</div>
+<div class="legend">${SEGS.map(s=>`<span><b style="color:${SEGCOL[s]}">●</b> ${s}: ${cnt[s]}</span>`).join('')}</div></div>
+<div class="chips"><button class="chip ${state.seg==='ALL'?'on':''}" data-seg="ALL">Hepsi (${all.length})</button>${SEGS.filter(s=>cnt[s]).map(s=>`<button class="chip ${state.seg===s?'on':''}" data-seg="${s}">${s} (${cnt[s]})</button>`).join('')}</div>
+<div class="tools"><input id="q" type="search" placeholder="Mağaza / ilçe / kod ara" value="${esc(state.q)}">
+<select id="so"><option value="sira" ${state.sort==='sira'?'selected':''}>Kulvar sırası</option><option value="skor" ${state.sort==='skor'?'selected':''}>Skor (yüksek)</option><option value="yak" ${state.sort==='yak'?'selected':''}>Yükselmeye en yakın</option><option value="risk" ${state.sort==='risk'?'selected':''}>Düşme riski en yüksek</option><option value="ad" ${state.sort==='ad'?'selected':''}>İlçe (A-Z)</option></select></div>
+${list.map(storeCard).join('')||'<div class="card">Sonuç yok.</div>'}
+<div class="note">Sıra: kulvar içi sıra / kulvardaki bayi adedi. Vekaleten SY'ler asıl SY ile birleştirilmiştir (mağaza kartında "vekaleten" etiketi).</div>`;
+}
+function storeCard(d){
+const an=d.analiz||'';const c=d.anDir==='up'?'up':d.anDir==='dn'?'dn':'';
+return `<button class="store" data-code="${d.code}"><div class="top"><div><div class="t">${esc(d.ilce||d.il)} · ${esc(d.konum)} ${d.vek?'<span class="pill">vekaleten</span>':''}</div><div class="sub">${d.code} · ${esc(d.kulvar)} · ${esc(d.il)}</div><div style="margin-top:6px">${segBadge(d.segment)} <span class="sub">Sıra ${d.sira}/${d.kulvarAdet}</span></div></div><div class="score">${nf(d.skor,1)}<small>skor</small></div></div><div class="an ${c}">${esc(an)}</div></button>`;
+}
+function mrow(d,n,sub){
+const m=d.m[n];if(!m)return '';
+const hasV=m.val!=null;
+let diff='';
+if(hasV&&m.kul!=null){const dv=m.val-m.kul;const good=dv>=0;diff=`<span class="sm ${good?'good':'badc'}">${good?'▲':'▼'} ${fmtD(n,dv)} kulvar</span>`}
+let chg='';
+if(m.chg!=null&&Math.abs(m.chg)>1e-9){const g=m.chg>0;chg=`<span class="sm ${g?'good':'badc'}">Q2 ${g?'▲':'▼'} ${fmtD(n,m.chg)}</span>`}
+const pdv=m.pd!=null?nf(m.pd,2):'–';
+const kat=m.k!=null?`<span class="sm">×${nf(m.k,2)}</span>`:'';
+return `<tr class="${sub?'sub':''}"><td>${esc(LABEL[n]||n)}</td><td>${hasV?fmt(n,m.val):'<span class="sm">–</span>'}${diff}${chg}</td><td>${hasV?fmt(n,m.kul):''}</td><td>${m.rank!=null?m.rank+'<span class="sm">/'+d.kulvarAdet+'</span>':''}</td><td>${pdv}${kat}</td></tr>`;
+}
+function detail(d){
+const C=d.m['ÜRETİM'],Q=d.m['KALİTE'];
+const head=`<tr><th>Metrik</th><th>Değer</th><th>Kulvar</th><th>Sıra</th><th>Puan</th></tr>`;
+const opp=[...CONTRIB,...QUAL].map(n=>d.m[n]).filter(m=>m&&m.s100!=null&&m.k!=null).map(m=>({n:m.n,g:(m.k100-m.s100)*m.k/100})).filter(x=>x.g>0.005).sort((a,b)=>b.g-a.g).slice(0,5);
+const tot=opp.reduce((a,b)=>a+b.g,0);
+const strong=[...CONTRIB,...QUAL].map(n=>d.m[n]).filter(m=>m&&m.s100!=null&&m.k!=null).map(m=>({n:m.n,g:(m.s100-m.k100)*m.k/100})).filter(x=>x.g>0.005).sort((a,b)=>b.g-a.g).slice(0,3);
+const c=d.anDir==='up'?'up':d.anDir==='dn'?'dn':'';
+return `<button class="back" id="bk">‹ ${esc(d.syk)} mağazalarına dön</button>
+<div class="card"><div class="top" style="display:flex;justify-content:space-between;gap:10px"><div><div style="font-size:18px;font-weight:800">${esc(d.ilce)} · ${esc(d.konum)}${d.vek?'<span class="pill">vekaleten</span>':''}</div><div class="sub" style="color:var(--mut);font-size:12px;margin-top:2px">${d.code} · ${esc(d.il)} · ${esc(d.bolge)} · ${esc(d.dir)}</div><div class="sub" style="color:var(--mut);font-size:12px">BM: ${esc(d.bm)} · SY: ${esc(d.sy)}</div><div style="margin-top:8px">${segBadge(d.segment)} <b>${esc(d.kulvar)}</b> · Sıra ${d.sira}/${d.kulvarAdet}</div></div><div style="text-align:right"><div style="font-size:34px;font-weight:800;line-height:1">${nf(d.skor,1)}</div><div style="font-size:11px;color:var(--mut)">mağaza skoru</div></div></div>
+<div class="an ${c}" style="margin-top:10px;padding:8px 10px;border-radius:8px;font-size:14px">${esc(d.analiz||'')}</div></div>
+<div class="split"><div class="card"><h2>Skorun yapısı</h2>
+<div style="display:flex;justify-content:space-between;font-size:13px"><span>Üretim (Contribution) <span style="color:var(--mut)">×0,58</span></span><b>${nf(C.pd,1)}</b></div><div class="meter"><i style="width:${Math.min(100,C.pd/0.58)}%;background:var(--pri)"></i></div>
+<div style="display:flex;justify-content:space-between;font-size:13px"><span>Kalite (Quality) <span style="color:var(--mut)">×0,42</span></span><b>${nf(Q.pd,1)}</b></div><div class="meter"><i style="width:${Math.min(100,Q.pd/0.42)}%;background:var(--acc)"></i></div>
+<div class="note">Çubuk, ilgili bloğun alabileceği maksimum puana göre doluluğu gösterir.</div></div>
+<div class="card"><h2>Kulvar ortalamasına çıkarsa kazanım</h2>
+${opp.map(o=>`<div class="opp"><span>${esc(LABEL[o.n]||o.n)}</span><b>+${nf(o.g,2)} puan</b></div>`).join('')||'<div class="note">Tüm kalemler kulvar ortalamasının üstünde.</div>'}
+${opp.length?`<div class="note">İlk ${opp.length} kalem toplamı: +${nf(tot,2)} puan. (Kulvar ort. 100'lük puanı − mağaza 100'lük puanı) × katsayı.</div>`:''}
+${strong.length?`<div class="note" style="margin-top:10px"><b>Güçlü yanlar:</b> ${strong.map(s=>esc(LABEL[s.n]||s.n)+' (+'+nf(s.g,2)+')').join(', ')}</div>`:''}</div></div>
+<div class="card"><h2>Metrik detayı</h2><div class="wrap"><table>${head}
+<tr class="grp"><td colspan="5">ÜRETİM — blok puanı ${nf(C.pd,2)}</td></tr>${CONTRIB.map(n=>mrow(d,n)).join('')}
+<tr class="grp"><td colspan="5">KALİTE — blok puanı ${nf(Q.pd,2)}</td></tr>${QUAL.map(n=>mrow(d,n)+(SUBS[n]||[]).map(s=>mrow(d,s,1)).join('')).join('')}
+<tr class="grp"><td colspan="5">ÜRETİM PUANI ALT KALEMLER</td></tr>${DETAIL.map(n=>mrow(d,n,1)).join('')}
+</table></div><div class="note">Sıra: kulvar içi sıra / ${d.kulvarAdet}. Yeşil/kırmızı: kulvar ortalamasına göre. Puan: skora katkı (×katsayı).</div></div>`;
+}
+function compare(){
+const rows=SYS.map(s=>{const a=DATA.filter(d=>d.syk===s);const o={sy:s,n:a.length,skor:avg(a.map(d=>d.skor)),pct:avg(a.map(d=>d.pct)),c:avg(a.map(d=>d.m['ÜRETİM'].pd)),q:avg(a.map(d=>d.m['KALİTE'].pd))};SEGS.forEach(g=>o[g]=a.filter(d=>d.segment===g).length);o.top=o.BLACK+o.PLATINUM;o.gap={};[...CONTRIB,...QUAL].forEach(n=>{const x=a.map(d=>d.m[n]).filter(m=>m&&m.s100!=null&&m.k100!=null);o.gap[n]=x.length?avg(x.map(m=>m.s100-m.k100)):null});return o});
+const k=state.cmpSort;rows.sort((a,b)=>k==='sy'?a.sy.localeCompare(b.sy,'tr'):k==='pct'?a.pct-b.pct:b[k]-a[k]);
+const th=(key,t)=>`<th class="click" data-cs="${key}">${t}${state.cmpSort===key?' ▾':''}</th>`;
+const metr=[...CONTRIB,...QUAL].filter(n=>d0(n));function d0(n){return DATA[0].m[n]&&DATA[0].m[n].s100!=null}
+const col=v=>{if(v==null)return '';const t=Math.max(-1,Math.min(1,v/25));return t>=0?`background:rgba(18,128,92,${(t*.55).toFixed(2)})`:`background:rgba(194,48,48,${(-t*.55).toFixed(2)})`};
+return `<div class="card"><h2>SY karşılaştırma</h2><div class="wrap"><table><tr>${th('sy','SY')}${th('n','Mağ.')}${th('skor','Ort. skor')}${th('pct','Ort. sıra %')}${th('top','Black+Plat.')}${th('c','Üretim')}${th('q','Kalite')}</tr>
+${rows.map(r=>`<tr><td><a href="#" data-pick="${esc(r.sy)}" style="color:var(--pri);font-weight:700;text-decoration:none">${esc(r.sy)}</a></td><td>${r.n}</td><td><b>${nf(r.skor,1)}</b></td><td>%${nf(r.pct*100,0)}</td><td>${r.top}<span class="sm">${SEGS.map(g=>r[g]?g[0]+(g==='GOLD+'?'+':'')+r[g]:'').filter(Boolean).join(' ')}</span></td><td>${nf(r.c,1)}</td><td>${nf(r.q,1)}</td></tr>`).join('')}</table></div>
+<div class="note">Ort. sıra %: kulvar içi sıranın kulvar bayi adedine oranı (düşük = iyi). Bir SY'ye dokunarak mağazalarını açın.</div></div>
+<div class="card"><h2>Kalem bazında kulvar ortalamasına göre fark</h2><div class="wrap"><table class="hm"><tr><th>Metrik</th>${rows.map(r=>`<th>${esc(r.sy.split(' ')[0])}</th>`).join('')}</tr>
+${metr.map(n=>`<tr><td>${esc(LABEL[n]||n)}</td>${rows.map(r=>`<td style="${col(r.gap[n])}">${r.gap[n]==null?'–':(Math.round(r.gap[n])>0?'+':'')+(Math.round(r.gap[n])===0?'0':nf(r.gap[n],0))}</td>`).join('')}</tr>`).join('')}</table></div>
+<div class="note">Değer: SY mağazalarının ortalama 100'lük puanı − kulvar ort. 100'lük puanı. Yeşil = kulvarın üstünde, kırmızı = altında.</div></div>`;
+}
+function bind(){
+document.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{state.seg=b.dataset.seg;render()});
+document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{state.store=b.dataset.code;render();scrollTo(0,0)});
+const bk=$('#bk');if(bk)bk.onclick=()=>{state.store=null;render()};
+const q=$('#q');if(q)q.oninput=e=>{state.q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
+const so=$('#so');if(so)so.onchange=e=>{state.sort=e.target.value;render()};
+document.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{state.cmpSort=b.dataset.cs;render()});
+document.querySelectorAll('[data-pick]').forEach(a=>a.onclick=e=>{e.preventDefault();state.sy=a.dataset.pick;$('#sy').value=state.sy;try{localStorage.setItem('sy',state.sy)}catch(_){}state.tab=1;state.store=null;state.seg='ALL';render();scrollTo(0,0)});
+}
+initOwner();
+try{const c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&typeof c.j==='string')applyJ(c.j,c.t,' · kayıtlı kopya')}catch(e){}
+load();setInterval(load,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+</script></body></html>
