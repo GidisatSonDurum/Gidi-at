@@ -55,7 +55,7 @@ main{max-width:1100px;margin:0 auto;padding:10px 12px}
 .pill{flex:none;min-width:64px;text-align:center;border-radius:9px;padding:4px 7px;font-weight:800;font-size:15px;line-height:1.15}
 .pill small{display:block;font-size:9.5px;font-weight:600;opacity:.85}
 .g{background:var(--gb);color:var(--gt)}.a{background:var(--ab);color:var(--at)}.r{background:var(--rb);color:var(--rt)}.n{background:#eef1f6;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 8px 8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:0 8px 8px}
 .bx{border-radius:8px;padding:4px 6px 5px;background:#f3f6fa;min-width:0}
 .bx small{display:block;font-size:10px;font-weight:600;color:var(--mut);line-height:1.2}
 .bx b{display:block;font-size:15px;line-height:1.25;white-space:nowrap}
@@ -107,7 +107,7 @@ table.t{border-collapse:collapse;width:100%;font-size:12.5px}
 .stat{display:inline-flex;align-items:center;gap:5px}
 .dot{width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block}
 .dot.ok{background:#22c55e}.dot.er{background:#ef4444}
-@media (min-width:700px){.grid{grid-template-columns:repeat(6,1fr)}.cards{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.tile b{font-size:22px}}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.cards{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.tile b{font-size:22px}}
 @media (min-width:1000px){.cards{grid-template-columns:1fr 1fr 1fr}}
 @media (max-width:380px){.tile b{font-size:16px}.bx b{font-size:14px}.pill{min-width:56px;font-size:14px}}
 </style>
@@ -217,10 +217,10 @@ function openBook(buf){
 /* ============ Excel -> veri ============ */
 function nh(s){return up(String(s==null?'':s).replace(/\s+/g,' ').replace(/^ | $/g,''))}
 // [sütun, anahtar, beklenen başlık|null, tür]  tür: n=sayı(zorunlu) o=sayı(boş olabilir) s=metin
-var SP_TS=[['B','k','ŞUBE KODU','s'],['C','m','MAĞAZA MÜDÜRÜ','s'],['A','sg',null,'s'],['D','dk','DEKORASYON','s'],['E','v','VAR','n'],['F','y','YOK','n'],['G','t','TOPLAM','n'],['H','pc','PUAN ÇIKAN MÜŞTERİ ORANI','n'],['I','h','HAYIR','n'],['J','e','EVET','n'],['K','pt','TOPLAM','n'],['L','d','PUAN ÇIKAN MÜŞTERİNİN SATIŞA DÖNME ORANI','n'],['M','kss','KSS','n'],['N','ter','TOPLAM TERMİNAL','n'],['O','tah','TAHSİLAT','n'],['P','c','ÇALIŞAN SAYISI','n'],['U','g','ÇALIŞILAN GÜN','n'],['V','dok','DOKUNULAN MUSTERI SAYISI (GUNDE KAC MUSTERIYE BAKIYOR)','n'],['W','kac','GUNLUK BAKILAN MUSTERININ KACINA SORGU YAPILIYOR','n'],['X','hd','GÜNLÜK KİŞİ BAŞI SORGU HEDEFİ','n'],['Y','yp','TOPLAM YAPILAN SORGU ADEDİ','n'],['Z','gr','OLMASI GEREKEN ŞUBE SORGUSU','n'],['AA','ky','KAYIP SORGU','n'],['AB','u','SORGU HEDEFINE ULASMA %','n'],['AC','st','MEVCUT SORGUDA YAPILAN CİHAZ SATIŞI','n'],['AD','ts','HEDEF SORGUDA TAHMİNİ CİHAZ SATIŞI','n'],['AE','tk','TAHMİNİ CİHAZ SATIŞ KAYBI','n'],['AH','nS','SORGU SIRA NO','n'],['AI','nD','SATIŞA DÖNÜŞ SIRA NO','n']];
-var SP_TU=[['A','k','BAYİ KODU','s'],['B','a','AD SOYAD','s'],['C','v','VAR','n'],['D','y','YOK','n'],['E','t','TOPLAM','n'],['F','pc','PUAN ÇIKAN MÜŞTERİ ORANI','n'],['G','h','HAYIR','n'],['H','e','EVET','n'],['I','pt','TOPLAM','n'],['J','d','PUAN ÇIKAN MÜŞTERİNİN SATIŞA DÖNME ORANI','n'],['K','g','ÇALIŞILAN GÜN','n'],['L','dok','GÜNLÜK ORT.BAKILAN MÜŞTERİ SAYISI','n'],['M','kac','GUNLUK BAKILAN MUSTERININ KACINA SORGU YAPILIYOR','n'],['N','hd','GÜNLÜK SORGU HEDEFİ','n'],['O','yp','TOPLAM YAPILAN SORGU ADEDİ','n'],['P','gr','OLMASI GEREKEN SORGU','n'],['Q','ky','KAYIP SORGU','n'],['R','u','SORGU HEDEFINE ULASMA %','n'],['S','st','MEVCUT SORGUDA YAPILAN CİHAZ SATIŞI','n'],['T','ts','HEDEF SORGUDA TAHMİNİ CİHAZ SATIŞI','n'],['U','tk','TAHMİNİ CİHAZ SATIŞ KAYBI','n'],['X','nS','SORGU SIRA NO','n'],['Y','nD','SATIŞA DÖNÜŞ SIRA NO','n']];
-var SP_SS=[['A','k','ŞUBE KODU','s'],['B','m','MAĞAZA MÜDÜRÜ','s'],['C','dk','DEKORASYON','s'],['D','hed','SOL HEDEF','n'],['E','ger','SOL GERÇEKLEŞEN','n'],['F','sbG','SUPERBOX HARİÇ GERÇ.','o'],['G','sbS','SUPERBOX HARİÇ SOL SATIŞ','o'],['H','hg','HG','n'],['I','akt','AKTİFLENME ORANI','o'],['J','sq','SOL SORGU','n'],['K','dn','SOL DÖNÜŞÜM','n'],['L','kss','KSS','n'],['M','kq','KSS SORGU ORAN','o'],['O','sbH','SUPERBOX HEDEF','o'],['P','sbR','SUPERBOX GERÇ.','o'],['Q','hgo','HGO','o'],['R','c','ÇALIŞAN SAYISI','n'],['S','g','ÇALIŞILAN GÜN','n'],['T','dok','DOKUNULAN MUSTERI SAYISI (GUNDE KAC MUSTERIYE BAKIYOR)','n'],['U','hd','GÜNLÜK KİŞİ BAŞI SORGU HEDEFİ','n'],['V','yp','TOPLAM YAPILAN SORGU ADEDİ','n'],['W','gr','OLMASI GEREKEN ŞUBE SORGUSU','n'],['X','fark','HEDEFE GÖRE SORGU FARKI','n'],['Y','u','SORGU HEDEFINE ULASMA %','n'],['Z','st','MEVCUT SORGUDA YAPILAN SOL SATIŞI','n'],['AA','ts','HEDEF SORGUDA TAHMİNİ SOL SATIŞI','n'],['AB','tf','TAHMİNİ SOL SATIŞ FARKI','n'],['AE','nS','SORGU SIRA NO (SIRALAMA İÇİN)','n'],['AF','nD','SATIŞA DÖNÜŞ SIRA NO (SIRALAMA İÇİN)','n']];
-var SP_SU=[['A','k','TİM KODU','s'],['B','a','KULLANICI ADI SOYADI','s'],['C','ger','SOL GERÇ.','n'],['D','sq','SOL SORGU','n'],['E','dn','DÖNÜŞÜM','n'],['F','g','ÇALIŞILAN GÜN','n'],['G','dok','GÜNLÜK ORT.BAKILAN MÜŞTERİ SAYISI','n'],['H','kac','GUNLUK BAKILAN MUSTERININ KACINA SORGU YAPILIYOR','n'],['I','hd','GÜNLÜK SORGU HEDEFİ','n'],['J','yp','TOPLAM YAPILAN SORGU ADEDİ','n'],['K','gr','OLMASI GEREKEN SORGU','n'],['L','fark','HEDEFE GÖRE SORGU FARKI','n'],['M','u','SORGU HEDEFINE ULASMA %','n'],['N','st','MEVCUT SORGUDA YAPILAN SOL SATIŞI','n'],['O','ts','HEDEF SORGUDA TAHMİNİ SOL SATIŞI','n'],['P','tf','TAHMİNİ SOL SATIŞ FARKI','n'],['S','nS','SORGU SIRA NO (SIRALAMA İÇİN)','n'],['T','nD','SATIŞA DÖNÜŞ SIRA NO (SIRALAMA İÇİN)','n']];
+var SP_TS=[['B','k','ŞUBE KODU','s'],['C','m','MAĞAZA MÜDÜRÜ','s'],['A','sg',null,'s'],['D','dk','DEKORASYON','s'],['E','v','VAR','n'],['F','y','YOK','n'],['G','t','TOPLAM','n'],['H','pc','PUAN ÇIKAN MÜŞTERİ ORANI','n'],['I','h','HAYIR','n'],['J','e','EVET','n'],['K','pt','TOPLAM','n'],['L','d','PUAN ÇIKAN MÜŞTERİNİN SATIŞA DÖNME ORANI','n'],['M','kss','KSS','n'],['N','ter','TOPLAM TERMİNAL','n'],['O','tah','TAHSİLAT','n'],['P','c','ÇALIŞAN SAYISI','n'],['U','g','ÇALIŞILAN GÜN','n'],['V','dok','DOKUNULAN MUSTERI SAYISI (GUNDE KAC MUSTERIYE BAKIYOR)','n'],['W','kac','GUNLUK BAKILAN MUSTERININ KACINA SORGU YAPILIYOR','n'],['X','hd','GÜNLÜK KİŞİ BAŞI SORGU HEDEFİ','n'],['Y','yp','TOPLAM YAPILAN SORGU ADEDİ','n'],['Z','gr','OLMASI GEREKEN ŞUBE SORGUSU','n'],['AA','ky','KAYIP SORGU','n'],['AB','u','SORGU HEDEFINE ULASMA %','n'],['AC','st','MEVCUT SORGUDA YAPILAN CİHAZ SATIŞI','n'],['AD','ts','HEDEF SORGUDA TAHMİNİ CİHAZ SATIŞI','n'],['AE','tk','TAHMİNİ CİHAZ SATIŞ KAYBI','n'],['AF','rS',null,'s'],['AG','rD',null,'s'],['AH','nS','SORGU SIRA NO','n'],['AI','nD','SATIŞA DÖNÜŞ SIRA NO','n']];
+var SP_TU=[['A','k','BAYİ KODU','s'],['B','a','AD SOYAD','s'],['C','v','VAR','n'],['D','y','YOK','n'],['E','t','TOPLAM','n'],['F','pc','PUAN ÇIKAN MÜŞTERİ ORANI','n'],['G','h','HAYIR','n'],['H','e','EVET','n'],['I','pt','TOPLAM','n'],['J','d','PUAN ÇIKAN MÜŞTERİNİN SATIŞA DÖNME ORANI','n'],['K','g','ÇALIŞILAN GÜN','n'],['L','dok','GÜNLÜK ORT.BAKILAN MÜŞTERİ SAYISI','n'],['M','kac','GUNLUK BAKILAN MUSTERININ KACINA SORGU YAPILIYOR','n'],['N','hd','GÜNLÜK SORGU HEDEFİ','n'],['O','yp','TOPLAM YAPILAN SORGU ADEDİ','n'],['P','gr','OLMASI GEREKEN SORGU','n'],['Q','ky','KAYIP SORGU','n'],['R','u','SORGU HEDEFINE ULASMA %','n'],['S','st','MEVCUT SORGUDA YAPILAN CİHAZ SATIŞI','n'],['T','ts','HEDEF SORGUDA TAHMİNİ CİHAZ SATIŞI','n'],['U','tk','TAHMİNİ CİHAZ SATIŞ KAYBI','n'],['V','rS',null,'s'],['W','rD',null,'s'],['X','nS','SORGU SIRA NO','n'],['Y','nD','SATIŞA DÖNÜŞ SIRA NO','n']];
+var SP_SS=[['A','k','ŞUBE KODU','s'],['B','m','MAĞAZA MÜDÜRÜ','s'],['C','dk','DEKORASYON','s'],['D','hed','SOL HEDEF','n'],['E','ger','SOL GERÇEKLEŞEN','n'],['F','sbG','SUPERBOX HARİÇ GERÇ.','o'],['G','sbS','SUPERBOX HARİÇ SOL SATIŞ','o'],['H','hg','HG','n'],['I','akt','AKTİFLENME ORANI','o'],['J','sq','SOL SORGU','n'],['K','dn','SOL DÖNÜŞÜM','n'],['L','kss','KSS','n'],['M','kq','KSS SORGU ORAN','o'],['O','sbH','SUPERBOX HEDEF','o'],['P','sbR','SUPERBOX GERÇ.','o'],['Q','hgo','HGO','o'],['R','c','ÇALIŞAN SAYISI','n'],['S','g','ÇALIŞILAN GÜN','n'],['T','dok','DOKUNULAN MUSTERI SAYISI (GUNDE KAC MUSTERIYE BAKIYOR)','n'],['U','hd','GÜNLÜK KİŞİ BAŞI SORGU HEDEFİ','n'],['V','yp','TOPLAM YAPILAN SORGU ADEDİ','n'],['W','gr','OLMASI GEREKEN ŞUBE SORGUSU','n'],['X','fark','HEDEFE GÖRE SORGU FARKI','n'],['Y','u','SORGU HEDEFINE ULASMA %','n'],['Z','st','MEVCUT SORGUDA YAPILAN SOL SATIŞI','n'],['AA','ts','HEDEF SORGUDA TAHMİNİ SOL SATIŞI','n'],['AB','tf','TAHMİNİ SOL SATIŞ FARKI','n'],['AC','rS',null,'s'],['AD','rD',null,'s'],['AE','nS','SORGU SIRA NO (SIRALAMA İÇİN)','n'],['AF','nD','SATIŞA DÖNÜŞ SIRA NO (SIRALAMA İÇİN)','n']];
+var SP_SU=[['A','k','TİM KODU','s'],['B','a','KULLANICI ADI SOYADI','s'],['C','ger','SOL GERÇ.','n'],['D','sq','SOL SORGU','n'],['E','dn','DÖNÜŞÜM','n'],['F','g','ÇALIŞILAN GÜN','n'],['G','dok','GÜNLÜK ORT.BAKILAN MÜŞTERİ SAYISI','n'],['H','kac','GUNLUK BAKILAN MUSTERININ KACINA SORGU YAPILIYOR','n'],['I','hd','GÜNLÜK SORGU HEDEFİ','n'],['J','yp','TOPLAM YAPILAN SORGU ADEDİ','n'],['K','gr','OLMASI GEREKEN SORGU','n'],['L','fark','HEDEFE GÖRE SORGU FARKI','n'],['M','u','SORGU HEDEFINE ULASMA %','n'],['N','st','MEVCUT SORGUDA YAPILAN SOL SATIŞI','n'],['O','ts','HEDEF SORGUDA TAHMİNİ SOL SATIŞI','n'],['P','tf','TAHMİNİ SOL SATIŞ FARKI','n'],['Q','rS',null,'s'],['R','rD',null,'s'],['S','nS','SORGU SIRA NO (SIRALAMA İÇİN)','n'],['T','nD','SATIŞA DÖNÜŞ SIRA NO (SIRALAMA İÇİN)','n']];
 function readTable(S,sheetName,hrow,first,spec,errs){
   var i,out=[],bad=0;
   for(i=0;i<spec.length;i++){var h=spec[i][2];if(h==null)continue;var got=nh(S.c[spec[i][0]+hrow]);if(got!==nh(h)){errs.push(sheetName+'!'+spec[i][0]+hrow+' başlığı “'+h+'” olmalı, bulunan: “'+(S.c[spec[i][0]+hrow]==null?'boş':String(S.c[spec[i][0]+hrow]).replace(/\s+/g,' '))+'”');bad=1}}
@@ -322,7 +322,7 @@ function fb(method,path,body){
 var D={tfs:null,sol:null},ST={tip:'tfs',view:MODE==='sy'?'sy':'sube',sy:'Tümü',q:'',store:'',sort:'nS',dir:1,lim:60},TS={tfs:0,sol:0},NET='bekle',loaded=false;
 var CACHE_KEY=function(t){return 'sorgu_c_'+t};
 function decorate(d){
-  d.stores.forEach(function(s){var m=MP[s.k];s.ad=m?m.ad:s.k;s.sy=m?m.sy:'Tanımsız'});
+  d.stores.forEach(function(s){if(typeof s.kac!=='number'&&s.dok>0&&s.g>0&&typeof s.yp==='number')s.kac=s.yp/(s.dok*s.g);var m=MP[s.k];s.ad=m?m.ad:s.k;s.sy=m?m.sy:'Tanımsız'});
   var byk={};d.stores.forEach(function(s){byk[s.k]=s});
   d.staff.forEach(function(p){var s=byk[p.k];p.ad2=s?s.ad:p.k;p.sy=s?s.sy:'Tanımsız'});
   return d;
@@ -422,10 +422,10 @@ function draw(){
   if(ST.view!=='sy'||MODE!=='sy'){drawCtl(d);drawList(d)}
 }
 var SORTS={
-  tfs:{sube:[['nS','Sorgu sırası',1],['u','Ulaşma %',-1],['yp','Yapılan sorgu',-1],['ky','Kayıp sorgu',-1],['d','Satışa dönüş %',-1],['nD','Dönüş sırası',1],['tk','Satış kaybı',-1],['ad','Ad',1]],
-       kisi:[['nS','Sorgu sırası',1],['u','Ulaşma %',-1],['yp','Yapılan sorgu',-1],['ky','Kayıp sorgu',-1],['d','Satışa dönüş %',-1],['nD','Dönüş sırası',1],['tk','Satış kaybı',-1],['ad','Ad',1]]},
-  sol:{sube:[['nS','Sorgu sırası',1],['u','Ulaşma %',-1],['yp','Yapılan sorgu',-1],['ger','SOL satış',-1],['hg','SOL hedef %',-1],['dn','Dönüşüm %',-1],['nD','Dönüş sırası',1],['ad','Ad',1]],
-       kisi:[['nS','Sorgu sırası',1],['u','Ulaşma %',-1],['yp','Yapılan sorgu',-1],['ger','SOL satış',-1],['dn','Dönüşüm %',-1],['nD','Dönüş sırası',1],['ad','Ad',1]]}
+  tfs:{sube:[['nS','SORGU SIRA NO',1],['u','Ulaşma %',-1],['yp','Yapılan sorgu',-1],['ky','Kayıp sorgu',-1],['d','Satışa dönüş %',-1],['nD','SATIŞA DÖNÜŞ SIRA NO',1],['tk','Satış kaybı',-1],['ad','Ad',1]],
+       kisi:[['nS','SORGU SIRA NO',1],['u','Ulaşma %',-1],['yp','Yapılan sorgu',-1],['ky','Kayıp sorgu',-1],['d','Satışa dönüş %',-1],['nD','SATIŞA DÖNÜŞ SIRA NO',1],['tk','Satış kaybı',-1],['ad','Ad',1]]},
+  sol:{sube:[['nS','SORGU SIRA NO',1],['u','Ulaşma %',-1],['yp','Yapılan sorgu',-1],['ger','SOL satış',-1],['hg','SOL hedef %',-1],['dn','Dönüşüm %',-1],['nD','SATIŞA DÖNÜŞ SIRA NO',1],['ad','Ad',1]],
+       kisi:[['nS','SORGU SIRA NO',1],['u','Ulaşma %',-1],['yp','Yapılan sorgu',-1],['ger','SOL satış',-1],['dn','Dönüşüm %',-1],['nD','SATIŞA DÖNÜŞ SIRA NO',1],['ad','Ad',1]]}
 };
 function sortOk(){var l=SORTS[ST.tip][ST.view]||[];return l.some(function(x){return x[0]===ST.sort})}
 function drawCtl(d){
@@ -457,12 +457,12 @@ function drawList(d){
     items=d.stores.filter(inSy).filter(function(s){return matchQ(s.ad+' '+s.k+' '+s.m+' '+(MODE==='sy'?s.sy:''))}).sort(cmp);
     total=items.length;
     h+='<div class="cnt">'+total+' şube · ağırlıklı toplamlar yukarıdaki kutularda</div><div class="cards">';
-    h+=items.map(function(s,i){return ST.tip==='tfs'?cardTfsStore(s,d,i):cardSolStore(s,d,i)}).join('')+'</div>';
+    h+=items.map(function(s,i){return cardStore(ST.tip,s,d)}).join('')+'</div>';
   }else{
     items=d.staff.filter(inSy).filter(function(p){return (!ST.store||p.k===ST.store)&&matchQ(p.a+' '+p.ad2+' '+p.k)}).map(function(p){p.ad=p.a;return p}).sort(cmp);
     total=items.length;
     h+='<div class="cnt">'+total+' personel</div><div class="cards">';
-    h+=items.slice(0,ST.lim).map(function(p){return ST.tip==='tfs'?cardTfsStaff(p,d):cardSolStaff(p,d)}).join('')+'</div>';
+    h+=items.slice(0,ST.lim).map(function(p){return cardStaff(ST.tip,p,d)}).join('')+'</div>';
     if(total>ST.lim)h+='<button class="more" id="more">Daha fazla göster ('+(total-ST.lim)+' kaldı)</button>';
   }
   if(!total)h+='<div class="empty">Sonuç yok.</div>';
@@ -478,55 +478,39 @@ function kvh(a){return '<div class="det"><div class="kv">'+a.map(function(x){ret
 function lossCls(tk,u){return tk>0?(typeof u==='number'&&u>=0.6?'a':'r'):'g'}
 function pill(u){return '<div class="pill '+tier(u)+'">'+ico(u)+' '+P(u)+'<small>ulaşma</small></div>'}
 function subLine(s){return (MODE==='sy'?esc(s.sy)+' · ':'')+esc(s.k)+(s.m?' · '+esc(s.m):'')}
-function cardTfsStore(s,d){
-  var n=d.stores.length;
-  return '<div class="card"><div class="ch"><div class="nm"><b>'+esc(s.ad)+'</b><span>'+subLine(s)+'</span></div>'+pill(s.u)+'</div><div class="grid">'
-   +bx('Yapılan sorgu',N(s.yp),'gereken '+N(s.gr),tier(s.u))
-   +bx('Kayıp sorgu',N(s.ky),'',s.ky>0?tier(s.u):'g')
-   +bx('Puan çıkan',P(s.pc),N(s.v)+' / '+N(s.t))
-   +bx('Satışa dönüş',P(s.d),N(s.e)+' / '+N(s.pt))
-   +bx('Cihaz satışı',N(s.st),'hedefte '+N(s.ts))
-   +bx('Satış kaybı',N(s.tk),'tahmini',lossCls(s.tk,s.u))
-   +'</div><div class="rk"><span>Sorgu sırası <b>'+N(s.nS)+'/'+n+'</b></span><span>Dönüş sırası <b>'+N(s.nD)+'/'+n+'</b></span></div>'
-   +'<div class="tg" data-tg>▾ Ayrıntı</div>'
-   +kvh([['Çalışan',N(s.c)],['Çalışılan gün',N(s.g)],['Günlük hedef (kişi)',N(s.hd)],['Segment',esc(/^#/.test(s.sg)?'–':s.sg||'–')],['Dekorasyon',esc(s.dk||'–')],['KSS',N(s.kss)],['Günlük dokunulan',N(s.dok)],['Dokunulana sorgu',P(s.kac)],['Terminal',N(s.ter)],['Tahsilat',N(s.tah)]])
-   +'</div>';
+function rkTxt(t,v){if(typeof t==='string'&&t&&t.charAt(0)!=='#')return esc(t);return typeof v==='number'?N(v)+'. sırada':'–'}
+function metrics(tip,o,nS,nD){
+  var t=tip==='tfs',u=tier(o.u),h='';
+  var fk=t?o.ky:o.fark, fkc=t?(o.ky>0?u:'g'):(o.fark>=0?'g':u);
+  var sf=t?o.tk:o.tf, sfc=t?lossCls(o.tk,o.u):(o.tf>=0?'g':lossCls(-o.tf,o.u));
+  h+=bx('Çalışılan gün',N(o.g),'');
+  h+=bx('Günlük ort. bakılan müşteri',N(o.dok),'');
+  h+=bx('Bakılan müşterinin kaçına sorgu',P(o.kac),'');
+  h+=bx('Günlük sorgu hedefi',N(o.hd),'');
+  h+=bx('Toplam yapılan sorgu',N(o.yp),'',u);
+  h+=bx('Olması gereken sorgu',N(o.gr),'');
+  h+=bx(t?'Kayıp sorgu':'Hedefe göre sorgu farkı',t?N(fk):sg(fk),'',fkc);
+  h+=bx('Sorgu hedefine ulaşma %',P(o.u),'',u);
+  h+=bx(t?'Mevcut sorguda cihaz satışı':'Mevcut sorguda SOL satışı',N(o.st),'');
+  h+=bx(t?'Hedef sorguda tahmini cihaz satışı':'Hedef sorguda tahmini SOL satışı',N(o.ts),'');
+  h+=bx(t?'Tahmini cihaz satış kaybı':'Tahmini SOL satış farkı',t?N(sf):sg(sf),'',sfc);
+  h+=bx('Şirket içi sorgu sıralaması',rkTxt(o.rS,o.nS),'');
+  h+=bx('Şirket içi satışa dönüş sıralaması',rkTxt(o.rD,o.nD),'');
+  return '<div class="grid">'+h+'</div>';
 }
-function cardTfsStaff(p,d){
-  var n=d.staff.length;
-  return '<div class="card"><div class="ch"><div class="nm"><b>'+esc(p.a)+'</b><span>'+esc(p.ad2)+(MODE==='sy'?' · '+esc(p.sy):'')+'</span></div>'+pill(p.u)+'</div><div class="grid">'
-   +bx('Yapılan sorgu',N(p.yp),'gereken '+N(p.gr),tier(p.u))
-   +bx('Kayıp sorgu',N(p.ky),'',p.ky>0?tier(p.u):'g')
-   +bx('Puan çıkan',P(p.pc),N(p.v)+' / '+N(p.t))
-   +bx('Satışa dönüş',P(p.d),N(p.e)+' / '+N(p.pt))
-   +bx('Cihaz satışı',N(p.st),'hedefte '+N(p.ts))
-   +bx('Satış kaybı',N(p.tk),'tahmini',lossCls(p.tk,p.u))
-   +'</div><div class="rk"><span>Sorgu sırası <b>'+N(p.nS)+'/'+n+'</b></span><span>Dönüş sırası <b>'+N(p.nD)+'/'+n+'</b></span><span>Gün <b>'+N(p.g)+'</b></span></div></div>';
+function cardStore(tip,s,d){
+  var n=d.stores.length,t=tip==='tfs';
+  var ex=t?[['Çalışan',N(s.c)],['Segment',esc(/^#/.test(s.sg)?'–':s.sg||'–')],['Dekorasyon',esc(s.dk||'–')],['Puan çıkan müşteri',P(s.pc)+' ('+N(s.v)+' / '+N(s.t)+')'],['Satışa dönüş',P(s.d)+' ('+N(s.e)+' / '+N(s.pt)+')'],['KSS',N(s.kss)],['Terminal',N(s.ter)],['Tahsilat',N(s.tah)]]
+          :[['Çalışan',N(s.c)],['Dekorasyon',esc(s.dk||'–')],['SOL hedef',P(s.hg)+' ('+N(s.ger)+' / '+N(s.hed)+')'],['Dönüşüm',P(s.dn)+' ('+N(s.ger)+' / '+N(s.sq)+' sorgu)'],['KSS',N(s.kss)],['Aktiflenme',P(s.akt)],['Superbox hedef / gerç.',N(s.sbH)+' / '+N(s.sbR)],['Superbox HGO',P(s.hgo)]];
+  return '<div class="card"><div class="ch"><div class="nm"><b>'+esc(s.ad)+'</b><span>'+subLine(s)+'</span></div>'+pill(s.u)+'</div>'
+   +metrics(tip,s,n,n)+'<div class="tg" data-tg>▾ Diğer bilgiler</div>'+kvh(ex)+'</div>';
 }
-function cardSolStore(s,d){
-  var n=d.stores.length;
-  return '<div class="card"><div class="ch"><div class="nm"><b>'+esc(s.ad)+'</b><span>'+subLine(s)+'</span></div>'+pill(s.u)+'</div><div class="grid">'
-   +bx('Yapılan sorgu',N(s.yp),'gereken '+N(s.gr),tier(s.u))
-   +bx('Sorgu farkı',sg(s.fark),'',s.fark>=0?'g':tier(s.u))
-   +bx('SOL hedef',P(s.hg),N(s.ger)+' / '+N(s.hed))
-   +bx('Dönüşüm',P(s.dn),N(s.ger)+' / '+N(s.sq)+' sorgu')
-   +bx('SOL satışı',N(s.st),'hedefte '+N(s.ts))
-   +bx('Satış farkı',sg(s.tf),'tahmini',s.tf>=0?'g':lossCls(-s.tf,s.u))
-   +'</div><div class="rk"><span>Sorgu sırası <b>'+N(s.nS)+'/'+n+'</b></span><span>Dönüş sırası <b>'+N(s.nD)+'/'+n+'</b></span></div>'
-   +'<div class="tg" data-tg>▾ Ayrıntı</div>'
-   +kvh([['Çalışan',N(s.c)],['Çalışılan gün',N(s.g)],['Günlük hedef (kişi)',N(s.hd)],['Dekorasyon',esc(s.dk||'–')],['KSS',N(s.kss)],['Günlük dokunulan',N(s.dok)],['Aktiflenme',P(s.akt)],['Superbox hedef',N(s.sbH)],['Superbox gerç.',N(s.sbR)],['Superbox HGO',P(s.hgo)]])
-   +'</div>';
-}
-function cardSolStaff(p,d){
-  var n=d.staff.length;
-  return '<div class="card"><div class="ch"><div class="nm"><b>'+esc(p.a)+'</b><span>'+esc(p.ad2)+(MODE==='sy'?' · '+esc(p.sy):'')+'</span></div>'+pill(p.u)+'</div><div class="grid">'
-   +bx('Yapılan sorgu',N(p.yp),'gereken '+N(p.gr),tier(p.u))
-   +bx('Sorgu farkı',sg(p.fark),'',p.fark>=0?'g':tier(p.u))
-   +bx('SOL satışı',N(p.ger),'sorgu '+N(p.sq))
-   +bx('Dönüşüm',P(p.dn),'')
-   +bx('Hedefte satış',N(p.ts),'tahmini')
-   +bx('Satış farkı',sg(p.tf),'tahmini',p.tf>=0?'g':lossCls(-p.tf,p.u))
-   +'</div><div class="rk"><span>Sorgu sırası <b>'+N(p.nS)+'/'+n+'</b></span><span>Dönüş sırası <b>'+N(p.nD)+'/'+n+'</b></span><span>Gün <b>'+N(p.g)+'</b></span></div></div>';
+function cardStaff(tip,p,d){
+  var n=d.staff.length,t=tip==='tfs';
+  var ex=t?[['Puan çıkan müşteri',P(p.pc)+' ('+N(p.v)+' / '+N(p.t)+')'],['Satışa dönüş',P(p.d)+' ('+N(p.e)+' / '+N(p.pt)+')']]
+          :[['SOL satışı',N(p.ger)],['SOL sorgu',N(p.sq)],['Dönüşüm',P(p.dn)]];
+  return '<div class="card"><div class="ch"><div class="nm"><b>'+esc(p.a)+'</b><span>'+esc(p.ad2)+(MODE==='sy'?' · '+esc(p.sy):'')+'</span></div>'+pill(p.u)+'</div>'
+   +metrics(tip,p,n,n)+'<div class="tg" data-tg>▾ Diğer bilgiler</div>'+kvh(ex)+'</div>';
 }
 function viewSy(d){
   var sys=syList(d),rows=sys.map(function(sy){
