@@ -1,0 +1,25 @@
+{
+  "id": "gidisat-capitol",
+  "name": "Capitol Şube Gerçekleşen",
+  "short_name": "Capitol",
+  "lang": "tr",
+  "start_url": "index_2.html?s=capitol",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070A18",
+  "theme_color": "#070A18",
+  "icons": [
+    {
+      "src": "icon-capitol.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-capitol-m.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

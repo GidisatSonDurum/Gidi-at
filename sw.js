@@ -20,9 +20,19 @@ function saved(name){
   } catch(e){ return Promise.resolve(''); }
 }
 
+/* Sessiz saatler: sayfa iki saat sayısını (başlangıç, bitiş) 'app-quiet' notuna yazar. O saatlerde bildirim yine görünür ama ses ve titreşim olmaz. */
+function quietNow(q){
+  var h;
+  try { q = JSON.parse(q); } catch(e){ return false; }
+  if (!q || typeof q.a !== 'number' || typeof q.b !== 'number' || q.a === q.b || q.a < 0 || q.a > 23 || q.b < 0 || q.b > 23) return false;
+  h = new Date().getHours();
+  return q.a < q.b ? (h >= q.a && h < q.b) : (h >= q.a || h < q.b);
+}
+
 function show(title, body, tag){
-  return saved('app-icon').then(function(ic){
-    var o = { body: body, lang: 'tr', vibrate: [70, 60, 70] };           /* titreşimi yalnızca Android uygular */
+  return Promise.all([saved('app-icon'), saved('app-quiet')]).then(function(r){
+    var ic = r[0], o = { body: body, lang: 'tr', vibrate: [70, 60, 70] };   /* titreşimi yalnızca Android uygular */
+    if (quietNow(r[1])){ o.silent = true; delete o.vibrate; }            /* silent ile vibrate birlikte verilemez */
     if (tag) o.tag = tag;
     if (ic && ic.indexOf(self.registration.scope) === 0) o.icon = ic;    /* yalnızca bu uygulamanın kendi simgesi */
     return self.registration.showNotification(title, o);

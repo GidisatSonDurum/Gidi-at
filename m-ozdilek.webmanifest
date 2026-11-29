@@ -1,0 +1,25 @@
+{
+  "id": "gidisat-ozdilek",
+  "name": "Özdilek Şube Gerçekleşen",
+  "short_name": "Özdilek",
+  "lang": "tr",
+  "start_url": "index_2.html?s=ozdilek",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070A18",
+  "theme_color": "#070A18",
+  "icons": [
+    {
+      "src": "icon-ozdilek.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-ozdilek-m.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

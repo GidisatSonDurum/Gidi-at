@@ -1,0 +1,25 @@
+{
+  "id": "gidisat-akasya",
+  "name": "Akasya Şube Gerçekleşen",
+  "short_name": "Akasya",
+  "lang": "tr",
+  "start_url": "index_2.html?s=akasya",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070A18",
+  "theme_color": "#070A18",
+  "icons": [
+    {
+      "src": "icon-akasya.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-akasya-m.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

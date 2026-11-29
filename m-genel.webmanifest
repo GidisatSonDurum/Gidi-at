@@ -1,0 +1,25 @@
+{
+  "id": "gidisat-genel",
+  "name": "Şube Gidişat",
+  "short_name": "Gidişat",
+  "lang": "tr",
+  "start_url": "index_2.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070A18",
+  "theme_color": "#070A18",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-m.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

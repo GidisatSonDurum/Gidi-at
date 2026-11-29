@@ -1,0 +1,25 @@
+{
+  "id": "gidisat-istinyepark",
+  "name": "İstinyePark Şube Gerçekleşen",
+  "short_name": "İstinyePark",
+  "lang": "tr",
+  "start_url": "index_2.html?s=istinyepark",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070A18",
+  "theme_color": "#070A18",
+  "icons": [
+    {
+      "src": "icon-istinyepark.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-istinyepark-m.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

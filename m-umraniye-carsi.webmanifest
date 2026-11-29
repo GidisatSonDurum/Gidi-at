@@ -1,0 +1,25 @@
+{
+  "id": "gidisat-umraniye-carsi",
+  "name": "Ümraniye Çarşı Şube Gerçekleşen",
+  "short_name": "Ümraniye Çarşı",
+  "lang": "tr",
+  "start_url": "index_2.html?s=umraniye-carsi",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070A18",
+  "theme_color": "#070A18",
+  "icons": [
+    {
+      "src": "icon-umraniye-carsi.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-umraniye-carsi-m.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
