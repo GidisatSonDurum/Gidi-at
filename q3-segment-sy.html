@@ -72,7 +72,7 @@ th.click{cursor:pointer}
 .pan{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:12px;scrollbar-width:none;align-items:flex-start}
 .pan::-webkit-scrollbar{display:none}
 .pan>section{flex:0 0 100%;scroll-snap-align:start;min-width:0}
-.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .mc{background:var(--card);border-radius:14px;padding:12px;box-shadow:0 1px 3px #0000000f}
 .mc .t{font-size:12px;color:var(--mut);font-weight:600;min-height:30px}
 .mc .v{font-size:22px;font-weight:800;margin:2px 0}
@@ -84,9 +84,20 @@ th.click{cursor:pointer}
 .mf{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
 .mc .sub{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:4px}
 .chg{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+
+.rw{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:4px 0;border-top:1px solid var(--line)}.rw span{color:var(--mut)}.rw b{text-align:right;font-weight:700}
+.gn{font-size:12px;background:#fff4e5;color:#8a4b00;border-radius:8px;padding:6px 8px;margin-top:8px}.gn.ok{background:#e6f5ee;color:#0d6b4c}
+.help{font-size:12px;background:#eef2f7;border-radius:10px;padding:8px 10px;margin-bottom:10px;color:#3a4657}
+.sbx{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}.sub2{font-size:11px;padding:3px 0}.sub2 b{display:block;font-size:12px}.sub2 span{color:var(--mut)}
+.mc .sm{color:var(--mut);font-weight:400;font-size:11px}
+tr.me td{background:#fff4d6;font-weight:700}
+table.all th,table.all td{white-space:nowrap;font-size:11px}
+.srow{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;border-top:1px solid var(--line);padding:9px 0;text-align:left;font:inherit}
+.srow .sn{flex:1;font-weight:700;font-size:14px}.srow .sn small{display:block;font-weight:400;font-size:11px;color:var(--mut)}
+.srow .ss{font-weight:800;min-width:38px;text-align:right}.srow .sr{font-size:11px;color:var(--mut);min-width:44px;text-align:right}
 </style></head><body>
 <header>
-<h1><span>Q3 Segment · SY Uygulaması</span><small id="stamp"></small><button id="gear" style="display:none;background:none;border:0;color:#fff;font-size:20px;margin-left:8px">⚙</button></h1>
+<h1><span>Q3 Segment · Şengüller</span><small id="stamp"></small><button id="gear" style="display:none;background:none;border:0;color:#fff;font-size:20px;margin-left:8px">⚙</button></h1>
 <select class="sel" id="sy"></select>
 <nav><button id="n1" class="on">Mağazalarım</button><button id="n2">SY Özeti</button></nav>
 </header>
@@ -157,14 +168,20 @@ const labs=['Bayi Adı','Direktörlük','Bölge','İl','İlçe','Bölge Müdür�
 for(const row of g){if(row&&labs.includes(row[0]))meta[row[0]]=row[3]}
 const s100={};
 for(const row of g){for(let c=9;c<row.length;c++){if(row[c]===':'&&c>=10&&row[c-1]){s100[row[c-1]]=row.slice(c+1,c+9);break}}}
+const used=new Set();
 const metrics=groups.map(gr=>{
 const m={n:gr.name};
 for(const [c,suf] of Object.entries(gr.cols))m[sufKey(suf)]=numOrNull(r[c]);
 let vals=s100[gr.name];
-if(!vals){for(const [L,v] of Object.entries(s100)){if(L.startsWith(gr.name.slice(0,8))||gr.name.startsWith(L.slice(0,8))){vals=v;break}}}
+if(vals)used.add(gr.name);
+if(!vals){for(const [L,v] of Object.entries(s100)){if(L.startsWith(gr.name.slice(0,8))||gr.name.startsWith(L.slice(0,8))){vals=v;used.add(L);break}}}
 if(vals){m.s100=numOrNull(vals[4]);m.k100=numOrNull(vals[5])}
 return m});
-out.push({code,kulvar:r[1],segment:r[2],kulvarAdet:r[3],sira:r[4],skor:r[5],analiz:r[6],name:meta['Bayi Adı'],dir:meta['Direktörlük'],bolge:meta['Bölge'],il:meta['İl'],ilce:meta['İlçe'],bm:meta['Bölge Müdürü'],sy:meta['Satış Yöneticisi'],konum:meta['Konum'],metrics});
+for(const [L,v] of Object.entries(s100)){if(used.has(L)||L==='Contribution'||L==='Quality'||numOrNull(v[0])==null)continue;metrics.push({n:L,val:numOrNull(v[0]),kul:numOrNull(v[1]),seg:numOrNull(v[2]),rank:numOrNull(v[3]),s100:numOrNull(v[4]),k100:numOrNull(v[5]),pd:numOrNull(v[6]),k:numOrNull(v[7])})}
+const SG=['BLACK','PLATINUM','GOLD+','GOLD','SILVER','BRONZE'];const segTbl=[],ranks=[];
+for(const row of g){if(!row)continue;if(SG.includes(row[3])&&numOrNull(row[4])!=null)segTbl.push({seg:row[3],adet:numOrNull(row[4]),skorAlt:numOrNull(row[5]),upAlt:numOrNull(row[6]),upUst:numOrNull(row[7])});
+const a=numOrNull(row[0]),b=numOrNull(row[1]);if(a!=null&&b!=null&&Number.isInteger(a)&&a>0&&a<1000&&typeof row[0]!=='string')ranks.push([a,Math.round(b*100)/100])}
+out.push({code,kulvar:r[1],segment:r[2],kulvarAdet:r[3],sira:r[4],skor:r[5],analiz:r[6],name:meta['Bayi Adı'],dir:meta['Direktörlük'],bolge:meta['Bölge'],il:meta['İl'],ilce:meta['İlçe'],bm:meta['Bölge Müdürü'],sy:meta['Satış Yöneticisi'],konum:meta['Konum'],metrics,segTbl,ranks});
 }
 return rnd(out);
 }
@@ -206,7 +223,7 @@ try{
 const D=await excelToData(await f.arrayBuffer(),(a,b)=>{pv.textContent='Okunuyor… '+a+'/'+b});
 if(!validData(D))throw new Error('Veri okunamadı.');
 const sys=new Set(D.map(d=>syName(d.sy)));
-pending=D;pv.innerHTML='<b>'+D.length+' mağaza</b>, '+sys.size+' SY okundu. Kontrol edip Yayınla\'ya basın.';
+pending=D;pv.innerHTML='<b>'+D.length+' mağaza</b>, '+'okundu. Kontrol edip Yayınla\'ya basın.';
 $('#oy').style.display='';
 }catch(err){pv.className='pv err';pv.textContent='Hata: '+(err&&err.message||err)}
 };
@@ -227,7 +244,9 @@ const isTl=n=>/Ciro/.test(n);
 function fmt(n,v){ if(v==null)return '–'; if(isPct(n))return nf(v*100,1)+'%'; if(isTl(n))return '₺'+nf(v,0); if(Math.abs(v)>=1000)return nf(v,0); return nf(v,Math.abs(v)<10?2:1);}
 function fmtD(n,v){ if(v==null)return ''; if(isPct(n))return nf(Math.abs(v*100),1)+' pp'; if(isTl(n))return '₺'+nf(Math.abs(v),0); return nf(Math.abs(v),Math.abs(v)<10?2:1);}
 const syName=s=>(s||'—').replace(/^VEKALETEN\s+/,'');
-function prep(){DATA.forEach(d=>{d.syk=syName(d.sy);d.vek=/^VEKALETEN/.test(d.sy||'');d.pct=d.sira/d.kulvarAdet;
+const SYMAP={"00639.00006":{"ad":"ÇEMBERLİTAŞ","sy":"EBRU SATIK"},"00639.00070":{"ad":"BAHARİYE","sy":"SEMİH GÜL"},"00985.00061":{"ad":"AKASYA AVM","sy":"EMRE ÖZKAN"},"00985.00062":{"ad":"PENDİK","sy":"SEMİH GÜL"},"00985.00064":{"ad":"ÜSKÜDAR ÇARŞI","sy":"EMRE ÖZKAN"},"00985.00065":{"ad":"ÜMRANİYE ÇARŞI","sy":"EMRE ÖZKAN"},"00985.00066":{"ad":"KÜÇÜKYALI","sy":"SEMİH GÜL"},"00985.00067":{"ad":"NİŞANTAŞI CITYS AVM","sy":"EBRU SATIK"},"00985.00069":{"ad":"ŞAŞKINBAKKAL","sy":"SEMİH GÜL"},"00985.00071":{"ad":"SİRKECİ","sy":"EBRU SATIK"},"00985.00072":{"ad":"ÜSKÜDAR","sy":"EMRE ÖZKAN"},"00985.00076":{"ad":"CEVAHİR AVM","sy":"EBRU SATIK"},"00985.00077":{"ad":"KADIKÖY","sy":"SEMİH GÜL"},"00985.00078":{"ad":"VAN EXTRA","sy":"GALİP ÇELİK"},"00985.00079":{"ad":"VAN ERCİŞ","sy":"GALİP ÇELİK"},"00985.00080":{"ad":"GAZİOSMANPAŞA","sy":"EBRU SATIK"},"00985.00081":{"ad":"VAN ERCİŞ ÇARŞI","sy":"GALİP ÇELİK"},"00985.00082":{"ad":"VAN DÖRTYOL","sy":"GALİP ÇELİK"},"00985.00083":{"ad":"SARIYER","sy":"EMRE ÖZKAN"},"00985.00084":{"ad":"HILLTOWN AVM","sy":"SEMİH GÜL"},"00985.00086":{"ad":"TUZLA MARİNA","sy":"SEMİH GÜL"},"00985.00087":{"ad":"SULTANBEYLİ","sy":"SEMİH GÜL"},"00985.00088":{"ad":"ÖZDİLEK","sy":"EMRE ÖZKAN"},"00985.00089":{"ad":"LEVENT SANAYİ","sy":"EMRE ÖZKAN"},"00985.00090":{"ad":"PENDİK NEOMARİN AVM","sy":"SEMİH GÜL"},"00985.00091":{"ad":"SAMANDIRA","sy":"SEMİH GÜL"},"00985.00092":{"ad":"BAYRAMPAŞA","sy":"EBRU SATIK"},"01469.00062":{"ad":"İZMİR BORNOVA","sy":"DENİZ KAPTAN"},"01469.00063":{"ad":"İZMİR ALSANCAK","sy":"DENİZ KAPTAN"},"01469.00064":{"ad":"İZMİR AGORA AVM","sy":"DENİZ KAPTAN"},"01469.00065":{"ad":"İZMİR BAYRAKLI","sy":"DENİZ KAPTAN"},"01469.00066":{"ad":"İZMİR BOSTANLI","sy":"DENİZ KAPTAN"},"01469.00067":{"ad":"İZMİR ÇANKAYA","sy":"DENİZ KAPTAN"},"01469.00070":{"ad":"İSTİNYE PARK AVM","sy":"EMRE ÖZKAN"},"01469.00072":{"ad":"CAPITOL AVM","sy":"EMRE ÖZKAN"},"01469.00073":{"ad":"SUADİYE","sy":"SEMİH GÜL"},"01469.00074":{"ad":"İZMİR KARŞIYAKA","sy":"DENİZ KAPTAN"},"01469.00075":{"ad":"BURSA KENT","sy":"ADEM ONUR TAPAN"},"01469.00076":{"ad":"BURSA HEYKEL","sy":"ADEM ONUR TAPAN"},"01469.00077":{"ad":"BURSA YENİŞEHİR","sy":"ADEM ONUR TAPAN"},"01469.00078":{"ad":"BURSA ORHANGAZİ","sy":"ADEM ONUR TAPAN"},"01469.00079":{"ad":"BURSA İZNİK","sy":"ADEM ONUR TAPAN"},"01469.00080":{"ad":"ESKİŞEHİR 2 EYLÜL","sy":"ADEM ONUR TAPAN"},"01469.00081":{"ad":"ESKİŞEHİR DOKTORLAR","sy":"ADEM ONUR TAPAN"},"01469.00082":{"ad":"YALOVA","sy":"ADEM ONUR TAPAN"},"01469.00083":{"ad":"BURSA İNEGÖL","sy":"ADEM ONUR TAPAN"},"01469.00084":{"ad":"İZMİR BOZYAKA","sy":"DENİZ KAPTAN"},"01469.00085":{"ad":"İZMİR KARŞIYAKA ÇARŞI","sy":"DENİZ KAPTAN"},"01469.00087":{"ad":"TEKİRDAĞ ÇORLU","sy":"EBRU SATIK"},"01469.00088":{"ad":"TEKİRDAĞ SARAY","sy":"EBRU SATIK"},"01469.00089":{"ad":"TEKİRDAĞ ÇORLU ÇARŞI","sy":"EBRU SATIK"},"01469.00090":{"ad":"TEKİRDAĞ ÇERKEZKÖY","sy":"EBRU SATIK"},"01469.00091":{"ad":"KÜTAHYA TAVŞANLI","sy":"ADEM ONUR TAPAN"},"01469.00092":{"ad":"KIRKLARELİ","sy":"EBRU SATIK"}};
+const tc=s=>String(s||'').toLocaleLowerCase('tr').replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toLocaleUpperCase('tr'));
+function prep(){DATA.forEach(d=>{const sm=SYMAP[d.code]||{};d.tsy=syName(d.sy);d.syk=sm.sy?tc(sm.sy):'Atanmamış';d.sad=sm.ad?tc(sm.ad):(d.ilce||d.code);d.vek=false;d.pct=d.sira/d.kulvarAdet;
 const m={};d.metrics.forEach(x=>m[x.n]=x);d.m=m;
 const a=/([\d.,]+)\s*puan\s*(ile|düşerse)/.exec(d.analiz||'');d.anNum=a?parseFloat(a[1].replace(',','.')):null;d.anDir=a?(a[2]==='ile'?'up':'dn'):null;});
 SYS=[...new Set(DATA.map(d=>d.syk))].sort((a,b)=>a.localeCompare(b,'tr'));}
@@ -262,7 +281,7 @@ const all=DATA.filter(d=>d.syk===state.sy);
 const cnt={};SEGS.forEach(s=>cnt[s]=all.filter(d=>d.segment===s).length);
 const upC=all.filter(d=>d.anDir==='up'&&d.anNum!=null&&d.anNum<=1).length;
 const dnC=all.filter(d=>d.anDir==='dn'&&d.anNum!=null&&d.anNum<=1).length;
-let list=all.filter(d=>(state.seg==='ALL'||d.segment===state.seg)&&(!state.q||(d.konum+' '+d.ilce+' '+d.il+' '+d.code+' '+d.name).toLocaleLowerCase('tr').includes(state.q.toLocaleLowerCase('tr'))));
+let list=all.filter(d=>(state.seg==='ALL'||d.segment===state.seg)&&(!state.q||(d.sad+' '+d.konum+' '+d.ilce+' '+d.il+' '+d.code+' '+d.name).toLocaleLowerCase('tr').includes(state.q.toLocaleLowerCase('tr'))));
 const sorts={sira:(a,b)=>a.pct-b.pct,skor:(a,b)=>b.skor-a.skor,yak:(a,b)=>(a.anDir==='up'?a.anNum:99)-(b.anDir==='up'?b.anNum:99),risk:(a,b)=>(a.anDir==='dn'?a.anNum:99)-(b.anDir==='dn'?b.anNum:99),ad:(a,b)=>(a.ilce||'').localeCompare(b.ilce||'','tr')};
 list.sort(sorts[state.sort]);
 const bm=[...new Set(all.map(d=>d.bm))].join(', ');
@@ -280,33 +299,37 @@ return `
 <div class="tools"><input id="q" type="search" placeholder="Mağaza / ilçe / kod ara" value="${esc(state.q)}">
 <select id="so"><option value="sira" ${state.sort==='sira'?'selected':''}>Kulvar sırası</option><option value="skor" ${state.sort==='skor'?'selected':''}>Skor (yüksek)</option><option value="yak" ${state.sort==='yak'?'selected':''}>Yükselmeye en yakın</option><option value="risk" ${state.sort==='risk'?'selected':''}>Düşme riski en yüksek</option><option value="ad" ${state.sort==='ad'?'selected':''}>İlçe (A-Z)</option></select></div>
 ${list.map(storeCard).join('')||'<div class="card">Sonuç yok.</div>'}
-<div class="note">Sıra: kulvar içi sıra / kulvardaki bayi adedi. Vekaleten SY'ler asıl SY ile birleştirilmiştir (mağaza kartında "vekaleten" etiketi).</div>`;
+<div class="note">Sıra: kulvar içi sıra / kulvardaki bayi adedi.</div>`;
 }
 function storeCard(d){
 const an=d.analiz||'';const c=d.anDir==='up'?'up':d.anDir==='dn'?'dn':'';
-return `<button class="store" data-code="${d.code}"><div class="top"><div><div class="t">${esc(d.ilce||d.il)} · ${esc(d.konum)} ${d.vek?'<span class="pill">vekaleten</span>':''}</div><div class="sub">${d.code} · ${esc(d.kulvar)} · ${esc(d.il)}</div><div style="margin-top:6px">${segBadge(d.segment)} <span class="sub">Sıra ${d.sira}/${d.kulvarAdet}</span></div></div><div class="score">${nf(d.skor,1)}<small>skor</small></div></div><div class="an ${c}">${esc(an)}</div></button>`;
+return `<button class="store" data-code="${d.code}"><div class="top"><div><div class="t">${esc(d.sad)}</div><div class="sub">${esc(d.ilce||d.il)} · ${esc(d.konum)} · ${d.code}</div><div class="sub">${esc(d.kulvar)} · ${esc(d.il)}</div><div style="margin-top:6px">${segBadge(d.segment)} <span class="sub">Sıra ${d.sira}/${d.kulvarAdet}</span></div></div><div class="score">${nf(d.skor,1)}<small>skor</small></div></div><div class="an ${c}">${esc(an)}</div></button>`;
 }
-function mrow(d,n,sub){
-const m=d.m[n];if(!m)return '';
-const hasV=m.val!=null;
-let diff='';
-if(hasV&&m.kul!=null){const dv=m.val-m.kul;const good=dv>=0;diff=`<span class="sm ${good?'good':'badc'}">${good?'▲':'▼'} ${fmtD(n,dv)} kulvar</span>`}
-let chg='';
-if(m.chg!=null&&Math.abs(m.chg)>1e-9){const g=m.chg>0;chg=`<span class="sm ${g?'good':'badc'}">Q2 ${g?'▲':'▼'} ${fmtD(n,m.chg)}</span>`}
-const pdv=m.pd!=null?nf(m.pd,2):'–';
-const kat=m.k!=null?`<span class="sm">×${nf(m.k,2)}</span>`:'';
-return `<tr class="${sub?'sub':''}"><td>${esc(LABEL[n]||n)}</td><td>${hasV?fmt(n,m.val):'<span class="sm">–</span>'}${diff}${chg}</td><td>${hasV?fmt(n,m.kul):''}</td><td>${m.rank!=null?m.rank+'<span class="sm">/'+d.kulvarAdet+'</span>':''}</td><td>${pdv}${kat}</td></tr>`;
-}
+const mname=n=>n==='ÜRETİM'?'Contribution (Üretim) bloğu':n==='KALİTE'?'Quality (Kalite) bloğu':(LABEL[n]||n);
 function mcard(d,n,subs){
 const m=d.m[n];if(!m)return '';
 const hv=m.val!=null;
 const dv=hv&&m.kul!=null?m.val-m.kul:null;
+const R=(l,v)=>`<div class="rw"><span>${l}</span><b>${v}</b></div>`;
 let bar='',gain='';
-if(m.s100!=null&&m.k100!=null){const mx=Math.max(m.s100,m.k100,100);bar=`<div class="mb"><i class="${m.s100>=m.k100?'g':'r'}" style="width:${Math.max(0,m.s100)/mx*100}%"></i><u style="left:${Math.max(0,m.k100)/mx*100}%"></u></div><div class="mbl"><span>Mağaza ${nf(m.s100,0)}</span><span>Kulvar ${nf(m.k100,0)}</span></div>`;
-if(m.k!=null){const g=(m.k100-m.s100)*m.k/100;if(g>0.005)gain=`<span class="badc">+${nf(g,2)} kazanım</span>`}}
-const chg=(m.chg!=null&&Math.abs(m.chg)>1e-9)?`<span class="${m.chg>0?'good':'badc'}">Q2 ${m.chg>0?'▲':'▼'} ${fmtD(n,m.chg)}</span>`:'';
-const sb=(subs||[]).map(s=>d.m[s]).filter(x=>x&&x.val!=null).map(x=>`<div class="sub"><span>${esc(x.n)}</span><b>${fmt(x.n,x.val)}${x.kul!=null?' <span style="font-weight:400">/ '+fmt(x.n,x.kul)+'</span>':''}</b></div>`).join('');
-return `<div class="mc"><div class="t">${esc(LABEL[n]||n)}</div><div class="v">${hv?fmt(n,m.val):'–'}</div><div class="d ${dv==null?'':dv>=0?'good':'badc'}">${dv==null?'':(dv>=0?'▲ ':'▼ ')+fmtD(n,dv)+' kulvar'}</div>${bar}<div class="mf"><span>${m.rank!=null?'Sıra '+m.rank+'/'+d.kulvarAdet:''}</span><span>${m.pd!=null?'Puan '+nf(m.pd,2):''}${m.k!=null?' ×'+nf(m.k,2):''}</span></div>${(gain||chg)?`<div class="mf" style="border:0;padding-top:2px">${gain}${chg}</div>`:''}${sb?`<div style="margin-top:6px">${sb}</div>`:''}</div>`;
+if(m.s100!=null&&m.k100!=null){const mx=Math.max(m.s100,m.k100,100);bar=`<div class="mb"><i class="${m.s100>=m.k100?'g':'r'}" style="width:${Math.max(0,m.s100)/mx*100}%"></i><u style="left:${Math.max(0,m.k100)/mx*100}%"></u></div>`;
+if(m.k!=null){const g=(m.k100-m.s100)*m.k/100;gain=g>0?`<div class="gn">Kulvar ortalamasına çıkarsanız skorunuz <b>+${nf(g,g<0.01?3:2)} puan</b> artar.</div>`:`<div class="gn ok">Kulvar ortalamasının üstündesiniz ✓</div>`}}
+const rows=[];
+if(m.kul!=null)rows.push(R('Kulvar ortalaması',fmt(n,m.kul)));
+if(m.seg!=null)rows.push(R('Segment+kulvar ort.',fmt(n,m.seg)));
+if(m.q2!=null)rows.push(R('Geçen çeyrek (Q2)',fmt(n,m.q2)));
+if(m.chg!=null&&Math.abs(m.chg)>1e-9)rows.push(R('Geçen çeyreğe göre',`<span class="${m.chg>0?'good':'badc'}">${m.chg>0?'▲ arttı':'▼ düştü'} ${fmtD(n,m.chg)}</span>`));
+if(m.rank!=null)rows.push(R('Kulvarda sıranız',`${m.rank}. <span class="sm">(${d.kulvarAdet} bayi içinde)</span>`));
+if(m.s100!=null)rows.push(R('100 üzerinden puanınız',`${nf(m.s100,0)} <span class="sm">(kulvar ort. ${nf(m.k100,0)})</span>`));
+if(m.pd!=null)rows.push(R('Skora katkısı',`${nf(m.pd,2)} puan${m.k!=null?` <span class="sm">(en fazla ${nf(m.k*100,2)})</span>`:''}`));
+if(m.k!=null)rows.push(R('Skordaki ağırlığı',`%${nf(m.k*100,0)}`));
+const sb=(subs||[]).map(s=>d.m[s]).filter(x=>x&&x.val!=null).map(x=>`<div class="sub2"><b>${esc(x.n)}</b><span>${fmt(x.n,x.val)} · kulvar ${fmt(x.n,x.kul)}${x.rank!=null?' · '+x.rank+'. sıra':''}${x.pd!=null?' · skora '+nf(x.pd,2)+' puan':''}</span></div>`).join('');
+return `<div class="mc"><div class="t">${esc(mname(n))}</div><div class="v">${hv?fmt(n,m.val):'–'}</div><div class="d ${dv==null?'':dv>=0?'good':'badc'}">${dv==null?'':(dv>=0?'▲ kulvar ortalamasından ':'▼ kulvar ortalamasından ')+fmtD(n,dv)+(dv>=0?' fazla':' az')}</div>${bar}${rows.join('')}${gain}${sb?`<div class="sbx">${sb}</div>`:''}</div>`;
+}
+function trow(d,n){
+const m=d.m[n];if(!m)return '';
+const f=v=>v==null?'–':fmt(n,v);
+return `<tr><td>${esc(mname(n))}</td><td>${f(m.val)}</td><td>${f(m.kul)}</td><td>${f(m.seg)}</td><td>${m.rank!=null?m.rank:'–'}</td><td>${m.s100!=null?nf(m.s100,1):'–'}</td><td>${m.k100!=null?nf(m.k100,1):'–'}</td><td>${m.pd!=null?nf(m.pd,2):'–'}</td><td>${m.k!=null?nf(m.k,2):'–'}</td><td>${f(m.q2)}</td><td>${m.chg!=null&&Math.abs(m.chg)>1e-9?(m.chg>0?'▲ ':'▼ ')+fmtD(n,m.chg):'–'}</td></tr>`;
 }
 function detail(d){
 const C=d.m['ÜRETİM'],Q=d.m['KALİTE'];
@@ -316,36 +339,42 @@ const tot=opp.reduce((a,b)=>a+b.g,0);
 const strong=ALLM.map(m=>({n:m.n,g:(m.s100-m.k100)*m.k/100})).filter(x=>x.g>0.005).sort((a,b)=>b.g-a.g).slice(0,3);
 const chs=d.metrics.filter(m=>m.chg!=null&&Math.abs(m.chg)>1e-9&&m.n!=='ÜRETİM'&&m.n!=='KALİTE').sort((a,b)=>Math.abs(b.chg)-Math.abs(a.chg)).slice(0,8);
 const c=d.anDir==='up'?'up':d.anDir==='dn'?'dn':'';
-const TABS=['Özet','Üretim','Kalite','Alt kalemler','Tablo'];
-const info=[['Kod',d.code],['İl',d.il],['İlçe',d.ilce],['Bölge',d.bolge],['Direktörlük',d.dir],['BM',d.bm],['SY',d.sy],['Kulvar',d.kulvar],['Sıra',d.sira+'/'+d.kulvarAdet]].filter(x=>x[1]!=null&&x[1]!=='').map(x=>`<span>${x[0]}: <b>${esc(x[1])}</b></span>`).join('');
-const head=`<tr><th>Metrik</th><th>Değer</th><th>Kulvar</th><th>Sıra</th><th>Puan</th></tr>`;
-const p0=`<section><div class="kpis"><div class="kpi"><div class="l">Skor</div><div class="v">${nf(d.skor,1)}</div><div class="s">Sıra ${d.sira}/${d.kulvarAdet}</div></div><div class="kpi"><div class="l">Segment</div><div class="v" style="font-size:18px;padding-top:6px">${segBadge(d.segment)}</div><div class="s">${esc(d.kulvar)}</div></div><div class="kpi"><div class="l">Üretim ×0,58</div><div class="v">${nf(C.pd,1)}</div><div class="s">blok puanı</div></div><div class="kpi"><div class="l">Kalite ×0,42</div><div class="v">${nf(Q.pd,1)}</div><div class="s">blok puanı</div></div></div>
-<div class="card"><h2>Skorun yapısı</h2><div style="display:flex;justify-content:space-between;font-size:13px"><span>Üretim</span><b>${nf(C.pd,1)}</b></div><div class="meter"><i style="width:${Math.min(100,C.pd/0.58)}%;background:var(--pri)"></i></div><div style="display:flex;justify-content:space-between;font-size:13px"><span>Kalite</span><b>${nf(Q.pd,1)}</b></div><div class="meter"><i style="width:${Math.min(100,Q.pd/0.42)}%;background:var(--acc)"></i></div><div class="note">Çubuk, bloğun alabileceği maksimum puana göre doluluk.</div></div>
-<div class="card"><h2>Kulvar ortalamasına çıkarsa kazanım</h2>${opp.map(o=>`<div class="opp"><span>${esc(LABEL[o.n]||o.n)}</span><b>+${nf(o.g,2)} puan</b></div>`).join('')||'<div class="note">Tüm kalemler kulvar ortalamasının üstünde.</div>'}${opp.length?`<div class="note">İlk ${opp.length} kalem toplamı: +${nf(tot,2)} puan.</div>`:''}${strong.length?`<div class="note" style="margin-top:10px"><b>Güçlü yanlar:</b> ${strong.map(s=>esc(LABEL[s.n]||s.n)+' (+'+nf(s.g,2)+')').join(', ')}</div>`:''}</div>
-${chs.length?`<div class="card"><h2>Q2'ye göre en büyük değişimler</h2>${chs.map(m=>`<div class="chg"><span>${esc(LABEL[m.n]||m.n)}</span><b class="${m.chg>0?'good':'badc'}">${m.chg>0?'▲':'▼'} ${fmtD(m.n,m.chg)}</b></div>`).join('')}</div>`:''}</section>`;
-const p1=`<section><div class="mg">${CONTRIB.map(n=>mcard(d,n)).join('')}</div></section>`;
-const p2=`<section><div class="mg">${QUAL.map(n=>mcard(d,n,SUBS[n])).join('')}</div></section>`;
-const p3=`<section><div class="mg">${DETAIL.map(n=>mcard(d,n)).join('')}</div></section>`;
-const p4=`<section><div class="card"><h2>Metrik detayı</h2><div class="wrap"><table>${head}<tr class="grp"><td colspan="5">ÜRETİM — ${nf(C.pd,2)}</td></tr>${CONTRIB.map(n=>mrow(d,n)).join('')}<tr class="grp"><td colspan="5">KALİTE — ${nf(Q.pd,2)}</td></tr>${QUAL.map(n=>mrow(d,n)+(SUBS[n]||[]).map(s=>mrow(d,s,1)).join('')).join('')}<tr class="grp"><td colspan="5">ALT KALEMLER</td></tr>${DETAIL.map(n=>mrow(d,n,1)).join('')}</table></div></div></section>`;
-return `<div class="sbar"><div class="r1"><div><button class="bk" id="bk">‹ ${esc(d.syk)}</button><div class="nm">${esc(d.ilce||d.il)} · ${esc(d.konum)}${d.vek?'<span class="pill">vekaleten</span>':''}</div><div style="margin-top:4px">${segBadge(d.segment)}</div></div><div class="big">${nf(d.skor,1)}<small>mağaza skoru</small></div></div><div class="info">${info}</div><div class="an ${c}" style="padding:6px 8px;border-radius:8px;font-size:12px;margin-bottom:6px">${esc(d.analiz||'')}</div><div class="tabs">${TABS.map((t,i)=>`<button data-pn="${i}" class="${i===0?'on':''}">${t}</button>`).join('')}</div></div><div class="pan" id="pan">${p0}${p1}${p2}${p3}${p4}</div>`;
+const known=new Set(['ÜRETİM','KALİTE',...CONTRIB,...QUAL,...Object.values(SUBS).flat()]);
+const REST=d.metrics.map(m=>m.n).filter(n=>!known.has(n));
+const TABS=['Özet','Üretim','Kalite','Alt kalemler','Sıralama','Tüm tablo'];
+const info=[['Şube',d.sad],['Bayi kodu',d.code],['Bayi adı',d.name],['İl',d.il],['İlçe',d.ilce],['Konum',d.konum],['Bölge',d.bolge],['Direktörlük',d.dir],['Bölge Müdürü',d.bm],['Turkcell SY',d.tsy],['Kulvar',d.kulvar],['Segment',d.segment],['Kulvar bayi adedi',d.kulvarAdet],['Sıra',d.sira+'/'+d.kulvarAdet]].filter(x=>x[1]!=null&&x[1]!=='').map(x=>`<span>${x[0]}: <b>${esc(x[1])}</b></span>`).join('');
+const help=`<div class="help"><b>Kutular nasıl okunur?</b> Büyük rakam sizin Q3 değeriniz. Altında kulvar (benzer mağazalar) ortalaması, geçen çeyrek ve sıranız var. <b>Skora katkısı</b>, bu kalemin mağaza skorunuza kaç puan eklediğidir; <b>ağırlığı</b> o kalemin skordaki payıdır.</div>`;
+const segT=(d.segTbl||[]);const rk=(d.ranks||[]);
+const p0=`<section><div class="kpis"><div class="kpi"><div class="l">Mağaza skoru</div><div class="v">${nf(d.skor,1)}</div><div class="s">Kulvarda ${d.sira}. / ${d.kulvarAdet}</div></div><div class="kpi"><div class="l">Segment</div><div class="v" style="font-size:18px;padding-top:6px">${segBadge(d.segment)}</div><div class="s">${esc(d.kulvar)}</div></div><div class="kpi"><div class="l">Üretim bloğu</div><div class="v">${nf(C.pd,1)}</div><div class="s">skorun %58'i · en fazla 58</div></div><div class="kpi"><div class="l">Kalite bloğu</div><div class="v">${nf(Q.pd,1)}</div><div class="s">skorun %42'si · en fazla 42</div></div></div>
+<div class="card"><h2>Skor nasıl oluşuyor?</h2><div style="display:flex;justify-content:space-between;font-size:13px"><span>Üretim (Contribution)</span><b>${nf(C.pd,1)} / 58</b></div><div class="meter"><i style="width:${Math.min(100,C.pd/0.58)}%;background:var(--pri)"></i></div><div style="display:flex;justify-content:space-between;font-size:13px"><span>Kalite (Quality)</span><b>${nf(Q.pd,1)} / 42</b></div><div class="meter"><i style="width:${Math.min(100,Q.pd/0.42)}%;background:var(--acc)"></i></div><div class="note">Mağaza skoru = Üretim puanı + Kalite puanı. Çubuk, bloğun alabileceği en yüksek puana göre doluluğu gösterir.</div></div>
+<div class="card"><h2>Skoru en çok artırabilecek kalemler</h2><div class="note" style="margin:0 0 6px">Bu kalemler kulvar ortalamasına çıkarsa skorunuza eklenecek puan:</div>${opp.map(o=>`<div class="opp"><span>${esc(mname(o.n))}</span><b>+${nf(o.g,2)} puan</b></div>`).join('')||'<div class="note">Tüm kalemler kulvar ortalamasının üstünde.</div>'}${opp.length?`<div class="note">İlk ${opp.length} kalem toplamı: +${nf(tot,2)} puan.</div>`:''}${strong.length?`<div class="note" style="margin-top:10px"><b>Güçlü yanlar:</b> ${strong.map(s=>esc(mname(s.n))+' (+'+nf(s.g,2)+')').join(', ')}</div>`:''}</div>
+${chs.length?`<div class="card"><h2>Geçen çeyreğe göre en büyük değişimler</h2>${chs.map(m=>`<div class="chg"><span>${esc(mname(m.n))}</span><b class="${m.chg>0?'good':'badc'}">${m.chg>0?'▲':'▼'} ${fmtD(m.n,m.chg)}</b></div>`).join('')}</div>`:''}</section>`;
+const p1=`<section>${help}<div class="mg">${CONTRIB.map(n=>mcard(d,n)).join('')}</div></section>`;
+const p2=`<section>${help}<div class="mg">${QUAL.map(n=>mcard(d,n,SUBS[n])).join('')}</div></section>`;
+const p3=`<section>${help}<div class="mg">${REST.map(n=>mcard(d,n)).join('')}</div></section>`;
+const p4=`<section><div class="card"><h2>Kulvardaki sıralama (skor)</h2>${rk.length?`<table><tr><th>Sıra</th><th>Mağaza skoru</th></tr>${rk.map(r=>`<tr class="${r[0]===d.sira?'me':''}"><td>${r[0]}${r[0]===d.sira?' ← siz':''}</td><td>${nf(r[1],2)}</td></tr>`).join('')}</table><div class="note">Kulvarın birincisi, sizin çevrenizdeki bayiler ve sonuncusu.</div>`:'<div class="note">Bu veride sıralama tablosu yok.</div>'}</div><div class="card"><h2>Segment limitleri</h2>${segT.length?`<div class="wrap"><table><tr><th>Segment</th><th>Kulvardaki bayi</th><th>Skor alt limiti</th><th>Üretim puanı alt limiti</th><th>Üretim puanı üst limiti</th></tr>${segT.map(s=>`<tr class="${s.seg===d.segment?'me':''}"><td>${segBadge(s.seg)}</td><td>${s.adet==null?'–':s.adet}</td><td>${s.skorAlt==null?'–':nf(s.skorAlt,2)}</td><td>${s.upAlt==null?'–':nf(s.upAlt,0)}</td><td>${s.upUst==null?'–':nf(s.upUst,0)}</td></tr>`).join('')}</table></div><div class="note">Bir üst segmente çıkmak için skor alt limitini geçmeniz gerekir.</div>`:'<div class="note">Bu veride segment limit tablosu yok.</div>'}</div></section>`;
+const allN=d.metrics.map(m=>m.n);
+const p5=`<section><div class="card"><h2>Excel'deki tüm başlıklar</h2><div class="wrap"><table class="all"><tr><th>Kalem</th><th>Q3 Metrik Değeri</th><th>Q3 Kulvar Ort.</th><th>Q3 Segm. &amp; Kul. Ort.</th><th>Kulvar İçi Sıra</th><th>100'lük Puan</th><th>Kulvar Ort. (100'lük)</th><th>Metrik Puan Dağ.</th><th>Metrik Katsayı</th><th>Q2 Metrik Değeri</th><th>Değişim +/-</th></tr>${allN.map(n=>trow(d,n)).join('')}</table></div><div class="note">Excel'deki sütun başlıklarının aynısı. Sağa kaydırarak tümünü görebilirsiniz.</div></div></section>`;
+return `<div class="sbar"><div class="r1"><div><button class="bk" id="bk">‹ ${esc(d.syk)} şubeleri</button><div class="nm">${esc(d.sad)}</div><div class="sub" style="font-size:12px;color:var(--mut)">${esc(d.ilce||d.il)} · ${esc(d.konum)}</div><div style="margin-top:4px">${segBadge(d.segment)}</div></div><div class="big">${nf(d.skor,1)}<small>mağaza skoru</small></div></div><div class="info">${info}</div><div class="an ${c}" style="padding:6px 8px;border-radius:8px;font-size:12px;margin-bottom:6px">${esc(d.analiz||'')}</div><div class="tabs">${TABS.map((t,i)=>`<button data-pn="${i}" class="${i===0?'on':''}">${t}</button>`).join('')}</div></div><div class="pan" id="pan">${p0}${p1}${p2}${p3}${p4}${p5}</div>`;
 }
 function compare(){
-const rows=SYS.map(s=>{const a=DATA.filter(d=>d.syk===s);const o={sy:s,n:a.length,skor:avg(a.map(d=>d.skor)),pct:avg(a.map(d=>d.pct)),c:avg(a.map(d=>d.m['ÜRETİM'].pd)),q:avg(a.map(d=>d.m['KALİTE'].pd))};SEGS.forEach(g=>o[g]=a.filter(d=>d.segment===g).length);o.top=o.BLACK+o.PLATINUM;o.gap={};[...CONTRIB,...QUAL].forEach(n=>{const x=a.map(d=>d.m[n]).filter(m=>m&&m.s100!=null&&m.k100!=null);o.gap[n]=x.length?avg(x.map(m=>m.s100-m.k100)):null});return o});
+const rows=SYS.map(s=>{const a=DATA.filter(d=>d.syk===s);const o={sy:s,list:a,n:a.length,skor:avg(a.map(d=>d.skor)),pct:avg(a.map(d=>d.pct)),c:avg(a.map(d=>d.m['ÜRETİM'].pd)),q:avg(a.map(d=>d.m['KALİTE'].pd))};SEGS.forEach(g=>o[g]=a.filter(d=>d.segment===g).length);o.top=o.BLACK+o.PLATINUM;o.gap={};[...CONTRIB,...QUAL].forEach(n=>{const x=a.map(d=>d.m[n]).filter(m=>m&&m.s100!=null&&m.k100!=null);o.gap[n]=x.length?avg(x.map(m=>m.s100-m.k100)):null});return o});
 const k=state.cmpSort;rows.sort((a,b)=>k==='sy'?a.sy.localeCompare(b.sy,'tr'):k==='pct'?a.pct-b.pct:b[k]-a[k]);
 const th=(key,t)=>`<th class="click" data-cs="${key}">${t}${state.cmpSort===key?' ▾':''}</th>`;
 const metr=[...CONTRIB,...QUAL].filter(n=>d0(n));function d0(n){return DATA[0].m[n]&&DATA[0].m[n].s100!=null}
 const col=v=>{if(v==null)return '';const t=Math.max(-1,Math.min(1,v/25));return t>=0?`background:rgba(18,128,92,${(t*.55).toFixed(2)})`:`background:rgba(194,48,48,${(-t*.55).toFixed(2)})`};
-return `<div class="card"><h2>SY Özeti</h2><div class="wrap"><table><tr>${th('sy','SY')}${th('n','Mağ.')}${th('skor','Ort. skor')}${th('pct','Ort. sıra %')}${th('top','Black+Plat.')}${th('c','Üretim')}${th('q','Kalite')}</tr>
+const cards=rows.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div><div style="font-size:17px;font-weight:800">${esc(r.sy)}</div><div class="sub" style="font-size:12px;color:var(--mut)">${r.n} şube · ortalama skor <b>${nf(r.skor,1)}</b></div></div><div class="bar" style="width:46%;margin:2px 0">${SEGS.filter(s=>r[s]).map(s=>`<div style="flex:${r[s]};background:${SEGCOL[s]}">${r[s]}</div>`).join('')}</div></div><div style="margin-top:8px">${r.list.slice().sort((a,b)=>a.pct-b.pct).map(d=>`<button class="srow" data-code="${d.code}"><span class="sn">${esc(d.sad)}<small>${esc(d.ilce||d.il)} · ${esc(d.konum)}</small></span>${segBadge(d.segment)}<span class="ss">${nf(d.skor,1)}</span><span class="sr">${d.sira}/${d.kulvarAdet}</span></button>`).join('')}</div></div>`).join('');
+return `<div class="note" style="margin:0 0 8px"><b>SY Özeti</b> — Şengüller SY'leri ve şubelerimiz. Bir şubeye dokunarak detayını açın.</div>${cards}<div class="card"><h2>SY karşılaştırma tablosu</h2><div class="wrap"><table><tr>${th('sy','SY')}${th('n','Şube')}${th('skor','Ort. skor')}${th('pct','Ort. sıra %')}${th('top','Black+Plat.')}${th('c','Üretim')}${th('q','Kalite')}</tr>
 ${rows.map(r=>`<tr><td><a href="#" data-pick="${esc(r.sy)}" style="color:var(--pri);font-weight:700;text-decoration:none">${esc(r.sy)}</a></td><td>${r.n}</td><td><b>${nf(r.skor,1)}</b></td><td>%${nf(r.pct*100,0)}</td><td>${r.top}<span class="sm">${SEGS.map(g=>r[g]?g[0]+(g==='GOLD+'?'+':'')+r[g]:'').filter(Boolean).join(' ')}</span></td><td>${nf(r.c,1)}</td><td>${nf(r.q,1)}</td></tr>`).join('')}</table></div>
-<div class="note">Ort. sıra %: kulvar içi sıranın kulvar bayi adedine oranı (düşük = iyi). Bir SY'ye dokunarak mağazalarını açın.</div></div>
-<div class="card"><h2>Kalem bazında kulvar ortalamasına göre fark</h2><div class="wrap"><table class="hm"><tr><th>Metrik</th>${rows.map(r=>`<th>${esc(r.sy.split(' ')[0])}</th>`).join('')}</tr>
+<div class="note">Ort. sıra %: kulvar içi sıranın kulvardaki bayi adedine oranı (düşük = iyi). Üretim/Kalite: ortalama blok puanı.</div></div>
+<div class="card"><h2>Kalem bazında kulvar ortalamasına göre fark</h2><div class="wrap"><table class="hm"><tr><th>Kalem</th>${rows.map(r=>`<th>${esc(r.sy.split(' ')[0])}</th>`).join('')}</tr>
 ${metr.map(n=>`<tr><td>${esc(LABEL[n]||n)}</td>${rows.map(r=>`<td style="${col(r.gap[n])}">${r.gap[n]==null?'–':(Math.round(r.gap[n])>0?'+':'')+(Math.round(r.gap[n])===0?'0':nf(r.gap[n],0))}</td>`).join('')}</tr>`).join('')}</table></div>
-<div class="note">Değer: SY mağazalarının ortalama 100'lük puanı − kulvar ort. 100'lük puanı. Yeşil = kulvarın üstünde, kırmızı = altında.</div></div>`;
+<div class="note">Değer: SY'nin şubelerinin ortalama 100'lük puanı − kulvar ortalama 100'lük puanı. Yeşil = kulvarın üstünde, kırmızı = altında.</div></div>`;
 }
 function bind(){
 const pan=$('#pan');if(pan){const tb=[...document.querySelectorAll('[data-pn]')],sec=[...pan.children];const fit=()=>{const i=Math.min(sec.length-1,Math.round(pan.scrollLeft/pan.clientWidth));state.pane=i;tb.forEach((b,j)=>b.classList.toggle('on',j===i));pan.style.height=sec[i].offsetHeight+'px';const t=tb[i];if(t&&t.scrollIntoView)t.parentNode.scrollLeft=t.offsetLeft-12};pan.addEventListener('scroll',()=>{clearTimeout(pan._t);pan._t=setTimeout(fit,50)},{passive:true});tb.forEach((b,j)=>b.onclick=()=>pan.scrollTo({left:j*pan.clientWidth,behavior:'smooth'}));pan.scrollLeft=(state.pane||0)*pan.clientWidth;fit()}
 document.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{state.seg=b.dataset.seg;render()});
-document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{state.store=b.dataset.code;state.pane=0;render();scrollTo(0,0)});
+document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{const d=DATA.find(x=>x.code===b.dataset.code);state.store=d.code;state.sy=d.syk;state.tab=1;state.seg='ALL';state.pane=0;$('#sy').value=state.sy;try{localStorage.setItem('sy',state.sy)}catch(_){}render();scrollTo(0,0)});
 const bk=$('#bk');if(bk)bk.onclick=()=>{state.store=null;render()};
 const q=$('#q');if(q)q.oninput=e=>{state.q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
 const so=$('#so');if(so)so.onchange=e=>{state.sort=e.target.value;render()};
