@@ -2178,6 +2178,135 @@ html[data-theme="light"] .sqrl.warn{border-color:rgba(156,101,0,.5)}
   .sqseg.sqtop{max-width:420px;margin-left:12px}
   .sqtl{max-width:620px}
 }
+/*KZ-BEGIN*/
+/* ================= app17: Kazanç ekranı (yalnız müdür + Bölge) ================= */
+#kz{position:fixed;left:0;right:0;top:0;height:100%;z-index:64;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+#kz[hidden]{display:none}
+.anim #kz:not([hidden]){animation:chatin .28s cubic-bezier(.2,.8,.2,1)}
+html.kzopen{overflow:hidden}
+.kzmain{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.kzseg{display:flex;flex:none;margin:9px 12px 0;border-radius:13px;background:var(--fill);border:1px solid var(--line2);overflow:hidden}
+.kzseg[hidden]{display:none}
+.kzseg button{flex:1 1 0;min-width:0;height:40px;padding:0 10px;border:0;background:none;color:var(--ink2);font:inherit;font-size:calc(14.5px*var(--fz,1));font-weight:800;cursor:pointer;white-space:nowrap}
+.kzseg button.on{background:linear-gradient(135deg,var(--cy),var(--vi));color:var(--onacc)}
+.kzseg button:focus-visible,.kzbtn:focus-visible,.kzch:focus-visible,.kzrb:focus-visible,.kzcp:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+
+/* Hızlı erişim kutusu */
+.hb-tile.kzhub{border-color:rgba(255,200,87,.55)}
+.hb-ti.kzic{background:linear-gradient(135deg,#FFB547,#FF8A5B);color:#2A1700}
+.kzg{font-size:calc(28px*var(--fz,1));font-weight:900;line-height:1;font-style:normal}
+.kzlk{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--fill);border:1px solid var(--line2);color:var(--ink2);font-size:calc(11.5px*var(--fz,1));font-style:normal;font-weight:800;line-height:1.35;vertical-align:2px}
+.kzlk svg{flex:none;width:12px;height:12px}
+
+/* özet kutuları */
+.kzts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.kzt{min-width:0;padding:11px 12px;border-radius:15px;background:var(--card);border:1px solid var(--line2)}
+.kzt.wide{grid-column:1 / -1}
+.kzt small{display:block;font-size:calc(12.5px*var(--fz,1));font-weight:750;line-height:1.25;color:var(--ink2)}
+.kzt b{display:block;margin-top:3px;font-size:calc(23px*var(--fz,1));font-weight:850;letter-spacing:-.02em;line-height:1.15;word-break:break-word}
+.kzt i{display:block;margin-top:2px;font-size:calc(12.5px*var(--fz,1));font-style:normal;line-height:1.3;color:var(--muted);word-break:break-word}
+.kzt.on{border-color:var(--cy);box-shadow:inset 0 0 0 1px var(--cy)}
+.kzt.a{background:rgba(255,200,87,.11);border-color:rgba(255,200,87,.42)}
+.kzt.a b{color:#FFC857}
+.kzt.g{background:rgba(52,240,160,.11);border-color:rgba(52,240,160,.42)}
+.kzt.g b{color:#34F0A0}
+
+/* gidişat kutusu */
+.kzgd{margin:0 0 10px;padding:10px 12px;border-radius:15px;background:var(--card);border:1px solid var(--line2)}
+.kzgh{margin:0 0 7px;font-size:calc(12.5px*var(--fz,1));font-weight:800;color:var(--ink2)}
+.kzgg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kzgi{min-width:0;padding:7px 10px;border-radius:12px;background:var(--fill);border:1px solid var(--line2)}
+.kzgi small{display:block;font-size:calc(11.5px*var(--fz,1));font-weight:700;line-height:1.25;color:var(--ink2)}
+.kzgi b{display:block;margin-top:2px;font-size:calc(16px*var(--fz,1));font-weight:850;line-height:1.2}
+.kzgi.g b{color:#34F0A0}
+.kzgi.r{border-color:rgba(255,157,176,.42)}
+.kzgi.r b{color:#FF9DB0}
+
+/* kartlar */
+.kzcnt{margin:2px 2px 8px;font-size:calc(13px*var(--fz,1));color:var(--muted)}
+.kzcs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 10px}
+.kzc{min-width:0;border-radius:18px;background:var(--card);border:1px solid var(--line2);overflow:hidden}
+.kzch,.kzsb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.kzsb{width:100%;border:1px solid var(--line2);background:var(--card);border-radius:18px}
+.kzn{flex:1 1 auto;min-width:0}
+.kzn b{display:block;font-size:calc(16.5px*var(--fz,1));font-weight:850;line-height:1.3;word-break:break-word;overflow-wrap:anywhere}
+.kzn>span{display:block;margin-top:1px;font-size:calc(13px*var(--fz,1));color:var(--muted)}
+.kzv{flex:none;text-align:right}
+.kzv b{display:block;font-size:calc(19px*var(--fz,1));font-weight:850;line-height:1.2;white-space:nowrap}
+.kzv span{display:block;font-size:calc(12.5px*var(--fz,1));color:var(--muted);white-space:nowrap}
+.kzchip{display:inline-block;margin-left:7px;padding:1px 8px;border-radius:999px;background:rgba(255,200,87,.18);border:1px solid rgba(255,200,87,.45);color:#FFC857;font-size:calc(11.5px*var(--fz,1));font-style:normal;font-weight:850;vertical-align:2px;white-space:nowrap}
+.kzchip.o{background:var(--fill);border-color:var(--line2);color:var(--ink2)}
+.kzno{padding:12px 14px;opacity:.8}
+.kzdt{display:none;padding:2px 14px 12px;border-top:1px dashed var(--line2)}
+.kzc.ao .kzdt{display:block}
+.kzr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line2);font-size:calc(14.5px*var(--fz,1));line-height:1.35}
+.kzdt>.kzr:first-child{border-top:0}
+.kzr span{min-width:0;color:var(--ink2)}
+.kzr b{flex:none;font-weight:800;text-align:right}
+.kzr.z b,.kzrb.z b{color:var(--muted);font-weight:700}
+.kzr.kzs{border-top:2px solid var(--line2)}
+.kzr.kzs span,.kzr.kzs b{color:var(--ink);font-weight:850}
+.kzr.kzk b{color:#FFC857}
+.kzrb{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:8px 0;border:0;border-top:1px solid var(--line2);background:none;color:inherit;font:inherit;font-size:calc(14.5px*var(--fz,1));line-height:1.35;text-align:left;cursor:pointer}
+.kzdt>.kzrb:first-child{border-top:0}
+.kzrb .kzl{min-width:0;color:var(--ink2)}
+.kzrb .kzl i{margin-left:7px;font-style:normal;font-size:calc(12px*var(--fz,1));color:var(--muted)}
+.kzrb b{flex:none;font-weight:800}
+.kzsub{display:none;margin:0 0 6px;padding:2px 0 4px 10px;border-left:2px solid var(--line2)}
+.kzrb.ao+.kzsub{display:block}
+.kzsub>div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:calc(13.5px*var(--fz,1));line-height:1.35;color:var(--ink2)}
+.kzsub>div span{min-width:0}
+.kzsub>div small{display:block;font-size:calc(12px*var(--fz,1));color:var(--muted)}
+.kzsub>div b{flex:none;color:var(--ink);font-weight:800}
+.kznote{margin:6px 2px 14px;font-size:calc(12.5px*var(--fz,1));line-height:1.5;color:var(--muted)}
+
+/* boş durumlar ve bağlantı kutusu */
+.kzem{margin:18px 4px 12px;padding:18px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line2);text-align:center;font-size:calc(15px*var(--fz,1));line-height:1.5;color:var(--ink2)}
+.kzem b{display:block;margin-bottom:4px;font-size:calc(17px*var(--fz,1));font-weight:850;color:var(--ink)}
+.kzbtn{display:block;width:100%;max-width:340px;min-height:48px;margin:8px auto 0;padding:0 16px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--cy),var(--vi));color:var(--onacc);font:inherit;font-size:calc(16px*var(--fz,1));font-weight:850;cursor:pointer}
+
+/* Bölge: bağlantılar penceresi */
+.kzmp{margin:0 0 8px}
+.kzmr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line2)}
+.kzmn{flex:1 1 auto;min-width:0}
+.kzmn b{display:block;font-size:calc(14.5px*var(--fz,1));font-weight:850;line-height:1.3;word-break:break-word}
+.kzmn span{display:block;font-size:calc(12.5px*var(--fz,1));color:var(--muted)}
+.kzcp{flex:none;min-height:40px;padding:0 16px;border-radius:12px;background:var(--fill);border:1px solid var(--line2);color:var(--ink);font:inherit;font-size:calc(14px*var(--fz,1));font-weight:800;cursor:pointer}
+.kzsm{margin:6px 4px 8px;font-size:calc(14px*var(--fz,1));line-height:1.4}
+.kzsm.ok{color:#34F0A0}
+.kzsm.er{color:#FF9DB0}
+.kzrl{margin:6px 0 10px;padding:11px 13px;border-radius:14px;background:var(--fill);border:1px solid var(--line2);font-size:calc(14px*var(--fz,1));line-height:1.45;color:var(--ink2)}
+.kzrl.warn{border-color:rgba(255,200,87,.55)}
+.kzrl b{color:var(--ink)}
+.kzrl ol{margin:6px 0 10px 18px;padding:0}
+.kzrl li{margin:0 0 4px}
+.kzrl .shb{display:flex;width:100%;margin:6px 0 0;text-align:center;text-decoration:none;box-sizing:border-box}
+
+/* açık tema */
+html[data-theme="light"] .kzt.a{background:#FFEB9C;border-color:rgba(156,101,0,.3)}
+html[data-theme="light"] .kzt.a b{color:#9C6500}
+html[data-theme="light"] .kzt.g{background:#C6EFCE;border-color:rgba(0,97,0,.28)}
+html[data-theme="light"] .kzt.g b{color:#006100}
+html[data-theme="light"] .kzgi.g b{color:#006100}
+html[data-theme="light"] .kzgi.r b{color:#9C0006}
+html[data-theme="light"] .kzgi.r{border-color:rgba(156,0,6,.3)}
+html[data-theme="light"] .kzr.kzk b{color:#9C6500}
+html[data-theme="light"] .kzchip{background:#FFEB9C;border-color:rgba(156,101,0,.3);color:#9C6500}
+html[data-theme="light"] .kzchip.o{background:var(--fill);border-color:var(--line2);color:var(--ink2)}
+html[data-theme="light"] .kzsm.ok{color:#0A8056}
+html[data-theme="light"] .kzsm.er{color:#B3243F}
+html[data-theme="light"] .kzrl.warn{border-color:rgba(156,101,0,.5)}
+html[data-theme="light"] .hb-tile.kzhub{border-color:rgba(156,101,0,.45)}
+
+/* geniş ekran */
+@media (min-width:760px){
+  .kzts{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .kzt.wide{grid-column:auto}
+  .kzcs{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+  .kzgg{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .kzseg{max-width:420px}
+}
+/*KZ-END*/
 </style>
 </head>
 <body>
@@ -3511,8 +3640,8 @@ var WDAY = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'C
 var MAXN = 999, MAXT = 999999.99;
 var HOST_RE = /^[a-z0-9][a-z0-9-]*(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/;
 var DEFAULT_DB = 'https://capitol-a361b-default-rtdb.europe-west1.firebasedatabase.app';                                                         /* derlemede yazılır: bu adrese bağlı mağazaların link ve kodu kısa olur, adres ekranda gösterilmez */
-var RULES = "{\n  \"rules\": {\n    \".read\": false,\n    \".write\": false,\n    \"g\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"ping\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"v\": {\n          \".validate\": \"newData.hasChildren(['t','j'])\",\n          \"t\": {\n            \".validate\": \"newData.isNumber()\"\n          },\n          \"j\": {\n            \".validate\": \"newData.isString() && newData.val().length < 400000\"\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"d\": {\n          \"$gun\": {\n            \".validate\": \"$gun.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)\",\n            \"$kisi\": {\n              \".validate\": \"$kisi.matches(/^([0-9]|1[01])$/)\",\n              \"$alan\": {\n                \".validate\": \"$alan.matches(/^[a-z]{2,10}$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999999\"\n              }\n            }\n          }\n        },\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && newData.val() == 1\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"vd\": {\n          \".validate\": \"newData.hasChildren(['t','j','u'])\",\n          \"t\": {\n            \".validate\": \"newData.isNumber() && newData.val() == now\"\n          },\n          \"j\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length < 300000\"\n          },\n          \"u\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"yl\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(sy|tk)$/)\",\n            \".indexOn\": [\n              \"t\"\n            ],\n            \"$id\": {\n              \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','b']) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() == now\"\n              },\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n              },\n              \"b\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n              },\n              \"s\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 300\"\n              },\n              \"a\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n              },\n              \"at\": {\n                \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n              },\n              \"an\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n              },\n              \"as\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n              },\n              \"th\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          }\n        },\n        \"yp\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 2800000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"lg\": {\n          \"cfg\": {\n            \"req\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 0 || newData.val() == 1)\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          },\n          \"p\": {\n            \"$pid\": {\n              \".validate\": \"$pid.matches(/^[0-9a-f]{20}$/) && newData.hasChildren(['n','f','r','t'])\",\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length <= 60\"\n              },\n              \"f\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^5[0-9]{9}$/)\"\n              },\n              \"r\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[myp]$/)\"\n              },\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"e\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"cs\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"tk\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-f]{64}$/)\"\n              },\n              \"dv\": {\n                \"$dev\": {\n                  \".validate\": \"$dev.matches(/^[0-9a-z]{16}$/) && newData.hasChildren(['t','u'])\",\n                  \"t\": {\n                    \".validate\": \"newData.isNumber() && newData.val() == now\"\n                  },\n                  \"u\": {\n                    \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20\"\n                  },\n                  \"$x\": {\n                    \".validate\": false\n                  }\n                }\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"q\": {\n      \"$tk\": {\n        \".read\": \"$tk.length == 64\",\n        \".write\": \"$tk.length == 64\",\n        \".validate\": \"$tk.matches(/^[0-9a-f]{64}$/) && newData.hasChildren(['k','p','x','t'])\",\n        \"k\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[a-z0-9]{20,64}$/)\"\n        },\n        \"p\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)\"\n        },\n        \"s\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[a-z0-9-]{1,40}$/)\"\n        },\n        \"x\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"t\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"n\": {\n      \"$ph\": {\n        \".read\": \"$ph.length == 64\",\n        \".write\": \"$ph.length == 64\",\n        \".validate\": \"$ph.matches(/^[0-9a-f]{64}$/) && newData.hasChildren(['b','t'])\",\n        \"b\": {\n          \".validate\": \"newData.isNumber() && (newData.val() == 0 || newData.val() == 1)\"\n        },\n        \"t\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"rc\": {\n      \"$rk\": {\n        \".read\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \".write\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 1 || newData.val() == 2)\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"gc\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"rk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sq\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9]{5}[.][0-9]{5}$/)\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }\n  }\n}";
-var RULES_ADD = {"gc": "    \"gc\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"rk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sq\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9]{5}[.][0-9]{5}$/)\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }", "rc": "    \"rc\": {\n      \"$rk\": {\n        \".read\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \".write\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 1 || newData.val() == 2)\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    }"};
+var RULES = "{\n  \"rules\": {\n    \".read\": false,\n    \".write\": false,\n    \"g\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"ping\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"v\": {\n          \".validate\": \"newData.hasChildren(['t','j'])\",\n          \"t\": {\n            \".validate\": \"newData.isNumber()\"\n          },\n          \"j\": {\n            \".validate\": \"newData.isString() && newData.val().length < 400000\"\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"d\": {\n          \"$gun\": {\n            \".validate\": \"$gun.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)\",\n            \"$kisi\": {\n              \".validate\": \"$kisi.matches(/^([0-9]|1[01])$/)\",\n              \"$alan\": {\n                \".validate\": \"$alan.matches(/^[a-z]{2,10}$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999999\"\n              }\n            }\n          }\n        },\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && newData.val() == 1\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"vd\": {\n          \".validate\": \"newData.hasChildren(['t','j','u'])\",\n          \"t\": {\n            \".validate\": \"newData.isNumber() && newData.val() == now\"\n          },\n          \"j\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length < 300000\"\n          },\n          \"u\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"yl\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(sy|tk)$/)\",\n            \".indexOn\": [\n              \"t\"\n            ],\n            \"$id\": {\n              \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','b']) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() == now\"\n              },\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n              },\n              \"b\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n              },\n              \"s\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 300\"\n              },\n              \"a\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n              },\n              \"at\": {\n                \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n              },\n              \"an\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n              },\n              \"as\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n              },\n              \"th\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          }\n        },\n        \"yp\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 2800000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"lg\": {\n          \"cfg\": {\n            \"req\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 0 || newData.val() == 1)\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          },\n          \"p\": {\n            \"$pid\": {\n              \".validate\": \"$pid.matches(/^[0-9a-f]{20}$/) && newData.hasChildren(['n','f','r','t'])\",\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length <= 60\"\n              },\n              \"f\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^5[0-9]{9}$/)\"\n              },\n              \"r\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[myp]$/)\"\n              },\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"e\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"cs\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"tk\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-f]{64}$/)\"\n              },\n              \"dv\": {\n                \"$dev\": {\n                  \".validate\": \"$dev.matches(/^[0-9a-z]{16}$/) && newData.hasChildren(['t','u'])\",\n                  \"t\": {\n                    \".validate\": \"newData.isNumber() && newData.val() == now\"\n                  },\n                  \"u\": {\n                    \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20\"\n                  },\n                  \"$x\": {\n                    \".validate\": false\n                  }\n                }\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"q\": {\n      \"$tk\": {\n        \".read\": \"$tk.length == 64\",\n        \".write\": \"$tk.length == 64\",\n        \".validate\": \"$tk.matches(/^[0-9a-f]{64}$/) && newData.hasChildren(['k','p','x','t'])\",\n        \"k\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[a-z0-9]{20,64}$/)\"\n        },\n        \"p\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)\"\n        },\n        \"s\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[a-z0-9-]{1,40}$/)\"\n        },\n        \"x\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"t\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"n\": {\n      \"$ph\": {\n        \".read\": \"$ph.length == 64\",\n        \".write\": \"$ph.length == 64\",\n        \".validate\": \"$ph.matches(/^[0-9a-f]{64}$/) && newData.hasChildren(['b','t'])\",\n        \"b\": {\n          \".validate\": \"newData.isNumber() && (newData.val() == 0 || newData.val() == 1)\"\n        },\n        \"t\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"rc\": {\n      \"$rk\": {\n        \".read\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \".write\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 1 || newData.val() == 2)\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"gc\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"rk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sq\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9]{5}[.][0-9]{5}$/)\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"kz\": {\n      \"$id\": {\n        \".read\": \"$id.length == 32\",\n        \".write\": \"$id.length == 32\",\n        \"t\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"j\": {\n          \".validate\": \"newData.isString() && newData.val().length < 600000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }\n  }\n}";
+var RULES_ADD = {"gc": "    \"gc\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"rk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sq\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9]{5}[.][0-9]{5}$/)\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }", "rc": "    \"rc\": {\n      \"$rk\": {\n        \".read\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \".write\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 1 || newData.val() == 2)\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    }", "kz": "    \"kz\": {\n      \"$id\": {\n        \".read\": \"$id.length == 32\",\n        \".write\": \"$id.length == 32\",\n        \"t\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"j\": {\n          \".validate\": \"newData.isString() && newData.val().length < 600000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }"};
 
 var LS = (function(){
   var ok = false, mem = {}, P = (function(){ var b = V && V.meta ? bayiKey(V.meta.bayi) : ''; return b ? 'b' + b + ':' : ''; })();
@@ -4440,6 +4569,7 @@ function onXlFile(e){
       try { r = window.XL.parse(fr.result, { now:Date.now(), prev:V }); }
       catch(err){ xlShow(err && err.message ? err.message : 'Excel okunamadı.', false, err && err.list ? err.list : []); return; }
       var bad = checkV(r.veri); if (bad){ xlShow('Excel verisi beklenen biçimde değil: ' + bad + '.', false); return; }
+      kzParsed(r);
       xlGate(r, seq);
     }, 40);
   };
@@ -4465,6 +4595,7 @@ function installData(veri, src, warns){
   catch(err){ try { rebuildAll(old); } catch(e2){} xlShow('Veri uygulanamadı: ' + (err && err.message ? err.message : 'bilinmeyen hata'), false); return false; }
   SNAP.t = Math.max(SNAP.t, veri.meta.stamp);
   saveSnap(veri);
+  kzInstalled(veri, src);
   yrAnnounce(old, veri);
   var msg = NP + ' kişi, ' + M.gun + '. gün verisi alındı.';
   if (src === 'excel'){
@@ -7489,7 +7620,7 @@ function bgInitUi(){
     i = Math.max(0, Math.min(3, o.indexOf(BG.tab) + (k === 'ArrowRight' ? 1 : -1)));
     bgSetTab(o[i]); $('#tab' + ['BG', 'BB', 'BM', 'BY'][i]).focus();
   });
-  bmInit(); bcInit(); rcInit(); sqInit();
+  bmInit(); bcInit(); rcInit(); sqInit(); kzInit();
   rb.hidden = false; rb.className = 'hbtn'; rb.setAttribute('aria-label', 'Yenile');
   rb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>';
   rb.addEventListener('click', function(){ BG.last = 0; bgRefresh(); });
@@ -7680,7 +7811,7 @@ function bmRenderRules(){
   if (!BM.rules && !BM.need){ box.innerHTML = '<div class="bmw" role="status"><b>Kural kontrol ediliyor…</b><p>Hangi kuralın eksik olduğuna bakıyorum.</p><button class="shb g" type="button" data-bm="rcheck">Tekrar dene</button></div>'; return; }
   h = '<div class="bmw" role="' + (BM.rules ? 'alert' : 'status') + '"><b>' + (BM.rules ? 'Mesaj için bir kez ayar gerekiyor' : 'Yeni özellikler için bir kez ayar gerekiyor') + '</b>'
     + '<p>' + (BM.rules ? 'Firebase\'e şube sohbetinin kuralını yapıştırman lazım. Bir kez yapılır, sonra bir daha sorulmaz.'
-      : (bmAddMode() ? 'Bölge sohbeti ve Sorgu Takip için Firebase\'e yeni kuralı EKLEMEN lazım. Mevcut kurallarına dokunulmaz, hiçbir şey silinmez. O zamana kadar sohbet eskisi gibi çalışır.'
+      : (bmAddMode() ? 'Bölge sohbeti, Sorgu Takip ve yeni özellikler için Firebase\'e yeni kuralı EKLEMEN lazım. Mevcut kurallarına dokunulmaz, hiçbir şey silinmez. O zamana kadar sohbet eskisi gibi çalışır.'
         : 'Fotoğraf, dosya, okundu bilgisi, mesajı düzeltme, profil fotoğrafı, vardiya ve Bölge sohbeti için Firebase kurallarını bir kez yeniden yapıştırman lazım. O zamana kadar sohbet eskisi gibi çalışır.')) + '</p>'
     + (bmAddMode() ? '<ol><li>«Kuralı kopyala»ya dokun.</li><li>«Firebase\'i aç» → <b>Kurallar</b> sekmesi → <b>"rules": {</b> satırının sonuna dokun, <b>Enter</b>\'a bas, yapıştır → <b>Yayınla</b>. Mevcut kuralları <b>silme</b>.</li><li>Buraya dön, «Tekrar dene»ye dokun.</li></ol>'
       : '<ol><li>«Kuralı kopyala»ya dokun.</li><li>«Firebase\'i aç» → <b>Kurallar</b> sekmesi → içindekilerin hepsini sil, yapıştır → <b>Yayınla</b>.</li><li>Buraya dön, «Tekrar dene»ye dokun.</li></ol><p>Sorgu gibi başka bir uygulamanın kuralı aynı yerdeyse onu silme; kopyaladığını onun yanına ekle.</p>')
@@ -7720,13 +7851,16 @@ function bmProbe(force){
         rcProbe(function(ok){
           if (ok === null){ BM.probing = false; bmRenderRules(); bcRulesChanged(); sqAfter(); return; }        /* belirsiz: önceki durum kalır */
           sqProbe(function(ok2){
-            var nr = ok === false, ng = ok2 === false;
-            BM.probing = false;
-            if (ok2 === null){ bmRenderRules(); bcRulesChanged(); sqAfter(); return; }
-            BM.need = { rc:nr, gc:ng }; BM.rulesNew = nr || ng;
-            if (!BM.rulesNew){ rcRulesOk(force); sqRulesOk(force); }
-            bmRenderRules(); bcRulesChanged(); sqAfter();
-            if (force) bmNote(BM.rulesNew ? 'Sohbet çalışıyor; yeni kural henüz yayında görünmüyor. Yayınladıktan sonra birkaç saniye bekleyip tekrar dene.' : 'Tamam, kural yayında. Yeni özellikler açıldı.', !BM.rulesNew);
+            if (ok2 === null){ BM.probing = false; bmRenderRules(); bcRulesChanged(); sqAfter(); return; }
+            kzProbe(function(ok3){
+              var nr = ok === false, ng = ok2 === false, nk = ok3 === false;
+              BM.probing = false;
+              if (ok3 === null){ bmRenderRules(); bcRulesChanged(); sqAfter(); return; }
+              BM.need = { rc:nr, gc:ng, kz:nk }; BM.rulesNew = nr || ng || nk;
+              if (!BM.rulesNew){ rcRulesOk(force); sqRulesOk(force); kzRulesOk(force); }
+              bmRenderRules(); bcRulesChanged(); sqAfter();
+              if (force) bmNote(BM.rulesNew ? 'Sohbet çalışıyor; yeni kural henüz yayında görünmüyor. Yayınladıktan sonra birkaç saniye bekleyip tekrar dene.' : 'Tamam, kural yayında. Yeni özellikler açıldı.', !BM.rulesNew);
+            });
           });
         });
         return;
@@ -9044,7 +9178,7 @@ function hubTick(){
 function hubDot(){
   var d = $('#hubDot'), b = $('#btnHub'), any = false, ts = hubTargets(), i, j;
   for (i = 0; i < ts.length && !any; i++) for (j = 0; j < HB_SEC.length; j++) if (hubIsNew(ts[i].id, HB_SEC[j].k)){ any = true; break; }
-  if (!any && sqIsNew()) any = true;
+  if (!any && (sqIsNew() || kzIsNew())) any = true;
   if (d) d.hidden = !any;
   if (b) b.setAttribute('aria-label', 'Hızlı erişim' + (any ? ', yeni içerik var' : ''));
   return any;
@@ -9292,6 +9426,7 @@ function hubHome(ts){
   var h = '', i, k, any, j;
   if (!ts.length) return '<p class="hb-em">' + (BG.on ? 'Önce bir şubenin bağlantısını ekle.' : 'Önce mağazaya bağlan (Ayarlar).') + '</p>';
   h += sqHubTile();
+  h += kzHubTile();
   for (i = 0; i < HB_SEC.length; i++){
     k = HB_SEC[i].k; any = false;
     for (j = 0; j < ts.length; j++) if (hubIsNew(ts[j].id, k)){ any = true; break; }
@@ -9315,7 +9450,7 @@ function hubSig(){
     a.push(ts[i].id, x.vd.pt, x.vd.t, x.vd.ok, x.vd.err, x.vd.bad, x.vd.got, x.sy.ks, x.sy.n, x.tk.ks, x.tk.n, x.sy.got, x.tk.got);
     for (j = 0; j < HB_SEC.length; j++) a.push(hubIsNew(ts[i].id, HB_SEC[j].k) ? 1 : 0);
   }
-  if (HUB.page === 'home') a.push(sqHubSig());
+  if (HUB.page === 'home') a.push(sqHubSig(), kzHubSig());
   if (t && HUB.page === 'sec' && k !== 'vd'){ s = hubSt(t.id)[k]; a.push(s.ls, s.err, s.items ? s.items.length : -1, hubMe()); }
   if (t && HUB.page === 'sec' && k === 'vd') a.push(hubMe());
   return a.join('|');
@@ -9593,7 +9728,7 @@ function hubFit(){
   else { c.style.height = window.innerHeight + 'px'; c.style.top = '0px'; }
 }
 function hubTop(){                                                             /* hub'ın üstünde başka katman açık değil mi */
-  var ids = ['chat', 'bchat', 'cxv', 'cxs', 'ident', 'sq'], i, e;
+  var ids = ['chat', 'bchat', 'cxv', 'cxs', 'ident', 'sq', 'kz'], i, e;
   for (i = 0; i < ids.length; i++){ e = $('#' + ids[i]); if (e && !e.hidden) return false; }
   return true;
 }
@@ -9617,6 +9752,7 @@ function hubClick(e){
   else if (a === 'vdok') hubVdGo();
   else if (a === 'sx') hubSheetClose(false);
   else if (a === 'sq') sqOpen();
+  else if (a === 'kz') kzOpen();
 }
 function hubAct(){
   if (!hubCur() || HUB.page !== 'sec') return;
@@ -9695,8 +9831,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 32;
-var FUN_VER = 16;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 33;
+var FUN_VER = 17;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -12823,7 +12959,8 @@ function bmAddText(){
   var n = BM.need || {}, a = [];
   if (n.gc) a.push(RULES_ADD.gc);
   if (n.rc) a.push(RULES_ADD.rc);
-  if (!a.length) a.push(RULES_ADD.gc, RULES_ADD.rc);
+  if (n.kz) a.push(RULES_ADD.kz);
+  if (!a.length) a.push(RULES_ADD.gc, RULES_ADD.rc, RULES_ADD.kz);
   return a.join(',\n').replace(/^\s+/, '') + ',';
 }
 function bmCopyText(){ return bmAddMode() ? bmAddText() : String(RULES); }
@@ -13233,7 +13370,7 @@ function sqAfter(){
 /* ----- Bölge: «Sorgu bağlantısı» penceresi ----- */
 function sqSheetSig(){
   var r = SQ.syncRows ? SQ.syncRows.map(function(x){ return x.s + ':' + x.st + ':' + x.want; }).join(',') : '';
-  return [SQ.tok, SQ.syncAt, r, SQ.sheetMsg, BM.rulesNew ? 1 : 0, BM.rules ? 1 : 0, BM.need ? (BM.need.rc ? 'r' : '') + (BM.need.gc ? 'g' : '') : '-', BG.list.length, SQ.TS.tfs, SQ.TS.sol].join('|');
+  return [SQ.tok, SQ.syncAt, r, SQ.sheetMsg, BM.rulesNew ? 1 : 0, BM.rules ? 1 : 0, BM.need ? (BM.need.rc ? 'r' : '') + (BM.need.gc ? 'g' : '') + (BM.need.kz ? 'k' : '') : '-', BG.list.length, SQ.TS.tfs, SQ.TS.sol].join('|');
 }
 var SQ_ST = { tamam:'✓ Aldı', yazildi:'✓ Gönderildi', bekle:'Gönderiliyor…', kural:'Kural eksik', yok:'Ulaşılamadı' };
 function sqRulesBox(){                                                            /* eksik kural varsa: yalnız eksik bloğu EKLEME yönergesi (hiçbir şey silinmez) */
@@ -13414,6 +13551,635 @@ function sqInit(){
 }
 
 
+/*KZ-BEGIN*/
+/* ================= 17. sürüm: Kazanç ekranı — YALNIZ müdür + Bölge görür =================
+   Kayıt: Excel yüklenince (müdür cihazı) kazanç nesnesi kz/<anahtar>/{t,j} düğümüne yazılır. g/<kod> altına YAZILMAZ: orayı mağazanın herkesi okuyabilir.
+   Anahtar (32 onaltılık karakter) bir yoldur; yalnız müdür ve Bölge bilir:
+     Bölge anahtarı (km) yalnız Bölge bağlantısında durur (&km=…). Mağaza anahtarı = türet(km, mağaza kodu).
+     Müdür kendi mağazasının anahtarını kendi bağlantısından alır (…?s=<şube>&kz=…). Anahtarın son 8 karakteri mağaza koduna göre bir sınama toplamıdır:
+     başka mağazanın bağlantısı bu telefona alınmaz. Yalnız oturumu «müdür» olan telefon anahtarı kabul eder; başka rolde anahtar silinir.
+   Okuma: yalnız kz/<anahtar>/t (birkaç bayt) yoklanır; sayı değişince kayıt indirilir ve telefonda saklanır.
+   Hiçbir kazanç sayısı ortak veriye (g/<kod>/v) girmez; Excel'den okunan ana veri bu modülden etkilenmez. */
+var KZ_RE = /^[0-9a-f]{32}$/;
+var KZ_PROBE = '0000000000000000000000000000000q';
+var KZ_LBL = ['Aktivasyon', 'Primli terminal', 'Terminal', 'AKG', 'EGYG', 'Rekontrat', 'Aksesuar', 'Özel no', 'VAS'];
+var KZ_DK = ['akt', 'pt', 'tr', 'akg', 'egyg', '', 'aks', 'oz', 'vas'];
+var KZ_MON = ['ocak', 'subat', 'mart', 'nisan', 'mayis', 'haziran', 'temmuz', 'agustos', 'eylul', 'ekim', 'kasim', 'aralik'];
+var KZ = { initDone:false, open:false, from:null, km:'', rec:{}, bad:{}, dc:{}, tab:'g', sel:'', ex:{}, net:'bekle', pollAt:0, pollBusy:false, tm:0, gen:0, err:'', q:null, qLoaded:false, pr:null,
+  pubAt:0, pubGap:0, pubBusy:false, seen:0, msg:'', msgOk:false, sheet:'', sheetMsg:'', sheetOk:false, sig:'', hintAt:0, adoptMsg:'', key:null, keyLoaded:false };
+IC.kzi = '<b class="kzg" aria-hidden="true">₺</b>';
+IC.kzl = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
+/* ----- biçim: kuruşa kadar Excel'deki gibi; tam sayıysa kuruş yazılmaz ----- */
+function kzNum(x){ return typeof x === 'number' && isFinite(x); }
+function kzCt(x){ var n = Number(x), a; if (!isFinite(n)) return 0; a = Math.floor(Math.abs(Number((n * 100).toPrecision(15))) + 0.5); return n < 0 && a ? -a : a; }      /* kuruş (yarım yukarı, Excel gibi) */
+function kzGrp(w){ return String(w).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function kzF(c){ var a = Math.abs(c), w = Math.floor(a / 100), f = a % 100; return (c < 0 ? '−' : '') + '₺' + kzGrp(w) + (f ? ',' + (f < 10 ? '0' : '') + f : ''); }
+function kzM(x){ return kzNum(x) ? kzF(kzCt(x)) : '–'; }
+function kzN(x){ var c = kzCt(x), a = Math.abs(c), f = a % 100; return (c < 0 ? '−' : '') + kzGrp(Math.floor(a / 100)) + (f ? ',' + (f < 10 ? '0' : '') + f : ''); }
+function kzP(x){ var n = Number(x), a; if (!isFinite(n)) return '–'; a = Math.floor(Math.abs(Number((n * 1000).toPrecision(15))) + 0.5); return (n < 0 && a ? '−' : '') + '%' + Math.floor(a / 10) + ',' + (a % 10); }
+function kzX(c){ return '×' + Number(c).toFixed(3).replace(/0$/, '').replace('.', ','); }
+function kzPr(x){ var n = Number(x), v; if (!isFinite(n)) return '–'; v = Math.round(Number((n * 10000).toPrecision(12))) / 100; return '%' + String(v).replace('.', ','); }       /* oran: en çok 2 ondalık, sondaki sıfır yok (0,03 → %3) */
+function kzSumC(a){ var i, s = 0; for (i = 0; i < a.length; i++) s += Number(a[i]) || 0; return kzCt(s); }
+function kzUp1(s){ s = String(s == null ? '' : s); return s ? s.charAt(0).toLocaleUpperCase('tr-TR') + s.slice(1).toLocaleLowerCase('tr-TR') : ''; }
+function kzAscii(s){ return String(s == null ? '' : s).toLocaleLowerCase('tr-TR').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]/g, ''); }
+function kzPer(d){ var m = KZ_MON.indexOf(kzAscii(d.ay)), y = parseInt(d.yil, 10); return (isFinite(y) ? y : 0) * 100 + (m + 1); }
+function kzStamp(t){ var d = new Date(t); function z(n){ return (n < 10 ? '0' : '') + n; } return z(d.getDate()) + '.' + z(d.getMonth() + 1) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+function kzTot(o, tab){ return tab === 'a' ? o.at : o.gt; }
+function kzArr(o, tab){ return tab === 'a' ? o.a : o.g; }
+function kzCut(d){ return d.oz.cars < 1 - 1e-9; }
+
+/* ----- anahtar ----- */
+function kzDerive(km, k){
+  var c = KZ.dc[km + ':' + k], p;
+  if (c) return c;
+  p = sha256hex('gk-kz1:' + km + ':' + k).slice(0, 24);
+  c = p + sha256hex('gk-kzc:' + k + ':' + p).slice(0, 8);
+  KZ.dc[km + ':' + k] = c;
+  return c;
+}
+function kzTagOk(k, mk){
+  var p;
+  if (typeof mk !== 'string' || !KZ_RE.test(mk) || typeof k !== 'string' || !k) return false;
+  p = mk.slice(0, 24);
+  return sha256hex('gk-kzc:' + k + ':' + p).slice(0, 8) === mk.slice(24);
+}
+function kzParam(name, s){ var m = new RegExp('[?&#]' + name + '=([0-9a-f]{32})(?![0-9a-f])').exec(String(s || '')); return m ? m[1] : ''; }
+function kzFind(text, name){                                                      /* yapıştırılan metinde «ad=…» ya da yalnız 32 karakterlik anahtar */
+  var t = String(text == null ? '' : text), m;
+  try { t = decodeURIComponent(t); } catch(e){}
+  m = new RegExp('(?:^|[?&#\\s])' + name + '=([0-9a-f]{32})(?![0-9a-f])').exec(t);          /* önce olduğu gibi: bağlantının hemen ardından gelen sözcük (ör. «deneme») anahtara yapışmasın */
+  if (m) return m[1];
+  t = t.replace(/\s+/g, '');                                                      /* satır kırılmış ya da boşluklu yapıştırma */
+  m = new RegExp('(?:^|[?&#])' + name + '=([0-9a-f]{32})(?![0-9a-f])').exec(t);
+  if (m) return m[1];
+  return KZ_RE.test(t) ? t : '';
+}
+function kzMode(){ return BG.on ? 'b' : (lgRole() === 'm' ? 'm' : ''); }
+function kzDb(){ return BG.on ? DEFAULT_DB : (E.cfg ? E.cfg.u : ''); }
+function kzCacheKey(mk){ return 'gk_kzc_' + String(mk).slice(0, 12); }
+function kzKeyLoad(){ var o = jget('gk_kzk', null); KZ.key = o && typeof o === 'object' && typeof o.k === 'string' && typeof o.m === 'string' ? { k:o.k, m:o.m } : null; KZ.keyLoaded = true; }
+function kzMk(){                                                                  /* müdür cihazı: bu mağazanın anahtarı ('' = yok) */
+  if (BG.on || !E.cfg) return '';
+  if (!KZ.keyLoaded) kzKeyLoad();
+  return KZ.key && KZ.key.k === E.cfg.k && kzTagOk(E.cfg.k, KZ.key.m) ? KZ.key.m : '';
+}
+function kzKeySet(k, m){ KZ.key = { k:k, m:m }; KZ.keyLoaded = true; jset('gk_kzk', KZ.key); KZ.gen++; KZ.pollAt = 0; KZ.net = 'bekle'; KZ.err = ''; }
+function kzHave(){ var m = kzMode(); return m === 'b' ? !!KZ.km : (m === 'm' ? !!kzMk() : false); }
+function kzAdopt(){                                                               /* bağlantıdan gelen anahtar: yalnız müdür oturumu kabul eder */
+  var p, role;
+  if (BG.on || !E.cfg) return;
+  p = LS.get('gk_kzp');
+  if (!p) return;
+  role = lgRole();
+  if (!role) return;                                                              /* oturum henüz yok: bekle */
+  LS.del('gk_kzp');
+  if (role !== 'm') return;                                                       /* müdür değil: anahtar atılır */
+  if (!kzTagOk(E.cfg.k, p)){ KZ.adoptMsg = 'Bu bağlantı bu mağazaya ait değil. Bölge müdüründen bu mağazanın kazanç bağlantısını iste.'; kzAfter(); return; }
+  KZ.adoptMsg = '';
+  kzKeySet(E.cfg.k, p);
+  kzAfter();
+}
+function kzPurge(){                                                               /* müdür olmayan oturumda anahtar ve veri tutulmaz */
+  var o = jget('gk_kzk', null);
+  if (!o && !LS.get('gk_kzp') && !LS.get('gk_kzq') && !KZ.key) return;
+  LS.del('gk_kzk'); LS.del('gk_kzp'); LS.del('gk_kzq');
+  if (o && typeof o.m === 'string') LS.del(kzCacheKey(o.m));
+  KZ.key = null; KZ.keyLoaded = true; KZ.q = null; KZ.rec = {};
+  if (KZ.open) kzClose();                                                         /* ekran açıkken rol düştüyse kapanır */
+  try { hubDot(); hubRefresh(); } catch(e){}
+}
+
+/* ----- kayıt çözme ve denetim ----- */
+function kzRecOk(r){ return !!r && typeof r === 'object' && typeof r.t === 'number' && isFinite(r.t) && typeof r.j === 'string' && r.j.length > 0 && r.j.length < 600000; }
+function kzArr9(a){ var i; if (!(a instanceof Array) || a.length !== 9) return false; for (i = 0; i < 9; i++) if (!kzNum(a[i])) return false; return true; }
+function kzCheck(d){
+  var i, p;
+  if (!d || typeof d !== 'object' || d.v !== 1 || !(d.k instanceof Array) || d.k.length > 12 || !d.s || typeof d.s !== 'object' || !d.oz || typeof d.oz !== 'object') throw new Error('biçim');
+  if (!kzArr9(d.s.g) || !kzArr9(d.s.a) || !kzNum(d.s.gt) || !kzNum(d.s.at) || !kzNum(d.oz.cars)) throw new Error('biçim');
+  for (i = 0; i < d.k.length; i++){
+    p = d.k[i];
+    if (!p || typeof p !== 'object' || typeof p.ad !== 'string' || !kzArr9(p.g) || !kzArr9(p.a) || !kzNum(p.gt) || !kzNum(p.at)) throw new Error('kişi');
+    if (p.d != null && typeof p.d !== 'object') throw new Error('ayrıntı');
+  }
+}
+function kzDecode(rec){ var d = JSON.parse(rec.j); kzCheck(d); return d; }
+function kzRows(l){                                                               /* kalem ayrıntısı: [ad, adet, birim, tutar] satırları */
+  var o = [], i, r;
+  if (!(l instanceof Array)) return o;
+  for (i = 0; i < l.length && o.length < 80; i++){ r = l[i]; if (r instanceof Array && typeof r[0] === 'string' && kzNum(r[1]) && kzNum(r[2]) && kzNum(r[3])) o.push(r); }
+  return o;
+}
+function kzCacheLoad(){
+  var ks = kzKeys(), i, raw, rec, d, mk;
+  for (i = 0; i < ks.length; i++){
+    mk = ks[i].mk;
+    if (KZ.rec[mk]) continue;
+    raw = LS.get(kzCacheKey(mk)); if (!raw) continue;
+    try { rec = JSON.parse(raw); if (!kzRecOk(rec)) throw new Error('kayıt'); d = kzDecode(rec); }
+    catch(e){ try { LS.del(kzCacheKey(mk)); } catch(x){} continue; }
+    KZ.rec[mk] = { t:rec.t, d:d };
+  }
+}
+
+/* ----- hangi anahtarlar yoklanır ----- */
+function kzBItems(){                                                              /* Bölge: bağlı şubeler ve anahtarları */
+  var st = [], i, it, mk, r;
+  for (i = 0; i < BG.list.length; i++){
+    it = BG.list[i]; mk = it.k && KZ.km ? kzDerive(KZ.km, it.k) : '';
+    r = mk ? KZ.rec[mk] : null;
+    st.push({ s:it.s, k:it.k, name:bgName(it.s), mk:mk, rec:r || null, d:r ? r.d : null });
+  }
+  return st;
+}
+function kzKeys(){
+  var m = kzMode(), out = [], mk, st, i;
+  if (m === 'm'){ mk = kzMk(); if (mk) out.push({ mk:mk, s:'' }); }
+  else if (m === 'b' && KZ.km){ st = kzBItems(); for (i = 0; i < st.length; i++) if (st[i].mk) out.push({ mk:st[i].mk, s:st[i].s }); }
+  return out;
+}
+function kzNewest(){ var t = 0, k; for (k in KZ.rec) if (KZ.rec.hasOwnProperty(k) && KZ.rec[k] && KZ.rec[k].t > t) t = KZ.rec[k].t; return t; }
+function kzSeenLoad(){ var n = jget('gk_kzs', 0); KZ.seen = typeof n === 'number' ? n : 0; }
+function kzSeenMark(){ var t = kzNewest(); if (t && t !== KZ.seen){ KZ.seen = t; jset('gk_kzs', t); } }
+function kzIsNew(){ var t; if (!kzMode() || !kzHave()) return false; t = kzNewest(); return t > 0 && t !== KZ.seen; }
+
+/* ----- kural denetimi (hiçbir şey yazmaz): kz kuralı yayında mı? cb(true | false | null) ----- */
+function kzProbe(cb){
+  xhr('GET', DEFAULT_DB + '/kz/' + KZ_PROBE + '/t.json', null, function(st){
+    cb(st === 200 ? true : ((st === 401 || st === 403) ? false : null));
+  });
+}
+function kzRulesOk(force){ var was = KZ.err === 'rules'; KZ.err = ''; KZ.hintAt = 0; if (was || force){ KZ.pollAt = 0; KZ.pubGap = 0; } kzAfter(); }
+function kzRulesNeeded(){                                                         /* Bölge: «ayar gerekiyor» kutusu hangi blokların eksik olduğunu denetlesin (en çok 2 dakikada bir) */
+  var n = Date.now();
+  if (!BG.on || n - KZ.hintAt < 120000) return;
+  KZ.hintAt = n;
+  BM.rulesNew = true; BM.need = null;
+  try { bmRenderRules(); bcRulesChanged(); } catch(e){}
+  bmProbe(true);
+}
+
+/* ----- okuma ----- */
+function kzUrl(mk, p){ var db = kzDb(); return db && mk ? db + '/kz/' + mk + p + '.json' : ''; }
+function kzLoadOne(mk, gen, cb){
+  xhr('GET', kzUrl(mk, ''), null, function(st, rec){
+    var d;
+    if (gen !== KZ.gen){ cb('bad'); return; }
+    if (st === 200 && kzRecOk(rec)){
+      try { d = kzDecode(rec); }
+      catch(e){ KZ.bad[mk] = true; cb('bad'); return; }
+      KZ.bad[mk] = false;
+      KZ.rec[mk] = { t:rec.t, d:d };
+      try { LS.set(kzCacheKey(mk), JSON.stringify({ t:rec.t, j:rec.j })); } catch(e2){}
+      cb('ok');
+    } else if (st === 401 || st === 403) cb('deny');
+    else cb('bad');
+  }, 60000);
+}
+function kzPollOne(mk, gen, cb){
+  xhr('GET', kzUrl(mk, '/t'), null, function(st, t){
+    var r;
+    if (gen !== KZ.gen){ cb('bad'); return; }
+    if (st === 200){
+      if (KZ.q && KZ.q.mk === mk){ cb('ok'); return; }                            /* gönderilmemiş yeni kayıt var: eski uzak kayıt onu ezmesin */
+      r = KZ.rec[mk];
+      if (typeof t === 'number' && (!r || r.t !== t)) kzLoadOne(mk, gen, cb);
+      else {
+        if (t == null && r){ delete KZ.rec[mk]; try { LS.del(kzCacheKey(mk)); } catch(e){} }
+        cb('ok');
+      }
+    } else if (st === 401 || st === 403) cb('deny');
+    else cb('bad');
+  });
+}
+function kzPoll(){
+  var ks = kzKeys(), gen = KZ.gen, left, c = { ok:0, deny:0, bad:0 };
+  if (!ks.length || KZ.pollBusy || !kzDb()) return;
+  KZ.pollBusy = true; KZ.pollAt = Date.now(); left = ks.length;
+  ks.forEach(function(it){
+    kzPollOne(it.mk, gen, function(k){
+      c[k]++; left--;
+      if (left > 0) return;
+      if (gen !== KZ.gen) return;
+      KZ.pollBusy = false;
+      KZ.net = c.deny ? 'izin' : (c.ok ? 'ok' : 'yok');
+      if (c.deny && BG.on){ KZ.err = 'rules'; kzRulesNeeded(); }
+      else if (!c.deny && KZ.err === 'rules' && !KZ.q) KZ.err = '';
+      kzAfter();
+    });
+  });
+}
+
+/* ----- yazma: Excel okununca (müdür cihazı) ----- */
+function kzParsed(r){                                                             /* Excel okundu: kazanç kısmı ayrı tutulur, ana veriye hiç karışmaz */
+  var l, i, n;
+  KZ.pr = r;
+  if (kzMode() !== 'm') return;
+  if (!(r.uyari instanceof Array)) r.uyari = [];
+  if (r.kzHata){
+    r.uyari.push(r.kzHata.msg);
+    l = r.kzHata.list || []; n = Math.min(l.length, 3);
+    for (i = 0; i < n; i++) r.uyari.push('Kazanç: ' + l[i]);
+    if (l.length > n) r.uyari.push('Kazanç: …ve ' + (l.length - n) + ' madde daha.');
+  } else if (r.kz){
+    if (!kzMk()) r.uyari.push('Kazanç verisi okundu ama ortak kayda gönderilemez: bu telefonda kazanç bağlantısı yok. Bölge müdüründen iste.');
+    (r.kzUyari || []).forEach(function(w){ r.uyari.push('Kazanç: ' + w); });
+  }
+}
+function kzInstalled(veri, src){                                                  /* ana veri başarıyla alındı: kazanç kaydı gönderilmek üzere sıraya girer */
+  var r = KZ.pr, mk, d, prev, t, o;
+  if (src !== 'excel' || !r || r.veri !== veri) return;
+  KZ.pr = null;
+  if (kzMode() !== 'm' || !r.kz) return;
+  mk = kzMk();
+  if (!mk) return;
+  d = r.kz; d.gun = veri.meta.gun; d.toplam = veri.meta.toplam; d.bayi = veri.meta.bayi || '';
+  try { kzCheck(d); } catch(e){ return; }
+  prev = KZ.rec[mk] ? KZ.rec[mk].t : 0;
+  t = Math.max(Date.now(), prev + 1);
+  o = { mk:mk, t:t, j:JSON.stringify(d) };
+  KZ.q = o; KZ.rec[mk] = { t:t, d:d }; KZ.bad[mk] = false;
+  try { LS.set('gk_kzq', JSON.stringify(o)); LS.set(kzCacheKey(mk), JSON.stringify({ t:t, j:o.j })); } catch(e2){}
+  KZ.seen = t; jset('gk_kzs', t);
+  KZ.pubGap = 0; KZ.err = '';
+  kzPubTry(); kzAfter();
+}
+function kzPubTry(){
+  var q = KZ.q, db = kzDb();
+  if (!q || KZ.pubBusy || !db) return;
+  if (Date.now() - KZ.pubAt < KZ.pubGap) return;
+  KZ.pubBusy = true; KZ.pubAt = Date.now();
+  xhr('PUT', db + '/kz/' + q.mk + '.json?print=silent', JSON.stringify({ t:q.t, j:q.j }), function(st){
+    KZ.pubBusy = false;
+    if (st >= 200 && st < 300){
+      if (KZ.q && KZ.q.t === q.t){ KZ.q = null; LS.del('gk_kzq'); }
+      KZ.err = ''; KZ.pubGap = 0; KZ.pollAt = 0;
+    } else if (st === 400 || st === 401 || st === 403){ KZ.err = 'rules'; KZ.pubGap = 300000; }
+    else KZ.pubGap = 20000;
+    kzAfter();
+  }, 60000);
+}
+function kzQLoad(){                                                               /* sayfa yenilenmeden önce gönderilememiş kayıt */
+  var o;
+  if (KZ.qLoaded) return;
+  KZ.qLoaded = true;
+  o = jget('gk_kzq', null);
+  if (o && typeof o === 'object' && typeof o.mk === 'string' && typeof o.t === 'number' && typeof o.j === 'string' && o.mk === kzMk()) KZ.q = o;
+}
+
+/* ----- döngü ----- */
+function kzTick(){
+  var now = Date.now(), m = kzMode(), role;
+  clearTimeout(KZ.tm); KZ.tm = 0;
+  if (document.hidden) return;
+  if (!BG.on){
+    role = lgRole();
+    if (role && role !== 'm') kzPurge();
+    else kzAdopt();
+  }
+  if (m && kzHave()){
+    kzCacheLoad();
+    if (m === 'm'){ kzQLoad(); if (KZ.q) kzPubTry(); }
+    if (!KZ.pollBusy && kzDb() && now - KZ.pollAt >= (KZ.net === 'yok' || KZ.net === 'izin' ? 20000 : (KZ.open ? 20000 : 60000))) kzPoll();
+  }
+  KZ.tm = setTimeout(kzTick, m ? (KZ.open ? 1000 : 4000) : 15000);
+}
+
+/* ----- ekran parçaları ----- */
+function kzTilesHTML(d, tab){
+  var cut = kzCut(d), sg = kzSumC(d.s.g), sa = kzSumC(d.s.a), gt = kzCt(d.s.gt), at = kzCt(d.s.at), h = '', why = '', i;
+  h += '<div class="kzt' + (tab === 'g' ? ' on' : '') + '"><small>Güncel toplam</small><b>' + kzF(gt) + '</b><i>' + (cut ? 'kesinti öncesi ' + kzF(sg) : 'mağaza · ' + d.k.length + ' kişi') + '</i></div>';
+  h += '<div class="kzt' + (tab === 'a' ? ' on' : '') + '"><small>Ay sonu tahmini</small><b>' + kzF(at) + '</b><i>' + (cut ? 'kesinti öncesi ' + kzF(sa) : 'kesinti yok') + '</i></div>';
+  if (cut){
+    if (d.oz.neden instanceof Array && d.oz.neden.length && kzNum(d.oz.alt)){ for (i = 0; i < d.oz.neden.length; i++) why += (i ? ', ' : '') + String(d.oz.neden[i]); why = 'Alt sınırın (' + kzP(d.oz.alt) + ') altında: ' + why; }
+    else why = 'Gidişat alt sınırın altında';
+    h += '<div class="kzt a"><small>Kesinti var</small><b>' + kzX(d.oz.cars) + '</b><i>' + esc(why) + '</i></div>';
+    h += '<div class="kzt a"><small>Kesinti tutarı</small><b>' + kzF(-((tab === 'a' ? sa - at : sg - gt))) + '</b><i>' + (tab === 'a' ? 'ay sonu tahmini' : 'güncel') + '</i></div>';
+  } else h += '<div class="kzt g wide"><small>Kesinti yok</small><b>✓ ' + kzX(d.oz.cars) + '</b><i>' + (kzNum(d.oz.alt) ? 'Gidişat alt sınırın (' + kzP(d.oz.alt) + ') üstünde' : 'Kesinti çarpanı 1') + '</i></div>';
+  return '<div class="kzts">' + h + '</div>';
+}
+function kzGidHTML(oz){
+  var a = [['Aktivasyon puan', oz.gAkP], ['Aktivasyon adet', oz.gAkA], ['Terminal', oz.gTer], ['Aksesuar', oz.gAks]], h = '', i, c;
+  for (i = 0; i < a.length; i++){
+    if (!kzNum(a[i][1])) continue;
+    c = kzNum(oz.alt) ? (a[i][1] < oz.alt ? 'r' : 'g') : '';
+    h += '<div class="kzgi ' + c + '"><small>' + a[i][0] + '</small><b>' + (c === 'r' ? '✕ ' : (c === 'g' ? '✓ ' : '')) + kzP(a[i][1]) + '</b></div>';
+  }
+  if (!h) return '';
+  return '<div class="kzgd"><div class="kzgh">Gidişat' + (kzNum(oz.alt) ? ' · kesinti alt sınırı ' + kzP(oz.alt) : '') + '</div><div class="kzgg">' + h + '</div></div>';
+}
+function kzRowHTML(label, c, det, id, ratio){
+  var z = c === 0 ? ' z' : '', open = !!KZ.ex[id], i, s = '';
+  if (!det || !det.length) return '<div class="kzr' + z + '"><span>' + esc(label) + '</span><b>' + kzF(c) + '</b></div>';
+  for (i = 0; i < det.length; i++) s += '<div><span>' + esc(det[i][0]) + '<small>' + (ratio ? kzM(det[i][1]) + ' × ' + kzPr(det[i][2]) : kzN(det[i][1]) + ' adet × ' + kzM(det[i][2])) + '</small></span><b>' + kzM(det[i][3]) + '</b></div>';
+  return '<button type="button" class="kzrb' + z + (open ? ' ao' : '') + '" data-kz="row" data-id="' + esc(id) + '" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="kzl">' + esc(label) + '<i>' + (open ? '▴' : '▾') + '</i></span><b>' + kzF(c) + '</b></button><div class="kzsub">' + s + '</div>';
+}
+function kzPersonHTML(p, i, tab, d, mk){
+  var id = mk + ':' + i, open = !!KZ.ex[id], arr = kzArr(p, tab), net = kzCt(kzTot(p, tab)), other = kzCt(kzTot(p, tab === 'g' ? 'a' : 'g')), sum = kzSumC(arr), cut = kzCut(d), j, rows = '', det, foot;
+  for (j = 0; j < 9; j++){
+    det = tab === 'g' && p.d && KZ_DK[j] ? kzRows(p.d[KZ_DK[j]]) : null;
+    rows += kzRowHTML(KZ_LBL[j], kzCt(arr[j]), det, id + ':' + j, KZ_DK[j] === 'aks' || KZ_DK[j] === 'vas');
+  }
+  if (cut) foot = '<div class="kzr kzs"><span>Kalemlerin toplamı</span><b>' + kzF(sum) + '</b></div><div class="kzr kzk"><span>Kesinti ' + kzX(d.oz.cars) + '</span><b>' + kzF(-(sum - net)) + '</b></div><div class="kzr kzs"><span>Net</span><b>' + kzF(net) + '</b></div>';
+  else foot = '<div class="kzr kzs"><span>Toplam</span><b>' + kzF(net) + '</b></div>';
+  return '<div class="kzc' + (open ? ' ao' : '') + '"><button type="button" class="kzch" data-kz="card" data-id="' + esc(id) + '" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="kzn"><b>' + esc(p.ad) + '</b><span>' + (tab === 'g' ? 'Ay sonu ' : 'Güncel ') + kzF(other) + '</span></span>'
+    + '<span class="kzv"><b>' + kzF(net) + '</b><span>' + (tab === 'g' ? 'güncel' : 'ay sonu') + ' ' + (open ? '▴' : '▾') + '</span></span></button><div class="kzdt">' + rows + foot + '</div></div>';
+}
+function kzStoreHTML(d, tab, mk, t){
+  var ord = [], i, h = '';
+  for (i = 0; i < d.k.length; i++) ord.push(i);
+  ord.sort(function(a, b){ var x = kzCt(kzTot(d.k[b], tab)) - kzCt(kzTot(d.k[a], tab)); return x || a - b; });
+  h += kzTilesHTML(d, tab) + kzGidHTML(d.oz);
+  h += '<div class="kzcnt">Kişi kişi · ' + d.k.length + ' kişi</div><div class="kzcs">';
+  for (i = 0; i < ord.length; i++) h += kzPersonHTML(d.k[ord[i]], ord[i], tab, d, mk);
+  h += '</div>';
+  if (tab === 'a') h += '<p class="kznote">Ay sonu tahmini, Excel\'deki gidişat hesabıdır; kalem ayrıntıları yalnız «Güncel» sekmesinde gösterilir.</p>';
+  h += '<p class="kznote">' + (t ? 'Son güncelleme ' + kzStamp(t) + '. ' : '') + 'Rakamlar Excel\'deki kazanç sayfasından olduğu gibi alınır.</p>';
+  return h;
+}
+function kzSubOf(d, mk){ return kzUp1(d.ay) + (kzNum(d.gun) && kzNum(d.toplam) ? ' · ' + d.gun + '/' + d.toplam + '. gün' : ''); }
+
+function kzKeyBox(){                                                              /* anahtar yok: bağlantıyı yapıştır */
+  var b = kzMode() === 'b';
+  return '<div class="kzem"><b>' + (b ? 'Bölge anahtarı gerekli' : 'Kazanç bağlantısı gerekli') + '</b>'
+    + (b ? 'Kazanç için yeni Bölge bağlantına ihtiyaç var. Yeni Bölge bağlantısını (içinde <i>km=</i> geçer) kopyalayıp aşağı yapıştır.'
+         : 'Bölge müdüründen mağazanın «kazanç bağlantısını» iste. Bağlantıya dokununca bu telefonda kendiliğinden açılır. Mesajda gelen bağlantıyı kopyalayıp aşağı da yapıştırabilirsin.')
+    + '</div><label class="hb-lb" for="kzIn">' + (b ? 'Yeni Bölge bağlantısı' : 'Kazanç bağlantısı') + '</label><input class="hb-in" id="kzIn" type="text" placeholder="Bağlantıyı buraya yapıştır" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">'
+    + '<button type="button" class="kzbtn" data-kz="paste">Aç</button>';
+}
+function kzEmptyHTML(){
+  var b = kzMode() === 'b', t;
+  if (KZ.net === 'izin') t = 'Kazanç verisi okunamıyor (izin yok). ' + (b ? 'Firebase kuralı eksik görünüyor; «Bağlantılar» ekranında yönerge var.' : 'Bölge müdürüne söyle: Firebase kuralı eklenmeli.');
+  else if (KZ.net === 'bekle') t = 'Yükleniyor…';
+  else t = b ? 'Henüz hiçbir şubenin kazanç verisi yok. Müdürler kendi kazanç bağlantısını açıp günlük Excel\'i yükleyince burada görünür.' : 'Henüz kazanç verisi yok. Günlük Excel\'i yüklediğinde (kazanç sayfaları dosyada olmalı) burada görünür.';
+  return '<div class="kzem"><b>' + (KZ.net === 'bekle' ? 'Yükleniyor' : 'Veri yok') + '</b>' + esc(t) + '</div>';
+}
+
+/* ----- Bölge: şube listesi ----- */
+function kzBTotals(items, tab){                                                   /* ana dönemdeki şubelerin toplamı (kuruş) */
+  var mx = 0, i, o = { per:0, ay:'', n:0, gt:0, at:0, cut:0, cutN:[], cutAmt:0, other:0 }, d, sg, sa;
+  for (i = 0; i < items.length; i++) if (items[i].d && kzPer(items[i].d) > mx){ mx = kzPer(items[i].d); o.ay = items[i].d.ay; }
+  o.per = mx;
+  for (i = 0; i < items.length; i++){
+    d = items[i].d; if (!d) continue;
+    if (kzPer(d) !== mx){ o.other++; continue; }
+    o.n++; o.gt += kzCt(d.s.gt); o.at += kzCt(d.s.at);
+    sg = kzSumC(d.s.g); sa = kzSumC(d.s.a);
+    if (kzCut(d)){ o.cut++; o.cutN.push(items[i].name); o.cutAmt += tab === 'a' ? sa - kzCt(d.s.at) : sg - kzCt(d.s.gt); }
+  }
+  return o;
+}
+function kzBListHTML(tab){
+  var items = kzBItems(), tot = kzBTotals(items, tab), has = [], no = [], i, it, d, h = '', nm;
+  for (i = 0; i < items.length; i++) (items[i].d ? has : no).push(items[i]);
+  if (!has.length) return kzEmptyHTML();
+  has.sort(function(a, b){ var x = kzCt(kzTot(b.d.s, tab)) - kzCt(kzTot(a.d.s, tab)); return x || (a.name < b.name ? -1 : 1); });
+  nm = tot.cutN.length > 3 ? tot.cutN.slice(0, 3).join(' · ') + ' +' + (tot.cutN.length - 3) : tot.cutN.join(' · ');
+  h += '<div class="kzts"><div class="kzt' + (tab === 'g' ? ' on' : '') + '"><small>Güncel toplam</small><b>' + kzF(tot.gt) + '</b><i>' + tot.n + ' şube</i></div>'
+    + '<div class="kzt' + (tab === 'a' ? ' on' : '') + '"><small>Ay sonu tahmini</small><b>' + kzF(tot.at) + '</b><i>net, kesinti sonrası</i></div>'
+    + '<div class="kzt' + (tot.cut ? ' a' : ' g') + '"><small>Kesinti olan şube</small><b>' + tot.cut + '</b><i>' + esc(tot.cut ? nm : 'hiçbirinde kesinti yok') + '</i></div>'
+    + '<div class="kzt' + (tot.cut ? ' a' : '') + '"><small>Kesinti tutarı</small><b>' + kzF(-tot.cutAmt) + '</b><i>' + (tab === 'a' ? 'ay sonu tahmini' : 'güncel') + '</i></div></div>';
+  if (tot.other) h += '<p class="kznote">' + tot.other + ' şubenin verisi başka bir dönemde; toplamlara girmedi (' + esc(kzUp1(tot.ay)) + ' dönemi gösteriliyor).</p>';
+  h += '<div class="kzcs">';
+  for (i = 0; i < has.length; i++){
+    it = has[i]; d = it.d;
+    h += '<button type="button" class="kzc kzsb" data-kz="store" data-s="' + esc(it.s) + '"><span class="kzn"><b>' + esc(it.name)
+      + (kzCut(d) ? '<em class="kzchip">Kesinti ' + kzX(d.oz.cars) + '</em>' : '') + (kzPer(d) !== tot.per ? '<em class="kzchip o">' + esc(kzUp1(d.ay)) + '</em>' : '') + '</b>'
+      + '<span>' + (tab === 'g' ? 'Ay sonu ' : 'Güncel ') + kzF(kzCt(kzTot(d.s, tab === 'g' ? 'a' : 'g'))) + '</span></span>'
+      + '<span class="kzv"><b>' + kzF(kzCt(kzTot(d.s, tab))) + '</b><span>' + (tab === 'g' ? 'güncel' : 'ay sonu') + ' ›</span></span></button>';
+  }
+  h += '</div>';
+  if (no.length){
+    h += '<div class="kzcnt">Verisi olmayan şubeler</div><div class="kzcs">';
+    for (i = 0; i < no.length; i++) h += '<div class="kzc kzno"><span class="kzn"><b>' + esc(no[i].name) + '</b><span>' + (no[i].k ? 'Müdür kazanç bağlantısıyla Excel yükleyince görünür' : 'Mağaza kodu yok') + '</span></span></div>';
+    h += '</div>';
+  }
+  h += '<p class="kznote">' + (kzNewest() ? 'Son güncelleme ' + kzStamp(kzNewest()) + '. ' : '') + 'Rakamlar her mağazanın Excel\'indeki kazanç sayfasından olduğu gibi alınır.</p>';
+  return h;
+}
+
+/* ----- kabuk ----- */
+function kzShell(){
+  var c = $('#kz');
+  if (c) return c;
+  c = el('div'); c.id = 'kz'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-labelledby', 'kzTitle'); c.hidden = true;
+  c.innerHTML = '<div class="hb-wrap"><div class="hb-top"><button class="ch-back" type="button" data-kz="close" aria-label="Geri">' + IC.back + '</button>'
+    + '<div class="ch-ti"><b id="kzTitle">Kazanç</b><span id="kzSub"></span></div>'
+    + '<button type="button" class="hb-act" id="kzLn" data-kz="links" hidden>Bağlantılar</button></div>'
+    + '<div class="kzmain"><div class="kzseg" id="kzSeg" role="tablist" aria-label="Dönem"></div>'
+    + '<div class="hb-msg" id="kzMsg" role="status" aria-live="polite" hidden></div>'
+    + '<div class="hb-body" id="kzBody" tabindex="0"></div></div></div>'
+    + '<div class="hb-sheet" id="kzSheet" hidden></div>';
+  document.body.appendChild(c);
+  c.addEventListener('click', kzClick);
+  return c;
+}
+function kzFit(){
+  var c = $('#kz'), v = window.visualViewport;
+  if (!c || c.hidden) return;
+  if (v){ c.style.height = Math.round(v.height) + 'px'; c.style.top = Math.round(v.offsetTop) + 'px'; }
+  else { c.style.height = window.innerHeight + 'px'; c.style.top = '0px'; }
+}
+function kzMsgText(){
+  var m = kzMode();
+  if (KZ.adoptMsg) return KZ.adoptMsg;
+  if (m === 'm' && KZ.err === 'rules' && KZ.q) return 'Kazanç ortak kayda gönderilemedi: Firebase kuralı eksik. Bölge müdürüne söyle; kural eklenince kendiliğinden gönderilir.';
+  if (m === 'm' && KZ.q) return 'Yeni kazanç verisi ortak kayda gönderiliyor…';
+  if (m === 'b' && KZ.err === 'rules') return 'Firebase kuralı eksik görünüyor. «Bağlantılar» ekranında yönerge var.';
+  if (kzHave() && KZ.net === 'izin' && kzNewest()) return 'Güncelleme alınamıyor (izin yok). Son bilinen veri gösteriliyor.';
+  if (kzHave() && KZ.net === 'yok' && kzNewest()) return 'Bağlantı yok. Son bilinen veri gösteriliyor.';
+  return '';
+}
+function kzSig(){
+  var a = [kzMode(), kzHave() ? 1 : 0, KZ.tab, KZ.sel, KZ.net, KZ.err, KZ.q ? 1 : 0, KZ.adoptMsg, kzMsgText(), KZ.sheet, KZ.sheetMsg, KZ.km ? 1 : 0, BG.list.length, BM.rulesNew ? 1 : 0, BM.need ? 1 : 0, kzMk()], k;
+  for (k in KZ.rec) if (KZ.rec.hasOwnProperty(k) && KZ.rec[k]) a.push(k.slice(0, 6) + KZ.rec[k].t);
+  return a.join('|');
+}
+function kzRender(force){
+  var c = $('#kz'), body, sig, top, m = kzMode(), h = '', sub = 'Kazanç', mk, r, it, seg, nt, f, v, showSeg = false, items, i, n;
+  if (!c || !KZ.open) return;
+  sig = kzSig();
+  if (!force && sig === KZ.sig) return;
+  KZ.sig = sig;
+  body = $('#kzBody'); top = body.scrollTop;
+  f = document.activeElement; v = $('#kzIn') ? $('#kzIn').value : null;
+  if (!m){ h = '<div class="kzem"><b>Bu ekran açılamıyor</b>Kazanç yalnız müdür ve Bölge içindir.</div>'; }
+  else if (!kzHave()){ h = kzKeyBox(); sub = m === 'b' ? 'Bölge' : 'Mağazam'; }
+  else if (m === 'm'){
+    mk = kzMk(); r = KZ.rec[mk];
+    if (r){ h = kzStoreHTML(r.d, KZ.tab, mk, r.t); sub = 'Mağazam · ' + kzSubOf(r.d, mk); showSeg = true; }
+    else { h = kzEmptyHTML(); sub = 'Mağazam'; }
+  } else {
+    items = kzBItems(); n = 0;
+    for (i = 0; i < items.length; i++) if (items[i].d) n++;
+    if (KZ.sel){
+      it = null; for (i = 0; i < items.length; i++) if (items[i].s === KZ.sel) it = items[i];
+      if (it && it.d){ h = kzStoreHTML(it.d, KZ.tab, it.mk, it.rec.t); sub = it.name + ' · ' + kzSubOf(it.d, it.mk); showSeg = true; }
+      else { KZ.sel = ''; h = kzBListHTML(KZ.tab); sub = 'Bölge'; showSeg = n > 0; }
+    } else { h = kzBListHTML(KZ.tab); sub = 'Bölge · ' + items.length + ' şube'; showSeg = n > 0; }
+  }
+  $('#kzSub').textContent = sub;
+  $('#kzLn').hidden = !(m === 'b' && KZ.km);
+  seg = $('#kzSeg');
+  seg.innerHTML = [['g', 'Güncel'], ['a', 'Ay sonu tahmini']].map(function(x){ return '<button type="button" role="tab" aria-selected="' + (KZ.tab === x[0]) + '" class="' + (KZ.tab === x[0] ? 'on' : '') + '" data-kz="tab" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+  seg.hidden = !showSeg;
+  nt = kzMsgText(); $('#kzMsg').textContent = nt; $('#kzMsg').hidden = !nt; $('#kzMsg').className = 'hb-msg' + (nt && (KZ.err === 'rules' || KZ.net !== 'ok' || KZ.adoptMsg) ? ' er' : '');
+  body.innerHTML = h;
+  if (v != null && $('#kzIn')){ $('#kzIn').value = v; if (f && f.id === 'kzIn'){ try { $('#kzIn').focus(); } catch(e){} } }
+  body.scrollTop = top;
+  kzSheetRender();
+}
+function kzOpen(){
+  var c = kzShell();
+  KZ.from = document.activeElement; KZ.open = true;
+  c.hidden = false; document.documentElement.classList.add('kzopen');
+  kzCacheLoad(); kzSeenMark(); kzFit(); kzRender(true);
+  if (kzHave() && !KZ.pollBusy) kzPoll();
+  clearTimeout(KZ.tm); KZ.tm = setTimeout(kzTick, 1000);
+  try { $('.ch-back', c).focus(); } catch(e){}
+  try { hubDot(); } catch(e2){}
+}
+function kzClose(){
+  var c = $('#kz'), f = KZ.from;
+  KZ.open = false; KZ.sheet = ''; KZ.sheetMsg = ''; KZ.sel = '';
+  if (c) c.hidden = true;
+  document.documentElement.classList.remove('kzopen');
+  try { hubDot(); hubRefresh(); } catch(e){}
+  if (f && document.body.contains(f) && f.focus){ try { f.focus(); } catch(e2){} }
+  KZ.from = null;
+}
+function kzBack(){
+  if (KZ.sheet){ KZ.sheet = ''; KZ.sheetMsg = ''; KZ.sig = ''; kzRender(true); return; }
+  if (KZ.sel){ KZ.sel = ''; KZ.sig = ''; kzRender(true); try { $('#kzBody').scrollTop = 0; } catch(e){} return; }
+  kzClose();
+}
+function kzAfter(){
+  if (KZ.open){ kzSeenMark(); kzRender(false); }
+  try { hubDot(); hubRefresh(); } catch(e){}
+}
+
+/* ----- Bölge: bağlantılar penceresi ----- */
+function kzBase(){
+  var u = String(window.location.href).split('#')[0].split('?')[0];
+  return /\.html$/.test(u) ? u : u.replace(/\/?$/, '/') + 'index_2.html';
+}
+function kzMgrLink(it){ return kzBase() + '?s=' + it.s + '&kz=' + kzDerive(KZ.km, it.k); }
+function kzBolgeLink(){ return kzBase() + '?bolge=' + bgListStr() + '&km=' + KZ.km + '&s=bolge'; }
+function kzRulesBox(){
+  var p = bmPrj();
+  if (!BM.rulesNew && !BM.rules) return '';
+  if (!BM.rules && !BM.need) return '<div class="kzrl"><b>Firebase kuralı kontrol ediliyor…</b><button class="shb g" type="button" data-kz="rcheck">Tekrar dene</button></div>';
+  if (!bmAddMode()) return '<div class="kzrl warn"><b>Firebase kuralı eksik</b><br>«Mesaj» sekmesindeki ayar kutusunda yönerge var.<button class="shb g" type="button" data-kz="rcheck">Tekrar dene</button></div>';
+  return '<div class="kzrl warn"><b>Firebase kuralını bir kez ekle</b><ol><li>«Kuralı kopyala»ya dokun.</li>'
+    + '<li>«Firebase\'i aç» → <b>Kurallar</b> sekmesi → <b>"rules": {</b> satırının sonuna dokun, <b>Enter</b>\'a bas, yapıştır → <b>Yayınla</b>. Mevcut kuralları <b>silme</b>.</li>'
+    + '<li>Buraya dön, «Tekrar dene»ye dokun.</li></ol>'
+    + '<button class="shb" type="button" data-kz="rcopy">Kuralı kopyala</button>'
+    + (p ? '<a class="shb g" target="_blank" rel="noopener noreferrer" href="https://console.firebase.google.com/project/' + esc(p) + '/database/' + esc(p) + '-default-rtdb/rules">Firebase\'i aç</a>' : '')
+    + '<button class="shb g" type="button" data-kz="rcheck">Tekrar dene</button></div>';
+}
+function kzSheetHTML(){
+  var h = '<div class="cxs-bg" data-kz="sx"></div><div class="cxs-p" role="document"><h3 class="hb-sh">Kazanç bağlantıları</h3>', items = kzBItems(), i, it, st;
+  h += '<p class="cxs-h">Her müdüre yalnız KENDİ mağazasının bağlantısını gönder. Yardımcıya ve personele gönderme.</p>';
+  h += kzRulesBox();
+  h += '<div class="kzmp">';
+  for (i = 0; i < items.length; i++){
+    it = items[i];
+    st = !it.k ? 'Mağaza kodu yok' : (it.rec ? 'Veri var · ' + kzStamp(it.rec.t) : 'Veri yok');
+    h += '<div class="kzmr"><div class="kzmn"><b>' + esc(it.name) + '</b><span>' + esc(st) + '</span></div>'
+      + (it.k ? '<button type="button" class="kzcp" data-kz="cp" data-s="' + esc(it.s) + '">Kopyala</button>' : '') + '</div>';
+  }
+  h += '</div>';
+  if (KZ.sheetMsg) h += '<p class="kzsm ' + (KZ.sheetOk ? 'ok' : 'er') + '" role="status">' + esc(KZ.sheetMsg) + '</p>';
+  h += '<button type="button" class="cxs-b g" data-kz="cpb">Bölge bağlantısını kopyala (yeni cihaz için)</button><button type="button" class="cxs-b g" data-kz="sx">Kapat</button></div>';
+  return h;
+}
+function kzSheetRender(){
+  var s = $('#kzSheet');
+  if (!s) return;
+  if (!KZ.sheet){ if (!s.hidden){ s.hidden = true; s.innerHTML = ''; } return; }
+  s.innerHTML = kzSheetHTML(); s.hidden = false;
+}
+function kzSheetNote(t, ok){ KZ.sheetMsg = t; KZ.sheetOk = !!ok; KZ.sig = ''; kzRender(true); }
+function kzPaste(text){
+  var v, ok = false;
+  if (kzMode() === 'b'){
+    v = kzFind(text, 'km');
+    if (!v){ KZ.msg = ''; kzNote('Bu metinde Bölge anahtarı (km=…) bulunamadı. Yeni Bölge bağlantısının tamamını yapıştır.'); return; }
+    LS.set('gk_kzm', v); KZ.km = v; KZ.gen++; KZ.pollAt = 0; KZ.net = 'bekle'; KZ.dc = {}; KZ.adoptMsg = ''; ok = true;
+  } else {
+    v = kzFind(text, 'kz');
+    if (!v){ kzNote('Bu metinde kazanç anahtarı (kz=…) bulunamadı. Bölge müdüründen gelen bağlantının tamamını yapıştır.'); return; }
+    if (!E.cfg || !kzTagOk(E.cfg.k, v)){ kzNote('Bu bağlantı bu mağazaya ait değil. Bölge müdüründen bu mağazanın kazanç bağlantısını iste.'); return; }
+    kzKeySet(E.cfg.k, v); KZ.adoptMsg = ''; ok = true;
+  }
+  if (ok){ KZ.sig = ''; kzCacheLoad(); kzRender(true); kzPoll(); }
+}
+function kzNote(t){ KZ.adoptMsg = t; KZ.sig = ''; kzRender(true); }
+
+/* ----- tıklamalar ----- */
+function kzClick(e){
+  var c = $('#kz'), b = e.target, a, v, o, id, open, k, it, items, i;
+  while (b && b !== c && !(b.getAttribute && b.getAttribute('data-kz'))) b = b.parentNode;
+  if (!b || b === c) return;
+  a = b.getAttribute('data-kz'); v = b.getAttribute('data-v'); id = b.getAttribute('data-id');
+  if (a === 'close') kzBack();
+  else if (a === 'tab'){ if (v !== KZ.tab){ KZ.tab = v; KZ.sig = ''; kzRender(true); } }
+  else if (a === 'card' || a === 'row'){
+    open = !KZ.ex[id]; KZ.ex[id] = open;
+    if (a === 'card'){ o = b.parentNode; if (o) o.className = open ? 'kzc ao' : 'kzc'; o = $('.kzv > span', b); if (o) o.textContent = o.textContent.replace(/[▴▾]/, open ? '▴' : '▾'); }
+    else { b.className = b.className.replace(' ao', '') + (open ? ' ao' : ''); o = $('.kzl i', b); if (o) o.textContent = open ? '▴' : '▾'; }
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  else if (a === 'store'){ KZ.sel = b.getAttribute('data-s') || ''; KZ.sig = ''; kzRender(true); try { $('#kzBody').scrollTop = 0; } catch(x){} }
+  else if (a === 'paste'){ kzPaste($('#kzIn') ? $('#kzIn').value : ''); }
+  else if (a === 'links'){ if (BG.on && KZ.km){ KZ.sheet = 'ln'; KZ.sheetMsg = ''; KZ.sig = ''; kzRender(true); } }
+  else if (a === 'sx'){ KZ.sheet = ''; KZ.sheetMsg = ''; KZ.sig = ''; kzRender(true); }
+  else if (a === 'cp'){
+    k = b.getAttribute('data-s'); items = kzBItems(); it = null;
+    for (i = 0; i < items.length; i++) if (items[i].s === k) it = items[i];
+    if (it && it.k && KZ.km) copyText(kzMgrLink(it), function(ok){ kzSheetNote(ok ? it.name + ' müdürünün kazanç bağlantısı kopyalandı. Yalnız ona gönder.' : 'Kopyalanamadı.', ok); });
+  }
+  else if (a === 'cpb'){ if (KZ.km) copyText(kzBolgeLink(), function(ok){ kzSheetNote(ok ? 'Bölge bağlantısı kopyalandı. Yalnız kendine gönder; içinde kazanç anahtarı var.' : 'Kopyalanamadı.', ok); }); }
+  else if (a === 'rcopy') copyText(bmCopyText(), function(ok){ kzSheetNote(ok ? 'Kural kopyalandı. Şimdi Firebase\'i aç.' : 'Kopyalanamadı.', ok); });
+  else if (a === 'rcheck'){ kzSheetNote('Kontrol ediliyor…', true); bmProbe(true); }
+}
+
+/* ----- Hızlı erişim kutusu ve kırmızı nokta ----- */
+function kzHubSub(){
+  var m = kzMode();
+  if (!m) return '';
+  if (!kzHave()) return m === 'b' ? 'Bölge anahtarı gerekli · dokun' : 'Kazanç bağlantısı gerekli · dokun';
+  return m === 'b' ? 'Şube toplamları ve kişi kişi döküm' : 'Mağaza toplamı ve kişi kişi dökümü';
+}
+function kzHubSig(){ return kzMode() ? [kzMode(), kzHave() ? 1 : 0, kzNewest(), KZ.seen].join(':') : ''; }
+function kzHubTile(){
+  if (!kzMode()) return '';
+  return '<button type="button" class="hb-tile kzhub" data-hb="kz"><span class="hb-ti kzic">' + IC.kzi + '</span><span class="hb-tx"><b>Kazanç<em class="kzlk">' + IC.kzl + 'yalnız müdür ve Bölge</em></b><i>' + esc(kzHubSub()) + '</i></span>'
+    + (kzIsNew() ? '<span class="hb-nw">Yeni</span>' : '') + '<span class="hb-go">' + IC.hchev + '</span></button>';
+}
+
+/* ----- başlatma ----- */
+function kzInit(){
+  var hs, v;
+  if (KZ.initDone) return;
+  KZ.initDone = true;
+  hs = String(window.location.search) + String(window.location.hash);
+  if (BG.on){ v = kzParam('km', hs); if (v) LS.set('gk_kzm', v); v = LS.get('gk_kzm'); KZ.km = typeof v === 'string' && KZ_RE.test(v) ? v : ''; }
+  else { v = kzParam('kz', hs); if (v) LS.set('gk_kzp', v); }
+  kzSeenLoad();
+  document.addEventListener('keydown', function(e){                              /* yakalama aşaması: Esc yalnız bu katmanı kapatır; altındaki Hızlı erişim açık kalır */
+    if (!KZ.open || !(e.key === 'Escape' || e.keyCode === 27)) return;
+    e.stopPropagation();
+    kzBack();
+  }, true);
+  window.addEventListener('resize', kzFit);
+  if (window.visualViewport){ window.visualViewport.addEventListener('resize', kzFit); window.visualViewport.addEventListener('scroll', kzFit); }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden){ clearTimeout(KZ.tm); kzTick(); } });
+  window.addEventListener('online', function(){ KZ.pollAt = 0; KZ.pubGap = 0; clearTimeout(KZ.tm); kzTick(); });
+  setTimeout(kzTick, 1200);
+}
+/*KZ-END*/
+
 /* ---------- başlat ---------- */
 function init(){
   loadSnap(); SNAP.t = V.meta.stamp || 0; setData(V);
@@ -13427,6 +14193,7 @@ function init(){
   chInit();
   rcInit();
   sqInit();
+  kzInit();
   hubInit();
   pushBoot();
   pwaUpdate();
