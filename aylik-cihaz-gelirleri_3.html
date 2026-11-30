@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aylık Cihaz Gelirleri</title>
+<link rel="icon" href="icon-aylik-cihaz.png"><link rel="apple-touch-icon" href="icon-aylik-cihaz.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cihaz Gelirleri"><meta name="theme-color" content="#17365D">
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#18222f;--mut:#667488;--line:#dde4ee;--pri:#17365D;--pos:#0b7a3b;--neg:#c0392b;--r:12px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+header .t{flex:1;min-width:0}
+header b{display:block;font-size:15px;line-height:1.25}
+header small{display:block;opacity:.8;font-size:11px;margin-top:2px}
+#bUp{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:10px;font-size:19px;line-height:1;padding:7px 11px;cursor:pointer}
+.st{background:#fff;border-bottom:1px solid var(--line);color:var(--mut);font-size:11.5px;padding:5px 14px;text-align:center}
+.st.off{background:#fff6e0;color:#8a6200}.st.bad{background:#fde8e6;color:#9a2a1e}
+.wrap{max-width:760px;margin:0 auto;padding:10px 10px 30px}
+#empty{max-width:520px;margin:40px auto;text-align:center;color:var(--mut);padding:0 20px;line-height:1.6}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kpi{background:var(--card);border-radius:var(--r);padding:11px 12px;box-shadow:0 1px 2px rgba(20,40,70,.07)}
+.kpi.big{grid-column:1/-1;background:var(--pri);color:#fff}
+.kpi small{display:block;font-size:11px;opacity:.75;margin-bottom:3px}
+.kpi .v{font-size:19px;font-weight:700;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.kpi.big .v{font-size:27px}
+.kpi .s{font-size:11.5px;margin-top:2px;opacity:.85}
+.p{color:var(--pos)}.n{color:var(--neg)}.z{color:var(--mut)}
+.kpi.big .p{color:#8ff0b3}.kpi.big .n{color:#ffb1a8}
+.tabs{display:flex;gap:6px;margin:2px 0 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.tools{display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.tools input{flex:1 1 150px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;background:#fff}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink)}
+.chips button.on{background:#e3ecf7;border-color:var(--pri);color:var(--pri);font-weight:700}
+.card{background:var(--card);border-radius:var(--r);padding:10px 12px;margin-bottom:7px;box-shadow:0 1px 2px rgba(20,40,70,.07)}
+.card .h{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.rk{flex:0 0 auto;min-width:26px;height:26px;border-radius:13px;background:#e8eef6;color:var(--pri);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.card .nm{font-weight:700;font-size:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.g2 small{display:block;color:var(--mut);font-size:10.5px}
+.g2 div>span{font-weight:600;font-variant-numeric:tabular-nums}
+.sec{font-weight:700;margin:14px 2px 6px;font-size:13px;color:var(--pri)}
+.tbl{background:var(--card);border-radius:var(--r);box-shadow:0 1px 2px rgba(20,40,70,.07);overflow:hidden}
+.tr{display:grid;gap:6px;align-items:center;padding:8px 10px;border-top:1px solid #edf1f6;font-variant-numeric:tabular-nums}
+.tr:first-child{border-top:0}
+.tr.hd{background:#f3f6fa;color:var(--mut);font-size:10.5px;font-weight:600}
+.tr.tot{background:#f3f6fa;font-weight:700}
+.tr .r{text-align:right}
+.tr .nm{font-weight:600;font-size:12.5px;line-height:1.25}
+.tr .rkn{color:var(--mut);font-size:11.5px}
+.det{background:#f7f9fc;border-top:1px solid #edf1f6;padding:8px 10px 10px}
+.det .bx{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.det .bx div{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.det small{color:var(--mut);display:block;font-size:10.5px}
+.foot{color:var(--mut);font-size:11px;margin:14px 4px 0;line-height:1.5}
+#ov{position:fixed;inset:0;background:rgba(15,25,40,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:6vh 12px;overflow:auto}
+#ov[hidden],[hidden]{display:none!important}
+#ob{background:#fff;border-radius:14px;max-width:460px;width:100%;padding:16px 16px 14px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#ob h3{margin:0 0 8px;font-size:16px}
+#ob p{margin:6px 0}#ob .mut,.mut{color:var(--mut);font-size:12px}
+#ob table{border-collapse:collapse;width:100%;margin:6px 0 8px;font-size:12.5px}
+#ob td{padding:3px 0;border-bottom:1px solid #eef1f5}#ob td:last-child{text-align:right;font-weight:600}
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn:disabled{opacity:.6}
+.row{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.msg{border-radius:10px;padding:8px 11px;margin:8px 0;font-size:12.5px}.msg ul{margin:4px 0 0;padding-left:18px}
+.msg.err{background:#fde8e6;color:#8d241a}.msg.wrn{background:#fff3d6;color:#7a5600}.msg.ok{background:#e2f5e9;color:#0b6a33}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}.kpi.big{grid-column:span 2}}
+
+</style></head><body>
+<header><div class="t"><b id="ttl">Aylık Cihaz Gelirleri</b><small id="sub"></small></div><button id="bUp" hidden aria-label="Ayarlar" title="Ayarlar">⚙</button></header>
+<div id="st" class="st">Yükleniyor…</div>
+<div id="empty" hidden></div>
+<div class="wrap" id="app" hidden></div>
+<div id="ov" hidden><div id="ob"></div></div>
+<script>
+const EMBED={"n":30,"d1":18,"d2":26,"month":"Kasım","prev":"Ekim","prevTo":"Ekim'e","prev2":"Eylül","year":2026,"rows":[["SUADİYE",1848922.93,1791453.55,1089578.26,1551604.62],["AKASYA AVM",1776082.55,1761202,1010637.61,1298632.27],["İSTİNYE PARK AVM",1794857.5,1366724.99,582313.18,903455.23],["BURSA HEYKEL",1201291.69,1064646.76,519785.93,796844.57],["ŞAŞKINBAKKAL",1333953.08,960469.3,546894.93,966480.4],["CEVAHİR AVM",1252251.47,927842.32,544404.96,826842.84],["İZMİR ALSANCAK",753599.8,907115.56,452085.24,710526.94],["İZMİR KARŞIYAKA ÇARŞI",1091799.75,899259.21,452299.79,734922.2],["KADIKÖY",734779.63,807539.56,416946.44,646879.17],["İZMİR KARŞIYAKA",1030582.51,806878.83,442296.75,633122.45],["YALOVA",825980.09,793758,372448.47,567163.73],["CAPITOL AVM",1057495.29,771712.7,537805.86,661005.87],["İZMİR BAYRAKLI",684691.89,721046.77,478058.63,786894.99],["ÜMRANİYE ÇARŞI",829273.93,699825.56,411247.71,639675.15],["KÜÇÜKYALI",921114,693532.76,480678.15,730308.23],["VAN EXTRA",887769.72,691678.84,330190.81,537722.78],["BAHARİYE",815351.8,691126.08,530551.05,710734.95],["ÜSKÜDAR ÇARŞI",496994.19,648168.68,448125.37,692543.75],["BURSA KENT",636322.57,635990.84,281764.59,448879.64],["İZMİR ÇANKAYA",531224.54,623404.99,252427.79,366230.31],["ÜSKÜDAR",661935.67,612767.97,355639.44,481309.12],["İZMİR AGORA",696957.42,612053.02,277665.54,498194.25],["SİRKECİ",269079.45,596698.79,327727.31,449473.12],["ESKİŞEHİR 2 EYLÜL",887531.93,581545.97,414782.08,594688.03],["PENDİK NEOMARİN AVM",733783.07,576420.7,345718.07,474019.55],["HILLTOWN AVM",984882.13,548554.44,426092.27,586648.94],["İZMİR BOSTANLI",522283.25,497821.48,227100.13,310091.1],["ESKİŞEHİR DOKTORLAR",692578.49,497727.48,251297.66,476034.09],["İZMİR BORNOVA",472829,484285.41,274714.96,395253.47],["BURSA ORHANGAZİ",489423.34,469335.4,312479.02,408885.07],["VAN DÖRTYOL",695671.87,450734.4,224362.91,344687.57],["TUZLA MARİNA",458476.71,448394.5,192458.08,252507.47],["BURSA İNEGÖL",509946.54,447512.25,198868.79,279840.43],["ÖZDİLEK AVM",718143.99,427422.37,374765.8,623277.04],["BİTLİS TATVAN",761648.35,418541.01,168687.77,342453.67],["SARIYER",577579.61,412199.74,398355.89,521040.05],["BURSA İZNİK",489561.9,408452.65,309241.32,369839.73],["LEVENT SANAYİ",397875.1,408401.72,0,0],["PENDİK",427766.34,390133.63,262153.89,420900.63],["GAZİOSMANPAŞA",337762.56,375677.92,187771.14,288340.86],["SAMANDIRA",450252.24,364202.16,211123.67,303201.29],["BAYRAMPAŞA",482292.42,360823.3,167270.84,229218.16],["TEKİRDAĞ ÇORLU",722073.55,356128.65,282566.47,531205.8],["VAN ERCİŞ",420364.96,326586.42,163599.91,240375.91],["NİŞANTAŞI CITYS AVM",441167.12,316339.44,229901.11,345617.38],["TEKİRDAĞ ÇERKEZKÖY",432661.59,312004.91,241173.28,339930.07],["İZMİR BOZYAKA",349426.88,299970.94,161050.88,232589.91],["SULTANBEYLİ",499958.19,298185.63,195012.53,247327],["VAN ERCİŞ ÇARŞI",478448.67,262070.73,146560.65,219977.12],["KIRKLARELİ",259136.63,261392.19,120901.75,203471.12],["TEKİRDAĞ ÇORLU ÇARŞI",560336.51,251912.5,195544.57,304008.33],["KÜTAHYA TAVŞANLI",404740.68,233857.07,159260.26,230919.42],["BURSA YENİŞEHİR",376157.65,212746.36,119850.48,227286.58],["TEKİRDAĞ SARAY",266391.72,201531.57,132980.24,158260.62],["ÇEMBERLİTAŞ",113687.59,156191.91,121581.12,146608.74],["BOSTANCI",0,0,0,0],["İZMİR ALTINDAĞ",0,0,0,0],["İZMİR ÇARŞI",0,0,0,0],["İZMİR FEVZİPAŞA",0,0,0,0],["KANYON AVM",0,0,0,0],["ÜMRANİYE",0,0,0,0]]};
+'use strict';
+/* ===== ortak çekirdek ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tU=s=>String(s==null?'':s).trim().toLocaleUpperCase('tr');
+const NN=s=>tU(s).replace(/[İI]/g,'I').replace(/Ş/g,'S').replace(/Ğ/g,'G').replace(/Ü/g,'U').replace(/Ö/g,'O').replace(/Ç/g,'C');
+const HOST='capitol-a361b-default-rtdb.europe-west1.firebasedatabase.app';
+const APPKEY='3yh8km2f37zclh5az8v7el4sq3';
+const ADMIN=new URLSearchParams(location.search).get('a')==='1';
+const vurl=()=>'https://'+HOST+'/g/'+APPKEY+'/v.json';
+async function fget(){const r=await fetch(vurl(),{cache:'no-store'});if(!r.ok)throw{code:r.status};return r.json()}
+async function fput(o){const r=await fetch(vurl(),{method:'PUT',body:JSON.stringify(o)});if(!r.ok)throw{code:r.status}}
+const nf0=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0});
+const nf1=new Intl.NumberFormat('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const TL=n=>n==null?'—':nf0.format(Math.round(n))+' ₺';
+const INT=n=>n==null?'—':nf0.format(Math.round(n));
+const MN=n=>n==null?'—':nf1.format(n/1e6)+' Mn ₺';
+function PCT(p){if(p==null||!isFinite(p))return '—';const s=Math.abs(p*100).toFixed(1).replace('.',',');return (p<0?'-':'+')+s+'%'}
+const pcls=p=>p==null||!isFinite(p)?'z':(Math.abs(p)<0.0005?'z':p<0?'n':'p');
+const num=x=>typeof x==='number'&&isFinite(x);
+
+/* ---- xlsx okuyucu (zip + xml, hazır kütüphane gerekmez) ---- */
+async function readXlsx(file){
+  const buf=await file.arrayBuffer(),u8=new Uint8Array(buf),dv=new DataView(buf);
+  let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error('Bu dosya bir Excel (.xlsx) dosyası gibi görünmüyor.');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={},dec=new TextDecoder('utf-8');
+  for(let i=0;i<n;i++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lho=dv.getUint32(p+42,true);
+    files[dec.decode(u8.subarray(p+46,p+46+nl))]={method,cs,lho};p+=46+nl+el+cl;
+  }
+  async function get(name){
+    const f=files[name];if(!f)return null;const lp=f.lho,st=lp+30+dv.getUint16(lp+26,true)+dv.getUint16(lp+28,true),data=u8.subarray(st,st+f.cs);
+    if(f.method===0)return dec.decode(data);
+    if(f.method!==8)throw new Error('Desteklenmeyen sıkıştırma türü.');
+    const s=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return dec.decode(await new Response(s).arrayBuffer());
+  }
+  const X=s=>new DOMParser().parseFromString(s,'application/xml');
+  const wbx=await get('xl/workbook.xml');if(!wbx)throw new Error('Bu dosya bir Excel (.xlsx) dosyası gibi görünmüyor.');
+  const wbd=X(wbx),rels=X(await get('xl/_rels/workbook.xml.rels')),RNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const tgt={};for(const r of rels.getElementsByTagName('Relationship')){let t=r.getAttribute('Target');t=t.startsWith('/')?t.slice(1):'xl/'+t;tgt[r.getAttribute('Id')]=t}
+  const sheets=[];for(const s of wbd.getElementsByTagName('sheet')){sheets.push({name:s.getAttribute('name'),path:tgt[s.getAttributeNS(RNS,'id')],hidden:s.getAttribute('state')&&s.getAttribute('state')!=='visible'})}
+  let SS=[];const ssx=await get('xl/sharedStrings.xml');
+  if(ssx){for(const si of X(ssx).getElementsByTagName('si')){let t='';for(const ch of si.children){if(ch.localName==='t')t+=ch.textContent;else if(ch.localName==='r'){for(const q of ch.children)if(q.localName==='t')t+=q.textContent}}SS.push(t)}}
+  const colN=s=>{let n=0;for(const ch of s)n=n*26+ch.charCodeAt(0)-64;return n};
+  const cache={};
+  return{
+    names:sheets.filter(s=>!s.hidden).map(s=>s.name),
+    async sheet(name){
+      if(cache[name])return cache[name];
+      const sh=sheets.find(s=>s.name===name);if(!sh||!sh.path)throw new Error('Sayfa bulunamadı: '+name);
+      const doc=X(await get(sh.path)),cells=new Map(),errs=[];
+      for(const c of doc.getElementsByTagName('c')){
+        const m=/^([A-Z]+)(\d+)$/.exec(c.getAttribute('r')||'');if(!m)continue;
+        const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];let val;
+        if(t==='inlineStr'){val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('')}
+        else if(!v)continue;
+        else if(t==='s')val=SS[+v.textContent];
+        else if(t==='str')val=v.textContent;
+        else if(t==='b')val=v.textContent==='1';
+        else if(t==='e'){val={err:v.textContent};errs.push(c.getAttribute('r')+' '+v.textContent)}
+        else val=parseFloat(v.textContent);
+        cells.set(+m[2]*100000+colN(m[1]),val);
+      }
+      const f=(r,c)=>{const v=cells.get(r*100000+c);return v===undefined?null:v};
+      f.errs=errs;return cache[name]=f;
+    }
+  };
+}
+
+/* ---- durum / veri yükleme ---- */
+let CUR=null,ONLINE=true;
+const lsKey='ls_'+APPKEY;
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(lsKey));return o&&o.D&&APP.valid(o.D)?o:null}catch(e){return null}}
+function saveLocal(o){try{localStorage.setItem(lsKey,JSON.stringify(o))}catch(e){}}
+function fmtAt(at){if(!at)return 'ilk sürüm';try{return new Date(at).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+function setStatus(){
+  const el=$('st');if(!CUR){el.textContent=ONLINE?'Veri yok':'Bağlantı yok';el.className='st bad';return}
+  el.className='st'+(ONLINE?'':' off');
+  el.textContent=APP.statusText(CUR.D)+' · Güncelleme: '+fmtAt(CUR.at)+(ONLINE?'':' · çevrimdışı');
+}
+function paint(){setStatus();if(CUR){$('app').hidden=false;$('empty').hidden=true;APP.render(CUR.D)}else{$('app').hidden=true;$('empty').hidden=false;$('empty').innerHTML='<b>Henüz veri yok</b><br>'+(ADMIN?'Sağ üstteki ⚙ simgesinden Excel dosyasını yükleyin.':'Veri yüklendiğinde burada görünecek.')}}
+async function refresh(){
+  try{
+    const r=await fget();ONLINE=true;
+    if(r&&r.j){let D=null;try{D=JSON.parse(r.j)}catch(e){}
+      if(D&&APP.valid(D)){const o={at:r.t||0,D};if(!CUR||o.at>CUR.at||(o.at===CUR.at&&r.j!==JSON.stringify(CUR.D))){CUR=o;saveLocal(o);paint();return}}}
+    setStatus();
+  }catch(e){ONLINE=false;setStatus()}
+}
+
+/* ---- ⚙ ayarlar / Excel yükleme ---- */
+function openOv(html){$('ob').innerHTML=html;$('ov').hidden=false}
+function closeOv(){$('ov').hidden=true}
+let PENDING=null;
+function showMenu(){
+  openOv('<h3>Ayarlar</h3><p><b>Excel yükle</b><br>Güncel Excel dosyasını (.xlsx) seçin. Dosya telefonda değil, bilgisayarda Chrome veya Edge ile yüklenmelidir.</p>'+
+   '<label class="btn pri" for="fi">Excel seç…</label><input id="fi" type="file" accept=".xlsx,.xlsm" hidden>'+
+   '<p class="mut">Şu an yayında: '+(CUR?esc(APP.statusText(CUR.D))+' ('+fmtAt(CUR.at)+')':'veri yok')+'</p><div class="row"><button class="btn" id="oc">Kapat</button></div>');
+  $('oc').onclick=closeOv;
+  $('fi').onchange=async ev=>{
+    const f=ev.target.files[0];if(!f)return;
+    openOv('<h3>Okunuyor…</h3><p class="mut">'+esc(f.name)+'</p>');
+    try{
+      const wb=await readXlsx(f);const res=await APP.parse(wb,f.name);PENDING=res;
+      let h='<h3>'+(res.errors.length?'Yüklenemedi':'Özet — kontrol edin')+'</h3>'+res.preview;
+      if(res.errors.length)h+='<div class="msg err"><b>Hata</b><ul>'+res.errors.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+      if(res.warns.length)h+='<div class="msg wrn"><b>Uyarı</b><ul>'+res.warns.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+      if(!res.errors.length&&!res.warns.length)h+='<div class="msg ok">Tüm kontroller geçti.</div>';
+      h+='<div class="row">'+(res.errors.length?'':'<button class="btn pri" id="oy">Yayınla</button>')+'<button class="btn" id="oc">'+(res.errors.length?'Kapat':'Vazgeç')+'</button></div>';
+      openOv(h);$('oc').onclick=closeOv;
+      if($('oy'))$('oy').onclick=publish;
+    }catch(err){
+      openOv('<h3>Yüklenemedi</h3><div class="msg err">'+esc(err&&err.message||String(err))+'</div><div class="row"><button class="btn" id="oc">Kapat</button></div>');$('oc').onclick=closeOv;
+    }
+  };
+}
+async function publish(){
+  const D=PENDING.D;$('oy').disabled=true;$('oy').textContent='Yayınlanıyor…';
+  const o={t:Date.now(),j:JSON.stringify(D)};
+  try{
+    await fput(o);const back=await fget();
+    if(!back||back.j!==o.j)throw new Error('Yayın doğrulanamadı: sunucudaki veri gönderilenle aynı değil.');
+    CUR={at:o.t,D};saveLocal(CUR);ONLINE=true;paint();
+    openOv('<h3>Yayınlandı ✓</h3><div class="msg ok">'+esc(APP.statusText(D))+' herkese açık bağlantıda güncellendi. Kullanıcılar en geç 1 dakika içinde görür.</div><div class="row"><button class="btn pri" id="oc">Tamam</button></div>');$('oc').onclick=closeOv;
+  }catch(err){
+    const c=err&&err.code;
+    const m=c===401||c===403?'Veritabanı yazma izni vermedi (Firebase kuralları). Ayrıntı için bana yazın.':(err&&err.message&&!c?err.message:'İnternet bağlantısını kontrol edip tekrar deneyin.');
+    openOv('<h3>Yayınlanamadı</h3><div class="msg err">'+esc(m)+'</div><div class="row"><button class="btn" id="oc">Kapat</button></div>');$('oc').onclick=closeOv;
+  }
+}
+function boot(){
+  const loc=loadLocal();CUR=loc||(EMBED?{at:0,D:EMBED}:null);
+  if(ADMIN){$('bUp').hidden=false;$('bUp').onclick=showMenu}
+  $('ov').addEventListener('click',e=>{if(e.target===$('ov')&&!$('oy'))closeOv()});
+  paint();refresh();setInterval(refresh,60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+}
+
+/* ===== Aylık Cihaz Gelirleri ===== */
+const APP=(()=>{
+const U=s=>String(s).toLocaleUpperCase('tr').replace(/i/g,'İ');
+function valid(D){return !!(D&&Array.isArray(D.rows)&&D.rows.length&&D.rows.every(r=>r.length===5)&&num(D.n)&&num(D.d1)&&num(D.d2)&&D.month&&D.prev)}
+const dayLbl=D=>D.d2+' '+D.month;
+function statusText(D){return dayLbl(D)+' verisi'}
+function titles(D){
+  const M=U(D.month);
+  return{title:D.d2+' '+M+' '+D.year+' GELİRLERİ VE '+D.d1+'-'+D.d2+' '+M+' DEĞİŞİMİ',
+   note:D.d1+'-'+D.d2+' değişimi: günlük ortalama bazlı. '+D.prevTo+' göre %: '+D.d2+' '+D.month+' hızıyla ay sonu tahmini (gerçekleşen / '+D.d2+' x '+D.n+') ile '+D.prev+' kapanışın karşılaştırması.',
+   cols:[D.prev+' Kapanış',D.d2+' '+D.month+' Gerçekleşen',D.d1+'-'+D.d2+' '+D.month+' Değişim %',D.prevTo+' Göre Büyüme / Küçülme %']};
+}
+function calc(D){
+  const R=D.rows.map((r,i)=>({i,name:r[0],b:r[1],c:r[2],d:r[3],e:r[4]}));
+  R.sort((x,y)=>(y.e-x.e)||(y.c-x.c)||(x.i-y.i));
+  let sb=0,sc=0,sd=0,se=0;
+  R.forEach((r,k)=>{r.rank=k+1;r.p1=r.d===0?null:(r.e/D.d2)/(r.d/D.d1)-1;r.p2=r.c===0?null:(r.e/D.d2*D.n)/r.c-1;sb+=r.b;sc+=r.c;sd+=r.d;se+=r.e});
+  const T={prev:sc,cur:se,p1:sd===0?null:(se/D.d2)/(sd/D.d1)-1,p2:sc===0?null:(se/D.d2*D.n)/sc-1,proj:se/D.d2*D.n,sumPrev2:sb,sumD:sd};
+  return{R,T};
+}
+const close=(a,b,t=1e-9)=>a==null&&b==null||(a!=null&&b!=null&&Math.abs(a-b)<=t*Math.max(1,Math.abs(a),Math.abs(b)));
+
+async function parse(wb){
+  const er=[],wn=[];
+  const sn=wb.names.find(n=>/VERİ/.test(tU(n))&&!/TABLO/.test(tU(n)));
+  if(!sn)throw new Error('"… Veri" sayfası bulunamadı (örnek: "Kasım Veri"). Dosyadaki sayfalar: '+wb.names.join(', '));
+  const c=await wb.sheet(sn);
+  if(tU(c(4,1))!=='ŞUBE')er.push('"'+sn+'" sayfasında A4 hücresi "Şube" değil; sayfa düzeni beklenenden farklı.');
+  const lab=[[5,/GÜN SAYISI/],[6,/1\. VER/],[7,/2\. VER/],[8,/^AY ADI/],[9,/^ÖNCEKİ AY ADI/],[10,/HAL/],[11,/^2 AY/],[12,/^YIL/]];
+  for(const[r,re]of lab)if(!re.test(tU(c(r,7))))er.push('G'+r+' hücresi beklenen girdi başlığı değil (bulunan: "'+(c(r,7)||'boş')+'").');
+  if(er.length)return{D:null,preview:'',errors:er,warns:wn};
+  const n=c(5,8),d1=c(6,8),d2=c(7,8),year=c(12,8),str=r=>String(c(r,8)==null?'':c(r,8)).trim();
+  [['H5 (ay gün sayısı)',n],['H6 (1. veri günü)',d1],['H7 (2. veri günü)',d2],['H12 (yıl)',year]].forEach(([k,v])=>{if(!num(v))er.push(k+' sayı değil.')});
+  const month=str(8),prev=str(9),prevTo=str(10),prev2=str(11);
+  [['H8 (ay adı)',month],['H9 (önceki ay adı)',prev],['H10 (önceki ay, -e hali)',prevTo],['H11 (2 ay önceki ay adı)',prev2]].forEach(([k,v])=>{if(!v)er.push(k+' boş.')});
+  if(num(n)&&num(d1)&&num(d2)&&!(d1>=1&&d1<d2&&d2<=n))er.push('Gün girdileri tutarsız: 1. veri günü < 2. veri günü ≤ ay gün sayısı olmalı (bulunan: '+d1+', '+d2+', '+n+').');
+  if(er.length)return{D:null,preview:'',errors:er,warns:wn};
+  const rows=[],seen=new Set();let tr=null;
+  for(let r=5;r<400;r++){
+    const nm=c(r,1);
+    if(nm!=null&&tU(nm)==='GENEL TOPLAM'){tr=r;break}
+    if(nm==null||String(nm).trim()===''){if([2,3,4,5].every(k=>c(r,k)==null))continue;er.push('Satır '+r+': şube adı boş ama rakam var.');continue}
+    const name=String(nm).trim();
+    if(seen.has(tU(name)))er.push('Satır '+r+': "'+name+'" şubesi tekrar ediyor.');seen.add(tU(name));
+    const v=[];
+    for(let k=2;k<=5;k++){const x=c(r,k);if(x==null){v.push(0);wn.push('Satır '+r+' ('+name+'): '+String.fromCharCode(64+k)+' sütunu boş, 0 sayıldı.')}else if(!num(x)){er.push('Satır '+r+' ('+name+'): '+String.fromCharCode(64+k)+' sütunu sayı değil.');v.push(0)}else{if(x<0)wn.push('Satır '+r+' ('+name+'): negatif rakam var.');v.push(x)}}
+    rows.push([name,...v]);
+  }
+  if(tr==null)er.push('"Genel Toplam" satırı bulunamadı.');
+  if(!rows.length)er.push('Şube satırı bulunamadı.');
+  if(er.length)return{D:null,preview:'',errors:er,warns:wn};
+  const D={n,d1,d2,month,prev,prevTo,prev2,year,rows};
+  const cc=calc(D);
+  // genel toplam satırı kontrolü
+  const tot=[2,3,4,5].map(k=>c(tr,k)),sums=[0,0,0,0];rows.forEach(r=>{for(let k=0;k<4;k++)sums[k]+=r[k+1]});
+  tot.forEach((x,k)=>{if(!num(x))er.push('Genel Toplam satırı '+String.fromCharCode(66+k)+' sütunu sayı değil.');else if(Math.abs(x-sums[k])>0.5)er.push('Genel Toplam satırı '+String.fromCharCode(66+k)+' sütununda fark var: Excel '+TL(x)+', şubelerin toplamı '+TL(sums[k])+'.')});
+  // Excel'in kendi rapor tablosuyla birebir karşılaştırma
+  const tn=wb.names.find(n=>/TABLO/.test(tU(n)));let chk='';
+  if(!tn){wn.push('Excel\'de rapor tablosu sayfası ("… Tablo") bulunamadı; hesaplar Excel tablosuyla karşılaştırılamadı.')}
+  else{
+    const t=await wb.sheet(tn),bad=[];let cnt=0;
+    cc.R.forEach((r,k)=>{
+      const row=4+k,nm=t(row,1);cnt++;
+      if(nm==null||tU(nm)!==tU(r.name)){bad.push('Sıra '+(k+1)+': Excel "'+(nm||'boş')+'", uygulama "'+r.name+'"');return}
+      const xb=t(row,2),xc=t(row,3),xd=t(row,4),xe=t(row,5),nz=x=>num(x)?x:null;
+      if(!close(nz(xb),r.c,1e-9)||!close(nz(xc),r.e,1e-9))bad.push(r.name+': tutarlar farklı');
+      if(!close(nz(xd),r.p1,1e-7))bad.push(r.name+': değişim % farklı (Excel '+PCT(nz(xd))+', uygulama '+PCT(r.p1)+')');
+      if(!close(nz(xe),r.p2,1e-7))bad.push(r.name+': '+prevTo+' göre % farklı (Excel '+PCT(nz(xe))+', uygulama '+PCT(r.p2)+')');
+    });
+    const gt=t(4+cc.R.length,1);
+    if(tU(gt)!=='GENEL TOPLAM')bad.push('Excel tablosunda şube sayısı farklı (Genel Toplam satırı '+(4+cc.R.length)+'. satırda değil)');
+    else{const T=cc.T,nz=x=>num(x)?x:null;
+      if(!close(nz(t(4+cnt,2)),T.prev,1e-9)||!close(nz(t(4+cnt,3)),T.cur,1e-9))bad.push('Genel Toplam tutarları farklı');
+      if(!close(nz(t(4+cnt,4)),T.p1,1e-7))bad.push('Genel Toplam değişim % farklı');
+      if(!close(nz(t(4+cnt,5)),T.p2,1e-7))bad.push('Genel Toplam '+prevTo+' göre % farklı');}
+    if(t.errs.length)bad.push('Excel tablosunda formül hatası: '+t.errs.slice(0,3).join(', '));
+    if(bad.length)er.push('Excel tablosu ile uygulamanın hesabı uyuşmuyor ('+bad.length+' fark). İlk farklar: '+bad.slice(0,4).join(' | '));
+    else chk='✓ '+cnt+' şube + Genel Toplam, Excel tablosuyla birebir aynı';
+    const tt=titles(D),a1=t(1,1);if(a1&&tU(a1)!==tU(tt.title))wn.push('Excel tablo başlığı ("'+a1+'") ile üretilen başlık farklı; uygulamada girdilerden üretilen başlık gösterilir.');
+  }
+  if(c.errs.length)er.push('Veri sayfasında formül hatası var: '+c.errs.slice(0,3).join(', '));
+  const T=cc.T,z=cc.R.filter(r=>r.e===0).length;
+  const pr=[['Gün',dayLbl(D)+' (kıyas: '+D.d1+' '+D.month+')'],['Şube sayısı',rows.length+(z?' ('+z+' tanesinin geliri 0)':'')],[D.prev+' kapanış toplamı',TL(T.prev)],[dayLbl(D)+' gerçekleşen',TL(T.cur)],['Ay sonu tahmini',TL(T.proj)],[D.d1+'-'+D.d2+' değişim',PCT(T.p1)],[D.prevTo+' göre',PCT(T.p2)]];
+  const pv='<table>'+pr.map(([a,b])=>'<tr><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>').join('')+'</table>'+(chk?'<div class="msg ok">'+esc(chk)+'</div>':'');
+  return{D,preview:pv,errors:er,warns:wn};
+}
+
+let ST={tab:'l',sort:'rank',dir:1,q:''};
+function pc(p){return '<span class="'+pcls(p)+'">'+PCT(p)+'</span>'}
+function render(D){
+  const tt=titles(D),{R,T}=calc(D);
+  $('ttl').textContent=tt.title;$('sub').textContent=D.rows.length+' şube';
+  document.title='Aylık Cihaz Gelirleri';
+  const app=$('app');
+  let h='<div class="kpis"><div class="kpi big"><small>'+esc(tt.cols[1])+' · Genel Toplam</small><div class="v">'+TL(T.cur)+'</div><div class="s">Ay sonu tahmini: '+TL(T.proj)+'</div></div>'+
+   '<div class="kpi"><small>'+esc(tt.cols[0])+'</small><div class="v">'+MN(T.prev)+'</div><div class="s">'+TL(T.prev)+'</div></div>'+
+   '<div class="kpi"><small>'+esc(D.d1+'-'+D.d2+' '+D.month+' değişim')+'</small><div class="v '+pcls(T.p1)+'">'+PCT(T.p1)+'</div><div class="s mut">günlük ortalama bazlı</div></div>'+
+   '<div class="kpi"><small>'+esc(D.prevTo+' göre büyüme / küçülme')+'</small><div class="v '+pcls(T.p2)+'">'+PCT(T.p2)+'</div><div class="s mut">ay sonu tahmini ile</div></div></div>';
+  h+='<div class="tabs"><button data-t="l" class="'+(ST.tab==='l'?'on':'')+'">Şubeler</button><button data-t="o" class="'+(ST.tab==='o'?'on':'')+'">Özet</button></div>';
+  if(ST.tab==='l'){
+    h+='<div class="tools"><input id="q" type="search" placeholder="Şube ara…" value="'+esc(ST.q)+'"><div class="chips">'+
+     [['rank','Gerçekleşen'],['p1','Değişim %'],['p2',D.prevTo+' göre %'],['name','A-Z']].map(([k,l])=>'<button data-s="'+k+'" class="'+(ST.sort===k?'on':'')+'">'+esc(l)+(ST.sort===k?(ST.dir>0?' ↓':' ↑'):'')+'</button>').join('')+'</div></div><div id="lst"></div>';
+  }else h+='<div id="ozt"></div>';
+  h+='<div class="foot">'+esc(tt.note)+'</div>';
+  app.innerHTML=h;
+  app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ST.tab=b.dataset.t;render(D)});
+  if(ST.tab==='l'){
+    app.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(ST.sort===k)ST.dir=-ST.dir;else{ST.sort=k;ST.dir=1}render(D)});
+    $('q').oninput=e=>{ST.q=e.target.value;list(D,R,tt)};
+    list(D,R,tt);
+  }else overview(D,R,tt);
+  document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
+}
+function list(D,R,tt){
+  let L=R.slice();const q=tU(ST.q);if(q)L=L.filter(r=>tU(r.name).includes(q));
+  const k=ST.sort,d=ST.dir;
+  if(k==='rank')L.sort((a,b)=>d*(a.rank-b.rank));
+  else if(k==='name')L.sort((a,b)=>d*a.name.localeCompare(b.name,'tr'));
+  else L.sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return a.rank-b.rank;if(x==null)return 1;if(y==null)return -1;return d*(y-x)||a.rank-b.rank});
+  $('lst').innerHTML=L.length?L.map(r=>'<div class="card"><div class="h"><span class="rk">'+r.rank+'</span><span class="nm">'+esc(r.name)+'</span></div><div class="g2">'+
+   '<div><small>'+esc(tt.cols[0])+'</small><span>'+TL(r.c)+'</span></div><div><small>'+esc(tt.cols[1])+'</small><span>'+TL(r.e)+'</span></div>'+
+   '<div><small>'+esc(tt.cols[2])+'</small><span>'+pc(r.p1)+'</span></div><div><small>'+esc(tt.cols[3])+'</small><span>'+pc(r.p2)+'</span></div></div></div>').join(''):'<div class="foot">Eşleşen şube yok.</div>';
+}
+function overview(D,R,tt){
+  const mk=(title,arr,key)=>'<div class="sec">'+esc(title)+'</div><div class="tbl">'+(arr.length?arr.map(r=>'<div class="tr" style="grid-template-columns:1fr auto auto"><span class="nm">'+esc(r.name)+'</span><span class="r">'+TL(r.e)+'</span><span class="r" style="min-width:58px">'+pc(r[key])+'</span></div>').join(''):'<div class="tr"><span class="mut">Yok</span></div>')+'</div>';
+  const w1=R.filter(r=>r.p1!=null).slice().sort((a,b)=>b.p1-a.p1),w2=R.filter(r=>r.p2!=null).slice().sort((a,b)=>b.p2-a.p2);
+  const zero=R.filter(r=>r.e===0),out=R.filter(r=>r.p1!=null&&(r.p1>0.5||r.p1<-0.2)).sort((a,b)=>b.p1-a.p1);
+  let h=mk('Değişimi en çok artan 5 ('+D.d1+'-'+D.d2+' '+D.month+')',w1.slice(0,5),'p1')+mk('Değişimi en çok düşen 5',w1.slice(-5).reverse(),'p1')+
+   mk(D.prevTo+' göre en çok büyüyen 5',w2.slice(0,5),'p2')+mk(D.prevTo+' göre en çok küçülen 5',w2.slice(-5).reverse(),'p2')+
+   '<div class="sec">Geliri 0 olan şubeler</div><div class="tbl">'+(zero.length?zero.map(r=>'<div class="tr" style="grid-template-columns:1fr auto"><span class="nm">'+esc(r.name)+'</span><span class="r mut">'+(r.c>0?esc(D.prev)+': '+TL(r.c)+' ('+PCT(r.p2)+')':esc(D.prev)+' kapanış da 0')+'</span></div>').join(''):'<div class="tr"><span class="mut">Yok</span></div>')+'</div>'+
+   mk('Dikkat çeken uç değerler (günlük değişim +%50 üstü veya -%20 altı)',out,'p1');
+  $('ozt').innerHTML=h;
+}
+return{valid,statusText,parse,render,calc,titles};
+})();
+
+boot();
+</script></body></html>
