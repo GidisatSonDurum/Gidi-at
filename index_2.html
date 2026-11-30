@@ -518,7 +518,6 @@ html:not(.anim) .medal .shine{display:none}
 .sidew{position:sticky;top:var(--hh);z-index:25;background:rgba(var(--bgRgb),.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2);box-shadow:0 10px 26px rgba(0,0,0,.4)}
 .side,.mainw{max-width:560px;margin:0 auto;padding:0 14px}
 body[data-tab="gir"] .top{border-bottom:1px solid var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.35)}
-body[data-tab="gir"] .sidew{position:static;background:none;border-bottom:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 body[data-tab="gir"] .side{padding-top:10px}
 @media (max-height:520px){ .sidew{position:static} }
 
@@ -2307,6 +2306,12 @@ html[data-theme="light"] .hb-tile.kzhub{border-color:rgba(156,101,0,.45)}
   .kzseg{max-width:420px}
 }
 /*KZ-END*/
+/* ---- 18. sürüm: Çıkış yap onayı + Satış Girişi'nde sabit şube kutusu ---- */
+.lgo .lgow{margin:0 0 6px;font-size:calc(13px*var(--fz,1));line-height:1.45;font-weight:700;color:#ffd166}
+html[data-theme="light"] .lgo .lgow{color:#8a5a00}
+.lgo .shb[disabled]{opacity:.6}
+@media (max-width:999px){ body[data-tab="gir"].typing .sidew{position:static} }
+@media (max-width:999px) and (max-height:640px){ body[data-tab="gir"] .sidew{position:static} }
 </style>
 </head>
 <body>
@@ -4385,13 +4390,14 @@ function renderSheet(){
     + '<li>Bu pencerede adresi yapıştırıp <b>Bağlan ve dene</b>. Sonra <b>Personel kodunu kopyala</b> ile kodu personele gönder.</li></ol>'
     + '<span class="shl">Kurallar</span><pre class="shpre" id="rulesPre">' + esc(RULES) + '</pre><button class="shb g" type="button" data-act="copyrules">Kuralları kopyala</button></details>';
   h += '<p class="shs sm">Girişlerde yalnızca kişi sırası ve adet/tutar rakamları yazılır. Excel yüklenince personel adları, bayi kodu ve uygulamadaki Excel rakamları da kayda gider. Müşteri bilgisi tutulmaz.</p>';
+  h += lgoHTML();
   stashXl();
   $('#sheet').innerHTML = h;
   var sl = $('#xlSlot'); if (sl && E.xlHost) sl.appendChild(E.xlHost);
 }
 function stashXl(){ var st = $('#xlStash'); if (E.xlHost && st && E.xlHost.parentNode !== st) st.appendChild(E.xlHost); }
 function openSheet(){ E.from = document.activeElement; $('#sheetw').hidden = false; renderSheet(); try { $('#sheet').focus(); } catch(e){} }
-function closeSheet(){ ID_ST.ask = false; stashXl(); $('#sheetw').hidden = true; if (E.from && E.from.focus){ try { E.from.focus(); } catch(e){} } }
+function closeSheet(){ ID_ST.ask = false; LGO.ask = false; stashXl(); $('#sheetw').hidden = true; if (E.from && E.from.focus){ try { E.from.focus(); } catch(e){} } }
 function connectWith(cfg, isNew){
   sheetMsg('Deneniyor…', true);
   testConn(cfg, function(ok, msg){
@@ -4407,7 +4413,7 @@ function onSheetClick(e){
   if (!b || b === this) return;
   var act = b.getAttribute('data-act');
   if (act === 'close') closeSheet();
-  else if (prefAct(act, b) || identAct(act) || ksAct(act)) return;
+  else if (prefAct(act, b) || identAct(act) || lgoAct(act) || ksAct(act)) return;
   else if (act === 'copytok') copyText(tokenOf(E.cfg), function(ok){ sheetMsg(ok ? 'Kod kopyalandı. WhatsApp\'a yapıştırabilirsin.' : 'Kopyalanamadı. Kodu elle seç: ' + tokenOf(E.cfg), ok); });
   else if (act === 'copylink') copyText(window.location.href.split('#')[0].split('?')[0] + '?gk=' + encodeURIComponent(tokenOf(E.cfg)) + slugQs(), function(ok){ sheetMsg(ok ? 'Link kopyalandı. Personel bu linki açınca otomatik bağlanır.' : 'Kopyalanamadı.', ok); });
   else if (act === 'copyrules') copyText(RULES, function(ok){ sheetMsg(ok ? 'Kurallar kopyalandı.' : 'Kopyalanamadı. Kutudaki yazıyı seçip kopyala.', ok); });
@@ -9831,8 +9837,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 33;
-var FUN_VER = 17;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 34;
+var FUN_VER = 18;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -10829,7 +10835,7 @@ function lgUpdate(p){                                                         /*
 }
 function lgCheck(force){                                                      /* kendi kaydım hâlâ var mı, bu cihaz hâlâ bağlı mı? */
   var s = LG.sess, now = Date.now();
-  if (!lgOn()) return;
+  if (!lgOn() || LGO.busy) return;
   if (!s){ if (E.cfg && now - LG.last > 300000){ LG.last = now; lgFlag(); } return; }
   if (LG.chk || (!force && now - LG.last < 20000)) return;
   LG.last = now; LG.chk = 1;
@@ -10843,6 +10849,7 @@ function lgCheck(force){                                                      /*
   });
 }
 function lgNegative(why){                                                     /* yanlış alarm olmasın: art arda iki kez doğrulanınca çıkar */
+  if (LGO.busy) return;
   if (!LG.neg){ LG.neg = 1; setTimeout(function(){ LG.last = 0; lgCheck(true); }, 6000); return; }
   lgKick(why);
 }
@@ -10869,7 +10876,9 @@ var LG_MSG = {
 var LG_NOTE = {
   removed: 'Girişin kapatıldı. Hâlâ çalışıyorsan müdürüne söyle, yeni kod göndersin.',
   reset: 'Bu telefonun bağlantısı sıfırlandı. Müdürünün gönderdiği yeni kodla yeniden gir.',
-  need: 'Bu şube artık kodla giriş istiyor. Müdürünün gönderdiği kodla gir.'
+  need: 'Bu şube artık kodla giriş istiyor. Müdürünün gönderdiği kodla gir.',
+  out: 'Çıkış yaptın. Tekrar girmek için müdürünün göndereceği yeni kodu kullan.',
+  outm: 'Çıkış yaptın. Tekrar girmek için Bölge\'den yeni kod iste.'
 };
 function lgNeedHome(){ return isIOS() && !isStandalone(); }
 function lgBrand(){ var ik = ikonOf(); return ik ? ik.ad : 'Gidişat'; }
@@ -14180,6 +14189,90 @@ function kzInit(){
 }
 /*KZ-END*/
 
+/* ================= 18. sürüm: Ayarlar → «Çıkış yap» + Satış Girişi'nde şube kutusu sabit =================
+   Çıkış: önce onay sorulur. Onaylanınca sırayla: bu cihazın kişi kaydındaki yeri boşaltılır (g/<kod>/lg/p/<kişi>/dv/<cihaz>; başka cihaz kalmadıysa n/<numara> «bağlı değil» olur),
+   telefondaki bildirim aboneliği kapatılır, yerel veri silinir (tercihler ve cihaz kimliği hariç: lgWipe) ve giriş kapısı açılır.
+   Giriş kodları tek kullanımlıktır: yeniden girmek için YENİ kod gerekir (müdür/yardımcı/personel için müdür, müdür için Bölge gönderir).
+   Ağ yoksa çıkış yine yapılır; sunucudaki cihaz yeri sonradan Bölge ya da müdürün «cihaz sıfırla» düğmesiyle boşalır.
+   Bölge ekranında çıkış yoktur (giriş kapısı yok; iPhone'daki uygulamada geri dönüş yolu kalmazdı).
+   Satış Girişi: «Şubenin Günlük Gerçekleşenleri» kutusu üstte sabit kalır (Günlük Gereken ile aynı). Dokunmatik cihazda rakam yazarken
+   (klavye açıkken) kutu çözülür; yoksa klavye açılınca yazılan kutuyu örterdi. */
+var LGO = { ask:false, busy:false };
+var OUTK = { t:0 };
+
+function lgoWho(r){ return r === 'm' ? 'Bölge\'den' : 'müdüründen'; }
+function lgoMsgs(){                                                               /* sunucuya henüz ulaşmamış sohbet mesajları */
+  var n = 0, id;
+  try { for (id in CH.pend) if (CH.pend.hasOwnProperty(id) && CH.pend[id] && !CH.pend[id].sent) n++; } catch(e){}
+  return n;
+}
+function lgoHTML(){                                                               /* Ayarlar'ın en altı: «Çıkış» bölümü (yalnız girişli telefonda) */
+  var s = LG.sess, n, m, h;
+  if (!s) return '';
+  h = '<span class="shl" style="margin-top:16px">Çıkış</span>';
+  if (!LGO.ask && !LGO.busy) return h + '<button class="shb g" type="button" data-act="lgout">Çıkış yap</button><p class="shs sm">Bu telefondaki girişi kapatır. Tekrar girmek için yeni kod gerekir.</p>';
+  n = pcount(); m = lgoMsgs();
+  h += '<div class="idask lgo" role="group" aria-label="Çıkış onayı"><p>Bu telefondan çıkış yapılsın mı? Tekrar girmek için ' + lgoWho(s.r) + ' yeni kod istemen gerekir. Telefondaki kayıtlı bilgiler silinir.</p>';
+  if (n > 0 || m > 0) h += '<p class="lgow">Gönderilmemiş ' + (n > 0 ? n + ' giriş' : '') + (n > 0 && m > 0 ? ' ve ' : '') + (m > 0 ? m + ' mesaj' : '') + ' var; çıkış yaparsan kaybolur. Önce internete bağlanıp gönderilmesini bekle.</p>';
+  h += '<button class="shb r" type="button" data-act="lgoutyes"' + (LGO.busy ? ' disabled' : '') + '>' + (LGO.busy ? 'Çıkış yapılıyor…' : 'Evet, çıkış yap') + '</button>';
+  if (!LGO.busy) h += '<button class="shb g" type="button" data-act="lgoutno">Vazgeç</button>';
+  return h + '</div>';
+}
+function lgoRender(toEnd, foc){                                                   /* pencereyi yenile; kaydırma yerinde kalır, onay kutusu görünür olsun; odak güvenli düğmeye */
+  var sh = $('#sheet'), y = sh ? sh.scrollTop : 0, f;
+  renderSheet();
+  sh = $('#sheet');
+  if (sh) sh.scrollTop = toEnd ? sh.scrollHeight : y;
+  if (foc){ f = $('#sheet [data-act="' + foc + '"]'); if (f){ try { f.focus(); } catch(e){} } }
+}
+function lgoAct(act){                                                             /* onSheetClick zincirinden çağrılır: işlendiyse true */
+  if (act === 'lgout'){ if (LG.sess && !LGO.busy){ LGO.ask = true; lgoRender(true, 'lgoutno'); } return true; }
+  if (act === 'lgoutno'){ if (!LGO.busy){ LGO.ask = false; lgoRender(false, 'lgout'); } return true; }
+  if (act === 'lgoutyes'){ lgOut(); return true; }
+  return false;
+}
+function lgOut(){
+  var s = LG.sess, left = 2, over = false, why, q, base;
+  if (!s || LGO.busy) return;
+  LGO.busy = true; LGO.ask = true;
+  lgoRender(true);
+  why = s.r === 'm' ? 'outm' : 'out';
+  q = s.s ? '?s=' + s.s : (ikonOf() ? '?s=' + ikonOf().slug : '');
+  base = '/p/' + s.p;
+  function fin(){
+    if (over) return;
+    over = true;
+    try { stopNet(); } catch(e){}
+    lgWipe();
+    LS.set('gk_lgn', why);
+    lgReload(q);
+  }
+  function one(){ left--; if (left <= 0) fin(); }
+  setTimeout(fin, 6500);                                                          /* ağ takılırsa da çıkış yapılır */
+  xhr('GET', lgSt(s.k, base), null, function(st, p){                              /* önce kendi kaydım: başka cihazım kaldı mı? */
+    var ph = '', rest = 0, dv, i;
+    if (st === 200 && lgPersonOk(p)){
+      ph = lgPh(p.f); dv = lgDevKeys(p.dv);
+      for (i = 0; i < dv.length; i++) if (dv[i] !== s.d) rest++;
+    }
+    if (!ph){ one(); return; }                                                    /* ağ yok ya da kayıt silinmiş: yalnız yerel çıkış */
+    xhr('PUT', lgSt(s.k, base + '/dv/' + s.d), 'null', function(st2){             /* bu telefonun yerini boşalt */
+      if (st2 >= 200 && st2 < 300 && !rest) xhr('PUT', lgUrl('/n/' + ph), JSON.stringify({ b:0, t:Date.now() }), function(){ one(); }, 4000);   /* başka cihaz kalmadıysa numara «bağlı değil» */
+      else one();
+    }, 4000);
+  }, 4000);
+  try { pushOff(one); } catch(e){ one(); }
+}
+
+/* ----- Satış Girişi: rakam yazarken şube kutusu çözülür (dokunmatik cihaz) ----- */
+function outField(e){ var x = e && e.target; return !!x && x.tagName === 'INPUT' && /(^| )ev( |$)/.test(x.className || ''); }
+function outTouch(){ try { return ('ontouchstart' in window) || (navigator.maxTouchPoints > 0); } catch(e){ return false; } }
+function outTypingInit(){
+  if (!document.addEventListener || !outTouch()) return;
+  document.addEventListener('focusin', function(e){ if (outField(e)){ clearTimeout(OUTK.t); document.body.classList.add('typing'); } });
+  document.addEventListener('focusout', function(e){ if (outField(e)){ clearTimeout(OUTK.t); OUTK.t = setTimeout(function(){ document.body.classList.remove('typing'); }, 300); } });
+}
+
 /* ---------- başlat ---------- */
 function init(){
   loadSnap(); SNAP.t = V.meta.stamp || 0; setData(V);
@@ -14194,6 +14287,7 @@ function init(){
   rcInit();
   sqInit();
   kzInit();
+  outTypingInit();
   hubInit();
   pushBoot();
   pwaUpdate();
