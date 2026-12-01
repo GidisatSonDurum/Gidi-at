@@ -1557,6 +1557,55 @@ html[data-theme="light"] .hb-em.er{color:#B3243F}
 .hb-lb{display:block;margin:8px 4px 4px;font-size:calc(13.5px*var(--fz,1));font-weight:800;color:var(--ink2)}
 .hb-in{display:block;width:100%;box-sizing:border-box;margin:0 0 6px;padding:11px 13px;border-radius:13px;background:var(--fill);border:1px solid var(--line2);color:var(--ink);font:inherit;font-size:calc(16px*var(--fz,1));line-height:1.35;resize:none}
 .hb-in:focus{outline:2px solid var(--cy);outline-offset:1px}
+/* ---------- 29. sürüm: sohbette yanıtla / sabitle / yıldızla · Fikrin var mı? · Geri bildirimler ---------- */
+.ch-star{flex:none;margin-left:auto;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink2);cursor:pointer}
+.ch-star svg{width:22px;height:22px}
+.ch-star:active{color:var(--cy)}
+.ch-star:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.ch-pins{flex:none;border-bottom:1px solid var(--line2);background:var(--card)}
+.ch-pins[hidden]{display:none}
+.cpn{display:flex;align-items:center}
+.cpg{flex:1 1 auto;min-width:0;display:flex;align-items:center;min-height:48px;padding:5px 10px 5px 14px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cpg:focus-visible,.cpx:focus-visible,.cq:focus-visible{outline:2px solid var(--cy);outline-offset:-2px}
+.cpi{flex:none;display:grid;place-items:center;width:26px;height:26px;margin-right:10px;color:var(--cy)}
+.cpi svg{width:20px;height:20px}
+.cpt{flex:1 1 auto;min-width:0}
+.cpt b{display:block;font-size:calc(13px*var(--fz,1));font-weight:800;color:var(--cy)}
+.cpt i{display:block;font-style:normal;font-size:calc(14.5px*var(--fz,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+.cpc{flex:none;margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--fill);font-size:calc(12.5px*var(--fz,1));font-weight:800;color:var(--ink2)}
+.cpx{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer}
+.cpx svg{width:16px;height:16px}
+.cq{display:block;width:100%;margin:0 0 5px;padding:5px 9px;text-align:left;font:inherit;color:inherit;background:rgba(127,127,127,.16);border:0;border-left:3px solid var(--cy);border-radius:8px;cursor:pointer}
+.cq b{display:block;font-size:calc(13.5px*var(--fz,1));font-weight:800}
+.cq span{display:block;font-size:calc(14px*var(--fz,1));opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm.own .cq{background:rgba(255,255,255,.22);border-left-color:currentColor}
+.cm.hl .cb{box-shadow:0 0 0 3px var(--cy)}
+.cxs-e{margin:6px 4px 14px;font-size:calc(14.5px*var(--fz,1));line-height:1.45;color:var(--ink2)}
+.cxs-star{margin:0 0 10px;padding:10px 12px;border-radius:14px;background:var(--fill);border:1px solid var(--line2)}
+.cxs-sm{display:flex;align-items:baseline;justify-content:space-between}
+.cxs-sm b{font-size:calc(14.5px*var(--fz,1));font-weight:850}
+.cxs-sm i{font-style:normal;font-size:calc(12.5px*var(--fz,1));color:var(--muted)}
+.cxs-star p{margin:4px 0 8px;font-size:calc(15px*var(--fz,1));line-height:1.4;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.cxs-sa{display:flex;flex-wrap:wrap;gap:8px}
+.cxs-sb{flex:none;min-height:40px;padding:0 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line2);color:var(--ink);font:inherit;font-size:calc(14px*var(--fz,1));font-weight:750;cursor:pointer}
+.cxs-sb:active{background:var(--fill)}
+.fk-cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.fk-cat{flex:none;min-height:42px;padding:0 16px;border-radius:999px;background:var(--fill);border:1px solid var(--line2);color:var(--ink2);font:inherit;font-size:calc(14.5px*var(--fz,1));font-weight:800;cursor:pointer}
+.fk-cat.on{background:linear-gradient(135deg,var(--cy),var(--vi));border-color:transparent;color:var(--onacc)}
+.fk-tx{min-height:120px;resize:vertical;line-height:1.4}
+.fk-cnt{margin:2px 2px 10px;text-align:right;font-size:calc(12px*var(--fz,1));color:var(--muted)}
+.fbk{margin:0 0 10px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line2)}
+.fbh{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.fbh b{font-size:calc(16px*var(--fz,1));font-weight:850}
+.fk-k{padding:2px 10px;border-radius:999px;font-style:normal;font-size:calc(12.5px*var(--fz,1));font-weight:800;background:var(--fill);color:var(--ink2)}
+.fk-k.fk-o{background:rgba(61,214,208,.18)}
+.fk-k.fk-s{background:rgba(255,92,122,.18)}
+.fk-k.fk-t{background:rgba(52,240,160,.18)}
+.fbw{margin:3px 0 6px;font-size:calc(13px*var(--fz,1));color:var(--muted)}
+.fbm{margin:0 0 6px;font-size:calc(15.5px*var(--fz,1));line-height:1.45;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.fbk .fbc{margin:4px 0 0;min-height:40px}
+.fb-all{display:block;width:100%;margin:0 0 12px}
+.hb-tile.fbhub{border-color:rgba(255,200,87,.5)}
 .hb-ay{display:flex;align-items:center;margin:0 0 8px;border-radius:13px;background:var(--fill);border:1px solid var(--line2);overflow:hidden}
 .hb-ay button{flex:none;width:52px;height:44px;border:0;background:none;color:var(--ink);font:inherit;font-size:calc(26px*var(--fz,1));font-weight:800;line-height:1;cursor:pointer}
 .hb-ay button:focus-visible{outline:2px solid var(--cy);outline-offset:-3px}
@@ -4300,8 +4349,8 @@ var WDAY = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'C
 var MAXN = 999, MAXT = 999999.99;
 var HOST_RE = /^[a-z0-9][a-z0-9-]*(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/;
 var DEFAULT_DB = 'https://capitol-a361b-default-rtdb.europe-west1.firebasedatabase.app';                                                         /* derlemede yazılır: bu adrese bağlı mağazaların link ve kodu kısa olur, adres ekranda gösterilmez */
-var RULES = "{\n  \"rules\": {\n    \".read\": false,\n    \".write\": false,\n    \"g\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"ping\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"v\": {\n          \".validate\": \"newData.hasChildren(['t','j'])\",\n          \"t\": {\n            \".validate\": \"newData.isNumber()\"\n          },\n          \"j\": {\n            \".validate\": \"newData.isString() && newData.val().length < 400000\"\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"d\": {\n          \"$gun\": {\n            \".validate\": \"$gun.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)\",\n            \"$kisi\": {\n              \".validate\": \"$kisi.matches(/^([0-9]|1[01])$/)\",\n              \"$alan\": {\n                \".validate\": \"$alan.matches(/^[a-z]{2,10}$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999999\"\n              }\n            }\n          }\n        },\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && newData.val() == 1\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"vd\": {\n          \".validate\": \"newData.hasChildren(['t','j','u'])\",\n          \"t\": {\n            \".validate\": \"newData.isNumber() && newData.val() == now\"\n          },\n          \"j\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length < 300000\"\n          },\n          \"u\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"yl\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(sy|tk)$/)\",\n            \".indexOn\": [\n              \"t\"\n            ],\n            \"$id\": {\n              \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','b']) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() == now\"\n              },\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n              },\n              \"b\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n              },\n              \"s\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 300\"\n              },\n              \"a\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n              },\n              \"at\": {\n                \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n              },\n              \"an\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n              },\n              \"as\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n              },\n              \"th\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          }\n        },\n        \"yp\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 2800000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"lg\": {\n          \"cfg\": {\n            \"req\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 0 || newData.val() == 1)\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          },\n          \"p\": {\n            \"$pid\": {\n              \".validate\": \"$pid.matches(/^[0-9a-f]{20}$/) && newData.hasChildren(['n','f','r','t'])\",\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length <= 60\"\n              },\n              \"f\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^5[0-9]{9}$/)\"\n              },\n              \"r\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[myp]$/)\"\n              },\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"e\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"cs\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"tk\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-f]{64}$/)\"\n              },\n              \"dv\": {\n                \"$dev\": {\n                  \".validate\": \"$dev.matches(/^[0-9a-z]{16}$/) && newData.hasChildren(['t','u'])\",\n                  \"t\": {\n                    \".validate\": \"newData.isNumber() && newData.val() == now\"\n                  },\n                  \"u\": {\n                    \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20\"\n                  },\n                  \"$x\": {\n                    \".validate\": false\n                  }\n                }\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"q\": {\n      \"$tk\": {\n        \".read\": \"$tk.length == 64\",\n        \".write\": \"$tk.length == 64\",\n        \".validate\": \"$tk.matches(/^[0-9a-f]{64}$/) && newData.hasChildren(['k','p','x','t'])\",\n        \"k\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[a-z0-9]{20,64}$/)\"\n        },\n        \"p\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)\"\n        },\n        \"s\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[a-z0-9-]{1,40}$/)\"\n        },\n        \"x\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"t\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"n\": {\n      \"$ph\": {\n        \".read\": \"$ph.length == 64\",\n        \".write\": \"$ph.length == 64\",\n        \".validate\": \"$ph.matches(/^[0-9a-f]{64}$/) && newData.hasChildren(['b','t'])\",\n        \"b\": {\n          \".validate\": \"newData.isNumber() && (newData.val() == 0 || newData.val() == 1)\"\n        },\n        \"t\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"rc\": {\n      \"$rk\": {\n        \".read\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \".write\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 1 || newData.val() == 2)\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"gc\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"rk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sq\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9]{5}[.][0-9]{5}$/)\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"kz\": {\n      \"$id\": {\n        \".read\": \"$id.length == 32\",\n        \".write\": \"$id.length == 32\",\n        \"t\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"j\": {\n          \".validate\": \"newData.isString() && newData.val().length < 600000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }\n  }\n}";
-var RULES_ADD = {"gc": "    \"gc\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"rk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sq\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9]{5}[.][0-9]{5}$/)\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }", "rc": "    \"rc\": {\n      \"$rk\": {\n        \".read\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \".write\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 1 || newData.val() == 2)\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    }", "kz": "    \"kz\": {\n      \"$id\": {\n        \".read\": \"$id.length == 32\",\n        \".write\": \"$id.length == 32\",\n        \"t\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"j\": {\n          \".validate\": \"newData.isString() && newData.val().length < 600000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }"};
+var RULES = "{\n  \"rules\": {\n    \".read\": false,\n    \".write\": false,\n    \"g\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"ping\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"v\": {\n          \".validate\": \"newData.hasChildren(['t','j'])\",\n          \"t\": {\n            \".validate\": \"newData.isNumber()\"\n          },\n          \"j\": {\n            \".validate\": \"newData.isString() && newData.val().length < 400000\"\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"d\": {\n          \"$gun\": {\n            \".validate\": \"$gun.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)\",\n            \"$kisi\": {\n              \".validate\": \"$kisi.matches(/^([0-9]|1[01])$/)\",\n              \"$alan\": {\n                \".validate\": \"$alan.matches(/^[a-z]{2,10}$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999999\"\n              }\n            }\n          }\n        },\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as'])) && (!newData.hasChild('q') || newData.hasChildren(['qn','qm']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && newData.val() == 1\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"q\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"qn\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"qm\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"vd\": {\n          \".validate\": \"newData.hasChildren(['t','j','u'])\",\n          \"t\": {\n            \".validate\": \"newData.isNumber() && newData.val() == now\"\n          },\n          \"j\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length < 300000\"\n          },\n          \"u\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"yl\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(sy|tk|mk)$/)\",\n            \".indexOn\": [\n              \"t\"\n            ],\n            \"$id\": {\n              \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','b']) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() == now\"\n              },\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n              },\n              \"b\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n              },\n              \"s\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 300\"\n              },\n              \"a\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n              },\n              \"at\": {\n                \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n              },\n              \"an\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n              },\n              \"as\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n              },\n              \"th\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          }\n        },\n        \"yp\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 2800000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"lg\": {\n          \"cfg\": {\n            \"req\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 0 || newData.val() == 1)\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          },\n          \"p\": {\n            \"$pid\": {\n              \".validate\": \"$pid.matches(/^[0-9a-f]{20}$/) && newData.hasChildren(['n','f','r','t'])\",\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length <= 60\"\n              },\n              \"f\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^5[0-9]{9}$/)\"\n              },\n              \"r\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[myp]$/)\"\n              },\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"e\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"cs\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"tk\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-f]{64}$/)\"\n              },\n              \"dv\": {\n                \"$dev\": {\n                  \".validate\": \"$dev.matches(/^[0-9a-z]{16}$/) && newData.hasChildren(['t','u'])\",\n                  \"t\": {\n                    \".validate\": \"newData.isNumber() && newData.val() == now\"\n                  },\n                  \"u\": {\n                    \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20\"\n                  },\n                  \"$x\": {\n                    \".validate\": false\n                  }\n                }\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"cp\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m','w'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 120\"\n            },\n            \"w\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"fb\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','k','m'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"k\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^(o|s|t)$/)\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 600\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"q\": {\n      \"$tk\": {\n        \".read\": \"$tk.length == 64\",\n        \".write\": \"$tk.length == 64\",\n        \".validate\": \"$tk.matches(/^[0-9a-f]{64}$/) && newData.hasChildren(['k','p','x','t'])\",\n        \"k\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[a-z0-9]{20,64}$/)\"\n        },\n        \"p\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)\"\n        },\n        \"s\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[a-z0-9-]{1,40}$/)\"\n        },\n        \"x\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"t\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"n\": {\n      \"$ph\": {\n        \".read\": \"$ph.length == 64\",\n        \".write\": \"$ph.length == 64\",\n        \".validate\": \"$ph.matches(/^[0-9a-f]{64}$/) && newData.hasChildren(['b','t'])\",\n        \"b\": {\n          \".validate\": \"newData.isNumber() && (newData.val() == 0 || newData.val() == 1)\"\n        },\n        \"t\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"rc\": {\n      \"$rk\": {\n        \".read\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \".write\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as'])) && (!newData.hasChild('q') || newData.hasChildren(['qn','qm']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 1 || newData.val() == 2)\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"q\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"qn\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"qm\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"cp\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m','w'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 120\"\n            },\n            \"w\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"gc\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"rk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sq\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9]{5}[.][0-9]{5}$/)\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"kz\": {\n      \"$id\": {\n        \".read\": \"$id.length == 32\",\n        \".write\": \"$id.length == 32\",\n        \"t\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"j\": {\n          \".validate\": \"newData.isString() && newData.val().length < 600000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }\n  }\n}";
+var RULES_ADD = {"gc": "    \"gc\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"rk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sq\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9]{5}[.][0-9]{5}$/)\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }", "rc": "    \"rc\": {\n      \"$rk\": {\n        \".read\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \".write\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as'])) && (!newData.hasChild('q') || newData.hasChildren(['qn','qm']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 1 || newData.val() == 2)\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"q\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"qn\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"qm\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"cp\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m','w'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 120\"\n            },\n            \"w\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    }", "kz": "    \"kz\": {\n      \"$id\": {\n        \".read\": \"$id.length == 32\",\n        \".write\": \"$id.length == 32\",\n        \"t\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"j\": {\n          \".validate\": \"newData.isString() && newData.val().length < 600000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }"};
 
 var LS = (function(){
   var ok = false, mem = {}, P = (function(){ var b = V && V.meta ? bayiKey(V.meta.bayi) : ''; return b ? 'b' + b + ':' : ''; })();
@@ -5126,7 +5175,7 @@ function renderSheet(){
   if (!LG.sess) h += '<details class="shd"' + (cfg ? '' : ' open') + '><summary>Kurulum adımları (para gerekmez)</summary><ol>'
     + '<li>console.firebase.google.com adresini aç, Google hesabınla gir, <b>Proje oluştur</b> de (ad: gunluk). Google Analytics\'i kapat.</li>'
     + '<li>Sol menüde <b>Databases &amp; Storage → Realtime Database</b> (eski menüde Build), <b>Create database</b> (Veritabanı oluştur). Konum: Belçika (europe-west1). Başlangıç modu: <b>Locked mode</b> (kilitli). Bitir.</li>'
-    + '<li><b>Rules</b> (Kurallar) sekmesine geç, içindekini sil, aşağıdaki kuralları yapıştır, <b>Publish</b> (Yayınla). Daha önce yapıştırdıysan yeni kuralları yeniden yapıştır (Excel verisi, sohbet, fotoğraf, profil, vardiya ve yayınlar için eklemeler var). Aynı projede Sorgu gibi başka bir uygulamanın kuralı varsa onu silme; yeni kuralları onun yanına ekle.</li>'
+    + '<li><b>Rules</b> (Kurallar) sekmesine geç, içindekini sil, aşağıdaki kuralları yapıştır, <b>Publish</b> (Yayınla). Daha önce yapıştırdıysan yeni kuralları yeniden yapıştır (Excel verisi, sohbet, fotoğraf, profil, vardiya, yayınlar, yanıtla, sabitle ve fikir kutusu için eklemeler var). Aynı projede Sorgu gibi başka bir uygulamanın kuralı varsa onu silme; yeni kuralları onun yanına ekle.</li>'
     + '<li><b>Data</b> (Veri) sekmesinin en üstündeki adresi kopyala (https://…firebasedatabase.app veya …firebaseio.com).</li>'
     + '<li>Bu pencerede adresi yapıştırıp <b>Bağlan ve dene</b>. Sonra <b>İletişim danışmanı kodunu kopyala</b> ile kodu iletişim danışmanlarına gönder.</li></ol>'
     + '<span class="shl">Kurallar</span><pre class="shpre" id="rulesPre">' + esc(RULES) + '</pre><button class="shb g" type="button" data-act="copyrules">Kuralları kopyala</button></details>';
@@ -5145,6 +5194,7 @@ var ACC_IC = {
   egl: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
   kis: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   bag: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  fik: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
   puan: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'
 };
 function shAyar(){ return !$('#sheetw').hidden && !!$('#sheet .shh[data-sh="ayar"]'); }          /* Ayarlar penceresi açık mı? */
@@ -5156,6 +5206,7 @@ function accSub(id){                                                            
   }
   if (id === 'bil') return (PF.bil ? 'Açık' : 'Kapalı') + ' · ' + (PF.ses ? (PF.sp === 'kasa' ? 'Kasa' : 'Çan') : 'Sessiz') + (PF.qs ? ' · Sessiz saat ' + funPad(PF.qa) + ':00–' + funPad(PF.qb) + ':00' : '');
   if (id === 'egl') return 'Kutlama, günün sözü, madalya, özel günler';
+  if (id === 'fik') return 'Öneri, sorun ya da teşekkür yaz';
   if (id === 'kis') return 'Açılış sekmesi · simgem · beni üstte göster';
   if (id === 'bag'){ t = stText(); return t.v + ' · ' + t.s; }
   return 'Genel yüzde ve sıralamanın hesabı';
@@ -5173,6 +5224,7 @@ function accListHTML(bag){                                                      
     + accHTML('bil', 'Bildirim ve ses', funBilHTML())
     + accHTML('egl', 'Eğlence', funEglHTML())
     + accHTML('kis', 'Kişisel', funKisHTML())
+    + (fikShow() ? accHTML('fik', 'Fikrin var mı?', fikHTML()) : '')
     + accHTML('bag', 'Bağlantı ve Excel', bag)
     + accHTML('puan', 'Puan nasıl hesaplanır?', funPuanHTML());
 }
@@ -5263,7 +5315,7 @@ function onSheetClick(e){
   if (act === 'close') closeSheet();
   else if (act === 'acc'){ accToggle(b.getAttribute('data-k')); return; }
   else if (act === 'prof'){ hdrProfile(); return; }
-  else if (prefAct(act, b) || identAct(act) || lgoAct(act) || ksAct(act)) return;
+  else if (prefAct(act, b) || identAct(act) || lgoAct(act) || ksAct(act) || fikAct(act, b)) return;
   else if (act === 'copytok') copyText(tokenOf(E.cfg), function(ok){ sheetMsg(ok ? 'Kod kopyalandı. WhatsApp\'a yapıştırabilirsin.' : 'Kopyalanamadı. Kodu elle seç: ' + tokenOf(E.cfg), ok); });
   else if (act === 'copylink') copyText(window.location.href.split('#')[0].split('?')[0] + '?gk=' + encodeURIComponent(tokenOf(E.cfg)) + slugQs(), function(ok){ sheetMsg(ok ? 'Link kopyalandı. İletişim danışmanı bu linki açınca otomatik bağlanır.' : 'Kopyalanamadı.', ok); });
   else if (act === 'copyrules') copyText(RULES, function(ok){ sheetMsg(ok ? 'Kurallar kopyalandı.' : 'Kopyalanamadı. Kutudaki yazıyı seçip kopyala.', ok); });
@@ -6367,6 +6419,7 @@ function cxTh(th){
   if (!th.cxi){
     th.cxi = 1; th.cx = undefined; th.rd = {}; th.rdAt = 0; th.rdBusy = false; th.rdTm = 0; th.rdU = 0; th.rdKey = '';
     th.avm = {}; th.avT = 0; th.avAt = 0; th.avBusy = false; th.stg = null; th.stgBusy = false; th.edit = ''; th.note = null; th.avTry = false;
+    th.cp = undefined; th.pins = []; th.pinAt = 0; th.pinBusy = false; th.rep = null;
   }
   return th;
 }
@@ -6401,22 +6454,25 @@ function chOk(id, o){
     r.a = o.a; r.at = o.at; r.an = o.an; r.as = o.as;
     if (typeof o.th === 'string' && o.th.length >= 20 && o.th.length <= 12000 && CX_JPG.test(o.th)) r.th = o.th;
   }
+  if (typeof o.q === 'string' && CX_ID.test(o.q) && typeof o.qn === 'string' && o.qn && o.qn.length <= 40 && typeof o.qm === 'string' && o.qm && o.qm.length <= 100){ r.q = o.q; r.qn = o.qn; r.qm = o.qm; }   /* yanıt: yanıtlanan mesaj */
   return r;
 }
 function cxBody(o){
   var b = '{"t":{".sv":"timestamp"},"n":' + JSON.stringify(o.n) + ',"m":' + JSON.stringify(o.m);
   if (o.r){ b += ',"r":' + JSON.stringify(o.r); if (o.x) b += ',"x":' + (o.x === 2 ? 2 : 1); }
   if (o.a){ b += ',"a":' + JSON.stringify(o.a) + ',"at":' + JSON.stringify(o.at) + ',"an":' + JSON.stringify(o.an) + ',"as":' + Math.floor(o.as); if (o.th) b += ',"th":' + JSON.stringify(o.th); }
+  if (o.q) b += ',"q":' + JSON.stringify(o.q) + ',"qn":' + JSON.stringify(o.qn) + ',"qm":' + JSON.stringify(o.qm);
   return b + '}';
 }
 function cxPendItem(id, p){                                                   /* bekleyen mesaj → ekranda gösterilecek biçim */
-  return { id:id, t:p.t, n:p.n, m:p.m, wait:!p.sent, fail:!p.sent && !!p.fail, r:p.r, x:p.x, a:p.a, at:p.at, an:p.an, as:p.as, th:p.th };
+  return { id:id, t:p.t, n:p.n, m:p.m, wait:!p.sent, fail:!p.sent && !!p.fail, r:p.r, x:p.x, a:p.a, at:p.at, an:p.an, as:p.as, th:p.th, q:p.q, qn:p.qn, qm:p.qm };
 }
 function cxPendKeep(p){                                                       /* telefona kaydedilecek alanlar; ek taşıyanlar KAYDEDİLMEZ (içerik yalnızca bellekte) */
   var o;
   if (p.a) return null;
   o = { t:p.t, n:p.n, m:p.m };
   if (p.r){ o.r = p.r; if (p.x) o.x = p.x === 2 ? 2 : 1; }
+  if (p.q){ o.q = p.q; o.qn = p.qn; o.qm = p.qm; }
   return o;
 }
 
@@ -6472,7 +6528,7 @@ function cxTicks(ev, m){
   return n ? ' <span class="cr rd" role="img" aria-label="' + n + ' kişi okudu">✓✓ ' + n + '</span>' : ' <span class="cr" role="img" aria-label="Gönderildi">✓</span>';
 }
 function cxMsgs(ev, a){
-  var th = ev.th(), v = cxView(a), me = ev.me(), h = '', last = '', pn = '', pt = 0, i, m, own, d, dt, sn;
+  var th = ev.th(), v = cxView(a), me = ev.me(), h = '', last = '', pn = '', pt = 0, i, m, own, d, dt, sn, sm = cxStarMap(ev), pm = cxPinMap(th);
   for (i = 0; i < v.length; i++){
     m = v[i]; d = chDay(m.t); dt = new Date(m.t);
     if (d !== last){ h += '<div class="ch-day"><span>' + esc(d) + '</span></div>'; last = d; pn = ''; }
@@ -6485,8 +6541,8 @@ function cxMsgs(ev, a){
     h += '<div class="cm' + (own ? ' own' : '') + (m.wait ? ' wait' : '') + (m.a ? ' att' : '') + '" data-mid="' + m.id + '">'
       + (own ? '' : cxAv(th, m.n, sn))
       + '<div class="cb">' + (sn ? '<span class="cn k' + chHue(m.n) + '">' + esc(m.n) + '</span>' : '')
-      + cxAttHTML(m) + (cxShowText(m) ? '<span class="cx">' + esc(m.m) + '</span>' : '')
-      + '<span class="ct">' + pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()) + (m.ed ? ' · düzenlendi' : '')
+      + cxQuoteHTML(m) + cxAttHTML(m) + (cxShowText(m) ? '<span class="cx">' + esc(m.m) + '</span>' : '')
+      + '<span class="ct">' + pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()) + (m.ed ? ' · düzenlendi' : '') + (pm[m.id] ? ' · sabit' : '') + (sm[m.id] ? ' ★' : '')
       + (m.wait ? (m.fail ? ' · gitmedi, bağlanınca gider' : ' · gönderiliyor') : (own ? cxTicks(ev, m) : '')) + '</span></div></div>';
     pn = m.n; pt = m.t;
   }
@@ -6496,6 +6552,7 @@ function cxMsgs(ev, a){
 /* ----- alt çubuk: ek düğmeleri, hazırlık şeridi ----- */
 function cxFoot(pre){
   return {
+    rep: '<div class="cx-stg cx-rep" id="' + pre + 'Rep" hidden></div>',
     stg: '<div class="cx-stg" id="' + pre + 'Stg" hidden></div>',
     tools: '<span class="cx-tools" id="' + pre + 'Tools" hidden><button type="button" class="cx-b" data-cx="img" aria-label="Fotoğraf çek veya galeriden seç">' + IC.cam + '</button>'
       + '<button type="button" class="cx-b" data-cx="file" aria-label="Dosya ekle">' + IC.clip + '</button></span>'
@@ -6618,6 +6675,7 @@ function cxPrep(ev, ta){
   }
   if (!txt && !(s && th.cx === true)) return null;
   id = chId(); o = { t:Date.now(), n:ev.me(), m:txt.slice(0, CH_MAX) };
+  if (th.rep){ if (th.cp === true){ o.q = th.rep.id; o.qn = th.rep.n; o.qm = th.rep.m; } th.rep = null; cxRepRender(ev); }       /* yanıt: yalnız yeni kural yayındaysa */
   if (s && th.cx === true){
     o.a = chId(); o.at = s.kind; o.an = s.name; o.as = s.size; if (s.th) o.th = s.th;
     o.blob = { d:s.d, y:s.y };
@@ -6651,6 +6709,7 @@ function cxCleanup(ev, o){                                                     /
 function cxEditStart(ev, id){
   var th = cxTh(ev.th()), m = th.map[id], v, txt, ta = $('#' + ev.pre + 'In');
   if (!m || m.r || m.n !== ev.me() || th.cx !== true || !ta) return;
+  if (th.rep){ th.rep = null; cxRepRender(ev); }
   v = cxViewMsg(ev, id); txt = v ? v.m : m.m;
   if (m.a && txt === cxPh(m)) txt = '';
   th.stg = null; th.edit = id;
@@ -6712,17 +6771,25 @@ function cxSheetClose(){
 }
 function cxSB(act, ic, t, cls){ return '<button type="button" class="cxs-b' + (cls ? ' ' + cls : '') + '" data-cxs="' + act + '">' + (ic ? '<span class="cxs-i">' + ic + '</span>' : '') + '<span>' + t + '</span></button>'; }
 function cxMsgSheet(ev, id){
-  var th = ev.th(), m = cxViewMsg(ev, id), own, rd, prev, h, mod;
-  if (!m || m.tomb || th.cx !== true) return;
+  var th = cxTh(ev.th()), m = cxViewMsg(ev, id), own, rd, prev, h, mod, cp, st;
+  if (!m || m.tomb) return;
   own = m.n === ev.me();
   mod = !own && !!(ev.mod && ev.mod());                                       /* Bölge sohbetinde Bölge müdürü her mesajı kaldırabilir */
-  if (!own && !mod) return;
-  rd = cxReaders(ev, m);
+  cp = th.cp === true;
   prev = m.a ? (m.at === 'i' ? 'Fotoğraf' : m.an) + (cxShowText(m) ? ' · ' + m.m : '') : m.m;
-  h = '<div class="cxs-h">' + esc(prev.length > 90 ? prev.slice(0, 87) + '…' : prev) + '</div>'
-    + (own ? cxSB('edit', IC.edit, 'Düzelt') + cxSB('ret', IC.undo, 'Geri al') : cxSB('rm', IC.undo, 'Mesajı kaldır')) + (cxShowText(m) ? cxSB('copy', IC.copy, 'Metni kopyala') : '')
-    + '<div class="cxs-rd"><b>Okuyanlar</b><span>' + (rd.length ? esc(rd.join(', ')) : 'Henüz kimse okumadı') + '</span></div>'
-    + cxSB('close', '', 'Kapat', 'g');
+  h = '<div class="cxs-h">' + esc(prev.length > 90 ? prev.slice(0, 87) + '…' : prev) + '</div>';
+  if (cp) h += cxSB('rep', IC.reply, 'Yanıtla');
+  if (cxShowText(m)) h += cxSB('copy', IC.copy, 'Metni kopyala');
+  st = cxStarred(ev, id);
+  h += cxSB('star', st ? IC.starf : IC.star, st ? 'Yıldızı kaldır' : 'Yıldızla');
+  if (cp && cxPinOk(ev)) h += cxSB('pin', IC.pin, cxPinned(ev, id) ? 'Sabitlemeyi kaldır' : 'Sabitle');
+  if (th.cx === true){
+    if (own) h += cxSB('edit', IC.edit, 'Düzelt') + cxSB('ret', IC.undo, 'Geri al');
+    else if (mod) h += cxSB('rm', IC.undo, 'Mesajı kaldır');
+    rd = cxReaders(ev, m);
+    h += '<div class="cxs-rd"><b>Okuyanlar</b><span>' + (rd.length ? esc(rd.join(', ')) : 'Henüz kimse okumadı') + '</span></div>';
+  }
+  h += cxSB('close', '', 'Kapat', 'g');
   cxSheetOpen(ev, id, h);
 }
 function cxSheetAct(a){
@@ -6744,6 +6811,7 @@ function cxSheetAct(a){
   else if (a === 'copy'){ m = cxViewMsg(ev, id); cxSheetClose(); if (m) copyText(m.m, function(ok){ cxNote(ev, ok ? 'Metin kopyalandı.' : 'Kopyalanamadı.', ok); }); }
   else if (a === 'pick'){ try { $('#cxAvIn').click(); } catch(e){} }
   else if (a === 'avdel'){ cxAvDel(ev); }
+  else cxAct29(ev, id, a);
 }
 
 /* ----- ek görüntüleme ----- */
@@ -6957,11 +7025,12 @@ function cxOpen(ev){
   var th = cxTh(ev.th());
   cxToolsShow(ev); cxStgRender(ev);
   cxAvPoll(ev, true);
+  cxRepRender(ev); cxPinRender(ev); cxPinPoll(ev, true);
   if (th.cx === true){ cxRdPoll(ev); cxSweep(ev); }
 }
 function cxTick(ev){                                                           /* konuşma açıkken her yoklamadan sonra */
   var th = cxTh(ev.th());
-  cxAvPoll(ev, false);
+  cxAvPoll(ev, false); cxPinPoll(ev, false);
   if (th.cx === true){ cxRdPoll(ev); cxRdMark(ev); }
 }
 
@@ -6976,6 +7045,7 @@ function cxClick(ev, e){
   if (a === 'stgx'){ th.stg = null; cxStgRender(ev); return true; }
   if (a === 'editx'){ cxEditCancel(ev); return true; }
   if (a === 'prof'){ cxProfile(ev); return true; }
+  if (a && cxClick29(ev, a, b)) return true;
   if (a === 'att'){
     w = b; while (w && w !== root && !(w.getAttribute && w.getAttribute('data-mid'))) w = w.parentNode;
     id = w && w !== root ? w.getAttribute('data-mid') : '';
@@ -6990,7 +7060,7 @@ function cxClick(ev, e){
   b = e.target; while (b && b !== root && !(b.getAttribute && b.getAttribute('data-mid'))) b = b.parentNode;
   if (b && b !== root){
     i = b.getAttribute('data-mid');
-    if ((b.className.indexOf(' own') >= 0 || (ev.mod && ev.mod())) && th.map[i]){ cxMsgSheet(ev, i); return true; }
+    if (th.map[i] && !cxSelecting()){ cxMsgSheet(ev, i); return true; }                  /* herkesin mesajına dokununca: yanıtla, kopyala, yıldızla, sabitle (+ kendi mesajı: düzelt, geri al) */
   }
   return false;
 }
@@ -7037,6 +7107,7 @@ var CHE = {
   savePend:function(){ chSavePend(); },
   put:function(id){ chPutPend(id); },
   avUrls:function(k){ return E.cfg ? [base() + '/av/' + k + '.json?print=silent'] : []; },
+  pinOk:function(){ return csMode() !== ''; },                                   /* şube sohbetinde müdür, müdür yardımcısı ve Bölge sabitler */
   cxChanged:function(){ chFill(); hdrMeUpdate(); shAvRefresh(); if (HDR_PF){ HDR_PF = 0; if ($('#cxs') && !$('#cxs').hidden) cxProfile(CHE); } }
 };
 function chBase(){ return E.cfg ? base() + '/c' : ''; }
@@ -7072,7 +7143,7 @@ function chLoadPend(){
   CH.pend = {};
   try { o = s ? JSON.parse(s) : null; } catch(e){ o = null; }
   if (!o || !E.cfg || o.k !== E.cfg.k || !o.p || typeof o.p !== 'object') return;
-  for (id in o.p) if (o.p.hasOwnProperty(id)){ v = chOk(id, o.p[id]); if (v) CH.pend[id] = { t:v.t, n:v.n, m:v.m, r:v.r, x:v.x }; }
+  for (id in o.p) if (o.p.hasOwnProperty(id)){ v = chOk(id, o.p[id]); if (v) CH.pend[id] = { t:v.t, n:v.n, m:v.m, r:v.r, x:v.x, q:v.q, qn:v.qn, qm:v.qm }; }
 }
 
 /* ----- okunmamış sayısı (bu telefonda en son görülen mesaj saatinden sonrakiler) ----- */
@@ -7329,11 +7400,11 @@ function chFit(){
 function chHTML(){
   var f = cxFoot('ch');
   return '<div class="ch-wrap"><div class="ch-top"><button class="ch-back" type="button" data-act="chclose" aria-label="Geri">' + IC.back + '</button>'
-    + '<div class="ch-ti"><b id="chTitle">Şube sohbeti</b><span id="chSub"></span></div></div>' + kswHTML('ch')
+    + '<div class="ch-ti"><b id="chTitle">Şube sohbeti</b><span id="chSub"></span></div>' + cxStarBtn() + '</div>' + kswHTML('ch') + cxPinBox('ch')
     + '<div class="ch-list" id="chList" role="region" aria-label="Mesajlar" tabindex="0"></div>'
     + '<div class="ch-msg" id="chMsg" role="status" aria-live="polite"></div>'
     + '<div class="ch-foot"><div class="ch-as" id="chAsW"><button type="button" class="ch-pf" id="chPf" data-cx="prof" aria-label="Profil fotoğrafı" hidden></button><span class="ch-ast" id="chAsT"></span><span class="ch-chg" id="chChg"></span><select id="chAs" aria-label="Yazan kişiyi seç"></select></div>'
-    + f.stg
+    + f.rep + f.stg
     + '<div class="ch-in">' + f.tools + '<textarea id="chIn" rows="1" maxlength="' + CH_MAX + '" placeholder="Mesaj yaz" aria-label="Mesaj"></textarea>'
     + '<button type="button" class="ch-send" id="chSend" data-act="chsend" aria-label="Gönder">' + IC.send + '</button></div>'
     + '<p class="ch-note">Telefon numarası ve kişisel bilgi paylaşma.</p></div></div>';
@@ -7703,7 +7774,7 @@ function pushReady(){ return BG.on ? BG.list.some(function(x){ return !!x.k; }) 
 function pushTopics(){
   var t = [], tp, peers;
   if (BG.on){
-    BG.list.forEach(function(x){ if (x.k && !BG.mute[x.s]){ t.push(bgTopic(x.k)); t.push(tpUp(x.k)); } });
+    BG.list.forEach(function(x){ if (x.k && !BG.mute[x.s]){ t.push(bgTopic(x.k)); t.push(tpUp(x.k)); t.push(tpFb(x.k)); } });
     tp = bgSelfTopic(); if (tp) t.push(tp);
     tp = rcTopic(); if (tp) t.push(tp);
     return t;
@@ -8829,7 +8900,7 @@ function bmRenderRules(){
   h = '<div class="bmw" role="' + (BM.rules ? 'alert' : 'status') + '"><b>' + (BM.rules ? 'Mesaj için bir kez ayar gerekiyor' : 'Yeni özellikler için bir kez ayar gerekiyor') + '</b>'
     + '<p>' + (BM.rules ? 'Firebase\'e şube sohbetinin kuralını yapıştırman lazım. Bir kez yapılır, sonra bir daha sorulmaz.'
       : (bmAddMode() ? 'Bölge sohbeti, Sorgu Takip ve yeni özellikler için Firebase\'e yeni kuralı EKLEMEN lazım. Mevcut kurallarına dokunulmaz, hiçbir şey silinmez. O zamana kadar sohbet eskisi gibi çalışır.'
-        : 'Fotoğraf, dosya, okundu bilgisi, mesajı düzeltme, profil fotoğrafı, vardiya ve Bölge sohbeti için Firebase kurallarını bir kez yeniden yapıştırman lazım. O zamana kadar sohbet eskisi gibi çalışır.')) + '</p>'
+        : 'Yanıtla, sabitle, Müşteri Kampanyaları, Fikrin var mı?, fotoğraf, dosya, okundu bilgisi, profil fotoğrafı, vardiya ve Bölge sohbeti için Firebase kurallarını bir kez yeniden yapıştırman lazım. O zamana kadar sohbet eskisi gibi çalışır.')) + '</p>'
     + (bmAddMode() ? '<ol><li>«Kuralı kopyala»ya dokun.</li><li>«Firebase\'i aç» → <b>Kurallar</b> sekmesi → <b>"rules": {</b> satırının sonuna dokun, <b>Enter</b>\'a bas, yapıştır → <b>Yayınla</b>. Mevcut kuralları <b>silme</b>.</li><li>Buraya dön, «Tekrar dene»ye dokun.</li></ol>'
       : '<ol><li>«Kuralı kopyala»ya dokun.</li><li>«Firebase\'i aç» → <b>Kurallar</b> sekmesi → içindekilerin hepsini sil, yapıştır → <b>Yayınla</b>.</li><li>Buraya dön, «Tekrar dene»ye dokun.</li></ol><p>Sorgu gibi başka bir uygulamanın kuralı aynı yerdeyse onu silme; kopyaladığını onun yanına ekle.</p>')
     + '<button class="shb" type="button" data-bm="rcopy">Kuralı kopyala</button>'
@@ -8841,6 +8912,11 @@ function bmRenderRules(){
 
 /* ----- ayar denetimi: hiçbir şey yazmadan, sohbet düğümünü sorgula ----- */
 function bmIdxErr(st, j){ return st === 401 || st === 403 || (st === 400 && /index/i.test(j && j.error ? String(j.error) : '')); }
+function cpProbe(cb){                                                          /* 29. sürüm kural bloğu (yanıt, sabit mesaj, geri bildirim) yayında mı? true / false / null (belirsiz) */
+  var it = bmConn()[0];
+  if (!it){ cb(null); return; }
+  xhr('GET', bgUrl(it, '/cp.json?orderBy=%22t%22&limitToLast=1'), null, function(st, j){ cb(st === 200 ? true : (bmIdxErr(st, j) ? false : null)); });
+}
 function bmProbe(force){
   var it = bmConn()[0];
   if (!it || BM.probing) return;
@@ -8865,6 +8941,13 @@ function bmProbe(force){
       else { bmRenderRules(); bcRulesChanged(); return; }                       /* belirsiz: önceki durum kalır */
       if (!nw){                                                                 /* Bölge sohbetinin (rc) ve Sorgu bağlantısının (gc) kuralı da yayında mı? */
         BM.probing = true;
+        cpProbe(function(okc){                                                  /* 29. sürüm: yanıt / sabit mesaj / geri bildirim kuralı */
+        if (okc === false){
+          BM.probing = false; BM.need = { full:true }; BM.rulesNew = true; bmRenderRules(); bcRulesChanged(); sqAfter();
+          if (force) bmNote('Sohbet çalışıyor; yeni özellikler için kural henüz yayında görünmüyor. Yayınladıktan sonra birkaç saniye bekleyip tekrar dene.', false);
+          return;
+        }
+        if (okc === null){ BM.probing = false; bmRenderRules(); bcRulesChanged(); sqAfter(); return; }
         rcProbe(function(ok){
           if (ok === null){ BM.probing = false; bmRenderRules(); bcRulesChanged(); sqAfter(); return; }        /* belirsiz: önceki durum kalır */
           sqProbe(function(ok2){
@@ -8879,6 +8962,7 @@ function bmProbe(force){
               if (force) bmNote(BM.rulesNew ? 'Sohbet çalışıyor; yeni kural henüz yayında görünmüyor. Yayınladıktan sonra birkaç saniye bekleyip tekrar dene.' : 'Tamam, kural yayında. Yeni özellikler açıldı.', !BM.rulesNew);
             });
           });
+        });
         });
         return;
       }
@@ -9040,6 +9124,7 @@ function bcEnv(slug){
     render:function(stick){ if (BC.cur === slug) bcRenderThread(stick); bcRenderList(); },
     savePend:function(){ bcSavePend(); },
     put:function(id){ bcPut(slug, id); },
+    pinOk:function(){ return true; },                                           /* Bölge müdürü her şubenin yazışmasında sabitler */
     avUrls:function(k){ return bmConn().map(function(x){ return bgUrl(x, '/av/' + k + '.json?print=silent'); }); },   /* müdürün fotoğrafı bütün bağlı şubelere yazılır */
     avLocal:function(d){ if (d) LS.set('gk_bav', d); else LS.del('gk_bav'); },
     sync:function(){                                                            /* sonradan eklenen şubeye de müdürün fotoğrafı gitsin */
@@ -9092,7 +9177,7 @@ function bcLoadPend(){
   for (s in o) if (o.hasOwnProperty(s) && bmSlugOk(s) && o[s] && typeof o[s] === 'object' && !(o[s] instanceof Array))
     for (id in o[s]) if (o[s].hasOwnProperty(id)){
       v = chOk(id, o[s][id]);
-      if (v) bcTh(s).pend[id] = { t:v.t, n:v.n, m:v.m, r:v.r, x:v.x, busy:false, sent:false, fail:true };
+      if (v) bcTh(s).pend[id] = { t:v.t, n:v.n, m:v.m, r:v.r, x:v.x, q:v.q, qn:v.qn, qm:v.qm, busy:false, sent:false, fail:true };
     }
 }
 
@@ -9266,7 +9351,7 @@ function bcRenderList(){
   if (!rows.length) h = '<p class="bmnone bcnone">Henüz bağlı şube yok. Ayarlar\'dan şube ekle.</p>';
   else {
     if (bad) h += '<div class="bmw" role="alert"><b>Yazışma için bir kez ayar gerekiyor</b><p>Firebase\'deki sohbet kuralı güncellenmemiş. «Toplu mesaj» sekmesinde adım adım yönerge var.</p><button class="shb" type="button" data-bm="sub" data-v="all">Yönergeyi göster</button></div>';
-    else if (BM.rulesNew) h += '<div class="bmw" role="status"><b>Yeni özellikler için bir kez ayar gerekiyor</b><p>Fotoğraf, dosya, okundu bilgisi, profil fotoğrafı ve Bölge sohbeti kapalı. «Toplu mesaj» sekmesinde adım adım yönerge var. O zamana kadar sohbet eskisi gibi çalışır.</p><button class="shb" type="button" data-bm="sub" data-v="all">Yönergeyi göster</button></div>';
+    else if (BM.rulesNew) h += '<div class="bmw" role="status"><b>Yeni özellikler için bir kez ayar gerekiyor</b><p>Yanıtla, sabitle, Müşteri Kampanyaları, Fikrin var mı?, fotoğraf, dosya, okundu bilgisi, profil fotoğrafı ve Bölge sohbeti kapalı. «Toplu mesaj» sekmesinde adım adım yönerge var. O zamana kadar sohbet eskisi gibi çalışır.</p><button class="shb" type="button" data-bm="sub" data-v="all">Yönergeyi göster</button></div>';
     h += '<div class="bcl">' + rcRowHTML();
     rows.forEach(function(r){
       var nm = bgName(r.it.s), sn = bcSnip(r), un = r.un, aria = nm + '. ' + sn + (un ? '. ' + un + ' okunmamış' : '');
@@ -9322,11 +9407,11 @@ function bcFit(){
 function bcHTML(){
   var f = cxFoot('bc');
   return '<div class="ch-wrap"><div class="ch-top"><button class="ch-back" type="button" data-bc="close" aria-label="Konuşmadan çık">' + IC.back + '</button>'
-    + '<div class="ch-ti"><b id="bcTitle"></b><span id="bcSub"></span></div></div>'
+    + '<div class="ch-ti"><b id="bcTitle"></b><span id="bcSub"></span></div>' + cxStarBtn() + '</div>' + cxPinBox('bc')
     + '<div class="ch-list" id="bcList" role="region" aria-label="Mesajlar" tabindex="0"></div>'
     + '<div class="ch-msg" id="bcMsg" role="status" aria-live="polite"></div>'
     + '<div class="ch-foot"><div class="ch-as"><button type="button" class="ch-pf" id="bcPf" data-cx="prof" aria-label="Profil fotoğrafı"></button><span class="ch-ast" id="bcAs"></span></div>'
-    + f.stg
+    + f.rep + f.stg
     + '<div class="ch-in">' + f.tools + '<textarea id="bcIn" rows="1" maxlength="' + BC_MAX + '" placeholder="Mesaj yaz" aria-label="Mesaj"></textarea>'
     + '<button type="button" class="ch-send" data-bc="send" aria-label="Gönder">' + IC.send + '</button></div></div></div>';
 }
@@ -10055,7 +10140,7 @@ function vdParse(buf){
    Üst çubuktaki «Hızlı erişim» düğmesi: Vardiya çizelgesi + «Şengüller Yarışmaları» ve «Turkcell Çalışan Kampanyaları» yayınları.
    Şube uygulamasında kendi şubenin içeriği, Bölge ekranında şube seçilerek bütün şubelerin içeriği görünür.
    Ortak kayıtta (g/<kod>/…):  vd = { t: sunucu saati, j: çizelge (JSON metni), u: yükleyenin adı }
-     yl/<sy|tk>/<kimlik> = { t, n: yayınlayan, b: başlık, s?: açıklama, a?: ek kimliği, at?: 'i' | 'f', an?: dosya adı, as?: bayt, th?: küçük resim }
+     yl/<sy|tk|mk>/<kimlik> = { t, n: yayınlayan, b: başlık, s?: açıklama, a?: ek kimliği, at?: 'i' | 'f', an?: dosya adı, as?: bayt, th?: küçük resim }
      yp/<ek kimliği>     = { t, d: base64, y: tür }   (yayının eki)
    Yeni içerik olup olmadığı ayrıca yoklanır (birkaç bayt: vd/t ve yl/<bölüm> anahtar listesi); yeni varsa düğmede nokta çıkar.
    Çizelge ya da yayın gidince şubedeki herkese (ve bölge müdürüne) bildirim gider; bildirimde içerik yoktur, yalnızca bölüm adı.
@@ -10063,13 +10148,14 @@ function vdParse(buf){
 var HB_SEC = [
   { k:'vd', n:'Vardiya', t:'Haftalık çalışma çizelgesi' },
   { k:'sy', n:'Şengüller Yarışmaları', t:'Yarışma duyuruları' },
-  { k:'tk', n:'Turkcell Çalışan Kampanyaları', t:'Çalışanlara özel kampanyalar', ay:true }
+  { k:'tk', n:'Turkcell Çalışan Kampanyaları', t:'Çalışanlara özel kampanyalar', ay:true },
+  { k:'mk', n:'Müşteri Kampanyaları', t:'Müşterilere sunulan kampanyalar', ay:true }
 ];
 var HB_LIST = 30, HB_TITLE = 80, HB_NOTE = 300, HB_FILE = 2000000, HB_PHOTO = 1500000, HB_XL = 8000000;
 var HB_SDLEN = 15, HB_SDKEEP = 7;                                               /* «Son durum» kaydı: kimliği 15 karakter (öteki yayınlar 14); bölümde en yeni 7'si saklanır */
 var HB_ZS = [0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.6, 0.75, 0.9, 1, 1.15, 1.3, 1.5, 1.75, 2];
-var HB_PUSH = { vd:'Vardiya çizelgesi güncellendi.', sy:'Şengüller Yarışmaları\'na yeni yayın eklendi.', tk:'Turkcell Çalışan Kampanyaları\'na yeni yayın eklendi.' };
-var HB_PUSH_SD = { sy:'Şengüller Yarışmaları: son durum güncellendi.', tk:'Turkcell Çalışan Kampanyaları: son durum güncellendi.' };
+var HB_PUSH = { vd:'Vardiya çizelgesi güncellendi.', sy:'Şengüller Yarışmaları\'na yeni yayın eklendi.', tk:'Turkcell Çalışan Kampanyaları\'na yeni yayın eklendi.', mk:'Müşteri Kampanyaları\'na yeni yayın eklendi.' };
+var HB_PUSH_SD = { sy:'Şengüller Yarışmaları: son durum güncellendi.', tk:'Turkcell Çalışan Kampanyaları: son durum güncellendi.', mk:'Müşteri Kampanyaları: son durum güncellendi.' };
 var HUB = { open:false, sd:false, page:'home', sec:'', tid:'', st:{}, seen:{}, tm:0, busy:false, t0:0, gen:0, from:null, vz:0, vi:0, key:'?', comp:null, up:null, rm:null, nt:0, sig:'', rk:'', cmp:{}, ready:false };
 var HB = { stg:null, stgBusy:false, edit:'', note:null };                      /* js_cx.js'nin ek hazırlama işlevleri için "konuşma" kaydı */
 var HBE = {
@@ -10081,7 +10167,8 @@ IC.hchev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 var HB_IC = {
   vd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
   sy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5.5a1.5 1.5 0 0 0 0 3H8M16 6h2.5a1.5 1.5 0 0 1 0 3H16M12 13v4M8.5 20h7"/></svg>',
-  tk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3l11 4V7L3 11z"/><path d="M17 9.5a4 4 0 0 1 0 5M6.5 15l1.3 4.5h2.4"/></svg>'
+  tk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3l11 4V7L3 11z"/><path d="M17 9.5a4 4 0 0 1 0 5M6.5 15l1.3 4.5h2.4"/></svg>',
+  mk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>'
 };
 
 /* ----- yardımcılar ----- */
@@ -10141,7 +10228,7 @@ function hubCur(){ return hubTgt(HUB.tid) || hubTargets()[0] || null; }
 function hubL(){ return { kl:[], ks:'', n:0, items:null, ls:'', busy:false, err:'', got:false }; }
 function hubSt(tid){
   var s = HUB.st[tid];
-  if (!s) s = HUB.st[tid] = { vd:{ pt:null, t:0, m:null, u:'', ok:false, busy:false, err:'', bad:false, got:false }, sy:hubL(), tk:hubL() };
+  if (!s) s = HUB.st[tid] = { vd:{ pt:null, t:0, m:null, u:'', ok:false, busy:false, err:'', bad:false, got:false }, sy:hubL(), tk:hubL(), mk:hubL() };
   return s;
 }
 function hubKeys(j){                                                           /* shallow cevabı → en yeni HB_LIST kimlik (yeniden eskiye) */
@@ -10186,13 +10273,13 @@ function hubSched(){
   HUB.tm = setTimeout(hubTick, ms);
 }
 function hubProbe(t, done){
-  var s = hubSt(t.id), n = 3, gen = HUB.gen;
+  var s = hubSt(t.id), n = 4 + (BG.on ? 1 : 0), gen = HUB.gen;
   function fin(){ n--; if (n === 0) done(); }
   xhr('GET', t.url('/vd/t.json'), null, function(st, j){
     if (gen === HUB.gen){ s.vd.got = true; if (st === 200) s.vd.pt = typeof j === 'number' && isFinite(j) ? j : 0; }
     fin();
   });
-  ['sy', 'tk'].forEach(function(k){
+  ['sy', 'tk', 'mk'].forEach(function(k){
     xhr('GET', t.url('/yl/' + k + '.json?shallow=true'), null, function(st, j){
       var a;
       if (gen === HUB.gen){
@@ -10201,6 +10288,11 @@ function hubProbe(t, done){
       }
       fin();
     });
+  });
+  if (BG.on) xhr('GET', t.url('/fb.json?shallow=true'), null, function(st, j){                      /* 29. sürüm: geri bildirim kimlikleri (yalnız Bölge) */
+    var a, f = fbSt(t.id);
+    if (gen === HUB.gen){ f.got = true; if (st === 200){ a = hubKeys(j); f.n = a.length; f.ids = a.slice(0, 200); } }
+    fin();
   });
 }
 function hubTick(){
@@ -10222,7 +10314,7 @@ function hubDot(){
   var d = $('#hubDot'), b = $('#btnHub'), any = false, ts = hubTargets(), i, j;
   hubBtn();
   for (i = 0; i < ts.length && !any; i++) for (j = 0; j < HB_SEC.length; j++) if (hubIsNew(ts[i].id, HB_SEC[j].k)){ any = true; break; }
-  if (!any && (sqIsNew() || kzIsNew() || sgIsNew())) any = true;
+  if (!any && (sqIsNew() || kzIsNew() || sgIsNew() || fbIsNew())) any = true;
   if (d) d.hidden = !any;
   if (b) b.setAttribute('aria-label', 'Hızlı erişim' + (any ? ', yeni içerik var' : ''));
   return any;
@@ -10336,6 +10428,7 @@ function hubLoad(tid, k){
 function hubShown(tid, k){ var t = hubCur(); return HUB.open && HUB.page === 'sec' && HUB.sec === k && !!t && t.id === tid; }
 function hubEnsure(force){                                                     /* açık sayfanın verisi eskiyse (ya da hiç yoksa) yükle */
   var t = hubCur(), k = HUB.sec, s, L;
+  if (HUB.open && HUB.page === 'fb'){ fbEnsure(false); return; }
   if (!HUB.open || HUB.page !== 'sec' || !t) return;
   s = hubSt(t.id);
   if (k === 'vd'){ L = s.vd; if (force || !L.ok || (typeof L.pt === 'number' && L.pt !== L.t)) hubLoad(t.id, 'vd'); }
@@ -10640,7 +10733,7 @@ function csSig(){
    Sorgu Takip: bağlantı yoksa; Kişi Sayım ve mağaza kodu gerektiren kutu: veri / kod yoksa gizlenir (kişinin orada yapacağı bir şey yok). */
 function hubLoaded(ts){
   var i, s;
-  for (i = 0; i < ts.length; i++){ s = hubSt(ts[i].id); if (!s.vd.got || !s.sy.got || !s.tk.got) return false; }
+  for (i = 0; i < ts.length; i++){ s = hubSt(ts[i].id); if (!s.vd.got || !s.sy.got || !s.tk.got || !s.mk.got) return false; }
   return ts.length > 0;
 }
 function hubHas(k, ts){
@@ -10664,10 +10757,11 @@ function hubRowOn(k, ts){
   if (k === 'kz') return !!kzMode() && kzHave();
   if (k === 'sg') return !!sgMode() && sgHave();
   if (k === 'cs') return !!csMode() && csHas();
+  if (k === 'fb') return !!BG.on;
   return hubCanPub() || hubHas(k, ts);
 }
 function hubAny(){
-  var ts = hubTargets(), a = ['sq', 'kz', 'sg', 'cs', 'vd', 'sy', 'tk'], i;
+  var ts = hubTargets(), a = ['sq', 'kz', 'sg', 'cs', 'fb', 'vd', 'sy', 'tk', 'mk'], i;
   if (!ts.length) return false;
   for (i = 0; i < a.length; i++) if (hubRowOn(a[i], ts)) return true;
   return false;
@@ -10680,6 +10774,7 @@ function hubHome(ts){
   if (hubRowOn('kz', ts)) h += kzHubTile();
   if (hubRowOn('sg', ts)) h += sgHubTile();
   if (hubRowOn('cs', ts)) h += csHubTile();
+  if (hubRowOn('fb', ts)) h += fbHubTile();
   for (i = 0; i < HB_SEC.length; i++){
     k = HB_SEC[i].k; any = false;
     if (!hubRowOn(k, ts)) continue;
@@ -10702,10 +10797,11 @@ function hubSig(){
   var t = hubCur(), s, k = HUB.sec, ts = hubTargets(), a = [HUB.page, HUB.sec, HUB.tid, HUB.vi, HUB.vz, HUB.open ? 1 : 0, ts.length, hubCanPub() ? 1 : 0], i, j, x;
   for (i = 0; i < ts.length; i++){
     x = hubSt(ts[i].id);
-    a.push(ts[i].id, x.vd.pt, x.vd.t, x.vd.ok, x.vd.err, x.vd.bad, x.vd.got, x.sy.ks, x.sy.n, x.tk.ks, x.tk.n, x.sy.got, x.tk.got);
+    a.push(ts[i].id, x.vd.pt, x.vd.t, x.vd.ok, x.vd.err, x.vd.bad, x.vd.got, x.sy.ks, x.sy.n, x.tk.ks, x.tk.n, x.sy.got, x.tk.got, x.mk.ks, x.mk.n, x.mk.got);
     for (j = 0; j < HB_SEC.length; j++) a.push(hubIsNew(ts[i].id, HB_SEC[j].k) ? 1 : 0);
   }
-  if (HUB.page === 'home') a.push(sqHubSig(), kzHubSig(), sgHubSig(), csSig());
+  if (HUB.page === 'home') a.push(sqHubSig(), kzHubSig(), sgHubSig(), csSig(), fbSig());
+  if (HUB.page === 'fb') a.push(fbSig());
   if (HUB.page === 'cs') a.push(csSig());
   if (t && HUB.page === 'sec' && k !== 'vd'){ s = hubSt(t.id)[k]; a.push(s.ls, s.err, s.items ? s.items.length : -1, hubMe()); }
   if (t && HUB.page === 'sec' && k === 'vd') a.push(hubMe());
@@ -10733,6 +10829,10 @@ function hubRender(){
     tg.hidden = ts.length < 2; if (!tg.hidden) tg.innerHTML = csChips(ts);
     act.hidden = true;
     h = csMode() ? csView() : '<p class="hb-em">Bu bölümü yalnız müdür, müdür yardımcısı ve Bölge görür.</p>';
+  } else if (HUB.page === 'fb'){
+    title = 'Geri bildirimler'; sub = 'Bölge · ' + ts.length + ' şube';
+    tg.hidden = true; act.hidden = true;
+    h = BG.on ? fbView(ts) : '<p class="hb-em">Bu bölümü yalnız Bölge görür.</p>';
   } else {
     sp = hubSec(HUB.sec); title = sp.n; sub = t.name;
     tg.hidden = ts.length < 2; if (!tg.hidden) tg.innerHTML = hubChips(ts);
@@ -11819,6 +11919,9 @@ function hubClick(e){
   else if (a === 'kz') kzOpen();
   else if (a === 'sg') sgOpen();
   else if (a === 'cs') csOpen();
+  else if (a === 'fb') fbOpen();
+  else if (a === 'fbcp') fbCopy(b.getAttribute('data-i'));
+  else if (a === 'fball') fbCopy('all');
   else if (a === 'csall'){ CS.all = true; CS.open = {}; hubRender(); }
   else if (a === 'cst'){ CS.all = false; CS.open = {}; HUB.tid = b.getAttribute('data-t'); hubRender(); }
   else if (a === 'csd'){ var dn = parseInt(b.getAttribute('data-d'), 10); if (CS.open[dn]) delete CS.open[dn]; else CS.open[dn] = 1; hubRender(); }
@@ -11830,7 +11933,7 @@ function hubAct(){
 function hubBack(){
   var s = $('#hubSheet');
   if (s && !s.hidden){ hubSheetClose(false); return; }
-  if (HUB.page === 'sec' || HUB.page === 'cs'){ HUB.page = 'home'; HUB.sec = ''; hubNote('', true); hubRender(); return; }
+  if (HUB.page === 'sec' || HUB.page === 'cs' || HUB.page === 'fb'){ HUB.page = 'home'; HUB.sec = ''; hubNote('', true); hubRender(); return; }
   hubClose();
 }
 function hubBuild(){
@@ -11876,7 +11979,7 @@ function hubClose(){
 function hubCfg(){
   var ts = hubTargets(), key = BG.on ? ts.map(function(t){ return t.id + ':' + t.k; }).join(',') : (E.cfg ? E.cfg.k : ''), b = $('#btnHub');
   if (HUB.key !== key){
-    HUB.key = key; HUB.gen++; HUB.st = {}; HUB.busy = false; HUB.cmp = {}; HUB.ready = false; clearTimeout(HUB.tm); HUB.tm = 0;
+    HUB.key = key; HUB.gen++; HUB.st = {}; fbReset(); HUB.busy = false; HUB.cmp = {}; HUB.ready = false; clearTimeout(HUB.tm); HUB.tm = 0;
     if (HUB.open) hubClose();
     hubSeenLoad();
     if (ts.length) setTimeout(hubTick, 1200);
@@ -11901,8 +12004,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 44;
-var FUN_VER = 28;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 45;
+var FUN_VER = 29;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -13907,6 +14010,7 @@ var RCE = {
   savePend:function(){ rcSavePend(); },
   put:function(id){ rcPut(id); },
   mod:function(){ return BG.on; },                                              /* Bölge müdürü her mesajı kaldırabilir */
+  pinOk:function(){ return BG.on; },                                            /* Bölge sohbeti odasında yalnız Bölge müdürü sabitler */
   avUrls:function(k){ return RC.rk && rcDb() ? [rcUrl('/av/' + k + '.json?print=silent')] : []; },
   avLocal:function(d){ if (BG.on){ if (d) LS.set('gk_bav', d); else LS.del('gk_bav'); } },
   sync:function(){                                                              /* kişinin şube sohbetindeki / Yazışmalar'daki profil fotoğrafı bu odada da görünsün (odada hiç yoksa) */
@@ -13987,7 +14091,7 @@ function rcPendLoad(){
   th = rcTh();
   for (id in o.p) if (o.p.hasOwnProperty(id)){
     v = chOk(id, o.p[id]);
-    if (v) th.pend[id] = { t:v.t, n:v.n, m:v.m, r:v.r, x:v.x, busy:false, sent:false, fail:true };
+    if (v) th.pend[id] = { t:v.t, n:v.n, m:v.m, r:v.r, x:v.x, q:v.q, qn:v.qn, qm:v.qm, busy:false, sent:false, fail:true };
   }
 }
 
@@ -14348,11 +14452,11 @@ function rcFit(){
 function rcHTML(){
   var f = cxFoot('rc');
   return '<div class="ch-wrap"><div class="ch-top"><button class="ch-back" type="button" data-rc="close" aria-label="Geri">' + IC.back + '</button>'
-    + '<div class="ch-ti"><b id="rcTitle">Bölge sohbeti</b><span>Tüm şubeler ve Bölge müdürü · herkes görür</span></div></div>' + kswHTML('rc')
+    + '<div class="ch-ti"><b id="rcTitle">Bölge sohbeti</b><span>Tüm şubeler ve Bölge müdürü · herkes görür</span></div>' + cxStarBtn() + '</div>' + kswHTML('rc') + cxPinBox('rc')
     + '<div class="ch-list" id="rcList" role="region" aria-label="Mesajlar" tabindex="0"></div>'
     + '<div class="ch-msg" id="rcMsg" role="status" aria-live="polite"></div>'
     + '<div class="ch-foot"><div class="ch-as" id="rcAsW"><button type="button" class="ch-pf" id="rcPf" data-cx="prof" aria-label="Profil fotoğrafı" hidden></button><span class="ch-ast" id="rcAs"></span></div>'
-    + f.stg
+    + f.rep + f.stg
     + '<div class="ch-in">' + f.tools + '<textarea id="rcIn" rows="1" maxlength="' + RC_MAX + '" placeholder="Bölge sohbetine yaz" aria-label="Mesaj"></textarea>'
     + '<button type="button" class="ch-send" data-rc="send" aria-label="Gönder">' + IC.send + '</button></div>'
     + '<p class="ch-note">Telefon numarası ve kişisel bilgi paylaşma.</p></div></div>';
@@ -17105,6 +17209,423 @@ function outTypingInit(){
   document.addEventListener('focusout', function(e){ if (outField(e)){ clearTimeout(OUTK.t); OUTK.t = setTimeout(function(){ document.body.classList.remove('typing'); }, 300); } });
 }
 
+/* ================= 29. sürüm — sohbette YANITLA · SABİTLE · YILDIZLA · KOPYALA =================
+   Üç sohbet ekranı (Şube sohbeti, Bölge ▸ Yazışmalar, Bölge sohbeti odası) aynı kodu kullanır; her mesaja dokununca işlem sayfası açılır.
+     Yanıtla     : yazı alanının üstünde «Yanıtlanıyor» şeridi; gönderilen mesaja q (yanıtlanan kimlik), qn (yazarı), qm (alıntı, ≤ 100) eklenir.
+                   Balondaki alıntıya dokununca asıl mesaja gidilir (yüklüyse).
+     Sabitle     : g/<kod>/cp/<mesaj kimliği> (Bölge odasında rc/<anahtar>/cp/…) = { t, n: sabitleyen, w: mesajı yazan, m: önizleme (≤ 120) }.
+                   En çok 3; dördüncüde en eskisi kalkar. Şube sohbetinde müdür, müdür yardımcısı ve Bölge; Bölge odasında yalnız Bölge sabitler. Herkes görür.
+     Yıldızla    : yalnız bu telefonda (gk_stars); üstteki ★ düğmesi yıldızlıların listesini açar (mesaja git / kopyala / kaldır).
+     Kopyala     : mesajın metni panoya.
+   Yanıtla ve Sabitle YENİ Firebase kurallarını ister (cp düğümüne dizinli sorgu 200 dönerse açılır: th.cp === true); kural yoksa yalnız Kopyala ve Yıldızla görünür. */
+var CX_PINMAX = 3, CX_QMAX = 100, CX_PVMAX = 120, CX_STAR_MAX = 60, CX_STAR_KEY = 'gk_stars';
+IC.reply = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7L4 12.5 10 18"/><path d="M4 12.5h9a7 7 0 0 1 7 7"/></svg>';
+IC.pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5h6l-1 6 3 3.2v1.8H7v-1.8l3-3.2z"/><path d="M12 14.5V21"/></svg>';
+IC.star = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.3l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.7l6-.9z"/></svg>';
+IC.starf = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.3l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.7l6-.9z"/></svg>';
+
+function cxSnip(m, n){                                                         /* mesajın kısa metni; yalnız eki olan mesajda ek yazısı */
+  var t = cxShowText(m) ? String(m.m) : cxPh(m);
+  t = t.replace(/\s+/g, ' ').replace(/^ | $/g, '');
+  return t.length > n ? t.slice(0, n - 1) + '…' : t;
+}
+function cxSelecting(){ try { var s = window.getSelection ? window.getSelection() : null; return !!s && String(s).length > 0; } catch(e){ return false; } }
+function cxStarBtn(){ return '<button type="button" class="ch-star" data-cx="starl" aria-label="Yıldızlı mesajlar">' + IC.star + '</button>'; }
+function cxPinBox(pre){ return '<div class="ch-pins" id="' + pre + 'Pins" hidden></div>'; }
+function cxWhen(t){ var d = new Date(t); return d.getDate() + ' ' + CH_AY[d.getMonth()] + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+
+/* ----- alıntı (yanıtla) ----- */
+function cxQuoteHTML(m){
+  if (!m.q) return '';
+  return '<button type="button" class="cq" data-cx="qt" data-q="' + m.q + '" aria-label="Yanıtlanan mesaja git"><b>' + esc(m.qn) + '</b><span>' + esc(m.qm) + '</span></button>';
+}
+function cxRepStart(ev, id){
+  var th = cxTh(ev.th()), m = cxViewMsg(ev, id), ta = $('#' + ev.pre + 'In');
+  if (!m || m.tomb || th.cp !== true) return;
+  if (th.edit) cxEditCancel(ev);
+  th.rep = { id:id, n:m.n, m:cxSnip(m, CX_QMAX) };
+  cxRepRender(ev);
+  try { if (ta) ta.focus(); } catch(e){}
+}
+function cxRepRender(ev){
+  var th = cxTh(ev.th()), b = $('#' + ev.pre + 'Rep'), r = th.rep;
+  if (!b) return;
+  b.innerHTML = r ? '<span class="cx-sp f">' + IC.reply + '</span><span class="cx-sl"><b>Yanıtlanıyor: ' + esc(r.n) + '</b><i>' + esc(r.m) + '</i></span><button type="button" class="cx-x" data-cx="repx" aria-label="Yanıtı bırak">' + IC.xx + '</button>' : '';
+  b.hidden = !r;
+}
+function cxGoto(ev, id){                                                       /* mesaja kaydır ve kısa süre vurgula; yüklü değilse false */
+  var L = $('#' + ev.pre + 'List'), n = L && CX_ID.test(String(id)) ? L.querySelector('[data-mid="' + id + '"]') : null;
+  if (!n){ cxNote(ev, 'Bu mesaj eski mesajların arasında. Yukarı kaydırıp eski mesajları yükle.', false); return false; }
+  L.scrollTop = Math.max(0, L.scrollTop + n.getBoundingClientRect().top - L.getBoundingClientRect().top - Math.round(L.clientHeight / 3));
+  if ((' ' + n.className + ' ').indexOf(' hl ') < 0) n.className += ' hl';
+  setTimeout(function(){ n.className = n.className.replace(/ hl\b/g, ''); }, 1800);
+  return true;
+}
+
+/* ----- yıldızlar (yalnız bu telefonda) ----- */
+function cxScope(ev){ return 's' + fnv(String(ev.url('/c') || '')); }
+function cxStarAll(){ var o = jget(CX_STAR_KEY, {}); return o && typeof o === 'object' && !(o instanceof Array) ? o : {}; }
+function cxStarList(ev){ var a = cxStarAll()[cxScope(ev)]; return a instanceof Array ? a : []; }
+function cxStarMap(ev){ var a = cxStarList(ev), o = {}, i; for (i = 0; i < a.length; i++) if (a[i] && a[i].id) o[a[i].id] = 1; return o; }
+function cxStarred(ev, id){ return !!cxStarMap(ev)[id]; }
+function cxStarToggle(ev, id){                                                 /* true: eklendi, false: kaldırıldı, null: olmadı */
+  var all = cxStarAll(), sc = cxScope(ev), a = cxStarList(ev), i, m;
+  for (i = 0; i < a.length; i++) if (a[i] && a[i].id === id){ a.splice(i, 1); all[sc] = a; jset(CX_STAR_KEY, all); return false; }
+  m = cxViewMsg(ev, id);
+  if (!m || m.tomb) return null;
+  a.unshift({ id:id, n:m.n, m:cxSnip(m, 200), t:m.t });
+  if (a.length > CX_STAR_MAX) a.length = CX_STAR_MAX;
+  all[sc] = a; jset(CX_STAR_KEY, all);
+  return true;
+}
+function cxStarDel(ev, id){
+  var all = cxStarAll(), sc = cxScope(ev), a = cxStarList(ev), i;
+  for (i = 0; i < a.length; i++) if (a[i] && a[i].id === id){ a.splice(i, 1); break; }
+  all[sc] = a; jset(CX_STAR_KEY, all);
+}
+function cxListRow(w, when, txt, btns){
+  return '<div class="cxs-star"><div class="cxs-sm"><b>' + esc(w) + '</b><i>' + esc(when) + '</i></div><p>' + esc(txt) + '</p><div class="cxs-sa">' + btns + '</div></div>';
+}
+function cxStarSheet(ev){
+  var a = cxStarList(ev), h = '<div class="cxs-h">Yıldızlı mesajlar</div>', i, x;
+  if (!a.length) h += '<p class="cxs-e">Henüz yıldızlı mesaj yok. Bir mesaja dokunup «Yıldızla»yı seç. Yıldızlar yalnız bu telefonda durur.</p>';
+  for (i = 0; i < a.length && i < 30; i++){
+    x = a[i];
+    h += cxListRow(x.n, cxWhen(x.t), x.m, '<button type="button" class="cxs-sb" data-cxs="sgo:' + x.id + '">Mesaja git</button><button type="button" class="cxs-sb" data-cxs="scp:' + x.id + '">Kopyala</button><button type="button" class="cxs-sb" data-cxs="sdel:' + x.id + '">Kaldır</button>');
+  }
+  h += cxSB('close', '', 'Kapat', 'g');
+  cxSheetOpen(ev, '', h);
+}
+
+/* ----- sabitli mesajlar ----- */
+function cxPinned(ev, id){ var th = cxTh(ev.th()), i; if (th.pins) for (i = 0; i < th.pins.length; i++) if (th.pins[i].id === id) return true; return false; }
+function cxPinMap(th){ var a = th.pins || [], o = {}, i; if (th.cp === true) for (i = 0; i < a.length; i++) o[a[i].id] = 1; return o; }
+function cxPinOk(ev){ return !!(ev.pinOk && ev.pinOk()); }
+function cxPinSig(a){ var s = [], i; for (i = 0; i < a.length; i++) s.push(a[i].id + ':' + a[i].t); return s.join(','); }
+function cxPinPoll(ev, force){
+  var th = cxTh(ev.th()), gen = th.gen, u = ev.url('/cp.json?orderBy=%22t%22&limitToLast=' + (CX_PINMAX + 2));
+  if (!u || th.pinBusy) return;
+  if (!force && Date.now() - (th.pinAt || 0) < (th.cp === false ? 60000 : 8000)) return;
+  th.pinBusy = true; th.pinAt = Date.now();
+  xhr('GET', u, null, function(st, j){
+    var k, r, a = [], ch = false, ex, i;
+    if (gen !== th.gen || !th.cxi) return;
+    th.pinBusy = false;
+    if (st === 200){
+      if (j && typeof j === 'object') for (k in j) if (j.hasOwnProperty(k) && CX_ID.test(k)){
+        r = j[k];
+        if (!r || typeof r.t !== 'number' || typeof r.n !== 'string' || typeof r.m !== 'string' || typeof r.w !== 'string' || !r.n || !r.m || !r.w || r.n.length > 40 || r.w.length > 40 || r.m.length > CX_PVMAX) continue;
+        a.push({ id:k, t:r.t, n:r.n, m:r.m, w:r.w });
+      }
+      a.sort(function(x, y){ return y.t - x.t; });
+      if (a.length > CX_PINMAX){                                               /* aynı anda iki kişi sabitlediyse fazlalık (en eskiler) temizlenir */
+        ex = a.slice(CX_PINMAX); a.length = CX_PINMAX;
+        if (cxPinOk(ev)) for (i = 0; i < ex.length; i++) xhr('PUT', ev.url('/cp/' + ex[i].id + '.json?print=silent'), 'null', function(){});
+      }
+      if (th.cp !== true){ th.cp = true; ch = true; }
+      if (cxPinSig(a) !== cxPinSig(th.pins || [])){ th.pins = a; ch = true; }
+    } else if ((st === 400 && /index/i.test(j && j.error ? String(j.error) : '')) || st === 401 || st === 403){
+      if (th.cp !== false || (th.pins && th.pins.length)){ th.cp = false; th.pins = []; ch = true; }
+    }
+    if (ch){ cxPinRender(ev); ev.render(false); }
+  });
+}
+function cxPinRender(ev){
+  var th = cxTh(ev.th()), b = $('#' + ev.pre + 'Pins'), a = th.pins || [], n = a.length, p;
+  if (!b) return;
+  if (th.cp !== true || !n){ b.innerHTML = ''; b.hidden = true; return; }
+  p = a[0];
+  b.innerHTML = '<div class="cpn"><button type="button" class="cpg" data-cx="pgo" aria-label="' + esc(n > 1 ? 'Sabitli mesajlar (' + n + ')' : 'Sabitli mesaja git') + '"><span class="cpi">' + IC.pin + '</span><span class="cpt"><b>Sabit · ' + esc(p.w) + '</b><i>' + esc(p.m) + '</i></span>' + (n > 1 ? '<span class="cpc">' + n + ' sabit</span>' : '') + '</button>'
+    + (n === 1 && cxPinOk(ev) ? '<button type="button" class="cpx" data-cx="pdel" data-p="' + p.id + '" aria-label="Sabitlemeyi kaldır">' + IC.xx + '</button>' : '') + '</div>';
+  b.hidden = false;
+}
+function cxPinBar(ev){                                                         /* sabit çubuğa dokunma: tek sabit varsa mesaja git, çoksa liste */
+  var th = cxTh(ev.th()), a = th.pins || [];
+  if (th.cp !== true || !a.length) return;
+  if (a.length === 1) cxGoto(ev, a[0].id); else cxPinSheet(ev);
+}
+function cxPinSheet(ev){
+  var th = cxTh(ev.th()), a = th.pins || [], h = '<div class="cxs-h">Sabitli mesajlar</div>', i, x, can = cxPinOk(ev);
+  for (i = 0; i < a.length; i++){
+    x = a[i];
+    h += cxListRow(x.w, cxWhen(x.t) + ' · ' + x.n + ' sabitledi', x.m, '<button type="button" class="cxs-sb" data-cxs="pgo2:' + x.id + '">Mesaja git</button>' + (can ? '<button type="button" class="cxs-sb" data-cxs="pdel:' + x.id + '">Sabitlemeyi kaldır</button>' : ''));
+  }
+  h += cxSB('close', '', 'Kapat', 'g');
+  cxSheetOpen(ev, '', h);
+}
+function cxPinPut(ev, id, body, old){
+  var th = cxTh(ev.th()), gen = th.gen, put;
+  put = function(){
+    xhr('PUT', ev.url('/cp/' + id + '.json?print=silent'), body, function(st){
+      if (gen !== th.gen) return;
+      if (st >= 200 && st < 300){ cxNote(ev, old ? 'Sabitlendi. En eski sabitli mesaj kalktı (en çok ' + CX_PINMAX + ').' : 'Sabitlendi.', true); cxPinPoll(ev, true); }
+      else { if (st === 400 || st === 401 || st === 403){ th.cp = false; th.pins = []; } cxNote(ev, 'Sabitlenemedi. Tekrar dene.', false); cxPinRender(ev); }
+    });
+  };
+  if (old) xhr('PUT', ev.url('/cp/' + old.id + '.json?print=silent'), 'null', function(){ put(); }); else put();
+}
+function cxPinToggle(ev, id){
+  var th = cxTh(ev.th()), m = cxViewMsg(ev, id), me = ev.me(), a = th.pins || [], gen = th.gen;
+  if (th.cp !== true || !cxPinOk(ev) || !me) return;
+  if (cxPinned(ev, id)){ cxPinDel(ev, id); return; }
+  if (!m || m.tomb || m.wait) return;
+  cxPinPut(ev, id, '{"t":{".sv":"timestamp"},"n":' + JSON.stringify(String(me).slice(0, 40)) + ',"m":' + JSON.stringify(cxSnip(m, CX_PVMAX)) + ',"w":' + JSON.stringify(m.n) + '}', a.length >= CX_PINMAX ? a[a.length - 1] : null);
+}
+function cxPinDel(ev, id){
+  var th = cxTh(ev.th()), gen = th.gen;
+  if (!cxPinOk(ev) || !cxPinned(ev, id)) return;
+  xhr('PUT', ev.url('/cp/' + id + '.json?print=silent'), 'null', function(st){
+    if (gen !== th.gen) return;
+    if (st >= 200 && st < 300){ th.pins = (th.pins || []).filter(function(p){ return p.id !== id; }); cxPinRender(ev); ev.render(false); cxNote(ev, 'Sabitleme kaldırıldı.', true); }
+    else cxNote(ev, 'Kaldırılamadı. Tekrar dene.', false);
+  });
+}
+
+/* ----- işlem sayfasındaki yeni eylemler (cxSheetAct bilinmeyen eylemi buraya verir) ----- */
+function cxAct29(ev, id, a){
+  var i = a.indexOf(':'), k = i > 0 ? a.slice(0, i) : a, p = i > 0 ? a.slice(i + 1) : '', r, x, l, j;
+  if (k === 'rep'){ cxSheetClose(); cxRepStart(ev, id); }
+  else if (k === 'star'){ r = cxStarToggle(ev, id); cxSheetClose(); if (r !== null){ ev.render(false); cxNote(ev, r ? 'Yıldızlandı. Yıldızlılar üstteki ★ düğmesinde.' : 'Yıldız kaldırıldı.', true); } }
+  else if (k === 'pin'){ cxSheetClose(); cxPinToggle(ev, id); }
+  else if (k === 'sgo' || k === 'pgo2'){ cxSheetClose(); cxGoto(ev, p); }
+  else if (k === 'scp'){
+    l = cxStarList(ev); x = null;
+    for (j = 0; j < l.length; j++) if (l[j] && l[j].id === p) x = l[j];
+    cxSheetClose();
+    if (x) copyText(x.m, function(ok){ cxNote(ev, ok ? 'Metin kopyalandı.' : 'Kopyalanamadı.', ok); });
+  }
+  else if (k === 'sdel'){ cxStarDel(ev, p); ev.render(false); cxStarSheet(ev); }
+  else if (k === 'pdel'){ cxSheetClose(); cxPinDel(ev, p); }
+}
+/* yeni tıklamalar (cxClick'ten): işlendiyse true */
+function cxClick29(ev, a, b){
+  var th = cxTh(ev.th()), id = b && b.getAttribute ? (b.getAttribute('data-p') || b.getAttribute('data-q') || '') : '';
+  if (a === 'repx'){ th.rep = null; cxRepRender(ev); return true; }
+  if (a === 'starl'){ cxStarSheet(ev); return true; }
+  if (a === 'pgo'){ cxPinBar(ev); return true; }
+  if (a === 'qt'){ cxGoto(ev, id); return true; }
+  if (a === 'pdel'){ cxPinDel(ev, id); return true; }
+  return false;
+}
+
+
+/* ================= 29. sürüm — «Fikrin var mı?» (geri bildirim kutusu) =================
+   Mağaza cihazı: Ayarlar ▸ «Fikrin var mı?». Tür (Öneri / Sorun / Teşekkür), metin (≤ 600), «Adımla gönder» ya da «İsimsiz gönder».
+   Kayıt: g/<kod>/fb/<kimlik> = { t: sunucu saati, k: 'o'|'s'|'t', m: metin, n?: gönderenin adı }.
+   İsimsiz gönderimde n YOKTUR ve cihaz/kişi kimliği hiçbir yere yazılmaz; yalnız hangi şubeden geldiği bellidir (kayıt şubenin kodu altındadır).
+   Gönderince Bölge'nin dinlediği «geri bildirim» konusuna içeriksiz bir bildirim gider (başlık: şube adı). Günde en çok 3 (bu telefonda sayılır).
+   Bölge ekranı: Hızlı erişim ▸ «Geri bildirimler»: bütün şubelerin geri bildirimleri tek listede, yeni olanlar «Yeni»; tek tek ya da hepsi kopyalanır.
+   Kural yoksa (yeni Firebase kuralı yapıştırılmamışsa) gönderim reddedilir; kullanıcıya tarafsız «şu an kapalı» denir. */
+var FB_MAX = 600, FB_DAY = 3, FB_LIST = 40, FB_KINDS = { o:'Öneri', s:'Sorun', t:'Teşekkür' };
+var FIK = { k:'o', anon:false, txt:'', busy:false, msg:'', ok:false };
+var FB = { st:{}, seen:null, cmp:null, view:[] };
+IC.fik = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
+function tpFb(code){ return tpHash('gk-fb:' + code); }
+
+/* ----- mağaza cihazı: Ayarlar ▸ Fikrin var mı? ----- */
+function fikShow(){ return !!E.cfg && !BG.on; }
+function fikDay(){ var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function fikCount(){ var o = jget('gk_fbn', null); return o && typeof o === 'object' && o.d === fikDay() && typeof o.n === 'number' && isFinite(o.n) ? o.n : 0; }
+function fikBump(){ jset('gk_fbn', { d:fikDay(), n:fikCount() + 1 }); }
+function fikInner(){
+  var me = chMe(), h = '', k, left = FB_DAY - fikCount();
+  h += '<p class="shs">Öneri, sorun ya da teşekkürünü yaz. Mesajın Bölge ekranında görünür.</p>';
+  h += '<div class="fk-cats" role="group" aria-label="Tür">';
+  for (k in FB_KINDS) if (FB_KINDS.hasOwnProperty(k)) h += '<button type="button" class="fk-cat' + (FIK.k === k ? ' on' : '') + '" data-act="fikcat" data-v="' + k + '" aria-pressed="' + (FIK.k === k ? 'true' : 'false') + '">' + FB_KINDS[k] + '</button>';
+  h += '</div>';
+  h += '<textarea class="shi fk-tx" id="fikTx" rows="5" maxlength="' + FB_MAX + '" placeholder="Buraya yaz" aria-label="Geri bildirim">' + esc(FIK.txt) + '</textarea>';
+  h += '<div class="fk-cnt" id="fikCnt">' + FIK.txt.length + ' / ' + FB_MAX + '</div>';
+  h += '<div class="fk-cats" role="group" aria-label="Gönderen">'
+    + '<button type="button" class="fk-cat' + (FIK.anon ? '' : ' on') + '" data-act="fikmode" data-v="n" aria-pressed="' + (FIK.anon ? 'false' : 'true') + '">Adımla gönder</button>'
+    + '<button type="button" class="fk-cat' + (FIK.anon ? ' on' : '') + '" data-act="fikmode" data-v="a" aria-pressed="' + (FIK.anon ? 'true' : 'false') + '">İsimsiz gönder</button></div>';
+  h += '<p class="shs sm">' + (FIK.anon ? 'Adın gönderilmez. Hangi şubeden geldiği bilinir.' : (me ? 'Adın mesajla birlikte görünür: <b>' + esc(me) + '</b>.' : 'Adın seçili değil. «İsimsiz gönder»i seçebilirsin.')) + '</p>';
+  h += '<button class="shb" type="button" data-act="fiksend"' + (FIK.busy ? ' disabled' : '') + '>' + (FIK.busy ? 'Gönderiliyor…' : 'Gönder') + '</button>';
+  h += '<p class="shs sm">' + (left > 0 ? 'Bugün ' + left + ' mesaj hakkın var.' : 'Bugünlük hakkın doldu; yarın tekrar yazabilirsin.') + '</p>';
+  h += '<div class="shmsg' + (FIK.msg ? (FIK.ok ? ' ok' : ' er') : '') + '" id="fikMsg" role="status" aria-live="polite">' + esc(FIK.msg) + '</div>';
+  return h;
+}
+function fikHTML(){ return '<div id="fikBox">' + fikInner() + '</div>'; }
+function fikRefresh(){
+  var b = $('#fikBox'), tx = $('#fikTx');
+  if (!b) return;
+  if (tx) FIK.txt = tx.value;
+  b.innerHTML = fikInner();
+}
+function fikNote(t, ok){
+  var m = $('#fikMsg');
+  FIK.msg = t || ''; FIK.ok = !!ok;
+  if (m){ m.className = 'shmsg' + (t ? (ok ? ' ok' : ' er') : ''); m.textContent = t || ''; }
+}
+function fikSend(){
+  var tx = $('#fikTx'), txt, me = chMe(), id, body, code;
+  if (FIK.busy) return;
+  if (tx) FIK.txt = tx.value;
+  txt = cxClean(FIK.txt);
+  if (!E.cfg){ fikNote('Önce mağazaya bağlan.', false); return; }
+  if (txt.length < 3){ fikNote('Birkaç kelime yaz.', false); return; }
+  if (txt.length > FB_MAX) txt = txt.slice(0, FB_MAX);
+  if (!FIK.anon && !me){ fikNote('Adın seçili değil. «İsimsiz gönder»i seç.', false); return; }
+  if (fikCount() >= FB_DAY){ fikNote('Bugünlük hakkın doldu. Yarın tekrar yazabilirsin.', false); return; }
+  id = chId(); code = E.cfg.k;
+  body = '{"t":{".sv":"timestamp"},"k":' + JSON.stringify(FIK.k) + ',"m":' + JSON.stringify(txt) + (FIK.anon ? '' : ',"n":' + JSON.stringify(String(me).slice(0, 40))) + '}';
+  FIK.busy = true; FIK.msg = ''; fikRefresh();
+  xhr('PUT', base() + '/fb/' + id + '.json?print=silent', body, function(st){
+    FIK.busy = false;
+    if (st >= 200 && st < 300){
+      FIK.txt = ''; fikBump();
+      tx = $('#fikTx'); if (tx) tx.value = '';                                 /* fikRefresh kutunun o anki değerini okur: önce boşalt (yoksa gönderilen yazı kalır) */
+      fikRefresh(); fikNote('Gönderildi. Teşekkürler!', true);
+      ntfySend(ntfyName(), 'Yeni geri bildirim var.', null, false, tpFb(code));
+      return;
+    }
+    fikRefresh();
+    if (st === 400 || st === 401 || st === 403) fikNote('Geri bildirim kutusu şu an kapalı. Biraz sonra tekrar dene.', false);
+    else fikNote('Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene. Yazdığın silinmedi.', false);
+  });
+}
+function fikAct(act, b){                                                       /* onSheetClick zincirinden: işlendiyse true */
+  var v;
+  if (act === 'fikcat'){ v = b.getAttribute('data-v'); if (FB_KINDS.hasOwnProperty(v)){ FIK.k = v; fikRefresh(); } return true; }
+  if (act === 'fikmode'){ FIK.anon = b.getAttribute('data-v') === 'a'; fikRefresh(); return true; }
+  if (act === 'fiksend'){ fikSend(); return true; }
+  return false;
+}
+function fikInput(e){
+  var t = e.target, c;
+  if (!t || t.id !== 'fikTx') return;
+  FIK.txt = t.value; c = $('#fikCnt');
+  if (c) c.textContent = FIK.txt.length + ' / ' + FB_MAX;
+}
+
+/* ----- Bölge: Hızlı erişim ▸ Geri bildirimler ----- */
+function fbSt(tid){ var s = FB.st[tid]; if (!s) s = FB.st[tid] = { ids:[], n:0, got:false, items:null, ls:'', busy:false, err:'' }; return s; }
+function fbReset(){ FB.st = {}; FB.cmp = null; FB.view = []; }
+function fbSeenLoad(){
+  var a = jget('gk_fbs', []), i;
+  FB.seen = {};
+  if (a instanceof Array) for (i = 0; i < a.length; i++) if (typeof a[i] === 'string' && CX_ID.test(a[i])) FB.seen[a[i]] = 1;
+}
+function fbSeenSave(){
+  var a = [], k;
+  for (k in FB.seen) if (FB.seen.hasOwnProperty(k)) a.push(k);
+  a.sort();
+  if (a.length > 400) a = a.slice(a.length - 400);
+  jset('gk_fbs', a);
+}
+function fbIsSeen(id){ if (!FB.seen) fbSeenLoad(); return !!FB.seen[id]; }
+function fbNewOf(tid){ var s = fbSt(tid), n = 0, i; for (i = 0; i < s.ids.length; i++) if (!fbIsSeen(s.ids[i])) n++; return n; }
+function fbNewCount(){ var ts, i, n = 0; if (!BG.on) return 0; ts = hubTargets(); for (i = 0; i < ts.length; i++) n += fbNewOf(ts[i].id); return n; }
+function fbTotal(){ var ts = hubTargets(), i, n = 0; for (i = 0; i < ts.length; i++) n += fbSt(ts[i].id).n; return n; }
+function fbIsNew(){ return BG.on && fbNewCount() > 0; }
+function fbGot(ts){ var i; for (i = 0; i < ts.length; i++) if (!fbSt(ts[i].id).got) return false; return ts.length > 0; }
+function fbSig(){
+  var ts = hubTargets(), a = [fbNewCount(), HUB.page === 'fb' ? 1 : 0], i, s;
+  for (i = 0; i < ts.length; i++){ s = fbSt(ts[i].id); a.push(s.got ? 1 : 0, s.n, s.ls, s.err, s.items ? s.items.length : -1, s.busy ? 1 : 0); }
+  return a.join(',');
+}
+function fbHubSub(){
+  var ts = hubTargets(), n = fbNewCount(), tot = fbTotal();
+  if (!fbGot(ts)) return 'Yükleniyor…';
+  if (n) return n + ' yeni · toplam ' + tot;
+  return tot ? tot + ' geri bildirim' : 'Henüz geri bildirim yok';
+}
+function fbHubTile(){
+  var n = fbNewCount();
+  return '<button type="button" class="hb-tile fbhub" data-hb="fb"><span class="hb-ti">' + IC.fik + '</span><span class="hb-tx"><b>Geri bildirimler</b><i>' + esc(fbHubSub()) + '</i></span>'
+    + (n ? '<span class="hb-nw">Yeni</span>' : '') + '<span class="hb-go">' + IC.hchev + '</span></button>';
+}
+function fbOk(id, o){
+  var r;
+  if (!CX_ID.test(id) || !o || typeof o !== 'object' || typeof o.t !== 'number' || !isFinite(o.t)) return null;
+  if (!FB_KINDS.hasOwnProperty(o.k) || typeof o.m !== 'string' || !o.m || o.m.length > FB_MAX) return null;
+  r = { id:id, t:o.t, k:o.k, m:o.m, n:'' };
+  if (o.n != null){ if (typeof o.n !== 'string' || !o.n || o.n.length > 40) return null; r.n = o.n; }
+  return r;
+}
+function fbLoad(t){
+  var f = fbSt(t.id), gen = HUB.gen, ks;
+  if (f.busy) return;
+  f.busy = true; ks = f.ids.slice(0, FB_LIST).join(',');
+  xhr('GET', t.url('/fb.json?orderBy=%22t%22&limitToLast=' + FB_LIST), null, function(st, j){
+    var id, o, a = [];
+    if (gen !== HUB.gen) return;
+    f.busy = false;
+    if (st === 200){
+      if (j && typeof j === 'object') for (id in j) if (j.hasOwnProperty(id)){ o = fbOk(id, j[id]); if (o) a.push(o); }
+      a.sort(function(x, y){ return y.t - x.t; });
+      f.items = a; f.ls = ks; f.err = '';
+    } else f.err = st === 400 || st === 401 || st === 403 ? 'rules' : 'net';
+    fbMarkSeen(); hubRefresh();
+  });
+}
+function fbEnsure(force){                                                      /* sayfa açıkken: listesi eksik ya da eskimiş şubeleri yükle */
+  var ts = hubTargets(), i, f;
+  if (!BG.on || !HUB.open || HUB.page !== 'fb') return;
+  for (i = 0; i < ts.length; i++){
+    f = fbSt(ts[i].id);
+    if (f.ids.length && (force || !f.items || f.ls !== f.ids.slice(0, FB_LIST).join(','))) fbLoad(ts[i]);
+  }
+}
+function fbMarkSeen(){                                                         /* ekranda gösterilen (yüklenmiş) şubelerin geri bildirimleri görüldü sayılır */
+  var ts = hubTargets(), i, j, f, ch = false;
+  if (!BG.on || !HUB.open || HUB.page !== 'fb') return;
+  if (!FB.seen) fbSeenLoad();
+  for (i = 0; i < ts.length; i++){
+    f = fbSt(ts[i].id);
+    if (!f.items) continue;
+    for (j = 0; j < f.ids.length; j++) if (!FB.seen[f.ids[j]]){ FB.seen[f.ids[j]] = 1; ch = true; }
+  }
+  if (ch){ fbSeenSave(); hubDot(); }
+}
+function fbOpen(){
+  var k, c = {};
+  if (!BG.on) return;
+  if (!FB.seen) fbSeenLoad();
+  for (k in FB.seen) if (FB.seen.hasOwnProperty(k)) c[k] = 1;
+  FB.cmp = c;                                                                  /* «Yeni» işaretleri açılıştaki görülenlere göre */
+  HUB.page = 'fb'; HUB.sec = '';
+  hubNote('', true); hubRender();
+  fbEnsure(true);
+}
+function fbKindTx(o){ return FB_KINDS[o.k] + ' · ' + (o.n || 'İsimsiz'); }
+function fbCardTx(x){ return x.t.name + ' · ' + fbKindTx(x.o) + ' · ' + hubWhen(x.o.t) + '\n' + x.o.m; }
+function fbCopy(i){
+  var txt = '', k;
+  if (i === 'all'){ for (k = 0; k < FB.view.length; k++) txt += (k ? '\n\n' : '') + fbCardTx(FB.view[k]); }
+  else { k = parseInt(i, 10); if (!(k >= 0 && k < FB.view.length)) return; txt = fbCardTx(FB.view[k]); }
+  if (!txt) return;
+  copyText(txt, function(ok){ hubNote(ok ? 'Kopyalandı.' : 'Kopyalanamadı. Metni elle seç.', ok); });
+}
+function fbView(ts){
+  var all = [], i, j, f, h = '', any = false, bad = false, x, nw;
+  FB.view = [];
+  if (!fbGot(ts)) return '<p class="hb-em">Yükleniyor…</p>';
+  for (i = 0; i < ts.length; i++){
+    f = fbSt(ts[i].id);
+    if (f.ids.length) any = true;
+    if (f.err === 'rules') bad = true;
+    if (f.items) for (j = 0; j < f.items.length; j++) all.push({ t:ts[i], o:f.items[j] });
+  }
+  if (bad && !all.length) return '<p class="hb-em er">' + esc(hubRules()) + '</p>';
+  if (!any) return '<p class="hb-em">Henüz geri bildirim yok. Mağazalar Ayarlar ▸ «Fikrin var mı?» bölümünden yazabilir.</p>';
+  if (!all.length) return '<p class="hb-em">Yükleniyor…</p>';
+  all.sort(function(a, b){ return b.o.t - a.o.t; });
+  FB.view = all;
+  h += '<button type="button" class="shb g fb-all" data-hb="fball">Hepsini kopyala (' + all.length + ')</button>';
+  for (i = 0; i < all.length; i++){
+    x = all[i]; nw = !(FB.cmp && FB.cmp[x.o.id]);
+    h += '<div class="fbk"><div class="fbh"><b>' + esc(x.t.name) + '</b><em class="fk-k fk-' + x.o.k + '">' + esc(FB_KINDS[x.o.k]) + '</em>' + (nw ? '<span class="hb-nw">Yeni</span>' : '') + '</div>'
+      + '<div class="fbw">' + esc(x.o.n || 'İsimsiz') + ' · ' + esc(hubWhen(x.o.t)) + '</div><p class="fbm">' + esc(x.o.m) + '</p>'
+      + '<button type="button" class="shb g fbc" data-hb="fbcp" data-i="' + i + '">Kopyala</button></div>';
+  }
+  return h;
+}
+function fbInit(){
+  var w = $('#sheetw');
+  if (w && !FIK.inited){ FIK.inited = true; w.addEventListener('input', fikInput); }
+}
+
+
 /* ---------- başlat ---------- */
 function init(){
   loadSnap(); SNAP.t = V.meta.stamp || 0; setData(V);
@@ -17121,7 +17642,7 @@ function init(){
   kzInit();
   sgInit();
   outTypingInit();
-  hubInit();
+  hubInit(); fbInit();
   pushBoot();
   pwaUpdate();
   buildViews();
