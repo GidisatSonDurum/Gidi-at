@@ -317,7 +317,7 @@ const dv=hv&&m.kul!=null?m.val-m.kul:null;
 const R=(l,v)=>`<div class="rw"><span>${l}</span><b>${v}</b></div>`;
 let bar='',gain='';
 if(m.s100!=null&&m.k100!=null){const mx=Math.max(m.s100,m.k100,100);bar=`<div class="mb"><i class="${m.s100>=m.k100?'g':'r'}" style="width:${Math.max(0,m.s100)/mx*100}%"></i><u style="left:${Math.max(0,m.k100)/mx*100}%"></u></div>`;
-if(m.k!=null){const g=(m.k100-m.s100)*m.k/100;gain=g>0?`<div class="gn">Kulvar ortalamasına çıkarsanız skorunuz <b>+${nf(g,g<0.01?3:2)} puan</b> artar.</div>`:`<div class="gn ok">Kulvar ortalamasının üstündesiniz ✓</div>`}}
+if(m.k!=null&&m.pd!=null){const g=(m.k100-m.s100)*m.k;gain=g>0?`<div class="gn">Kulvar ortalamasına çıkarsanız skorunuz <b>+${nf(g,g<0.01?3:2)} puan</b> artar.</div>`:`<div class="gn ok">Kulvar ortalamasının üstündesiniz ✓</div>`}}
 const rows=[];
 if(m.kul!=null)rows.push(R('Kulvar ortalaması',fmt(n,m.kul)));
 if(m.seg!=null)rows.push(R('Segment+kulvar ort.',fmt(n,m.seg)));
@@ -326,7 +326,7 @@ if(m.chg!=null&&Math.abs(m.chg)>1e-9)rows.push(R('Geçen çeyreğe göre',`<span
 if(m.rank!=null)rows.push(R('Kulvarda sıranız',`${m.rank}. <span class="sm">(${d.kulvarAdet} bayi içinde)</span>`));
 if(m.s100!=null)rows.push(R('100 üzerinden puanınız',`${nf(m.s100,0)} <span class="sm">(kulvar ort. ${nf(m.k100,0)})</span>`));
 if(m.pd!=null)rows.push(R('Skora katkısı',`${nf(m.pd,2)} puan${m.k!=null?` <span class="sm">(en fazla ${nf(m.k*100,2)})</span>`:''}`));
-if(m.k!=null)rows.push(R('Skordaki ağırlığı',`%${nf(m.k*100,0)}`));
+if(m.k!=null&&m.pd!=null)rows.push(R('Skordaki ağırlığı',`%${nf(m.k*100,0)}`));
 const sb=(subs||[]).map(s=>d.m[s]).filter(x=>x&&x.val!=null).map(x=>`<div class="sub2"><b>${esc(x.n)}</b><span>${fmt(x.n,x.val)} · kulvar ${fmt(x.n,x.kul)}${x.rank!=null?' · '+x.rank+'. sıra':''}${x.pd!=null?' · skora '+nf(x.pd,2)+' puan':''}</span></div>`).join('');
 return `<div class="mc"><div class="t">${esc(mname(n))}</div><div class="v">${hv?fmt(n,m.val):'–'}</div><div class="d ${dv==null?'':dv>=0?'good':'badc'}">${dv==null?'':(dv>=0?'▲ kulvar ortalamasından ':'▼ kulvar ortalamasından ')+fmtD(n,dv)+(dv>=0?' fazla':' az')}</div>${bar}${rows.join('')}${gain}${sb?`<div class="sbx">${sb}</div>`:''}</div>`;
 }
@@ -338,9 +338,9 @@ return `<tr><td>${esc(mname(n))}</td><td>${f(m.val)}</td><td>${f(m.kul)}</td><td
 function detail(d){
 const C=d.m['ÜRETİM'],Q=d.m['KALİTE'];
 const ALLM=[...CONTRIB,...QUAL].map(n=>d.m[n]).filter(m=>m&&m.s100!=null&&m.k!=null);
-const opp=ALLM.map(m=>({n:m.n,g:(m.k100-m.s100)*m.k/100})).filter(x=>x.g>0.005).sort((a,b)=>b.g-a.g).slice(0,5);
+const opp=ALLM.map(m=>({n:m.n,g:(m.k100-m.s100)*m.k})).filter(x=>x.g>0.005).sort((a,b)=>b.g-a.g).slice(0,5);
 const tot=opp.reduce((a,b)=>a+b.g,0);
-const strong=ALLM.map(m=>({n:m.n,g:(m.s100-m.k100)*m.k/100})).filter(x=>x.g>0.005).sort((a,b)=>b.g-a.g).slice(0,3);
+const strong=ALLM.map(m=>({n:m.n,g:(m.s100-m.k100)*m.k})).filter(x=>x.g>0.005).sort((a,b)=>b.g-a.g).slice(0,3);
 const chs=d.metrics.filter(m=>m.chg!=null&&Math.abs(m.chg)>1e-9&&m.n!=='ÜRETİM'&&m.n!=='KALİTE').sort((a,b)=>Math.abs(b.chg)-Math.abs(a.chg)).slice(0,8);
 const c=d.anDir==='up'?'up':d.anDir==='dn'?'dn':'';
 const known=new Set(['ÜRETİM','KALİTE',...CONTRIB,...QUAL,...Object.values(SUBS).flat()]);
