@@ -7344,6 +7344,7 @@ var PUSH_MAX = 48, PUSH_NAMES = 40;
 function tpHash(s){ return 'gk-' + sha256hex(s).slice(0, 24); }
 function tpUp(code){ return tpHash('gk-up:' + code); }
 function tpDown(code){ return tpHash('gk-down:' + code); }
+function tpMgr(code){ return tpHash('gk-mgr:' + code); }                    /* yalnız müdür ve müdür yardımcısı dinler: «son durum raporunu yükle» hatırlatması */
 function tpFrom(code, name){ return tpHash('gk-from:' + code + '\n' + name); }
 function tpNamed(){ return !!E.cfg && NP > 0 && NP <= PUSH_NAMES; }          /* şube küçükse sohbet bildirimi yazana göre ayrılır; değilse eski yol (şube konusu) */
 function pushPeers(){                                                         /* bu cihazın dinleyeceği "yazan" konuları: kendi adı hariç herkes */
@@ -7370,6 +7371,7 @@ function pushTopics(){
   }
   tp = ntfyTopic(); if (!tp) return [];
   t.push(tp); t.push(tpDown(E.cfg.k));
+  if (LG.sess && (LG.sess.r === 'm' || LG.sess.r === 'y')) t.push(tpMgr(E.cfg.k));   /* müdür / yardımcı: ek kanal; personel ve oturumsuz cihaz dinlemez */
   tp = rcTopic(); if (tp) t.push(tp);
   peers = pushPeers();
   return t.length + peers.length <= PUSH_MAX ? t.concat(peers) : t;
@@ -8038,6 +8040,7 @@ function bgCardB(it, s, n){
   btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'pb-bb' + n);
   btn.innerHTML = '<span class="phead"><span class="pname"><b class="bgn">' + esc(nm) + '</b><span class="bgsub">' + sub + '</span></span>' + IC.chev + '</span>';
   bgGrid(coll, c, tot.s, null, V.sube.m, V.sube.dg, tot.o, tot.an);
+  s.oz = gkRead(c); s.ozA = act; s.ozN = NP; s.ozK = cnt; s.ozS = last >= 0 ? sonTxt(last) : '';        /* gün sonu özeti: kutuların yazısı */
   btn.appendChild(coll);
   body.id = 'pb-bb' + n; body.hidden = true;
   order = people.slice().sort(function(a, b){
@@ -8074,7 +8077,7 @@ function bgBuildB(){
       root.appendChild(c);
       if (s.info){ ent++; }
     } else {
-      s.info = null;
+      s.info = null; s.oz = null;
       c = bgCardNone(it, s);
       if (s.v && !s.rm){ $('.bgst', c).textContent = s.derr ? 'Bugünkü veri alınamadı (' + (s.derr > 0 ? 'HTTP ' + s.derr : 'internet yok') + ').' : 'Yükleniyor…'; }
       root.appendChild(c);
@@ -8083,6 +8086,44 @@ function bgBuildB(){
   h = el('div', 'bgday', '<b>' + esc(di.wd) + ' ' + esc(di.dd) + '.' + esc(q[0].slice(2)) + '</b><span>' + ent + '/' + BG.list.length + ' şubede giriş var</span>');
   root.insertBefore(h, root.firstChild);
 }
+/* ----- 25. sürüm — Gün sonu özeti için rakam çıkışı (yalnız Bölge ekranı) -----
+   Zamanlayıcı (GitHub Actions) uygulamayı başsız tarayıcıda Bölge kipinde açar ve window.gkOzet() ile «Bugün» sekmesindeki kutu yazılarını AYNEN okur;
+   bildirim metnini onlardan kurar. Bildirimdeki rakamlar ekrandaki kutularla hiçbir zaman ayrışmaz. Hiçbir şey yazılmaz, ağ isteği yapılmaz. */
+function gkRead(h){
+  var out = [], ks = GROW1.concat(GROW2, ['aksesuar']), i, k, t, p, e;
+  for (i = 0; i < ks.length; i++){
+    k = ks[i]; p = h.pp[k]; t = h.tiles[k];
+    if (p){ out.push({ k:k, l:p.label, v:p.tv.textContent, u:'adet', s:'', g:0 }); continue; }
+    if (!t) continue;
+    e = $('.tl', t.r);
+    out.push({ k:k, l:e ? e.textContent : k, v:t.tv.textContent, u:t.tu.hidden ? '' : t.tu.textContent,
+      s:String(t.ts.textContent).replace(/\s+/g, ' ').replace(/^ | $/g, ''), g:t.r.classList.contains('good') ? 1 : 0 });
+  }
+  out.push({ k:'tfs', l:'Sorgu TFŞ', v:h.two.a.textContent, u:'', s:'', g:0 });
+  out.push({ k:'sorSol', l:'Sorgu SOL', v:h.two.s.textContent, u:'', s:'', g:0 });
+  return out;
+}
+function gkOzet(){
+  var di, q, r, ent = 0;
+  if (!BG.on) return null;
+  di = dayInfo(BG.day); q = BG.day.split('-');
+  r = { v:1, gun:di.wd + ' ' + di.dd + '.' + q[0].slice(2), ready:BG.busy === 0 && BG.list.length > 0, ent:0, top:BG.list.length, st:[] };
+  BG.list.forEach(function(it){
+    var s = BG.st[it.s], o = { s:it.s, ad:bgName(it.s), d:'', m:'', n:'', e:0, np:0, son:'', t:[] };
+    if (!it.k){ o.d = 'kod'; o.m = bgMsgOf(s, it); }
+    else if (s.oz){ o.d = 'ok'; o.n = s.ozK; o.e = s.ozA; o.np = s.ozN; o.son = s.ozS; o.t = s.oz; if (s.info) ent++; }
+    else {
+      o.d = 'yok';
+      if (s.v && !s.rm){ o.m = s.derr ? 'Bugünkü veri alınamadı (' + (s.derr > 0 ? 'HTTP ' + s.derr : 'internet yok') + ').' : 'Yükleniyor…'; if (!s.derr) r.ready = false; }
+      else o.m = bgMsgOf(s, it);
+      if (!s.got) r.ready = false;
+    }
+    r.st.push(o);
+  });
+  r.ent = ent;
+  return r;
+}
+window.gkOzet = gkOzet;
 function bgLastInfo(){
   var best = null;
   BG.list.forEach(function(it){ var s = BG.st[it.s]; if (s && s.info && (!best || s.info.m > best.m)) best = s.info; });
@@ -11502,8 +11543,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 40;
-var FUN_VER = 24;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 41;
+var FUN_VER = 25;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -12708,6 +12749,7 @@ function lgDone(f, tk, ph, t, p){
   if (prev && prev !== t.k){ lgWipe(); }                                      /* başka şubenin yerel verisi karışmasın */
   sess = { k:t.k, p:t.p, d:dev, s:typeof t.s === 'string' ? t.s : '', r:p.r, n:String(p.n).slice(0, 60) };
   lgSave(sess);
+  pushSoon();                                                                 /* rol belli oldu: müdür / yardımcıysa bildirim konuları değişir */
   jset('gk_cfg', { u:DEFAULT_DB, k:t.k });
   LS.set('gk_lgreq', '1');
   LS.set('gk_me2', String(lgRid(sess.n))); LS.del('gk_me');

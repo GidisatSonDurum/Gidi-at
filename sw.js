@@ -52,7 +52,7 @@ function tagOf(m){
 function notice(data){
   var m = data && data.message;
   if (data && data.event === 'message' && m && (m.event === 'message' || m.event == null))
-    return show(clean(m.title, 80) || 'Gidişat', clean(m.message, 400), tagOf(m));
+    return show(clean(m.title, 80) || 'Gidişat', clean(m.message, 900), tagOf(m));
   if (data && data.event === 'subscription_expiring')
     return show('Bildirim süresi doluyor', 'Uygulamayı bir kez açman yeter.', 'gk-sure');
   return show('Yeni bildirim', 'Uygulamayı açıp bak.', 'gk-yeni');
