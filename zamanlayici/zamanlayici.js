@@ -5,6 +5,8 @@
    Ne yapar (her çalışmada, şu anki saate göre):
      1) Saatlik iki hatırlatma — şubedeki herkese:  hh:00  «MMA oylaması …»   hh:10  «Google yorumu …»
         Cadde 09–20 (Pazar 11–19), AVM 10–22 (saat başları dâhil: Cadde 24, Pazar 18, AVM 26 bildirim).
+        GitHub zamanlayıcısı seyrek çalışabildiği için (ilk gün ~2 saatte bir) bu iletiler saatini beklemeden, önümüzdeki 4 saatlik dilimler
+        ntfy'ye «şu saatte ilet» (delay) diye bırakılır; ntfy saatinde iletir. Saati yeni gelmiş dilim (≤12 dk) hemen gönderilir, daha eskisi atlanır.
      2) «Son durum raporunu yükle» — yalnızca müdür ve müdür yardımcısına, yalnız o gün yükleme YAPILMADIYSA:
         açılışta bir kez, yükleme saati geçince kapanışa kadar her 15 dakikada bir.
         Yükleme saati: Cadde 10:30 (Pazar 12:00), AVM 11:30.
@@ -24,6 +26,9 @@ const crypto = require('crypto');
 const OFF = 3 * 3600e3;            /* Türkiye saati: UTC+3 (2016'dan beri yaz/kış saati yok) */
 const DAY = 864e5, MIN = 6e4;
 const NUDGE_GRACE = 12 * MIN;      /* hh:00 dilimi en geç hh:12'ye kadar gönderilebilir (Actions gecikmesi için) */
+const PLAN_AHEAD = 4 * 60 * MIN;  /* saatlik hatırlatmalar bu kadar önceden ntfy'ye «şu saatte ilet» diye bırakılır: GitHub zamanlayıcısı seyrek çalışsa da saatinde gider */
+const PLAN_MAX = 90;              /* bir çalışmada en çok bu kadar yeni plan (ntfy hız sınırına takılmamak için; kalanı sonraki çalışmada) */
+const PLAN_LEAD = 20 * 1000;      /* ntfy gecikmeli iletiyi en az 10 sn ilerisine kabul eder; bundan yakın dilimler hemen gönderilir */
 const REM_GRACE = 7 * MIN;         /* 15 dakikalık hatırlatma dilimi: en geç +7 dk */
 const REM_STEP = 15 * MIN;
 const SUM_AFTER = 15 * MIN;        /* gün sonu özeti: mağaza kapanışından 15 dk sonra */
@@ -102,7 +107,7 @@ async function http(method, url, body, tries){
 }
 
 /* ---------------- ntfy ---------------- */
-function Ntfy(base, dry){ this.base = base; this.dry = !!dry; this.sent = 0; this.fail = 0; this.skip = 0; this.unk = 0; }
+function Ntfy(base, dry){ this.base = base; this.dry = !!dry; this.sent = 0; this.planned = 0; this.fail = 0; this.skip = 0; this.unk = 0; }
 /* konuda, sinceMs'ten beri aynı metin var mı?  true / false / null (öğrenilemedi) */
 Ntfy.prototype.has = async function(topic, text, sinceMs){
   const r = await http('GET', this.base + '/' + topic + '/json?poll=1&since=' + Math.max(0, Math.floor(sinceMs / 1000) - 1));
@@ -126,6 +131,26 @@ Ntfy.prototype.hasTag = async function(topic, tag, sinceMs){
     if (m && m.event === 'message' && Array.isArray(m.tags) && m.tags.indexOf(tag) >= 0 && m.time * 1000 >= sinceMs) return true;
   }
   return false;
+};
+/* konudaki iletiler (gönderilmiş + bekleyen «gecikmeli»): [{time (ms), message, tags}] ya da null (öğrenilemedi) */
+Ntfy.prototype.list = async function(topic, sinceMs){
+  const r = await http('GET', this.base + '/' + topic + '/json?poll=1&scheduled=1&since=' + Math.max(0, Math.floor(sinceMs / 1000) - 1));
+  if (!r.ok) return null;
+  const out = [], lines = r.text.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i]) continue;
+    let m; try { m = JSON.parse(lines[i]); } catch (e) { continue; }
+    if (m && m.event === 'message') out.push({ time: m.time * 1000, message: m.message, tags: Array.isArray(m.tags) ? m.tags : [] });
+  }
+  return out;
+};
+/* belirli saatte iletilmek üzere bırak (atMs: ileti saati) */
+Ntfy.prototype.plan = async function(topic, title, text, tag, atMs){
+  if (this.dry) { this.planned++; return true; }
+  const url = this.base + '/' + topic + '?title=' + encodeURIComponent(title) + '&tags=' + encodeURIComponent(tag || 'bell') + '&delay=' + Math.floor(atMs / 1000);
+  const r = await http('POST', url, text);
+  if (r.ok) { this.planned++; return true; }
+  this.fail++; return false;
 };
 Ntfy.prototype.send = async function(topic, title, text, tag){
   if (this.dry) { this.sent++; return true; }
@@ -152,6 +177,10 @@ function nudgeSlots(store, now){
     out.push({ at: d0 + (h * 60 + 10) * MIN, text: NUDGE_B, id: 'B' + h });
   }
   return out;
+}
+/* bu dilim konuda var mı (gönderilmiş ya da bırakılmış)?  ileti saati dilimin başı (planlı) ya da en geç +NUDGE_GRACE (gecikmeli hemen gönderim) */
+function slotHave(lst, x){
+  return lst.some(function(m){ return m.message === x.text && m.time >= x.at - PLAN_LEAD - 2000 && m.time < x.at + NUDGE_GRACE + 2000; });
 }
 function dueNudges(store, now){
   return nudgeSlots(store, now).filter(function(s){ return now >= s.at && now < s.at + NUDGE_GRACE; });
@@ -213,14 +242,21 @@ async function lastUpload(cfg, store){
 async function run(cfg, now, opt){
   opt = opt || {};
   const nt = new Ntfy(cfg.ntfy, opt.dry);
-  const d0 = dayStartMs(now), rep = { nudge: 0, remind: 0, fbErr: 0, stores: cfg.stores.length };
+  const d0 = dayStartMs(now), rep = { nudge: 0, plan: 0, planLeft: 0, remind: 0, fbErr: 0, stores: cfg.stores.length }, plans = [];
   for (let i = 0; i < cfg.stores.length; i++) {
     const st = cfg.stores[i];
-    /* 1) saatlik hatırlatmalar */
-    const dn = opt.saatlik === false ? [] : dueNudges(st, now);
-    for (let j = 0; j < dn.length; j++) {
-      const r = await nt.once(tpDown(st.k), st.ad, dn[j].text, 'bell', dn[j].at);
-      if (r === 'sent') rep.nudge++;
+    /* 1) saatlik hatırlatmalar: saati yeni geldiyse (kısa gecikmeyle) hemen; yaklaşıyorsa ntfy'ye «şu saatte ilet» diye bırakılır (aşağıda) */
+    const sl = opt.saatlik === false ? [] : nudgeSlots(st, now).filter(function(x){ return x.at > now - NUDGE_GRACE && x.at <= now + PLAN_AHEAD; });
+    if (sl.length) {
+      if (!FAST) await sleep(150);
+      const lst = await nt.list(tpDown(st.k), d0);
+      if (lst === null) nt.unk++;
+      else for (let j = 0; j < sl.length; j++) {
+        const x = sl[j];
+        if (slotHave(lst, x)) { nt.skip++; continue; }
+        if (x.at - now < PLAN_LEAD) { if (await nt.send(tpDown(st.k), st.ad, x.text, 'bell')) rep.nudge++; }
+        else plans.push({ topic: tpDown(st.k), title: st.ad, text: x.text, at: x.at });
+      }
     }
     /* 2) son durum yükleme hatırlatması (yalnız müdür ve yardımcı) */
     const dr = opt.yukle === false ? null : dueReminder(st, now);
@@ -233,6 +269,13 @@ async function run(cfg, now, opt){
       }
     }
   }
+  /* gecikmeli bırakılacaklar: en yakın saat önce; bir çalışmada PLAN_MAX'e kadar (kalanı sonraki çalışmada) */
+  plans.sort(function(a, b){ return a.at - b.at; });
+  for (let k = 0; k < plans.length && k < PLAN_MAX; k++) {
+    if (!FAST) await sleep(150);
+    if (await nt.plan(plans[k].topic, plans[k].title, plans[k].text, 'bell', plans[k].at)) rep.plan++;
+  }
+  rep.planLeft = Math.max(0, plans.length - PLAN_MAX);
   rep.skip = nt.skip; rep.fail = nt.fail; rep.unk = nt.unk;
   return rep;
 }
@@ -261,7 +304,7 @@ if (require.main === module) {
     }
     const t = new Date(now + OFF);
     const line = 'Saat ' + ('0' + t.getUTCHours()).slice(-2) + ':' + ('0' + t.getUTCMinutes()).slice(-2) + ' (TR) · mağaza ' + rep.stores +
-      ' · gönderilen: saatlik ' + rep.nudge + ', yükleme ' + rep.remind + ' · zaten gönderilmiş ' + rep.skip + ' · hata ' + rep.fail +
+      ' · saatlik: gönderilen ' + rep.nudge + ', bırakılan ' + rep.plan + (rep.planLeft ? ' (' + rep.planLeft + ' sonraya)' : '') + ' · yükleme ' + rep.remind + ' · zaten gönderilmiş ' + rep.skip + ' · hata ' + rep.fail +
       ' · öğrenilemedi ' + rep.unk + ' · Firebase okunamadı ' + rep.fbErr + ozet + (process.env.ZAM_DRY === '1' ? ' · KURU ÇALIŞMA' : '');
     console.log(line);
     if (process.env.GITHUB_STEP_SUMMARY) { try { require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, line + '\n'); } catch (e) {} }
