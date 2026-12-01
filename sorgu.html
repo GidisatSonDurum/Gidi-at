@@ -321,6 +321,7 @@ function fb(method,path,body){
 
 /* ============ durum ============ */
 var D={tfs:null,sol:null},ST={tip:'tfs',view:MODE==='sy'?'sy':'sube',sy:'Tümü',q:'',store:'',sort:'nS',dir:1,lim:60},TS={tfs:0,sol:0},NET='bekle',loaded=false;
+try{var _tp=qget('tip');if(_tp==='tfs'||_tp==='sol')ST.tip=_tp}catch(e){}
 var CACHE_KEY=function(t){return 'sorgu_c_'+t};
 function decorate(d){
   d.stores.forEach(function(s){if(typeof s.kac!=='number'&&s.dok>0&&s.g>0&&typeof s.yp==='number')s.kac=s.yp/(s.dok*s.g);var m=MP[s.k];s.ad=m?m.ad:s.k;s.sy=m?m.sy:'Tanımsız'});
