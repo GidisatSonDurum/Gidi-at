@@ -1,6 +1,6 @@
 {
   "saatlik": true,
-  "yukle": false,
-  "gunsonu": false,
-  "yoklama": true
+  "yukle": true,
+  "gunsonu": true,
+  "yoklama": false
 }
