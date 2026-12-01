@@ -1,0 +1,203 @@
+#!/usr/bin/env node
+'use strict';
+/* Gidişat zamanlayıcı — GitHub Actions her 5 dakikada bir çalıştırır, ntfy ile bildirim gönderir.
+
+   Ne yapar (her çalışmada, şu anki saate göre):
+     1) Saatlik iki hatırlatma — şubedeki herkese:  hh:00  «MMA oylaması …»   hh:10  «Google yorumu …»
+        Cadde 09–20 (Pazar 11–19), AVM 10–22 (saat başları dâhil: Cadde 24, Pazar 18, AVM 26 bildirim).
+     2) «Son durum raporunu yükle» — yalnızca müdür ve müdür yardımcısına, yalnız o gün yükleme YAPILMADIYSA:
+        açılışta bir kez, yükleme saati geçince kapanışa kadar her 15 dakikada bir.
+        Yükleme saati: Cadde 10:30 (Pazar 12:00), AVM 11:30.
+     3) Gün sonu özeti — şube çalışanlarına ve bölge müdürüne (ayrı modül; bu dosyada yalnız yer tutucu yoktur).
+
+   Aynı bildirimin ikinci kez gitmesini ntfy'nin kendi kayıtlarına bakarak önler (kendi durum dosyası yok):
+   o saat dilimi başladığından beri aynı metin konuya yazıldıysa tekrar yazmaz.
+
+   GİZLİLİK: mağaza kodu, konu adı ve adres hiçbir yere YAZDIRILMAZ (bu depo herkese açık, kayıtlar da açık). Yalnız mağaza kısa adı (slug) ve sayılar yazılır.
+   Gizli ayar: ortam değişkeni STORES_JSON (GitHub → Settings → Secrets → STORES_JSON). Biçimi README.md'de.
+   Deneme için ortam değişkenleri: ZAM_NOW (ms), ZAM_DRY=1 (göndermeden say), ZAM_FAST=1 (istekler arası bekleme yok). */
+
+const crypto = require('crypto');
+
+const OFF = 3 * 3600e3;            /* Türkiye saati: UTC+3 (2016'dan beri yaz/kış saati yok) */
+const DAY = 864e5, MIN = 6e4;
+const NUDGE_GRACE = 12 * MIN;      /* hh:00 dilimi en geç hh:12'ye kadar gönderilebilir (Actions gecikmesi için) */
+const REM_GRACE = 7 * MIN;         /* 15 dakikalık hatırlatma dilimi: en geç +7 dk */
+const REM_STEP = 15 * MIN;
+
+const NUDGE_A = 'MMA oylaması için müşterine seni Turkcell\'i değil seni değerlendireceğini söylemeyi unutma..';
+const NUDGE_B = 'Fırsat buldukça Google yorumu almayı unutma ..';
+
+/* dakika cinsinden gün içi saatler */
+const PROFILES = {
+  AVM:   { open: 600, close: 1320, dead: 690 },                                   /* 10:00 – 22:00, yükleme 11:30 */
+  Cadde: { open: 540, close: 1200, dead: 630, sun: { open: 660, close: 1140, dead: 720 } }   /* 09:00 – 20:00 (Pazar 11–19), yükleme 10:30 (Pazar 12:00) */
+};
+
+/* ---------------- saat ---------------- */
+function dayStartMs(now){ return Math.floor((now + OFF) / DAY) * DAY - OFF; }
+function isSunday(now){ return new Date(now + OFF).getUTCDay() === 0; }
+function hhmm(min){ return ('0' + Math.floor(min / 60)).slice(-2) + ':' + ('0' + (min % 60)).slice(-2); }
+function profile(tur, now){ const p = PROFILES[tur]; if (!p) return null; return (p.sun && isSunday(now)) ? p.sun : p; }
+
+/* ---------------- konu adları (uygulamadaki tpHash ile AYNI olmalı) ---------------- */
+function sha256hex(s){ return crypto.createHash('sha256').update(String(s), 'utf8').digest('hex'); }
+function tpHash(s){ return 'gk-' + sha256hex(s).slice(0, 24); }
+const tpDown = function(code){ return tpHash('gk-down:' + code); };     /* şubedeki bütün cihazlar dinler */
+const tpMgr  = function(code){ return tpHash('gk-mgr:' + code); };      /* yalnız müdür ve müdür yardımcısının cihazı dinler (yeni, 25. sürüm) */
+const tpBz   = function(master){ return tpHash('gk-bz:' + master); };   /* yalnız Bölge cihazı dinler (yeni, 25. sürüm) */
+
+/* ---------------- ayar ---------------- */
+function loadConfig(raw){
+  let c;
+  try { c = JSON.parse(raw); } catch (e) { throw new Error('STORES_JSON geçerli bir JSON değil'); }
+  if (!c || typeof c !== 'object') throw new Error('STORES_JSON boş');
+  c.ntfy = String(c.ntfy || 'https://ntfy.sh').replace(/\/+$/, '');
+  c.db = String(c.db || '').replace(/\/+$/, '');
+  if (!c.db) throw new Error('STORES_JSON içinde «db» (Firebase adresi) yok');
+  if (!Array.isArray(c.stores) || !c.stores.length) throw new Error('STORES_JSON içinde «stores» listesi yok');
+  const seen = {};
+  c.stores = c.stores.filter(function(s){
+    if (!s || typeof s !== 'object') return false;
+    if (!/^[a-z0-9-]{1,40}$/.test(String(s.s || ''))) throw new Error('mağaza kısa adı geçersiz');
+    if (!PROFILES[s.tur]) throw new Error('«' + s.s + '» için tur AVM ya da Cadde olmalı');
+    if (!s.ad) throw new Error('«' + s.s + '» için ad yok');
+    if (seen[s.s]) throw new Error('«' + s.s + '» iki kez yazılmış');
+    seen[s.s] = 1;
+    return !!s.k;                                                         /* kodu henüz olmayan mağaza atlanır */
+  });
+  return c;
+}
+
+/* ---------------- ağ ---------------- */
+const FAST = process.env.ZAM_FAST === '1';
+function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+async function http(method, url, body, tries){
+  tries = tries || 3;
+  let last = { ok: false, status: 0, text: '' };
+  for (let i = 0; i < tries; i++) {
+    const ac = new AbortController(), tm = setTimeout(function(){ ac.abort(); }, 15000);
+    try {
+      const r = await fetch(url, { method: method, body: body, signal: ac.signal, headers: body != null ? { 'Content-Type': 'text/plain; charset=utf-8' } : {} });
+      const text = await r.text();
+      last = { ok: r.ok, status: r.status, text: text };
+      if (r.ok) return last;
+      if (r.status === 429 || r.status >= 500) { clearTimeout(tm); if (!FAST) await sleep(r.status === 429 ? 8000 : 2000); continue; }
+      return last;                                                        /* 4xx: tekrar denemenin anlamı yok */
+    } catch (e) {
+      last = { ok: false, status: 0, text: '' };
+      if (!FAST) await sleep(1500);
+    } finally { clearTimeout(tm); }
+  }
+  return last;
+}
+
+/* ---------------- ntfy ---------------- */
+function Ntfy(base, dry){ this.base = base; this.dry = !!dry; this.sent = 0; this.fail = 0; this.skip = 0; this.unk = 0; }
+/* konuda, sinceMs'ten beri aynı metin var mı?  true / false / null (öğrenilemedi) */
+Ntfy.prototype.has = async function(topic, text, sinceMs){
+  const r = await http('GET', this.base + '/' + topic + '/json?poll=1&since=' + Math.max(0, Math.floor(sinceMs / 1000) - 1));
+  if (!r.ok) return null;
+  const lines = r.text.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i]) continue;
+    let m; try { m = JSON.parse(lines[i]); } catch (e) { continue; }
+    if (m && m.event === 'message' && m.message === text && m.time * 1000 >= sinceMs) return true;
+  }
+  return false;
+};
+Ntfy.prototype.send = async function(topic, title, text, tag){
+  if (this.dry) { this.sent++; return true; }
+  const url = this.base + '/' + topic + '?title=' + encodeURIComponent(title) + '&tags=' + encodeURIComponent(tag || 'bar_chart');
+  const r = await http('POST', url, text);
+  if (r.ok) { this.sent++; return true; }
+  this.fail++; return false;
+};
+/* bir dilim için: zamanı geldiyse ve daha önce gönderilmediyse gönder.  sonuç: 'sent' | 'skip' | 'fail' | 'unk' */
+Ntfy.prototype.once = async function(topic, title, text, tag, sinceMs){
+  if (!FAST) await sleep(150);
+  const h = await this.has(topic, text, sinceMs);
+  if (h === null) { this.unk++; return 'unk'; }
+  if (h) { this.skip++; return 'skip'; }
+  return (await this.send(topic, title, text, tag)) ? 'sent' : 'fail';
+};
+
+/* ---------------- dilimler ---------------- */
+/* saatlik iki hatırlatma */
+function nudgeSlots(store, now){
+  const p = profile(store.tur, now), d0 = dayStartMs(now), out = [];
+  for (let h = p.open / 60; h <= p.close / 60; h++) {
+    out.push({ at: d0 + h * 60 * MIN, text: NUDGE_A, id: 'A' + h });
+    out.push({ at: d0 + (h * 60 + 10) * MIN, text: NUDGE_B, id: 'B' + h });
+  }
+  return out;
+}
+function dueNudges(store, now){
+  return nudgeSlots(store, now).filter(function(s){ return now >= s.at && now < s.at + NUDGE_GRACE; });
+}
+/* yükleme hatırlatması: [{at, text}] ya da null (şimdi dilim yok) */
+function dueReminder(store, now){
+  const p = profile(store.tur, now), d0 = dayStartMs(now);
+  const open = d0 + p.open * MIN, dead = d0 + p.dead * MIN, close = d0 + p.close * MIN;
+  if (now >= open && now < open + REM_GRACE)
+    return { at: open, text: 'Günlük son durum raporunu saat ' + hhmm(p.dead) + '\'a kadar yüklemeyi unutma.' };
+  if (now >= dead && now <= close + REM_GRACE) {
+    const n = Math.floor((now - dead) / REM_STEP), at = dead + n * REM_STEP;
+    if (at <= close && now < at + REM_GRACE)
+      return { at: at, text: 'Günlük son durum raporu henüz yüklenmedi (' + hhmm(p.dead) + '\'a kadardı). Lütfen yükle.' };
+  }
+  return null;
+}
+
+/* Firebase: bu mağazanın son yükleme damgası (ms) — null: hiç yok, undefined: okunamadı */
+async function lastUpload(cfg, store){
+  const r = await http('GET', cfg.db + '/g/' + encodeURIComponent(store.k) + '/v/t.json');
+  if (!r.ok) return undefined;
+  let v; try { v = JSON.parse(r.text); } catch (e) { return undefined; }
+  return typeof v === 'number' ? v : null;
+}
+
+/* ---------------- ana akış ---------------- */
+async function run(cfg, now, opt){
+  opt = opt || {};
+  const nt = new Ntfy(cfg.ntfy, opt.dry);
+  const d0 = dayStartMs(now), rep = { nudge: 0, remind: 0, fbErr: 0, stores: cfg.stores.length };
+  for (let i = 0; i < cfg.stores.length; i++) {
+    const st = cfg.stores[i];
+    /* 1) saatlik hatırlatmalar */
+    const dn = dueNudges(st, now);
+    for (let j = 0; j < dn.length; j++) {
+      const r = await nt.once(tpDown(st.k), st.ad, dn[j].text, 'bell', dn[j].at);
+      if (r === 'sent') rep.nudge++;
+    }
+    /* 2) son durum yükleme hatırlatması (yalnız müdür ve yardımcı) */
+    const dr = dueReminder(st, now);
+    if (dr) {
+      const t = await lastUpload(cfg, st);
+      if (t === undefined) rep.fbErr++;
+      else if (t === null || t < d0) {
+        const r = await nt.once(tpMgr(st.k), st.ad, dr.text, 'inbox_tray', dr.at);
+        if (r === 'sent') rep.remind++;
+      }
+    }
+  }
+  rep.skip = nt.skip; rep.fail = nt.fail; rep.unk = nt.unk;
+  return rep;
+}
+
+module.exports = { run, loadConfig, dueNudges, nudgeSlots, dueReminder, profile, dayStartMs, isSunday, tpDown, tpMgr, tpBz, tpHash, sha256hex, hhmm, NUDGE_A, NUDGE_B, PROFILES, OFF, MIN };
+
+if (require.main === module) {
+  (async function(){
+    const raw = process.env.STORES_JSON;
+    if (!raw) { console.log('STORES_JSON tanımlı değil: yapılacak bir şey yok.'); return; }
+    let cfg;
+    try { cfg = loadConfig(raw); } catch (e) { console.log('Ayar hatası: ' + e.message); process.exitCode = 1; return; }
+    const now = process.env.ZAM_NOW ? Number(process.env.ZAM_NOW) : Date.now();
+    const rep = await run(cfg, now, { dry: process.env.ZAM_DRY === '1' });
+    const t = new Date(now + OFF);
+    console.log('Saat ' + ('0' + t.getUTCHours()).slice(-2) + ':' + ('0' + t.getUTCMinutes()).slice(-2) + ' (TR) · mağaza ' + rep.stores +
+      ' · gönderilen: saatlik ' + rep.nudge + ', yükleme ' + rep.remind + ' · zaten gönderilmiş ' + rep.skip + ' · hata ' + rep.fail +
+      ' · öğrenilemedi ' + rep.unk + ' · Firebase okunamadı ' + rep.fbErr);
+  })().catch(function(e){ console.log('Beklenmeyen hata: ' + (e && e.message ? e.message : e)); });
+}

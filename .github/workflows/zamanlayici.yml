@@ -1,0 +1,35 @@
+# Gidişat zamanlayıcı: her 5 dakikada bir çalışır (Türkiye saati 09:00–22:55).
+# Gizli ayar: Settings → Secrets and variables → Actions → STORES_JSON  (biçimi zamanlayici/README.md'de).
+# Gizli ayar yoksa hiçbir şey yapmadan biter.
+name: Zamanlayici
+
+on:
+  schedule:
+    - cron: '*/5 6-19 * * *'
+  workflow_dispatch:
+    inputs:
+      kuru:
+        description: 'Kuru çalışma: hiçbir bildirim göndermez, yalnız sayar'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zamanlayici
+  cancel-in-progress: false
+
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: zamanlayici
+      - name: Calistir
+        env:
+          STORES_JSON: ${{ secrets.STORES_JSON }}
+          ZAM_DRY: ${{ inputs.kuru && '1' || '0' }}
+        run: node zamanlayici/zamanlayici.js
