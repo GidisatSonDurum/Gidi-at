@@ -6,6 +6,11 @@ name: Zamanlayici
 on:
   schedule:
     - cron: '*/5 6-19 * * *'
+  push:                      # zamanlayici klasöründe değişiklik olunca hemen bir kez çalışır (elle tetikleme yerine)
+    branches: [main]
+    paths:
+      - 'zamanlayici/**'
+      - '.github/workflows/zamanlayici.yml'
   workflow_dispatch:
     inputs:
       kuru:
