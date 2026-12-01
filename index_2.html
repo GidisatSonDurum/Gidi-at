@@ -2361,6 +2361,42 @@ html[data-theme="light"] .lgo .lgow{color:#8a5a00}
 .etnt .etsw{display:none}
 @media (max-width:1100px){.etnt .etsw{display:inline}}
 body.wide .etb .etn{min-width:150px}
+
+/* ---- 24. sürüm: Satış Girişi ▸ Tablo — Gidişat tablosu gibi: dik başlıklar, ekrana sığar, başlık satırı sabit ---- */
+.etsc{overflow:auto;max-height:calc(100vh - var(--hh,150px) - 96px);min-height:140px;position:relative}
+@supports (height:100dvh){ .etsc{max-height:calc(100dvh - var(--hh,150px) - 96px)} }
+.etb{font-size:calc(11px*var(--fz,1))}
+.etb th,.etb td{padding:5px 1px;min-width:0}
+.etb thead th{position:sticky;top:0;z-index:3;padding:6px 0 5px;vertical-align:bottom;font-size:calc(10.5px*var(--fz,1))}
+.etb thead th.etv{height:62px}
+.etb thead th.etv>span{display:block;margin:0 auto;-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;-webkit-transform:rotate(180deg);transform:rotate(180deg);white-space:nowrap;font-size:calc(10.5px*var(--fz,1));font-weight:760;line-height:1.1;color:var(--ink2)}
+.etb thead th.etn{z-index:5;padding:6px 4px 5px 6px}
+.etb .etn{min-width:70px;max-width:88px;padding:4px 3px 4px 6px}
+body.kpm .etb .etn{width:25%}
+.etb .etnm{display:block;line-height:1.12}
+.etb .etnm b{display:block;font-size:calc(11px*var(--fz,1));font-weight:780;color:var(--ink);overflow-wrap:anywhere}
+.etb .etnm i{display:block;font-style:normal;font-size:calc(10px*var(--fz,1));font-weight:650;color:var(--ink2);overflow-wrap:anywhere}
+.etb td{font-size:calc(11.5px*var(--fz,1));font-weight:760;letter-spacing:-.02em;color:var(--ink)}
+.etb td small{font-size:calc(8.5px*var(--fz,1));letter-spacing:0}
+.etb tfoot th,.etb tfoot td{font-size:calc(11.5px*var(--fz,1))}
+.etb tfoot .etnm b{color:var(--cy)}
+.etb tfoot th,.etb tfoot td{position:sticky;bottom:0;z-index:2}
+.etb tfoot th.etn{z-index:4}
+.etb tfoot td.z{opacity:1}
+.etw:not(.ov) .etnt .etsw{display:none}
+.etw.ov .etnt .etsw{display:inline}
+@media (max-width:340px){ .etb{font-size:calc(10px*var(--fz,1))} .etb td{font-size:calc(10.5px*var(--fz,1))} .etb .etn{min-width:60px} }
+body.wide .etb .etn{min-width:120px;max-width:170px}
+@media (min-width:1000px){
+  .etb{font-size:calc(13px*var(--fz,1))}
+  .etb td,.etb tfoot td{font-size:calc(13.5px*var(--fz,1))}
+  .etb .etn{min-width:150px;max-width:230px;padding:6px 8px}
+  .etb .etnm b{font-size:calc(13px*var(--fz,1))}
+  .etb .etnm i{font-size:calc(12px*var(--fz,1))}
+  .etb thead th.etv{height:auto;padding:10px 3px 8px}
+  .etb thead th.etv>span{-webkit-writing-mode:horizontal-tb;writing-mode:horizontal-tb;-webkit-transform:none;transform:none;white-space:normal;text-align:center;font-size:calc(12px*var(--fz,1));line-height:1.15}
+  .etb td small{font-size:calc(10.5px*var(--fz,1))}
+}
 /* ---- 23. sürüm: Ayarlar — 6 açılır başlık ve «Hoş geldin» üst başlığı ---- */
 .acc{margin:0 0 8px;border:1px solid var(--line2);border-radius:16px;background:var(--fill2,rgba(255,255,255,.035));overflow:hidden}
 .acch{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;min-height:60px;background:none;border:0;color:inherit;text-align:left;cursor:pointer}
@@ -2393,6 +2429,153 @@ html[data-theme="light"] .shb.outbtn{border-color:rgba(204,39,72,.4);background:
   body:not(.wide) .top .hicons>.hbtn{margin-left:8px}
   body:not(.wide) .top #btnSet{order:-1;margin:0 8px 0 0}
 }
+/* ---- 24. sürüm: kompakt ana ekran (telefon, dikey) · ince Hızlı erişim satırları ---- */
+.kpc,.kpx,.kprow{display:none}
+body.kpm .kpx{display:grid;place-items:center;flex:none;width:34px;height:34px;margin-left:6px;padding:0;border-radius:11px;background:var(--fill);border:1px solid var(--line2);color:var(--ink2);cursor:pointer}
+body.kpm .kpx svg{width:16px;height:16px;transform:rotate(90deg);transition:transform .2s}
+body.kpm .store.kpo .kpx svg{transform:rotate(-90deg)}
+body.kpm .sthead .stname{min-width:0;overflow:hidden;text-overflow:ellipsis}
+body.kpm .sthead .stcn{margin-right:7px;flex:none}
+body.kpm .sthead .stscore{flex:none}
+@media (max-width:379px){
+  body.kpm .sthead .stcn{margin-right:4px}
+  body.kpm .sthead .stscore{font-size:calc(17px*var(--fz,1))}
+  body.kpm .sthead .kpx{width:30px;height:30px;margin-left:3px}
+}
+body.kpm .kprow{display:flex;align-items:center;position:relative;z-index:1}
+body.kpm .kprow .kpc{flex:1 1 auto;min-width:0;margin-top:0}
+body.kpm .store:not(.kpo) .stin>.tr{display:none}
+body.kpm .store:not(.kpo) .kpc{display:flex}
+.kpc{position:relative;z-index:1;gap:6px;overflow-x:auto;padding:2px 2px 4px;margin-top:4px;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);scrollbar-width:none}
+.kpc::-webkit-scrollbar{display:none}
+.kc{flex:0 0 auto;display:flex;align-items:baseline;gap:5px;padding:5px 10px;border-radius:10px;background:var(--fill);border:1px solid var(--line2);white-space:nowrap}
+.kc.good,.kc.warn,.kc.bad{background:var(--cw);border-color:var(--fa)}
+.kc.good b,.kc.warn b,.kc.bad b{color:var(--c)}
+.kc.good b::after{content:" \2713"}
+.kc.warn b::after{content:" \2013"}
+.kc.bad b::after{content:" \2193"}
+.kc i{font-style:normal;font-size:calc(11px*var(--fz,1));color:var(--ink2)}
+.kc b{font-size:calc(14.5px*var(--fz,1));font-weight:850;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.kc u{text-decoration:none;font-size:calc(10.5px*var(--fz,1));color:var(--muted)}
+body.kpm #storeE .stin{padding-top:7px;padding-bottom:6px}
+body.kpm #storeE .phd{display:flex;align-items:center;gap:6px;padding:0 2px 0}
+body.kpm #storeE.kpo .phd{padding-bottom:8px}
+body.kpm #storeE .phd .ttl{order:1;flex:1 1 auto;min-width:0;font-size:calc(12.5px*var(--fz,1));line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.kpm #storeE .phd .gdate{order:2;margin:0;padding:0;border:0;background:none;box-shadow:none;font-size:calc(11.5px*var(--fz,1));opacity:.85}
+body.kpm #storeE .phd .shr{order:3;width:34px;height:34px;margin-left:0}
+body.kpm #storeE .phd .kpx{order:4;margin-left:0}
+body.kpm .store .sthead{padding-bottom:5px}
+body.kpm .store:not(.kpo) .sthead{padding-bottom:0}
+body.kpm #listE .ec.ro:not(.kx) .pcoll{display:none}
+body.kpm #listE .ec.ro .chev{display:block}
+body.kpm #listE .ec.ro.kx .chev{transform:rotate(90deg)}
+body.kpm #listE .ec.ro .pbtn{cursor:pointer;padding:9px 11px}
+body.kpm #listE .ec.ro{margin-top:7px}
+html:not(.bolge) body.kpm .top{padding-top:5px}
+html:not(.bolge) body.kpm .brand{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:9px;row-gap:0}
+html:not(.bolge) body.kpm .brand .lastin{display:none}
+html:not(.bolge) body.kpm .trow{min-height:40px;height:auto;margin-bottom:3px}
+html:not(.bolge) body.kpm .hbtn{width:40px;height:40px;flex:none;border-radius:12px}
+html:not(.bolge) body.kpm .hbtn.hav{border-radius:50%}
+/* ---- 24. sürüm: web (bilgisayar) düzeni — üstte yatay şube bandı, altında geniş kart ızgarası ---- */
+@media (min-width:1000px){
+  @supports (display:contents){
+    .shell{grid-template-columns:minmax(0,1fr)}
+    .sidew,body[data-tab="gir"] .sidew{position:static;grid-column:1 / -1;margin-bottom:12px}
+    .store{margin-bottom:0}
+    .store .stin{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:stretch;padding:10px 12px}
+    .store .stin .tr{display:contents}
+    .store .stin .tr>*{margin:0}
+    #store .stin{grid-template-columns:190px repeat(9,minmax(0,1fr))}
+    #storeE .stin{grid-template-columns:190px repeat(7,minmax(0,1fr))}
+    #storeG .stin{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .store .stin .sthead,.store .stin .phd{grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:0 10px 0 6px}
+    .store .stin .sthead .stname{order:1}
+    .store .stin .sthead .stscore{order:2;font-size:calc(38px*var(--fz,1));line-height:1}
+    .store .stin .sthead .stcn{order:3;margin:0}
+    .store .stin .phd .ttl{order:1;flex:none}
+    .store .stin .phd .gdate{order:2;margin:0}
+    .store .stin .phd .shr{order:3;margin:0}
+  }
+}
+/* ---- 24. sürüm: Sorgu Takip kompakt (telefon, dikey) ---- */
+.kqm,.kqb{display:none}
+body.kpm .sqs{display:none}
+body.kpm #sq .hb-top{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:4px}
+body.kpm .sqmain{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-items:stretch}
+body.kpm .sqmain #sqTip{align-self:center;grid-column:1;grid-row:1;width:auto;margin:7px 0 7px 12px}
+body.kpm .sqmain #sqTip button{flex:none;height:32px;min-height:0;padding:0 14px;font-size:calc(13px*var(--fz,1))}
+body.kpm .sqmain #sqTg{align-self:center;grid-column:2;grid-row:1;gap:6px;padding:7px 12px 7px 8px;border-bottom:0;scrollbar-width:none}
+body.kpm .sqmain #sqTg::-webkit-scrollbar{display:none}
+body.kpm .sqmain #sqTg .hb-chip{height:32px;padding:0 13px;font-size:calc(13px*var(--fz,1))}
+body.kpm .sqmain .hb-msg{grid-column:1 / -1;grid-row:2}
+body.kpm .sqmain #sqBody{grid-column:1 / -1;grid-row:3;min-height:0;border-top:1px solid var(--line2);padding-top:8px}
+body.kpm .sqts{gap:6px;margin:0 0 8px}
+body.kpm .sqt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:6px;row-gap:0;padding:7px 11px 6px;border-radius:12px}
+body.kpm .sqt small{grid-column:1;min-width:0;font-size:calc(11.5px*var(--fz,1));opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.kpm .sqt b{grid-column:2;margin-top:0;font-size:calc(17px*var(--fz,1));line-height:1.1;white-space:nowrap;text-align:right}
+body.kpm .sqt i{grid-column:1 / -1;margin-top:1px;font-size:calc(10.5px*var(--fz,1));opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.kpm #sqCtl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}
+body.kpm #sqCtl .sqseg{flex:1 1 100%;margin:0}
+body.kpm #sqCtl .sqseg button{height:32px;min-height:0;padding:0 12px;font-size:calc(13px*var(--fz,1))}
+body.kpm #sqCtl .sqtl{margin:0;gap:6px;min-width:0}
+body.kpm #sqCtl .sqs1{flex:1 1 150px}
+body.kpm #sqCtl .sqs1.wd{flex:1 1 100%}
+body.kpm #sqCtl .sqs2{flex:0 1 auto}
+body.kpm #sqCtl .sqin{height:36px;padding:0 10px}
+body.kpm #sqCtl .sqsel{flex:1 1 auto;min-width:110px;max-width:200px;height:36px;padding:0 6px}
+body.kpm #sqCtl .sqdir{width:36px;height:36px;min-height:0}
+body.kpm .sqcnt{margin:0 2px 5px;font-size:calc(11.5px*var(--fz,1))}
+body.kpm .sqcards{gap:7px;margin-bottom:8px}
+body.kpm .sqc{--kc:#8D99C2;position:relative;padding:9px 12px 8px 14px;border-radius:14px}
+body.kpm .sqc[data-t=g]{--kc:#34F0A0}
+body.kpm .sqc[data-t=a]{--kc:#FFC857}
+body.kpm .sqc[data-t=r]{--kc:#FF6B7A}
+html[data-theme="light"] body.kpm .sqc[data-t=g]{--kc:#2E9B5F}
+html[data-theme="light"] body.kpm .sqc[data-t=a]{--kc:#C98A00}
+html[data-theme="light"] body.kpm .sqc[data-t=r]{--kc:#D6334F}
+body.kpm .sqc::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--kc)}
+body.kpm .sqhd{cursor:pointer;border-radius:10px}
+body.kpm .sqhd:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+body.kpm .sqch{margin:0;align-items:center}
+body.kpm .sqnm b{font-size:calc(14.5px*var(--fz,1));line-height:1.2}
+body.kpm .sqnm span{font-size:calc(11px*var(--fz,1))}
+body.kpm .sqpl{min-width:0;padding:4px 10px;border-radius:10px;font-size:calc(14px*var(--fz,1));line-height:1.1}
+body.kpm .sqpl small{display:none}
+body.kpm .kqm{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 11px;margin-top:5px;padding-right:26px;font-size:calc(12px*var(--fz,1));color:var(--ink2)}
+body.kpm .kqm span b{margin-left:3px;font-size:calc(13px*var(--fz,1));font-weight:850;color:var(--ink)}
+body.kpm .kqm .kqc{position:absolute;right:0;top:50%;width:22px;height:22px;margin-top:-11px;display:grid;place-items:center}
+body.kpm .kqm .kqc svg{width:14px;height:14px;transform:rotate(90deg)}
+body.kpm .sqc.kx .kqm .kqc svg{transform:rotate(-90deg)}
+body.kpm .kqb{display:block;height:3px;margin-top:6px;border-radius:3px;background:var(--line2);overflow:hidden}
+body.kpm .kqb i{display:block;height:100%;border-radius:3px;background:var(--kc)}
+body.kpm .sqc .sqg,body.kpm .sqc .sqdt,body.kpm .sqc .sqtg{display:none}
+body.kpm .sqc.kx .sqg{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:8px}
+body.kpm .sqc.kx .sqb{display:flex;justify-content:space-between;align-items:baseline;gap:6px;min-height:0;padding:5px 0;border:0;border-bottom:1px solid var(--line2);border-radius:0;background:none;box-shadow:none}
+body.kpm .sqc.kx .sqb small{font-size:calc(11px*var(--fz,1));line-height:1.2;opacity:.8}
+body.kpm .sqc.kx .sqb b{margin-top:0;font-size:calc(13.5px*var(--fz,1));white-space:nowrap}
+body.kpm .sqc.kx .sqdt{display:block}
+body.kpm .sqc.kx .sqtg.go{display:block}
+/* ---- 24. sürüm: tek sohbet düğmesi + Şube | Bölge anahtarı ---- */
+body.kpm #btnChat.kfab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:40;width:60px;height:60px;margin:0;padding:0;border-radius:50%;border:0;background:linear-gradient(135deg,var(--cy),var(--vi));color:var(--onacc);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 4px rgba(var(--cyRgb),.16);cursor:pointer}
+body.kpm #btnChat.kfab[hidden]{display:none}
+body.kpm #btnChat.kfab svg{width:29px;height:29px}
+body.kpm #btnChat.kfab .cbadge{top:-5px;right:-5px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#FF5C7A;font-size:calc(14px*var(--fz,1));line-height:20px;border:2px solid var(--bg);box-sizing:border-box;box-shadow:none}
+body.kpm.typing #btnChat.kfab{opacity:0;pointer-events:none}
+body.kpm #btnRc{display:none!important}
+body.kpm #main{padding-bottom:96px}
+.ksw{flex:none;align-self:stretch;width:100%;box-sizing:border-box;display:flex;gap:8px;padding:10px 14px 11px;border-bottom:1px solid var(--line2)}
+.ksw[hidden]{display:none}
+.ksw button{flex:1 1 0;min-width:0;height:42px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink2);font:inherit;font-size:calc(16px*var(--fz,1));font-weight:750;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.ksw button.on{border-color:transparent;color:var(--onacc);background:linear-gradient(135deg,var(--cy),var(--vi))}
+.ksw button i{font-style:normal;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#FF5C7A;color:#fff;font-size:calc(13px*var(--fz,1));font-weight:850;line-height:22px;text-align:center;box-sizing:border-box}
+.ksw button i[hidden]{display:none}
+.hb-tile{min-height:64px;margin:0 0 8px;padding:8px 12px;border-radius:16px}
+.hb-ti{width:44px;height:44px;margin-right:12px;border-radius:13px}
+.hb-ti svg{width:23px;height:23px}
+.hb-tx b{font-size:calc(16px*var(--fz,1))}
+.hb-tx i{margin-top:1px;font-size:calc(13px*var(--fz,1))}
+.hb-em{margin:30px 18px;text-align:center;font-size:calc(15px*var(--fz,1));line-height:1.5;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -3720,6 +3903,7 @@ function buildStore(){
     + '<span class="stcn" role="img" aria-label="' + c.good + ' başlık hedefte, ' + c.warn + ' sınırda, ' + c.bad + ' geride">' + cn('good', c.good) + cn('warn', c.warn) + cn('bad', c.bad) + '</span>'
     + '<b class="stscore cu" id="stscore"></b></div>' + tilesHTML(s, true) + '</div>';
   setCu($('#stscore'), fg(g), g.n ? g.S / g.n : 0, 'pct1');
+  kpInit('#store');
 }
 
 /* ---------- günlük gereken (Excel "Günlük" sayfası • BUGÜN YAPILMASI GEREKEN) ---------- */
@@ -3754,6 +3938,7 @@ function buildStoreG(){
   var info = '<span class="t dt dinfo" role="img" aria-label="Şube, bugün ' + dd + ', ' + (b.kalanGun > 0 ? 'ay sonuna ' + b.kalanGun + ' gün kaldı' : 'ayın son günü') + '">'
     + '<span class="tl">Şube</span><span class="tvr"><b class="tv">' + dd + '</b></span><span class="ts">' + sm + '</span></span>';
   $('#storeG').innerHTML = '<div class="stin">' + dRows(V.sube, info) + '</div>';
+  kpInit('#storeG');
 }
 function buildListG(gi){
   var list = $('#listG');
@@ -3968,6 +4153,89 @@ function renderDate(){
 
 /* ----- arayüz: üst panel, kişi kartları ----- */
 IC.share = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/></svg>';
+/* ================= 24. sürüm — kompakt ana ekran (telefon, dikey) =================
+   Şube özeti (Giriş · Günlük gereken · Gidişat sabit paneli): tek satır, yana kaydırılan çipler + ⌄ ile tam panel.
+   Çipler panelin KUTULARININ yazısından okunur (çip ile kutu hiçbir zaman ayrışmaz). Giriş'te diğer kişiler tek satır; dokununca kutuları açılır.
+   Yatay telefonda ve bilgisayarda (≥1000 px) eski düzen aynen kalır (body.kpm yok). */
+var KP = { on:false, open:{}, sig:{} };
+function kpLayout(){
+  var w = window.innerWidth, h = window.innerHeight, b = document.body, on = w < 1000 && !(w > h && h < 520) && !window.__NOKP;   /* __NOKP: yalnız sınama için, eski düzeni zorlar */
+  if (!b) return;
+  KP.on = on;
+  var bg = document.documentElement.classList.contains('bolge');              /* Bölge ekranında #btnChat «Yenile» düğmesidir: sohbet düğmesine dönüşmez */
+  if (!bg) kfabPlace(on);
+  if (b.classList.contains('kpm') === on) return;
+  b.classList.toggle('kpm', on);
+  try { if (!bg) chBadge(); } catch(e){}
+  try { if (SQ.open) sqRender(true); } catch(e){}
+  try { setHH(); } catch(e){}
+}
+function kpNeed(s){                                  /* «bugün 2 gerek» → «/ 2» · «7 günde 1 gerek» → «/ 1 · 7 g» · «ay hedefi tamam» → «tamam» */
+  var m;
+  s = String(s || '').replace(/\s+/g, ' ');
+  if (/ay hedefi tamam/.test(s)) return 'tamam';
+  m = /(\d+) günde ([₺\d][\d.,]*) gerek/.exec(s);
+  if (m) return '/ ' + m[2] + ' · ' + m[1] + ' g';
+  m = /([₺\d][\d.,]*) gerek/.exec(s);
+  return m ? '/ ' + m[1] : '';
+}
+function kpChip(t, ent){
+  var x = t.classList.contains('tx'), l = $(x ? '.txn' : '.tl', t), v = $(x ? '.txv' : '.tv', t), q, cl = stOfEl(t), lab, val, sub = '';
+  if (t.classList.contains('two')){
+    q = t.getElementsByTagName('b'); lab = 'Sorgu'; val = (q[0] ? q[0].textContent : '0') + ' · ' + (q[1] ? q[1].textContent : '0'); sub = 'TFŞ · SOL';
+  } else {
+    if (!l || !v) return '';
+    lab = dtxt(l); val = dtxt(v);
+    sub = dtxt(t, x ? '.txs' : '.ts');
+    if (ent) sub = kpNeed(sub);
+  }
+  return '<span class="kc' + (cl ? ' ' + cl : '') + '" role="listitem"><i>' + esc(lab) + '</i><b>' + esc(val) + '</b>' + (sub ? '<u>' + esc(sub) + '</u>' : '') + '</span>';
+}
+function kpFill(id){
+  var s = $(id), k = s ? $('.kpc', s) : null, t, i, h = '';
+  if (!k) return;
+  t = s.querySelectorAll('.stin .t, .stin .tx');
+  for (i = 0; i < t.length; i++) h += kpChip(t[i], id === '#storeE');
+  if (KP.sig[id] === h) return;
+  KP.sig[id] = h; k.innerHTML = h;
+}
+function kpState(id){
+  var s = $(id), x = s ? $('.kpx', s) : null, on = !!KP.open[id];
+  if (!s) return;
+  s.classList.toggle('kpo', on);
+  if (x){ x.setAttribute('aria-expanded', on ? 'true' : 'false'); x.setAttribute('aria-label', on ? 'Şube özetini küçült' : 'Şube özetinin tamamını göster'); }
+}
+function kpToggle(e){
+  var b = e.currentTarget, id = b ? b.getAttribute('data-kp') : '';
+  if (!id) return;
+  KP.open[id] = !KP.open[id];
+  kpState(id);
+  try { stickyAdjust(); } catch(x){}
+  fitSoon();
+}
+function kpInit(id){
+  var s = $(id), inn = s ? $('.stin', s) : null, hd, k, x, r;
+  if (!inn) return;
+  if (!$('.kpc', inn)){
+    hd = $('.phd', inn) || $('.sthead', inn);
+    k = el('div', 'kpc'); k.setAttribute('role', 'list'); k.setAttribute('aria-label', 'Şube özeti');
+    x = el('button', 'kpx'); x.type = 'button'; x.setAttribute('data-kp', id); x.innerHTML = IC.chev;
+    x.addEventListener('click', kpToggle);
+    if (hd){ hd.appendChild(x); hd.parentNode.insertBefore(k, hd.nextSibling); }
+    else { r = el('div', 'kprow'); r.appendChild(k); r.appendChild(x); inn.insertBefore(r, inn.firstChild); }
+  }
+  kpState(id);
+  KP.sig[id] = '';
+  kpFill(id);
+}
+function kpRow(c){                                   /* Giriş: diğer kişinin satırına dokununca kutuları açılır / kapanır */
+  var on;
+  if (!KP.on) return;
+  on = !c.root.classList.contains('kx');
+  c.root.classList.toggle('kx', on);
+  c.btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  if (on) fitSoon();
+}
 function buildPanelE(){
   var s = $('#storeE'); s.innerHTML = '<div class="stin"></div>';
   var inn = $('.stin', s);
@@ -3975,6 +4243,7 @@ function buildPanelE(){
   E.pn = {};
   buildGrid(E.pn).forEach(function(r){ inn.appendChild(r); });
   $('#btnShare').addEventListener('click', openShare);
+  kpInit('#storeE');
 }
 function buildXl(){
   if (!E.xlHost){
@@ -4029,7 +4298,7 @@ function buildCards(){
     root.appendChild(btn); root.appendChild(body); list.appendChild(root);
     c.body = body; c.inputs = inputs; c.fields = fields; c.gsum = gsum; c.lastt = $('.lastt', btn);
     E.cards.push(c);
-    btn.addEventListener('click', function(){ if (root.classList.contains('me')) openCard(c, !root.classList.contains('open')); });
+    btn.addEventListener('click', function(){ if (root.classList.contains('me')) openCard(c, !root.classList.contains('open')); else kpRow(c); });
   });
 }
 function openCard(c, open){
@@ -4044,6 +4313,7 @@ function reorder(){
   order.forEach(function(q, n){
     var c = E.cards[q], me = q === E.me;
     c.root.classList.toggle('me', me); c.root.classList.toggle('ro', !me);
+    if (me) c.root.classList.remove('kx');
     if (!me && c.root.classList.contains('open')){ c.root.classList.remove('open'); c.btn.setAttribute('aria-expanded', 'false'); c.body.hidden = true; }
     c.root.style.setProperty('--i', Math.min(n + 1, 10)); list.appendChild(c.root);
     if (!me && !first) first = c.root;
@@ -4078,6 +4348,7 @@ function refreshPanel(){
   for (p = 0; p < NP; p++){ o.post += gv(p, 'post'); o.prep += gv(p, 'prep'); o.tfs += gv(p, 'tfs'); o.sol += gv(p, 'sol'); an += gv(p, 'aksadet'); }
   refreshGrid(E.pn, s, null, V.sube.m, V.sube.dg, o, an);
   etBuild();
+  kpFill('#storeE');
 }
 function refreshAll(){ var p; for (p = 0; p < NP; p++) refreshCard(p); refreshPanel(); refreshLast(); }
 function syncInput(p, k){ var inp = E.cards[p].inputs[k]; if (inp !== document.activeElement) inp.value = fmtIn(k, gv(p, k)); }
@@ -5084,6 +5355,7 @@ function fitTbl(){
 }
 /* ---------- yatay çevirince: sekmeler başlık satırına, tabloda adet/tutar sütunları da gelir ---------- */
 function layoutWide(){
+  kpLayout();
   var w = window.innerWidth > window.innerHeight && window.innerHeight < 520 && window.innerWidth < 1000, b = document.body;
   if (b.classList.contains('wide') === w){ fitTbl(); return; }
   b.classList.toggle('wide', w);
@@ -5154,8 +5426,17 @@ function etCell(h, k){
   else { v = h.tiles[k].tv.textContent; if (k === 'aksesuar' && !h.tiles[k].tu.hidden) sub = h.tiles[k].tu.textContent; }
   return '<td' + (/^₺?0(,0)?$/.test(v) ? ' class="z"' : '') + '>' + hh(v) + (sub ? '<small>' + hh(sub) + '</small>' : '') + '</td>';
 }
+function etName(n){                                                              /* «Ad Soyad» → üstte ad, altta soyad (Gidişat tablosu gibi) */
+  var t = String(n == null ? '' : n).replace(/\s+/g, ' ').replace(/^ | $/g, ''), i = t.lastIndexOf(' ');
+  return i > 0 ? '<span class="etnm"><b>' + hh(t.slice(0, i)) + '</b> <i>' + hh(t.slice(i + 1)) + '</i></span>' : '<span class="etnm"><b>' + hh(t) + '</b></span>';
+}
+function etOv(){                                                                  /* tablo ekrana sığmıyorsa «sağa kaydır» ipucu görünür */
+  var w = $('#tblE'), sc = w ? $('.etsc', w) : null;
+  if (!w || !sc) return;
+  if (sc.scrollWidth > sc.clientWidth + 1) w.classList.add('ov'); else w.classList.remove('ov');
+}
 function etRow(h, name, cls){
-  var i, r = '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row" class="etn">' + hh(name) + '</th>';
+  var i, r = '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row" class="etn">' + etName(name) + '</th>';
   for (i = 0; i < ET_COLS.length; i++) r += etCell(h, ET_COLS[i][0]);
   return r + '</tr>';
 }
@@ -5164,12 +5445,13 @@ function etBuild(){
   if (!w || w.hidden || !E.pn || !E.cards || !E.cards.length) return;
   cs = $$('#listE > .pc');
   for (i = 0; i < cs.length; i++){ c = E.cards[+cs[i].getAttribute('data-i')]; if (c) body += etRow(c, V.kisiler[c.i].adT, c.i === E.me ? 'me' : ''); }
-  for (i = 0; i < ET_COLS.length; i++) head += '<th scope="col">' + hh(ET_COLS[i][1]) + '</th>';
+  for (i = 0; i < ET_COLS.length; i++) head += '<th scope="col" class="etv"><span>' + hh(ET_COLS[i][1]) + '</span></th>';
   sc = $('.etsc', w); x = sc ? sc.scrollLeft : 0;
   w.innerHTML = '<div class="eth"><b>Şubenin Günlük Gerçekleşenleri</b><span>' + hh(d ? d.textContent : '') + '</span></div>'
     + '<div class="etsc"><table class="etb"><thead>' + head + '</tr></thead><tbody>' + body + '</tbody><tfoot>' + etRow(E.pn, 'Şube toplamı', 'et-tot') + '</tfoot></table></div>'
     + '<p class="etnt">Rakamlar Giriş sekmesindeki kutularla aynıdır. En alttaki satır şubenin toplamıdır.<span class="etsw"> Tüm kalemleri görmek için tabloyu sağa kaydır.</span></p>';
   sc = $('.etsc', w); if (sc && x) sc.scrollLeft = x;
+  etOv();
 }
 function etSync(){
   var tb = EVIEW === 'tablo', a = ['#entryBar', '#listE', '#entryNote'], i, e = $('#esegrow');
@@ -5191,6 +5473,7 @@ function initEView(){
   var a = $('#esGir'), b = $('#esTab');
   if (a) a.addEventListener('click', function(){ setEView('giris'); });
   if (b) b.addEventListener('click', function(){ setEView('tablo'); });
+  window.addEventListener('resize', function(){ etOv(); });
 }
 function setTab(t, first){
   if (t === TAB && !first) return;
@@ -6471,13 +6754,62 @@ function chMarkRead(){
   chBadge();
   if (CH.open) cxRdMark(CHE);                                                  /* gördüğüm son mesajı ortak kayda yaz (okundu bilgisi) */
 }
+/* ================= 24. sürüm — tek sohbet düğmesi =================
+   Telefonda (dikey) Şube sohbeti düğmesi sağ alta taşınır (başparmak bölgesi); rozet = Şube + Bölge okunmamış toplamı.
+   Sohbet açılınca üstte «Şube | Bölge» anahtarı vardır (iki sohbet de varsa); diğer sekmenin okunmamış sayısı orada görünür.
+   Bölge sohbeti düğmesi yalnızca bu düzende gizlenir (yatay telefon ve bilgisayarda iki düğme de başlıkta kalır). */
+var KF = { home:null, next:null };
+function kfabPlace(on){
+  var b = $('#btnChat'), ic = $('.hicons');
+  if (!b || !ic) return;
+  if (!KF.home){ KF.home = b.parentNode; KF.next = b.nextSibling; }
+  if (on){
+    if (b.parentNode !== document.body) document.body.appendChild(b);
+    b.classList.add('kfab');
+  } else if (b.parentNode === document.body){
+    KF.home.insertBefore(b, KF.next && KF.next.parentNode === KF.home ? KF.next : null);
+    b.classList.remove('kfab');
+  }
+}
+function kswHTML(w){
+  var both = !!(E.cfg && RC.rk);
+  return '<div class="ksw" data-w="' + w + '" role="tablist" aria-label="Sohbet türü"' + (both ? '' : ' hidden') + '>'
+    + '<button type="button" role="tab" data-ksw="ch" class="' + (w === 'ch' ? 'on' : '') + '" aria-selected="' + (w === 'ch' ? 'true' : 'false') + '">Şube<i hidden></i></button>'
+    + '<button type="button" role="tab" data-ksw="rc" class="' + (w === 'rc' ? 'on' : '') + '" aria-selected="' + (w === 'rc' ? 'true' : 'false') + '">Bölge<i hidden></i></button></div>';
+}
+function kswBadge(btn, v){
+  var e = btn ? btn.getElementsByTagName('i')[0] : null;
+  if (!e) return;
+  e.hidden = !v; e.textContent = v > 99 ? '99+' : String(v || 0);
+}
+function kswSync(n, m){
+  var both = !!(E.cfg && RC.rk), bars = document.querySelectorAll('.ksw'), i, bt, j, w;
+  if (n == null){ n = E.cfg ? chUnread() : 0; m = both ? rcUnread() : 0; }
+  for (i = 0; i < bars.length; i++){
+    bars[i].hidden = !both;
+    w = bars[i].getAttribute('data-w');
+    bt = bars[i].getElementsByTagName('button');
+    for (j = 0; j < bt.length; j++) kswBadge(bt[j], bt[j].getAttribute('data-ksw') === w ? 0 : (w === 'ch' ? m : n));
+  }
+}
+function kswClick(e){
+  var b = e.target, w;
+  while (b && b !== document && !(b.getAttribute && b.getAttribute('data-ksw'))) b = b.parentNode;
+  if (!b || b === document || b.className.indexOf('on') >= 0) return;
+  w = b.getAttribute('data-ksw');
+  if (w === 'rc'){ if (RC.rk){ if (CH.open) chClose(); rcOpen(); } }
+  else { if (RC.open) rcClose(); chOpen(); }
+}
 function chBadge(){
-  var b = $('#chatBadge'), btn = $('#btnChat'), n;
+  var b = $('#chatBadge'), btn = $('#btnChat'), n, m, t;
   if (!btn) return;
   btn.hidden = !E.cfg;
   n = E.cfg ? chUnread() : 0;
-  if (b){ b.hidden = !n; b.textContent = n > 99 ? '99+' : String(n); }
-  btn.setAttribute('aria-label', 'Şube sohbeti' + (n ? ', ' + n + ' yeni mesaj' : ''));
+  m = E.cfg && RC.rk ? rcUnread() : 0;
+  t = KP.on ? n + m : n;                                                        /* tek düğmede Şube + Bölge toplamı */
+  if (b){ b.hidden = !t; b.textContent = t > 99 ? '99+' : String(t); }
+  btn.setAttribute('aria-label', (KP.on && RC.rk ? 'Sohbet' : 'Şube sohbeti') + (t ? ', ' + t + ' yeni mesaj' : ''));
+  kswSync(n, m);
   hdrMeUpdate();
 }
 
@@ -6645,6 +6977,7 @@ function chFill(){
   cg.textContent = me ? '' : 'adını seç'; cg.style.display = me ? 'none' : '';
   if (pf){ pf.innerHTML = me ? cxAv(CH, me, true) : ''; pf.hidden = !me; }
   w.className = 'ch-as' + (me ? '' : ' todo');
+  kswSync();
 }
 function chGrow(){ var t = $('#chIn'); if (!t) return; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; }
 function chFit(){
@@ -6657,7 +6990,7 @@ function chFit(){
 function chHTML(){
   var f = cxFoot('ch');
   return '<div class="ch-wrap"><div class="ch-top"><button class="ch-back" type="button" data-act="chclose" aria-label="Geri">' + IC.back + '</button>'
-    + '<div class="ch-ti"><b id="chTitle">Şube sohbeti</b><span id="chSub"></span></div></div>'
+    + '<div class="ch-ti"><b id="chTitle">Şube sohbeti</b><span id="chSub"></span></div></div>' + kswHTML('ch')
     + '<div class="ch-list" id="chList" role="region" aria-label="Mesajlar" tabindex="0"></div>'
     + '<div class="ch-msg" id="chMsg" role="status" aria-live="polite"></div>'
     + '<div class="ch-foot"><div class="ch-as" id="chAsW"><button type="button" class="ch-pf" id="chPf" data-cx="prof" aria-label="Profil fotoğrafı" hidden></button><span class="ch-ast" id="chAsT"></span><span class="ch-chg" id="chChg"></span><select id="chAs" aria-label="Yazan kişiyi seç"></select></div>'
@@ -6745,6 +7078,7 @@ function chWake(){ if (E.cfg && !document.hidden){ if (!CH.key) chStart(); else 
 function chInit(){
   var b = $('#btnChat');
   if (b){ b.innerHTML = IC.chat + '<span class="cbadge" id="chatBadge" hidden></span>'; b.addEventListener('click', chOpen); }
+  document.addEventListener('click', kswClick);
   window.addEventListener('online', function(){ CH.bad = 0; chWake(); });
   document.addEventListener('visibilitychange', function(){ if (!document.hidden){ chWake(); pushSoon(); } });
   document.addEventListener('keydown', function(e){ if (CH.open && (e.key === 'Escape' || e.keyCode === 27)) chClose(); });
@@ -9494,6 +9828,7 @@ function hubTick(){
 }
 function hubDot(){
   var d = $('#hubDot'), b = $('#btnHub'), any = false, ts = hubTargets(), i, j;
+  hubBtn();
   for (i = 0; i < ts.length && !any; i++) for (j = 0; j < HB_SEC.length; j++) if (hubIsNew(ts[i].id, HB_SEC[j].k)){ any = true; break; }
   if (!any && (sqIsNew() || kzIsNew())) any = true;
   if (d) d.hidden = !any;
@@ -9898,7 +10233,7 @@ function csHubTile(){
   return '<button type="button" class="hb-tile cshub" data-hb="cs"><span class="hb-ti csic">' + IC.csi + '</span><span class="hb-tx"><b>Kişi Sayım<em class="cslk">' + IC.csl + 'müdür, yardımcı, Bölge</em></b><i>' + esc(csHubSub()) + '</i></span>'
     + '<span class="hb-go">' + IC.hchev + '</span></button>';
 }
-function csAfter(){ try { hubRefresh(); } catch(e){} }                         /* yeni veri gelince açık Kişi Sayım ekranı kendini tazeler */
+function csAfter(){ try { hubBtn(); hubRefresh(); } catch(e){} }                         /* yeni veri gelince açık Kişi Sayım ekranı kendini tazeler */
 function csSumOf(g){ var t = 0, i; for (i = 0; i < g.length; i++) t += g[i][1]; return t; }
 function csSig(){
   var a = [csMode(), CS.all ? 1 : 0], i, s, g;
@@ -9907,18 +10242,58 @@ function csSig(){
   return a.join(',');
 }
 
+/* ---------- 24. sürüm — Hızlı erişim: yalnız içeriği olan satırlar ----------
+   Yayınlayabilen (müdür, müdür yardımcısı, Bölge) bütün bölümleri görür: ilk yayını orada yapar.
+   Okuyucu (İletişim Danışmanı) yalnız içeriği olan bölümleri görür; hiç içerik yoksa Hızlı erişim düğmesi de görünmez.
+   Sorgu Takip: bağlantı yoksa; Kişi Sayım ve mağaza kodu gerektiren kutu: veri / kod yoksa gizlenir (kişinin orada yapacağı bir şey yok). */
+function hubLoaded(ts){
+  var i, s;
+  for (i = 0; i < ts.length; i++){ s = hubSt(ts[i].id); if (!s.vd.got || !s.sy.got || !s.tk.got) return false; }
+  return ts.length > 0;
+}
+function hubHas(k, ts){
+  var i, s;
+  for (i = 0; i < ts.length; i++){
+    s = hubSt(ts[i].id);
+    if (k === 'vd'){ if (typeof s.vd.pt === 'number' && s.vd.pt > 0) return true; }
+    else if (s[k].n > 0) return true;
+  }
+  return false;
+}
+function csHas(){
+  var ts, i;
+  if (!BG.on) return !!(V && V.sm && V.sm.g && V.sm.g.length);
+  ts = hubTargets();
+  for (i = 0; i < ts.length; i++) if (csSm(ts[i].id)) return true;
+  return false;
+}
+function hubRowOn(k, ts){
+  if (k === 'sq') return BG.on || !!SQ.tok;
+  if (k === 'kz') return !!kzMode() && kzHave();
+  if (k === 'cs') return !!csMode() && csHas();
+  return hubCanPub() || hubHas(k, ts);
+}
+function hubAny(){
+  var ts = hubTargets(), a = ['sq', 'kz', 'cs', 'vd', 'sy', 'tk'], i;
+  if (!ts.length) return false;
+  for (i = 0; i < a.length; i++) if (hubRowOn(a[i], ts)) return true;
+  return false;
+}
+function hubBtn(){ var b = $('#btnHub'); if (b) b.hidden = !hubAny(); }
 function hubHome(ts){
   var h = '', i, k, any, j;
   if (!ts.length) return '<p class="hb-em">' + (BG.on ? 'Önce bir şubenin bağlantısını ekle.' : 'Önce mağazaya bağlan (Ayarlar).') + '</p>';
-  h += sqHubTile();
-  h += kzHubTile();
-  h += csHubTile();
+  if (hubRowOn('sq', ts)) h += sqHubTile();
+  if (hubRowOn('kz', ts)) h += kzHubTile();
+  if (hubRowOn('cs', ts)) h += csHubTile();
   for (i = 0; i < HB_SEC.length; i++){
     k = HB_SEC[i].k; any = false;
+    if (!hubRowOn(k, ts)) continue;
     for (j = 0; j < ts.length; j++) if (hubIsNew(ts[j].id, k)){ any = true; break; }
     h += '<button type="button" class="hb-tile" data-hb="sec" data-k="' + k + '"><span class="hb-ti">' + HB_IC[k] + '</span><span class="hb-tx"><b>' + esc(HB_SEC[i].n) + '</b><i>' + esc(hubTileSub(k, ts)) + '</i></span>'
       + (any ? '<span class="hb-nw">Yeni</span>' : '') + '<span class="hb-go">' + IC.hchev + '</span></button>';
   }
+  if (!h) h = '<p class="hb-em">' + (hubLoaded(ts) ? 'Şimdilik gösterilecek bir şey yok.' : 'Yükleniyor…') + '</p>';
   return h;
 }
 function hubChips(ts){
@@ -11107,7 +11482,7 @@ function hubCfg(){
     hubSeenLoad();
     if (ts.length) setTimeout(hubTick, 1200);
   }
-  if (b) b.hidden = !ts.length;
+  hubBtn();
   hubDot();
 }
 function hubInit(){
@@ -11127,9 +11502,9 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 39;
-var FUN_VER = 23;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
-function funVerHTML(){ return '<p class="shs sm fver">Sürüm ' + FUN_VER + '</p>'; }
+var FUN_BUILD = 40;
+var FUN_VER = 24;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
 var FZ = { k:0.92, n:1, b:1.14 }, FZT = { k:0.96, n:1, b:1.04 };            /* FZT: sabit genişlikli sayı kutuları (daha az büyür/küçülür) */
@@ -13444,6 +13819,7 @@ function rcBadge(){
     btn.setAttribute('aria-label', 'Bölge sohbeti' + (n ? ', ' + n + ' yeni mesaj' : ''));
   }
   if (b){ b.hidden = !n; b.textContent = n > 99 ? '99+' : String(n); }
+  chBadge();                                                                    /* tek düğmenin toplamı ve Şube | Bölge anahtarı */
 }
 
 /* ----- yazma ----- */
@@ -13539,6 +13915,7 @@ function rcFill(){
   if (as) as.innerHTML = me ? 'Gönderen: <b>' + esc(me) + '</b>' : 'Yazmak için önce adını seç';
   if (pf){ pf.innerHTML = me ? cxAv(rcTh(), me, true) : ''; pf.hidden = !me; }
   if (w) w.className = 'ch-as' + (me ? '' : ' todo');
+  kswSync();
 }
 function rcRender(stick){
   var L = $('#rcList'), th, a, h = '', near;
@@ -13571,7 +13948,7 @@ function rcFit(){
 function rcHTML(){
   var f = cxFoot('rc');
   return '<div class="ch-wrap"><div class="ch-top"><button class="ch-back" type="button" data-rc="close" aria-label="Geri">' + IC.back + '</button>'
-    + '<div class="ch-ti"><b id="rcTitle">Bölge sohbeti</b><span>Tüm şubeler ve Bölge müdürü · herkes görür</span></div></div>'
+    + '<div class="ch-ti"><b id="rcTitle">Bölge sohbeti</b><span>Tüm şubeler ve Bölge müdürü · herkes görür</span></div></div>' + kswHTML('rc')
     + '<div class="ch-list" id="rcList" role="region" aria-label="Mesajlar" tabindex="0"></div>'
     + '<div class="ch-msg" id="rcMsg" role="status" aria-live="polite"></div>'
     + '<div class="ch-foot"><div class="ch-as" id="rcAsW"><button type="button" class="ch-pf" id="rcPf" data-cx="prof" aria-label="Profil fotoğrafı" hidden></button><span class="ch-ast" id="rcAs"></span></div>'
@@ -14455,20 +14832,50 @@ function sqMetrics(tip, o){
   h += sqBx('Şirket içi satışa dönüş sıralaması', sqRk(o.rD, o.nD), '');
   return '<div class="sqg">' + h + '</div>';
 }
+/* ================= 24. sürüm — Sorgu Takip kompakt (telefon, dikey) =================
+   Her şube / kişi tek satır: ad + ulaşma rozeti + «Yapılan · Gereken · Kayıp · Sıra» + ilerleme çubuğu.
+   Dokununca bütün kutular ve «Diğer bilgiler» açılır (kendi kartın ve tek kartlı sayfalar açık başlar; açık/kapalı durum liste yenilense de korunur).
+   Bilgisayarda ve yatay telefonda eski kart aynen kalır (KP.on kapalı). */
+SQ.kx = {};
+function sqRkS(t, v){ if (typeof t === 'string' && t && t.charAt(0) !== '#') return esc(t); return typeof v === 'number' ? sqN(v) + '.' : ''; }
+function sqMini(tip, o){
+  var t = tip === 'tfs', u = typeof o.u === 'number' && isFinite(o.u) ? Math.max(0, Math.min(1, o.u)) : 0, rk = sqRkS(o.rS, o.nS);
+  return '<div class="kqm"><span>Yapılan<b>' + sqN(o.yp) + '</b></span><span>Gereken<b>' + sqN(o.gr) + '</b></span>'
+    + '<span>' + (t ? 'Kayıp' : 'Fark') + '<b>' + (t ? sqN(o.ky) : sqSg(o.fark)) + '</b></span>'
+    + (rk ? '<span>Sıra<b>' + rk + '</b></span>' : '') + '<i class="kqc">' + IC.chev + '</i></div>'
+    + '<div class="kqb"><i style="width:' + Math.max(3, Math.round(u * 100)) + '%"></i></div>';
+}
+function sqWrap(tip, o, key, me, open, ch, rest){
+  var on;
+  if (!KP.on) return '<div class="sqc' + (me ? ' me' : '') + '">' + ch + rest + '</div>';
+  on = SQ.kx[key] != null ? !!SQ.kx[key] : !!(me || open);
+  return '<div class="sqc' + (me ? ' me' : '') + (on ? ' kx' : '') + '" data-t="' + sqTier(o.u) + '" data-kx="' + esc(key) + '">'
+    + '<div class="sqhd" data-sq="kx" role="button" tabindex="0" aria-expanded="' + (on ? 'true' : 'false') + '">' + ch + sqMini(tip, o) + '</div>' + rest + '</div>';
+}
+function sqKx(h){
+  var c = h, on, k;
+  while (c && !(c.classList && c.classList.contains('sqc'))) c = c.parentNode;
+  if (!c) return;
+  on = !c.classList.contains('kx');
+  c.classList.toggle('kx', on);
+  h.setAttribute('aria-expanded', on ? 'true' : 'false');
+  k = c.getAttribute('data-kx');
+  if (k) SQ.kx[k] = on ? 1 : 0;
+}
 function sqToggle(){ return '<button type="button" class="sqtg" data-sq="tg" aria-expanded="false">▾ Diğer bilgiler</button>'; }
-function sqCardStore(tip, s, me, extra){
+function sqCardStore(tip, s, me, extra, open){
   var t = tip === 'tfs';
   var ex = t ? [['Çalışan', sqN(s.c)], ['Segment', esc(/^#/.test(s.sg) ? '–' : s.sg || '–')], ['Dekorasyon', esc(s.dk || '–')], ['Puan çıkan müşteri', sqP(s.pc) + ' (' + sqN(s.v) + ' / ' + sqN(s.t) + ')'], ['Satışa dönüş', sqP(s.d) + ' (' + sqN(s.e) + ' / ' + sqN(s.pt) + ')'], ['KSS', sqN(s.kss)], ['Terminal', sqN(s.ter)], ['Tahsilat', sqN(s.tah)]]
     : [['Çalışan', sqN(s.c)], ['Dekorasyon', esc(s.dk || '–')], ['SOL hedef', sqP(s.hg) + ' (' + sqN(s.ger) + ' / ' + sqN(s.hed) + ')'], ['Dönüşüm', sqP(s.dn) + ' (' + sqN(s.ger) + ' / ' + sqN(s.sq) + ' sorgu)'], ['KSS', sqN(s.kss)], ['Aktiflenme', sqP(s.akt)], ['Superbox hedef / gerç.', sqN(s.sbH) + ' / ' + sqN(s.sbR)], ['Superbox HGO', sqP(s.hgo)]];
-  return '<div class="sqc' + (me ? ' me' : '') + '"><div class="sqch"><div class="sqnm"><b>' + esc(s.ad) + '</b><span>' + esc(s.k) + (s.m ? ' · ' + esc(s.m) : '') + '</span></div>' + sqPill(s.u) + '</div>'
-    + sqMetrics(tip, s) + (extra || '') + sqToggle() + sqKv(ex) + '</div>';
+  return sqWrap(tip, s, tip + 'm' + s.k, me, open, '<div class="sqch"><div class="sqnm"><b>' + esc(s.ad) + '</b><span>' + esc(s.k) + (s.m ? ' · ' + esc(s.m) : '') + '</span></div>' + sqPill(s.u) + '</div>',
+    sqMetrics(tip, s) + (extra || '') + sqToggle() + sqKv(ex));
 }
 function sqCardStaff(tip, p, me){
   var t = tip === 'tfs';
   var ex = t ? [['Puan çıkan müşteri', sqP(p.pc) + ' (' + sqN(p.v) + ' / ' + sqN(p.t) + ')'], ['Satışa dönüş', sqP(p.d) + ' (' + sqN(p.e) + ' / ' + sqN(p.pt) + ')']]
     : [['SOL satışı', sqN(p.ger)], ['SOL sorgu', sqN(p.sq)], ['Dönüşüm', sqP(p.dn)]];
-  return '<div class="sqc' + (me ? ' me' : '') + '"><div class="sqch"><div class="sqnm"><b>' + esc(p.a) + (me ? '<em class="sqme">Sen</em>' : '') + '</b><span>' + esc(p.ad2) + '</span></div>' + sqPill(p.u) + '</div>'
-    + sqMetrics(tip, p) + sqToggle() + sqKv(ex) + '</div>';
+  return sqWrap(tip, p, tip + 'p' + p.fk, me, false, '<div class="sqch"><div class="sqnm"><b>' + esc(p.a) + (me ? '<em class="sqme">Sen</em>' : '') + '</b><span>' + esc(p.ad2) + '</span></div>' + sqPill(p.u) + '</div>',
+    sqMetrics(tip, p) + sqToggle() + sqKv(ex));
 }
 function sqNote(){
   if (SQ.tip === 'tfs') return '<div class="sqnote">Olması gereken sorgu = çalışılan gün × günlük hedef (bugüne kadar olması gereken). Ulaşma % = yapılan / olması gereken: %100 ve üstü yeşil, %60–100 sarı, %60 altı kırmızı. Sıralar şirket geneli sıralamasıdır. Rakamlar Excel\'den olduğu gibi alınır.</div>';
@@ -14535,11 +14942,11 @@ function sqCtlHTML(d){
   if (SQ.tab === 'sirket'){
     h += '<div class="sqseg" role="tablist" aria-label="Liste">' + [['sube', 'Şubeler'], ['kisi', 'İletişim Danışmanları']].map(function(x){
       return '<button type="button" role="tab" aria-selected="' + (SQ.sub === x[0]) + '" class="' + (SQ.sub === x[0] ? 'on' : '') + '" data-sq="sub" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
-    h += '<div class="sqtl"><input class="sqin" id="sqQ" type="search" placeholder="' + (kisiSirket ? 'İletişim danışmanı ara…' : 'Şube ara…') + '" value="' + esc(SQ.q) + '" aria-label="Ara" autocomplete="off">';
+    h += '<div class="sqtl sqs1' + (kisiSirket ? ' wd' : '') + '"><input class="sqin" id="sqQ" type="search" placeholder="' + (kisiSirket ? 'İletişim danışmanı ara…' : 'Şube ara…') + '" value="' + esc(SQ.q) + '" aria-label="Ara" autocomplete="off">';
     if (kisiSirket) h += '<select class="sqsel" id="sqStf" aria-label="Şube"><option value="">Tüm şubeler</option>' + sqStoreOpts(d, SQ.store) + '</select>';
     h += '</div>';
   }
-  h += '<div class="sqtl"><select class="sqsel" id="sqSort" aria-label="Sırala">' + l.map(function(x){ return '<option value="' + x[0] + '"' + (SQ.sort === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>'
+  h += '<div class="sqtl sqs2"><select class="sqsel" id="sqSort" aria-label="Sırala">' + l.map(function(x){ return '<option value="' + x[0] + '"' + (SQ.sort === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>'
     + '<button type="button" class="sqdir" data-sq="dir" aria-label="Sıralama yönü">' + (SQ.dir > 0 ? '↑' : '↓') + '</button></div>';
   return h;
 }
@@ -14551,7 +14958,7 @@ function sqListHTML(d){
     st = d.byk[kod];
     if (!st) return sqStorePickHTML(d);
     items = d.staff.filter(function(p){ return p.k === kod; }).sort(sqCmp);
-    h += '<div class="sqcards one">' + sqCardStore(SQ.tip, st, false) + '</div>';
+    h += '<div class="sqcards one">' + sqCardStore(SQ.tip, st, false, '', true) + '</div>';
     h += '<div class="sqcnt">' + items.length + ' iletişim danışmanı</div><div class="sqcards">' + items.map(function(p){ return sqCardStaff(SQ.tip, p, me === p); }).join('') + '</div>';
     if (!items.length) h += '<div class="sqem">Bu mağazada iletişim danışmanı kaydı yok.</div>';
     return h + sqNote();
@@ -14620,6 +15027,10 @@ function sqShell(){
     + '<div class="hb-sheet" id="sqSheet" hidden></div>';
   document.body.appendChild(c);
   c.addEventListener('click', sqClick);
+  c.addEventListener('keydown', function(e){
+    var t = e.target, k = e.key;
+    if (t && t.getAttribute && t.getAttribute('data-sq') === 'kx' && (k === 'Enter' || k === ' ' || k === 'Spacebar')){ e.preventDefault(); sqKx(t); }
+  });
   c.addEventListener('input', function(e){
     var t = e.target;
     if (t && t.id === 'sqQ'){ SQ.q = t.value; SQ.lim = SQ_LIM; sqDrawList(); }
@@ -14640,14 +15051,14 @@ function sqRender(force){
   if (!sqTabOk(SQ.tab)) SQ.tab = tabs[0][0];
   if (!SQ.tipSet && !SQ.D[SQ.tip] && SQ.D[SQ.tip === 'tfs' ? 'sol' : 'tfs']) SQ.tip = SQ.tip === 'tfs' ? 'sol' : 'tfs';       /* seçmediyse veri olan sekmeyi aç */
   nt = sqNoticeText();
-  sig = [SQ.tip, SQ.tab, SQ.sub, SQ.store, SQ.sort, SQ.dir, SQ.lim, SQ.TS.tfs, SQ.TS.sol, SQ.net, SQ.tok ? 1 : 0, SQ.err, SQ.bad.tfs ? 1 : 0, SQ.bad.sol ? 1 : 0, nt, chMe(), sqKod(), tabs.length, sqRole(), SQ.sheet, SQ.sheet ? sqSheetSig() : ''].join('|');
+  sig = [SQ.tip, SQ.tab, SQ.sub, SQ.store, SQ.sort, SQ.dir, SQ.lim, SQ.TS.tfs, SQ.TS.sol, SQ.net, SQ.tok ? 1 : 0, SQ.err, SQ.bad.tfs ? 1 : 0, SQ.bad.sol ? 1 : 0, nt, chMe(), sqKod(), tabs.length, sqRole(), SQ.sheet, SQ.sheet ? sqSheetSig() : '', KP.on ? 1 : 0].join('|');
   if (!force && sig === SQ.sig) return;
   SQ.sig = sig;
   body = $('#sqBody'); top = body.scrollTop;
   $('#sqSub').textContent = sqSubText();
   btn = $('#sqCfgB'); btn.hidden = !BG.on;
   tip = $('#sqTip');
-  tip.innerHTML = ['tfs', 'sol'].map(function(x){ return '<button type="button" role="tab" aria-selected="' + (SQ.tip === x) + '" class="' + (SQ.tip === x ? 'on' : '') + '" data-sq="tip" data-v="' + x + '">' + sqTipName(x) + ' Sorgu</button>'; }).join('');
+  tip.innerHTML = ['tfs', 'sol'].map(function(x){ return '<button type="button" role="tab" aria-selected="' + (SQ.tip === x) + '" class="' + (SQ.tip === x ? 'on' : '') + '" data-sq="tip" data-v="' + x + '">' + sqTipName(x) + '<span class="sqs"> Sorgu</span></button>'; }).join('');
   tg = $('#sqTg');
   tg.innerHTML = tabs.map(function(x){ return '<button type="button" role="tab" aria-selected="' + (SQ.tab === x[0]) + '" class="hb-chip' + (SQ.tab === x[0] ? ' on' : '') + '" data-sq="tab" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('');
   tg.hidden = tabs.length < 2;
@@ -14785,6 +15196,7 @@ function sqClick(e){
     o = b.parentNode; while (o && !(o.className && /(^| )sqc( |$)/.test(o.className))) o = o.parentNode;
     if (o){ t = o.className.indexOf(' ao') < 0; o.className = t ? o.className + ' ao' : o.className.replace(' ao', ''); b.setAttribute('aria-expanded', t ? 'true' : 'false'); b.textContent = t ? '▴ Gizle' : '▾ Diğer bilgiler'; }
   }
+  else if (a === 'kx') sqKx(b);
   else if (a === 'more'){ SQ.lim += SQ_LIM; sqDrawList(); }
   else if (a === 'dir'){ SQ.dir = -SQ.dir; b.textContent = SQ.dir > 0 ? '↑' : '↓'; sqDrawList(); }
   else if (a === 'stf'){ SQ.tab = 'sirket'; SQ.sub = 'kisi'; SQ.store = b.getAttribute('data-k') || ''; SQ.q = ''; SQ.lim = SQ_LIM; sqSortFix(); sqRender(true); try { $('#sqBody').scrollTop = 0; } catch(x){} }
