@@ -2807,14 +2807,8 @@ body.kpm .sqc.kx .sqb small{font-size:calc(11px*var(--fz,1));line-height:1.2;opa
 body.kpm .sqc.kx .sqb b{margin-top:0;font-size:calc(13.5px*var(--fz,1));white-space:nowrap}
 body.kpm .sqc.kx .sqdt{display:block}
 body.kpm .sqc.kx .sqtg.go{display:block}
-/* ---- 24. sürüm: tek sohbet düğmesi + Şube | Bölge anahtarı ---- */
-body.kpm #btnChat.kfab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:40;width:60px;height:60px;margin:0;padding:0;border-radius:50%;border:0;background:linear-gradient(135deg,var(--cy),var(--vi));color:var(--onacc);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 4px rgba(var(--cyRgb),.16);cursor:pointer}
-body.kpm #btnChat.kfab[hidden]{display:none}
-body.kpm #btnChat.kfab svg{width:29px;height:29px}
-body.kpm #btnChat.kfab .cbadge{top:-5px;right:-5px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#FF5C7A;font-size:calc(14px*var(--fz,1));line-height:20px;border:2px solid var(--bg);box-sizing:border-box;box-shadow:none}
-body.kpm.typing #btnChat.kfab{opacity:0;pointer-events:none}
-body.kpm #btnRc{display:none!important}
-body.kpm #main{padding-bottom:96px}
+/* ---- 30. sürüm: tek sohbet düğmesi HER ekranda başlıkta (sağ alttaki yüzen düğme kalktı). Bölge sohbeti düğmesi gizli: sohbetin içindeki «Şube | Bölge» anahtarı ---- */
+#btnRc{display:none!important}
 .ksw{flex:none;align-self:stretch;width:100%;box-sizing:border-box;display:flex;gap:8px;padding:10px 14px 11px;border-bottom:1px solid var(--line2)}
 .ksw[hidden]{display:none}
 .ksw button{flex:1 1 0;min-width:0;height:42px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink2);font:inherit;font-size:calc(16px*var(--fz,1));font-weight:750;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
@@ -4548,7 +4542,7 @@ function kpLayout(){
   if (!b) return;
   KP.on = on;
   var bg = document.documentElement.classList.contains('bolge');              /* Bölge ekranında #btnChat «Yenile» düğmesidir: sohbet düğmesine dönüşmez */
-  if (!bg) kfabPlace(on);
+  if (!bg) kfabPlace(false);                                                  /* 30. sürüm: düğme hep başlıkta (sağ alta taşınmaz) */
   if (b.classList.contains('kpm') === on) return;
   b.classList.toggle('kpm', on);
   try { if (!bg) chBadge(); } catch(e){}
@@ -7164,10 +7158,10 @@ function chMarkRead(){
   chBadge();
   if (CH.open) cxRdMark(CHE);                                                  /* gördüğüm son mesajı ortak kayda yaz (okundu bilgisi) */
 }
-/* ================= 24. sürüm — tek sohbet düğmesi =================
-   Telefonda (dikey) Şube sohbeti düğmesi sağ alta taşınır (başparmak bölgesi); rozet = Şube + Bölge okunmamış toplamı.
+/* ================= tek sohbet düğmesi (24. sürümde yapıldı, 30. sürümde başlığa döndü) =================
+   Her ekranda (dikey/yatay telefon, bilgisayar) TEK sohbet düğmesi başlıkta durur; rozet = Şube + Bölge okunmamış toplamı.
    Sohbet açılınca üstte «Şube | Bölge» anahtarı vardır (iki sohbet de varsa); diğer sekmenin okunmamış sayısı orada görünür.
-   Bölge sohbeti düğmesi yalnızca bu düzende gizlenir (yatay telefon ve bilgisayarda iki düğme de başlıkta kalır). */
+   Bölge sohbeti düğmesi (#btnRc) her yerde gizlidir. Sağ alttaki yüzen düğme (kfab) kaldırıldı: kfabPlace hep false ile çağrılır. */
 var KF = { home:null, next:null };
 function kfabPlace(on){
   var b = $('#btnChat'), ic = $('.hicons');
@@ -7216,9 +7210,9 @@ function chBadge(){
   btn.hidden = !E.cfg;
   n = E.cfg ? chUnread() : 0;
   m = E.cfg && RC.rk ? rcUnread() : 0;
-  t = KP.on ? n + m : n;                                                        /* tek düğmede Şube + Bölge toplamı */
+  t = n + m;                                                                    /* tek düğmede Şube + Bölge toplamı (her düzende) */
   if (b){ b.hidden = !t; b.textContent = t > 99 ? '99+' : String(t); }
-  btn.setAttribute('aria-label', (KP.on && RC.rk ? 'Sohbet' : 'Şube sohbeti') + (t ? ', ' + t + ' yeni mesaj' : ''));
+  btn.setAttribute('aria-label', (RC.rk ? 'Sohbet' : 'Şube sohbeti') + (t ? ', ' + t + ' yeni mesaj' : ''));
   kswSync(n, m);
   hdrMeUpdate();
 }
@@ -10758,7 +10752,7 @@ function hubRowOn(k, ts){
   if (k === 'sg') return !!sgMode() && sgHave();
   if (k === 'cs') return !!csMode() && csHas();
   if (k === 'fb') return !!BG.on;
-  return hubCanPub() || hubHas(k, ts);
+  return true;                                                                 /* 30. sürüm: Vardiya + yayın bölümleri içerik olmasa da herkese görünür (boşken «Henüz yayın yok») */
 }
 function hubAny(){
   var ts = hubTargets(), a = ['sq', 'kz', 'sg', 'cs', 'fb', 'vd', 'sy', 'tk', 'mk'], i;
@@ -12004,8 +11998,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 45;
-var FUN_VER = 29;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 46;
+var FUN_VER = 30;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
