@@ -1557,6 +1557,10 @@ html[data-theme="light"] .hb-em.er{color:#B3243F}
 .hb-lb{display:block;margin:8px 4px 4px;font-size:calc(13.5px*var(--fz,1));font-weight:800;color:var(--ink2)}
 .hb-in{display:block;width:100%;box-sizing:border-box;margin:0 0 6px;padding:11px 13px;border-radius:13px;background:var(--fill);border:1px solid var(--line2);color:var(--ink);font:inherit;font-size:calc(16px*var(--fz,1));line-height:1.35;resize:none}
 .hb-in:focus{outline:2px solid var(--cy);outline-offset:1px}
+.hb-ay{display:flex;align-items:center;margin:0 0 8px;border-radius:13px;background:var(--fill);border:1px solid var(--line2);overflow:hidden}
+.hb-ay button{flex:none;width:52px;height:44px;border:0;background:none;color:var(--ink);font:inherit;font-size:calc(26px*var(--fz,1));font-weight:800;line-height:1;cursor:pointer}
+.hb-ay button:focus-visible{outline:2px solid var(--cy);outline-offset:-3px}
+.hb-ay b{flex:1 1 auto;min-width:0;text-align:center;color:var(--ink);font-size:calc(16px*var(--fz,1));font-weight:800}
 .hb-at{display:flex;flex-direction:column;margin:8px 0 2px}
 /* 21. sürüm: mail göster */
 #cxv[data-ml]{background:#000}
@@ -5688,12 +5692,12 @@ function fitTbl(){
 /* ---------- yatay çevirince: sekmeler başlık satırına, tabloda adet/tutar sütunları da gelir ---------- */
 function layoutWide(){
   kpLayout();
-  var w = window.innerWidth > window.innerHeight && window.innerHeight < 520 && window.innerWidth < 1000, b = document.body;
-  if (b.classList.contains('wide') === w){ fitTbl(); return; }
-  b.classList.toggle('wide', w);
+  var iw = window.innerWidth, w = iw > window.innerHeight && window.innerHeight < 520 && iw < 1000, ti = w && iw >= 800, b = document.body;   /* ti: sekmeler başlık satırında (800 px'ten darda başlık + 4 düğme + sekmeler sığmaz) */
+  if (b.classList.contains('wide') === w && b.classList.contains('wtab') === ti){ fitTbl(); return; }
+  b.classList.toggle('wide', w); b.classList.toggle('wtab', ti);
   var tabs = $('#tabs'), tr = $('#tabrow'), row = $('.trow'), ic = $('.hicons');
-  if (w) row.insertBefore(tabs, ic); else tr.appendChild(tabs);
-  tr.hidden = w;
+  if (ti) row.insertBefore(tabs, ic); else tr.appendChild(tabs);
+  tr.hidden = ti;
   fitTbl(); movePill(true); setHH();
 }
 
@@ -10059,7 +10063,7 @@ function vdParse(buf){
 var HB_SEC = [
   { k:'vd', n:'Vardiya', t:'Haftalık çalışma çizelgesi' },
   { k:'sy', n:'Şengüller Yarışmaları', t:'Yarışma duyuruları' },
-  { k:'tk', n:'Turkcell Çalışan Kampanyaları', t:'Çalışanlara özel kampanyalar' }
+  { k:'tk', n:'Turkcell Çalışan Kampanyaları', t:'Çalışanlara özel kampanyalar', ay:true }
 ];
 var HB_LIST = 30, HB_TITLE = 80, HB_NOTE = 300, HB_FILE = 2000000, HB_PHOTO = 1500000, HB_XL = 8000000;
 var HB_SDLEN = 15, HB_SDKEEP = 7;                                               /* «Son durum» kaydı: kimliği 15 karakter (öteki yayınlar 14); bölümde en yeni 7'si saklanır */
@@ -10082,6 +10086,18 @@ var HB_IC = {
 
 /* ----- yardımcılar ----- */
 function hubSec(k){ var i; for (i = 0; i < HB_SEC.length; i++) if (HB_SEC[i].k === k) return HB_SEC[i]; return HB_SEC[0]; }
+/* kampanya bölümleri (ay:true): başlığın başına ay. Yeni yayında seçilen ay kayıtlı başlığa «Aralık 2026 · » diye eklenir; öneksiz eski kayıtta yayın tarihinden (t) gösterilir */
+var HB_AYAD = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'], HB_AYLEN = 15;     /* HB_AYLEN: en uzun önek «Ağustos 2026 · » */
+function hubAyStr(a){ return HB_AYAD[a.m] + ' ' + a.y; }
+function hubAyNow(){ var d = new Date(); return { y:d.getFullYear(), m:d.getMonth() }; }
+function hubAyShift(a, n){ var x = a.y * 12 + a.m + n, y = Math.floor(x / 12); return { y:y, m:x - y * 12 }; }
+function hubAyHas(b){ return /^(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık) \d{4} · /.test(b); }
+function hubPubTi(it){
+  var d;
+  if (!hubSec(HUB.sec).ay || hubIsSd(it.id) || hubAyHas(it.b)) return it.b;
+  d = new Date(it.t);
+  return HB_AYAD[d.getMonth()] + ' ' + d.getFullYear() + ' · ' + it.b;
+}
 function hubIsSd(id){ return String(id).length === HB_SDLEN; }                 /* «Son durum» kaydı mı: kimlik 15 karakter */
 function hubOwnAdd(tid, k, id){                                                /* kendi eklediğim kayıt: kutucuk altyazısı hemen güncellenir; kendi telefonumda «yeni» sayılmaz */
   var L = hubSt(tid)[k], o = HUB.seen[tid] || (HUB.seen[tid] = {});
@@ -10438,8 +10454,8 @@ function hubPubView(t, k){
     th = it.at === 'i' ? (it.th ? '<img class="hb-pth" src="' + esc(it.th) + '" alt="">' : '<span class="hb-pth f">' + IC.cam + '</span>')
        : (it.a ? '<span class="hb-pth f">' + (/\.html$/i.test(it.an || '') ? IC.mail + '<em>Mail</em>' : IC.clip + '<em>' + esc(hubExt(it.an)) + '</em>') + '</span>' : '');
     h += '<div class="hb-pc' + (nw ? ' nw' : '') + '"><button type="button" class="hb-po" data-hb="pub" data-id="' + it.id + '">' + th
-      + '<span class="hb-px"><b>' + esc(it.b) + '</b>' + (it.s ? '<span class="hb-pn">' + esc(it.s) + '</span>' : '') + '<i>' + (sd && i === 0 ? '<u class="cur">Güncel</u> ' : '') + (nw ? '<u>Yeni</u> ' : '') + esc(it.n) + ' · ' + esc(hubWhen(it.t)) + '</i></span></button>'
-      + (hubCanRm(it) ? '<button type="button" class="hb-rm" data-hb="rm" data-id="' + it.id + '" aria-label="' + (sd ? 'Son durumu kaldır: ' : 'Yayını kaldır: ') + esc(it.b) + '">' + IC.xx + '</button>' : '') + '</div>';
+      + '<span class="hb-px"><b>' + esc(hubPubTi(it)) + '</b>' + (it.s ? '<span class="hb-pn">' + esc(it.s) + '</span>' : '') + '<i>' + (sd && i === 0 ? '<u class="cur">Güncel</u> ' : '') + (nw ? '<u>Yeni</u> ' : '') + esc(it.n) + ' · ' + esc(hubWhen(it.t)) + '</i></span></button>'
+      + (hubCanRm(it) ? '<button type="button" class="hb-rm" data-hb="rm" data-id="' + it.id + '" aria-label="' + (sd ? 'Son durumu kaldır: ' : 'Yayını kaldır: ') + esc(hubPubTi(it)) + '">' + IC.xx + '</button>' : '') + '</div>';
   }
   if (sd) h += '<p class="hb-hint">Son ' + HB_SDKEEP + ' durum saklanır; eskileri kendiliğinden silinir.</p>';
   return h;
@@ -10806,13 +10822,15 @@ function hubSdPrune(t, k, items){                                              /
 }
 
 function hubCompose(){
-  var t = hubCur(), sp = hubSec(HUB.sec);
+  var t = hubCur(), sp = hubSec(HUB.sec), ay;
   if (!t || HUB.sec === 'vd' || HUB.page !== 'sec' || !hubCanPub()) return;
+  ay = sp.ay && !HUB.sd ? hubAyNow() : null;                                     /* kampanya yayını: ay seçici (Son durum kayıtlarında yok) */
   HB.stg = null; HB.stgBusy = false; HB.note = null; HB.edit = ''; ML.auto = { t:'', n:'' }; ML.gen++;
-  HUB.comp = { id:hubNewId(HUB.sd), aid:'', sref:null, blobOk:false, busy:false, tid:t.id, k:HUB.sec, sd:!!HUB.sd };
+  HUB.comp = { id:hubNewId(HUB.sd), aid:'', sref:null, blobOk:false, busy:false, tid:t.id, k:HUB.sec, sd:!!HUB.sd, ay:ay };
   hubSheetOpen('<div class="cxs-bg" data-hb="sx"></div><div class="cxs-p" role="document"><h3 class="hb-sh">' + (HUB.sd ? 'Son durum ekle' : 'Yayınla') + '</h3>'
     + '<p class="cxs-h">' + esc(sp.n) + (BG.on ? ' · ' + esc(t.name) : '') + '. ' + (HUB.sd ? 'Güncel son durum olarak görünür. ' : '') + (BG.on ? 'Şubenin' : 'Şubedeki') + ' herkes görür, bildirim gider.</p>'
-    + '<label class="hb-lb" for="hbTi">Başlık</label><input type="text" id="hbTi" class="hb-in" maxlength="' + HB_TITLE + '" autocomplete="off">'
+    + (ay ? '<span class="hb-lb" id="hbAyL">Kampanya ayı</span><div class="hb-ay" role="group" aria-labelledby="hbAyL"><button type="button" data-hb="aym" aria-label="Önceki ay">‹</button><b id="hbAy" aria-live="polite">' + esc(hubAyStr(ay)) + '</b><button type="button" data-hb="ayp" aria-label="Sonraki ay">›</button></div>' : '')
+    + '<label class="hb-lb" for="hbTi">Başlık</label><input type="text" id="hbTi" class="hb-in" maxlength="' + (ay ? HB_TITLE - HB_AYLEN : HB_TITLE) + '" autocomplete="off">'
     + '<label class="hb-lb" for="hbNo">Açıklama (isteğe bağlı)</label><textarea id="hbNo" class="hb-in" rows="3" maxlength="' + HB_NOTE + '"></textarea>'
     + '<div class="hb-at"><button type="button" class="cxs-b" data-cx="mail"><span class="cxs-i">' + IC.mail + '</span><span>Mail ekle (.msg, .eml)</span></button>'
     + '<button type="button" class="cxs-b" data-cx="img"><span class="cxs-i">' + IC.cam + '</span><span>Fotoğraf çek / seç</span></button>'
@@ -10825,9 +10843,10 @@ function hubSend(){
   var c = HUB.comp, t = c ? hubTgt(c.tid) : null, ti = $('#hbTi'), no = $('#hbNo'), title, note, me = hubMe(), s = HB.stg, body, gen = HUB.gen, key, sb;
   if (!c || c.busy || !t) return;
   if (HB.stgBusy){ cxNote(HBE, 'Ek hazırlanıyor, birkaç saniye bekle.', false); return; }
-  title = cxClean(ti.value).replace(/\s*\n\s*/g, ' ').slice(0, HB_TITLE);
+  title = cxClean(ti.value).replace(/\s*\n\s*/g, ' ').slice(0, c.ay ? HB_TITLE - HB_AYLEN : HB_TITLE);
   note = cxClean(no.value).slice(0, HB_NOTE);
   if (!title){ cxNote(HBE, 'Önce bir başlık yaz.', false); try { ti.focus(); } catch(e){} return; }
+  if (c.ay) title = hubAyStr(c.ay) + ' · ' + title;                              /* kampanya: seçili ay başlığın başına yazılır (en çok HB_TITLE) */
   if (!me){ cxNote(HBE, 'Önce adını seç (Ayarlar).', false); return; }
   if (c.aid && (!s || c.sref !== s)){ if (c.blobOk) hubBlobDel(t, c.aid); c.aid = ''; c.sref = null; c.blobOk = false; }   /* ek değişti: eskisi yetim kalmasın */
   if (s && !c.aid){ c.aid = chId(); c.sref = s; c.blobOk = false; }
@@ -11700,7 +11719,7 @@ function hubRmAsk(id){
   if (!it || !t || !hubCanRm(it)) return;
   HUB.rm = { tid:t.id, k:HUB.sec, id:id, a:it.a, busy:false };
   hubSheetOpen('<div class="cxs-bg" data-hb="sx"></div><div class="cxs-p" role="document"><h3 class="hb-sh">' + (hubIsSd(id) ? 'Son durumu kaldır' : 'Yayını kaldır') + '</h3>'
-    + '<p class="cxs-h">«' + esc(it.b) + '» herkesten kalkar. Geri alınamaz.</p><div class="ch-msg" id="hbMsg" role="status" aria-live="polite"></div>'
+    + '<p class="cxs-h">«' + esc(hubPubTi(it)) + '» herkesten kalkar. Geri alınamaz.</p><div class="ch-msg" id="hbMsg" role="status" aria-live="polite"></div>'
     + '<button type="button" class="cxs-b er" id="hbOk" data-hb="rmok"><span>Evet, kaldır</span></button><button type="button" class="cxs-b g" data-hb="sx"><span>Vazgeç</span></button></div>');
   try { $('#hbOk').focus(); } catch(e){}
 }
@@ -11732,15 +11751,15 @@ function hubPubOpen(id){
 }
 function hubTextOpen(it){
   var v = cxViewEl(), body = $('#cxvB'), act = $('#cxvA');
-  CXS.view = { aid:'', name:it.b, blob:null, from:document.activeElement };
-  $('#cxvT').textContent = it.b;
-  body.innerHTML = '<div class="hb-rd"><b>' + esc(it.b) + '</b>' + hubInfoHtml(it) + '</div>'; act.innerHTML = ''; v.hidden = false;
+  CXS.view = { aid:'', name:hubPubTi(it), blob:null, from:document.activeElement };
+  $('#cxvT').textContent = hubPubTi(it);
+  body.innerHTML = '<div class="hb-rd"><b>' + esc(hubPubTi(it)) + '</b>' + hubInfoHtml(it) + '</div>'; act.innerHTML = ''; v.hidden = false;
   try { $('.cxv-x', v).focus(); } catch(e){}
 }
 function hubAttOpen(t, it){
   var v = cxViewEl(), body = $('#cxvB'), act = $('#cxvA'), cur, info = hubInfoHtml(it);
   CXS.view = cur = { aid:it.a, name:it.an, blob:null, from:document.activeElement };
-  $('#cxvT').textContent = it.b;
+  $('#cxvT').textContent = hubPubTi(it);
   body.innerHTML = (it.at === 'i' && it.th ? '<img class="cxv-img pre" src="' + esc(it.th) + '" alt="">' : '') + '<p class="cxv-n">Yükleniyor…</p>';
   act.innerHTML = ''; v.hidden = false;
   try { $('.cxv-x', v).focus(); } catch(e){}
@@ -11792,6 +11811,7 @@ function hubClick(e){
   else if (a === 'zi' || a === 'zo') hubZoom(a === 'zi' ? 1 : -1);
   else if (a === 'vtab') hubVTab(parseInt(b.getAttribute('data-i'), 10));
   else if (a === 'sdtab'){ HUB.sd = b.getAttribute('data-v') === '1'; hubRender(); }
+  else if (a === 'aym' || a === 'ayp'){ if (HUB.comp && HUB.comp.ay && !HUB.comp.busy){ HUB.comp.ay = hubAyShift(HUB.comp.ay, a === 'aym' ? -1 : 1); $('#hbAy').textContent = hubAyStr(HUB.comp.ay); } }
   else if (a === 'send') hubSend();
   else if (a === 'vdok') hubVdGo();
   else if (a === 'sx') hubSheetClose(false);
@@ -11881,8 +11901,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 43;
-var FUN_VER = 27;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 44;
+var FUN_VER = 28;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -16301,11 +16321,12 @@ function sgHave(){ var m = sgMode(); return m === 'b' ? BG.list.length > 0 : (m 
 function sgUrl(mk, p){ var db = sgDb(); return db && mk ? db + '/g/' + mk + '/v' + p + '.json' : ''; }
 function sgStoreName(){ var sl = rcSlug(); return sl ? bgName(sl) : 'Mağazam'; }
 function sgPurge(){                                                               /* müdür olmayan oturumda Segment verisi telefonda tutulmaz */
-  var ck = E.cfg && E.cfg.k ? sgCacheKey(sgDerive(E.cfg.k)) : '', k, any = false;
+  var ks = [], all = LS.keys(), i, k, any = false;
+  for (i = 0; i < all.length; i++) if (String(all[i]).indexOf('gk_sgc_') === 0) ks.push(all[i]);          /* yapılandırma gelmeden de bütün Segment önbellekleri gider */
   for (k in SG.rec) if (SG.rec.hasOwnProperty(k)) any = true;
-  if (!any && !SG.q.length && !(ck && LS.get(ck)) && !LS.get('gk_sgq')) return;
+  if (!any && !SG.q.length && !ks.length && !LS.get('gk_sgq')) return;
   LS.del('gk_sgq');
-  if (ck) LS.del(ck);
+  for (i = 0; i < ks.length; i++) LS.del(ks[i]);
   SG.q = []; SG.rec = {}; SG.bad = {}; SG.gen++;
   if (SG.open) sgClose();
   try { hubDot(); hubRefresh(); } catch(e){}
