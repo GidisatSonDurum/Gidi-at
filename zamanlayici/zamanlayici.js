@@ -8,7 +8,9 @@
      2) «Son durum raporunu yükle» — yalnızca müdür ve müdür yardımcısına, yalnız o gün yükleme YAPILMADIYSA:
         açılışta bir kez, yükleme saati geçince kapanışa kadar her 15 dakikada bir.
         Yükleme saati: Cadde 10:30 (Pazar 12:00), AVM 11:30.
-     3) Gün sonu özeti — şube çalışanlarına ve bölge müdürüne (ayrı modül; bu dosyada yalnız yer tutucu yoktur).
+     3) Gün sonu özeti — şube çalışanlarına (mağaza kapanışından 15 dk sonra) ve bölge müdürüne (22:20): metin uygulamanın «Bugün» ekranındaki
+        kutulardan kurulur. Başsız tarayıcı gerektirdiği için ayrı dosyada (gunsonu.js) çalışır; bu dosya yalnız «şimdi gönderilecek bir özet var mı?» diye bakar
+        ve GitHub Actions çıktısına ozet=1 yazar.
 
    Aynı bildirimin ikinci kez gitmesini ntfy'nin kendi kayıtlarına bakarak önler (kendi durum dosyası yok):
    o saat dilimi başladığından beri aynı metin konuya yazıldıysa tekrar yazmaz.
@@ -24,6 +26,9 @@ const DAY = 864e5, MIN = 6e4;
 const NUDGE_GRACE = 12 * MIN;      /* hh:00 dilimi en geç hh:12'ye kadar gönderilebilir (Actions gecikmesi için) */
 const REM_GRACE = 7 * MIN;         /* 15 dakikalık hatırlatma dilimi: en geç +7 dk */
 const REM_STEP = 15 * MIN;
+const SUM_AFTER = 15 * MIN;        /* gün sonu özeti: mağaza kapanışından 15 dk sonra */
+const SUM_GRACE = 60 * MIN;        /* en geç bir saat sonra (Actions gecikmesi / yeniden deneme payı) */
+const BOLGE_AT = 22 * 60 + 20;     /* bölge özeti: 22:20 (en geç kapanan AVM 22:00) */
 
 const NUDGE_A = 'MMA oylaması için müşterine seni Turkcell\'i değil seni değerlendireceğini söylemeyi unutma..';
 const NUDGE_B = 'Fırsat buldukça Google yorumu almayı unutma ..';
@@ -45,7 +50,9 @@ function sha256hex(s){ return crypto.createHash('sha256').update(String(s), 'utf
 function tpHash(s){ return 'gk-' + sha256hex(s).slice(0, 24); }
 const tpDown = function(code){ return tpHash('gk-down:' + code); };     /* şubedeki bütün cihazlar dinler */
 const tpMgr  = function(code){ return tpHash('gk-mgr:' + code); };      /* yalnız müdür ve müdür yardımcısının cihazı dinler (yeni, 25. sürüm) */
-const tpBz   = function(master){ return tpHash('gk-bz:' + master); };   /* yalnız Bölge cihazı dinler (yeni, 25. sürüm) */
+/* yalnız Bölge cihazı dinler: uygulamadaki bgSelfTopic() ile AYNI — bağlantıdaki kodlu şubelerin kodları sıralanıp virgülle birleştirilir.
+   Kod listesi değişirse (yeni şube kodu eklenir/çıkarılırsa) hem Bölge linki hem STORES_JSON birlikte güncellenmeli. */
+const tpBolge = function(codes){ const c = codes.filter(Boolean).slice().sort().join(','); return c ? tpHash('gk-ntfy:bolge:' + c) : ''; };
 
 /* ---------------- ayar ---------------- */
 function loadConfig(raw){
@@ -57,6 +64,7 @@ function loadConfig(raw){
   if (!c.db) throw new Error('STORES_JSON içinde «db» (Firebase adresi) yok');
   if (!Array.isArray(c.stores) || !c.stores.length) throw new Error('STORES_JSON içinde «stores» listesi yok');
   const seen = {};
+  c.all = [];
   c.stores = c.stores.filter(function(s){
     if (!s || typeof s !== 'object') return false;
     if (!/^[a-z0-9-]{1,40}$/.test(String(s.s || ''))) throw new Error('mağaza kısa adı geçersiz');
@@ -64,7 +72,8 @@ function loadConfig(raw){
     if (!s.ad) throw new Error('«' + s.s + '» için ad yok');
     if (seen[s.s]) throw new Error('«' + s.s + '» iki kez yazılmış');
     seen[s.s] = 1;
-    return !!s.k;                                                         /* kodu henüz olmayan mağaza atlanır */
+    c.all.push({ s: s.s, k: s.k ? String(s.k) : '' });                    /* Bölge bağlantısı için sıra korunur (kodsuz şube de listede durur) */
+    return !!s.k;                                                         /* kodu henüz olmayan mağazaya bildirim gitmez */
   });
   return c;
 }
@@ -103,6 +112,18 @@ Ntfy.prototype.has = async function(topic, text, sinceMs){
     if (!lines[i]) continue;
     let m; try { m = JSON.parse(lines[i]); } catch (e) { continue; }
     if (m && m.event === 'message' && m.message === text && m.time * 1000 >= sinceMs) return true;
+  }
+  return false;
+};
+/* konuda, sinceMs'ten beri bu etiketle bir haber var mı?  true / false / null (öğrenilemedi) — metni her gün değişen özetler için */
+Ntfy.prototype.hasTag = async function(topic, tag, sinceMs){
+  const r = await http('GET', this.base + '/' + topic + '/json?poll=1&since=' + Math.max(0, Math.floor(sinceMs / 1000) - 1));
+  if (!r.ok) return null;
+  const lines = r.text.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i]) continue;
+    let m; try { m = JSON.parse(lines[i]); } catch (e) { continue; }
+    if (m && m.event === 'message' && Array.isArray(m.tags) && m.tags.indexOf(tag) >= 0 && m.time * 1000 >= sinceMs) return true;
   }
   return false;
 };
@@ -149,6 +170,37 @@ function dueReminder(store, now){
   return null;
 }
 
+/* gün sonu özeti: mağaza için kapanış + 15 dk (Pazar Cadde 19:15).  [at, at + SUM_GRACE) içindeyse dilim başlangıcını döndürür, değilse null */
+function dueSummary(store, now){
+  const p = profile(store.tur, now), at = dayStartMs(now) + p.close * MIN + SUM_AFTER;
+  return (now >= at && now < at + SUM_GRACE) ? at : null;
+}
+function dueBolge(now){
+  const at = dayStartMs(now) + BOLGE_AT * MIN;
+  return (now >= at && now < at + SUM_GRACE) ? at : null;
+}
+const SUM_TAG = 'gunsonu';
+/* şu an gönderilmesi gereken VE bugün henüz gönderilmemiş özetler: { stores: [mağaza…], bolge: bool, unk: sayı } */
+async function pendingSummaries(cfg, now, nt){
+  const d0 = dayStartMs(now), out = { stores: [], bolge: false, unk: 0 };
+  for (let i = 0; i < cfg.stores.length; i++) {
+    const st = cfg.stores[i];
+    if (dueSummary(st, now) === null) continue;
+    if (!FAST) await sleep(150);
+    const h = await nt.hasTag(tpDown(st.k), SUM_TAG, d0);
+    if (h === null) out.unk++; else if (!h) out.stores.push(st);
+  }
+  if (dueBolge(now) !== null) {
+    const tp = tpBolge(cfg.stores.map(function(s){ return s.k; }));
+    if (tp) {
+      if (!FAST) await sleep(150);
+      const h = await nt.hasTag(tp, SUM_TAG, d0);
+      if (h === null) out.unk++; else if (!h) out.bolge = true;
+    }
+  }
+  return out;
+}
+
 /* Firebase: bu mağazanın son yükleme damgası (ms) — null: hiç yok, undefined: okunamadı */
 async function lastUpload(cfg, store){
   const r = await http('GET', cfg.db + '/g/' + encodeURIComponent(store.k) + '/v/t.json');
@@ -185,7 +237,8 @@ async function run(cfg, now, opt){
   return rep;
 }
 
-module.exports = { run, loadConfig, dueNudges, nudgeSlots, dueReminder, profile, dayStartMs, isSunday, tpDown, tpMgr, tpBz, tpHash, sha256hex, hhmm, NUDGE_A, NUDGE_B, PROFILES, OFF, MIN };
+module.exports = { run, loadConfig, dueNudges, nudgeSlots, dueReminder, dueSummary, dueBolge, pendingSummaries, Ntfy, http, sleep, profile, dayStartMs, isSunday,
+  tpDown, tpMgr, tpBolge, tpHash, sha256hex, hhmm, NUDGE_A, NUDGE_B, SUM_TAG, SUM_AFTER, SUM_GRACE, BOLGE_AT, PROFILES, OFF, MIN };
 
 if (require.main === module) {
   (async function(){
@@ -198,10 +251,18 @@ if (require.main === module) {
     let ay = {};
     try { ay = JSON.parse(require('fs').readFileSync(__dirname + '/ayar.json', 'utf8')); } catch (e) { ay = {}; }
     const rep = await run(cfg, now, { dry: process.env.ZAM_DRY === '1', saatlik: ay.saatlik !== false, yukle: ay.yukle === true });
+    /* gün sonu özeti: yalnız «gönderilecek özet var mı» diye bakılır; tarayıcı adımı (gunsonu.js) workflow'da ozet=1 ise çalışır */
+    let ozet = '';
+    if (ay.yoklama === true && process.env.GITHUB_OUTPUT) { try { require('fs').appendFileSync(process.env.GITHUB_OUTPUT, 'ozet=1\n'); } catch (e) {} ozet = ' · yoklama istendi'; }
+    if (ay.gunsonu === true) {
+      const pend = await pendingSummaries(cfg, now, new Ntfy(cfg.ntfy, false));
+      ozet = ' · gün sonu bekleyen: mağaza ' + pend.stores.length + ', bölge ' + (pend.bolge ? 1 : 0) + (pend.unk ? ' (öğrenilemedi ' + pend.unk + ')' : '');
+      if ((pend.stores.length || pend.bolge) && process.env.GITHUB_OUTPUT) { try { require('fs').appendFileSync(process.env.GITHUB_OUTPUT, 'ozet=1\n'); } catch (e) {} }
+    }
     const t = new Date(now + OFF);
     const line = 'Saat ' + ('0' + t.getUTCHours()).slice(-2) + ':' + ('0' + t.getUTCMinutes()).slice(-2) + ' (TR) · mağaza ' + rep.stores +
       ' · gönderilen: saatlik ' + rep.nudge + ', yükleme ' + rep.remind + ' · zaten gönderilmiş ' + rep.skip + ' · hata ' + rep.fail +
-      ' · öğrenilemedi ' + rep.unk + ' · Firebase okunamadı ' + rep.fbErr + (process.env.ZAM_DRY === '1' ? ' · KURU ÇALIŞMA' : '');
+      ' · öğrenilemedi ' + rep.unk + ' · Firebase okunamadı ' + rep.fbErr + ozet + (process.env.ZAM_DRY === '1' ? ' · KURU ÇALIŞMA' : '');
     console.log(line);
     if (process.env.GITHUB_STEP_SUMMARY) { try { require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, line + '\n'); } catch (e) {} }
   })().catch(function(e){ console.log('Beklenmeyen hata: ' + (e && e.message ? e.message : e)); });

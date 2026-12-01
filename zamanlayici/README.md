@@ -6,14 +6,28 @@ GitHub Actions her 5 dakikada bir `zamanlayici.js` çalıştırır; gerektiğind
   Cadde 09–20 (Pazar 11–19), AVM 10–22.
 - «Son durum raporunu yükle» (yalnız müdür ve müdür yardımcısına, o gün yükleme yapılmadıysa):
   açılışta bir kez; yükleme saati (Cadde 10:30, Pazar 12:00, AVM 11:30) geçince kapanışa kadar 15 dakikada bir.
+- Gün sonu özeti: mağaza kapandıktan 15 dakika sonra o mağazanın herkesine (Cadde 20:15, Pazar 19:15, AVM 22:15),
+  22:20'de bölge müdürüne 8 şubenin tek mesajı.
 
 Aynı bildirim ikinci kez gitmez: betik, ntfy'deki kayıtlara bakar.
 Mağaza kodu, konu adı ve adres günlüklere hiçbir zaman yazdırılmaz.
 
+## Gün sonu özeti nasıl çalışır
+
+`gunsonu.js`, canlı uygulamayı başsız tarayıcıda Bölge kipinde açar ve `window.gkOzet()` ile «Bugün» ekranındaki kutuların yazısını
+AYNEN okur. Rakamları hiçbir yerde yeniden hesaplamaz: bildirimdeki her sayı ekrandaki kutudan gelir, bu yüzden ikisi ayrışamaz.
+Bir mağazanın verisi (Excel) gelmediyse o mağazaya özet gitmez. Bölge özeti, tüm şubeler hazır değilse 30 dakika bekler,
+sonra «veri alınamadı» notuyla gider.
+
 ## Açma / kapama: `ayar.json`
 
-Bu dosya gizli değildir; hangi bildirimlerin gideceğini belirler. `saatlik`: saatlik hatırlatmalar. `yukle`: «Son durum raporunu yükle» hatırlatması
-(uygulamanın müdür konusuna abone olan sürümü yayına çıkınca açılır).
+Bu dosya gizli değildir; hangi bildirimlerin gideceğini belirler.
+
+- `saatlik`: saatlik hatırlatmalar.
+- `yukle`: «Son durum raporunu yükle» hatırlatması (uygulamanın müdür konusuna abone olan sürümü yayına çıkınca açılır).
+- `gunsonu`: gün sonu özeti (canlı uygulamada `gkOzet` varken açılır).
+- `yoklama`: gerçek veriyle bir deneme. Kimseye bildirim GİTMEZ; iki örnek özet yalnızca gizli bir deneme konusuna yazılır,
+  günlüğe yalnız sayılar düşer. Açık kalsa da 30 dakikada en çok bir kez çalışır.
 
 ## Gizli ayar: `STORES_JSON`
 
@@ -28,7 +42,8 @@ Settings → Secrets and variables → Actions → New repository secret. Adı `
 }
 ```
 
-`tur`: `AVM` ya da `Cadde`. Kodu olmayan mağaza (`"k": ""`) atlanır.
+`tur`: `AVM` ya da `Cadde`. Kodu olmayan mağaza (`"k": ""`) bildirim almaz, ama Bölge bağlantısında sırası korunur.
+Yeni bir mağazanın kodu gelince `STORES_JSON` ve Bölge bağlantısı birlikte güncellenir: Bölge özetinin konusu kodların listesinden türer.
 
 ## Deneme
 

@@ -1,4 +1,6 @@
 {
   "saatlik": true,
-  "yukle": false
+  "yukle": false,
+  "gunsonu": false,
+  "yoklama": false
 }

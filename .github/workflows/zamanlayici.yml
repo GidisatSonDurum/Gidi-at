@@ -1,11 +1,12 @@
-# Gidişat zamanlayıcı: her 5 dakikada bir çalışır (Türkiye saati 09:00–22:55).
+# Gidişat zamanlayıcı: her 5 dakikada bir çalışır (Türkiye saati 09:00–23:55).
 # Gizli ayar: Settings → Secrets and variables → Actions → STORES_JSON  (biçimi zamanlayici/README.md'de).
 # Gizli ayar yoksa hiçbir şey yapmadan biter.
+# Gün sonu özeti (ikinci adım) yalnız zamanlayıcı «bekleyen özet var» (ozet=1) dediğinde ve zamanlayici/ayar.json'da açıkken çalışır.
 name: Zamanlayici
 
 on:
   schedule:
-    - cron: '*/5 6-19 * * *'
+    - cron: '*/5 6-20 * * *'
   push:                      # zamanlayici klasöründe değişiklik olunca hemen bir kez çalışır (elle tetikleme yerine)
     branches: [main]
     paths:
@@ -28,13 +29,22 @@ concurrency:
 jobs:
   calis:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: zamanlayici
       - name: Calistir
+        id: zam
         env:
           STORES_JSON: ${{ secrets.STORES_JSON }}
           ZAM_DRY: ${{ inputs.kuru && '1' || '0' }}
         run: node zamanlayici/zamanlayici.js
+      - name: Gun sonu ozeti
+        if: steps.zam.outputs.ozet == '1'
+        env:
+          STORES_JSON: ${{ secrets.STORES_JSON }}
+          ZAM_DRY: ${{ inputs.kuru && '1' || '0' }}
+        run: |
+          npm install --no-save --no-audit --no-fund playwright-core
+          node zamanlayici/gunsonu.js
