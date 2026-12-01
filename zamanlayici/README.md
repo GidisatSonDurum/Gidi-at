@@ -1,6 +1,7 @@
 # Gidişat zamanlayıcı
 
-GitHub Actions her 5 dakikada bir `zamanlayici.js` çalıştırır; gerektiğinde ntfy ile bildirim gönderir.
+GitHub Actions saatte 18 kez (yuvarlak olmayan dakikalarda) `zamanlayici.js` çalıştırır; gerektiğinde ntfy ile bildirim gönderir.
+GitHub tetiklemeleri seyrek gelebildiği için gün sonu özetinin penceresi 3 saattir (gece yarısını geçmez).
 
 - Saatlik iki hatırlatma (şubedeki herkese): her saat başı «MMA oylaması…», 10 dakika sonra «Google yorumu…».
   Cadde 09–20 (Pazar 11–19), AVM 10–22.

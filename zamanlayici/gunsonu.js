@@ -20,6 +20,8 @@ const LIVE = 'https://gidisatsondurum.github.io/Gidi-at/index_2.html';
 const STORE_MAX = 380;                /* mağaza bildirimi gövde sınırı (sw.js en çok 900 gösterir; telefonda ilk satırlar görünür) */
 const BOLGE_MAX = 880;
 const BOLGE_WAIT_PARTIAL = 30 * Z.MIN;/* bölge özeti: tüm şubeler gelmediyse bu süre geçince eksik şubeyi belirterek gönderilir */
+const DENEME_WAIT = 12 * Z.MIN;       /* bekleyen özet için tarayıcı adımı en çok bu aralıkla yeniden denenir */
+const DENEME_TAG = 'deneme';
 
 /* ---------------- metin ---------------- */
 /* kutunun alt yazısı → { k: 'bugun' | 'donem' | 'ay' | 'yok', t: metin } */
@@ -180,6 +182,10 @@ async function main(){
   if (ay.gunsonu !== true) { console.log('Gün sonu özeti kapalı (ayar.json).'); return; }
   const pend = await Z.pendingSummaries(cfg, now, nt);
   if (!pend.stores.length && !pend.bolge) { console.log('Gün sonu: bekleyen özet yok.'); return; }
+  /* sık çalışma koruması: bir özet bekliyorsa (ör. bir mağazanın Excel'i gelmedi) tarayıcı en çok 12 dakikada bir açılır.
+     Deneme işareti, kimsenin dinlemediği gizli bir konuya yazılır (konu adı kodlardan türer). */
+  const dtopic = Z.tpHash('gk-deneme:' + cfg.stores.map(function(s){ return s.k; }).sort().join(','));
+  if (await nt.hasTag(dtopic, DENEME_TAG, now - DENEME_WAIT) === true) { out('Gün sonu: son ' + (DENEME_WAIT / Z.MIN) + ' dakikada denendi, sonraki çalışma bekleniyor.'); return; }
 
   let res;
   try { res = await collect(cfg, Number(process.env.GUNSONU_WAIT || 60000)); }
@@ -208,6 +214,7 @@ async function main(){
       if (r === 'sent') rep.bolge++;
     }
   }
+  if (rep.noData > 0 || (pend.bolge && rep.bolge === 0)) await nt.send(dtopic, 'deneme', 'bekleyen özet var', DENEME_TAG);   /* hâlâ bekleyen var: 12 dakika sonra yeniden */
   out('Gün sonu: mağaza gönderilen ' + rep.sent + ' · bölge gönderilen ' + rep.bolge + ' · verisi gelmeyen ' + rep.noData + ' · zaten gönderilmiş ' + nt.skip +
       ' · hata ' + nt.fail + ' · öğrenilemedi ' + nt.unk + (dry ? ' · KURU ÇALIŞMA' : ''));
 }

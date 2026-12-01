@@ -27,7 +27,7 @@ const NUDGE_GRACE = 12 * MIN;      /* hh:00 dilimi en geç hh:12'ye kadar gönde
 const REM_GRACE = 7 * MIN;         /* 15 dakikalık hatırlatma dilimi: en geç +7 dk */
 const REM_STEP = 15 * MIN;
 const SUM_AFTER = 15 * MIN;        /* gün sonu özeti: mağaza kapanışından 15 dk sonra */
-const SUM_GRACE = 60 * MIN;        /* en geç bir saat sonra (Actions gecikmesi / yeniden deneme payı) */
+const SUM_GRACE = 180 * MIN;       /* en geç üç saat sonra (gece yarısını geçmez): GitHub zamanlayıcısı seyrek çalışabildiği için geniş tutuldu */
 const BOLGE_AT = 22 * 60 + 20;     /* bölge özeti: 22:20 (en geç kapanan AVM 22:00) */
 
 const NUDGE_A = 'MMA oylaması için müşterine seni Turkcell\'i değil seni değerlendireceğini söylemeyi unutma..';
@@ -170,14 +170,14 @@ function dueReminder(store, now){
   return null;
 }
 
-/* gün sonu özeti: mağaza için kapanış + 15 dk (Pazar Cadde 19:15).  [at, at + SUM_GRACE) içindeyse dilim başlangıcını döndürür, değilse null */
+/* gün sonu özeti: mağaza için kapanış + 15 dk (Pazar Cadde 19:15).  [at, min(at + SUM_GRACE, gece yarısı)) içindeyse dilim başlangıcını döndürür, değilse null */
 function dueSummary(store, now){
-  const p = profile(store.tur, now), at = dayStartMs(now) + p.close * MIN + SUM_AFTER;
-  return (now >= at && now < at + SUM_GRACE) ? at : null;
+  const p = profile(store.tur, now), d0 = dayStartMs(now), at = d0 + p.close * MIN + SUM_AFTER;
+  return (now >= at && now < Math.min(at + SUM_GRACE, d0 + DAY)) ? at : null;
 }
 function dueBolge(now){
-  const at = dayStartMs(now) + BOLGE_AT * MIN;
-  return (now >= at && now < at + SUM_GRACE) ? at : null;
+  const d0 = dayStartMs(now), at = d0 + BOLGE_AT * MIN;
+  return (now >= at && now < Math.min(at + SUM_GRACE, d0 + DAY)) ? at : null;
 }
 const SUM_TAG = 'gunsonu';
 /* şu an gönderilmesi gereken VE bugün henüz gönderilmemiş özetler: { stores: [mağaza…], bolge: bool, unk: sayı } */

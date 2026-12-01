@@ -1,4 +1,5 @@
-# Gidişat zamanlayıcı: her 5 dakikada bir çalışır (Türkiye saati 09:00–23:55).
+# Gidişat zamanlayıcı: Türkiye saati 09:00–23:55 arasında saatte 18 kez tetiklenir. GitHub tetiklemeleri seyrek yapabiliyor
+# (ilk gün yaklaşık 2 saatte bir geldi): dakikalar bilerek yuvarlak değil (:00/:05 dakikaları en kalabalık), gün sonu özetinin penceresi de 3 saat.
 # Gizli ayar: Settings → Secrets and variables → Actions → STORES_JSON  (biçimi zamanlayici/README.md'de).
 # Gizli ayar yoksa hiçbir şey yapmadan biter.
 # Gün sonu özeti (ikinci adım) yalnız zamanlayıcı «bekleyen özet var» (ozet=1) dediğinde ve zamanlayici/ayar.json'da açıkken çalışır.
@@ -6,7 +7,8 @@ name: Zamanlayici
 
 on:
   schedule:
-    - cron: '*/5 6-20 * * *'
+    - cron: '7,13,19,27,33,39,47,53,58 6-20 * * *'
+    - cron: '3,10,16,23,30,36,43,50,56 6-20 * * *'
   push:                      # zamanlayici klasöründe değişiklik olunca hemen bir kez çalışır (elle tetikleme yerine)
     branches: [main]
     paths:
