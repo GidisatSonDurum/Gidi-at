@@ -823,7 +823,9 @@ body[data-tab="krt"] .tabpill{background:linear-gradient(90deg,#E5435F,#C42343);
 .bh.nm{background:none}
 /* ekranda uyarı */
 .toast{position:fixed;left:12px;right:12px;z-index:65;display:flex;align-items:center;padding:11px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line2);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(var(--cyRgb),.25)}
-.toast .av{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--cy),var(--vi));color:var(--onacc);font-size:calc(13px*var(--fz,1));font-weight:900}
+.toast .av{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--cy),var(--vi));color:var(--onacc);font-size:calc(13px*var(--fz,1));font-weight:900}
+.toast .av.ph{background:var(--fill)}
+.toast .av img{display:block;width:100%;height:100%;object-fit:cover}
 .toast .tt{flex:1 1 0;min-width:0;margin:0 10px}
 .toast .tt b{display:block;font-size:calc(14px*var(--fz,1));font-weight:850;color:var(--ink)}
 .toast .tt span{display:block;margin-top:1px;font-size:calc(12px*var(--fz,1));color:var(--ink2)}
@@ -1157,6 +1159,11 @@ html.chopen,html.chopen body{overflow:hidden}
 .ch-back{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink);background:none;cursor:pointer}
 .ch-back svg{width:24px;height:24px}
 .ch-ti{margin-left:4px;min-width:0}
+/* 31. sürüm: sohbet başlığına dokununca oda bilgisi (kişiler) */
+.ch-room{display:block;flex:0 1 auto;min-width:0;margin:0 0 0 4px;padding:4px 10px 4px 6px;background:none;border:0;border-radius:12px;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ch-room:active{background:var(--fill)}
+.ch-room:focus-visible{outline:2px solid var(--cy);outline-offset:1px}
+.ch-room b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:9px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);opacity:.55;vertical-align:3px}
 .ch-ti b{display:block;font-size:calc(19px*var(--fz,1));font-weight:850;letter-spacing:-.02em}
 .ch-ti span{display:block;margin-top:1px;font-size:calc(13px*var(--fz,1));color:var(--ink2)}
 .ch-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 12px 8px}
@@ -1362,6 +1369,9 @@ html[data-theme="light"] .tab .tbd{box-shadow:0 0 0 2px #fff}
 .cav img{display:block;width:100%;height:100%;object-fit:cover}
 .cav.k0{color:var(--chk0)}.cav.k1{color:var(--chk1)}.cav.k2{color:var(--chk2)}.cav.k3{color:var(--chk3)}.cav.k4{color:var(--chk4)}.cav.k5{color:var(--chk5)}.cav.k6{color:var(--chk6)}.cav.k7{color:var(--chk7)}
 .cav.big{width:88px;height:88px;font-size:calc(30px*var(--fz,1))}
+/* 31. sürüm: kartlarda adın başındaki küçük fotoğraf (yalnız fotoğrafı olanlarda) */
+.pph{display:inline-block;vertical-align:middle;width:26px;height:26px;margin:-4px 8px -4px 0;border-radius:50%;overflow:hidden;background:var(--fill);border:1px solid var(--line2)}
+.pph img{display:block;width:100%;height:100%;object-fit:cover}
 .cm .cav{align-self:flex-end;margin:0 6px 2px 0}
 .cm .cav.sp{border:0;background:none}
 .cm:not(.own) .cb{max-width:calc(84% - 38px)}
@@ -1589,6 +1599,17 @@ html[data-theme="light"] .hb-em.er{color:#B3243F}
 .cxs-sa{display:flex;flex-wrap:wrap;gap:8px}
 .cxs-sb{flex:none;min-height:40px;padding:0 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line2);color:var(--ink);font:inherit;font-size:calc(14px*var(--fz,1));font-weight:750;cursor:pointer}
 .cxs-sb:active{background:var(--fill)}
+/* 31. sürüm: oda bilgisi sayfası */
+.cxr-top{margin:2px 4px 12px}
+.cxr-top b{display:block;font-size:calc(19px*var(--fz,1));font-weight:850;letter-spacing:-.02em;word-break:break-word;overflow-wrap:anywhere}
+.cxr-top span{display:block;margin-top:2px;font-size:calc(13.5px*var(--fz,1));color:var(--ink2)}
+.cxr-list{margin:0 0 10px}
+.cxr-p{display:flex;align-items:center;min-height:64px;margin:0 0 8px;padding:6px 12px 6px 8px;border-radius:16px;background:var(--fill);border:1px solid var(--line2)}
+.cxr-p .cav{width:52px;height:52px;margin-right:12px;font-size:calc(18px*var(--fz,1))}
+.cxr-t{min-width:0;display:block}
+.cxr-t b{display:block;font-size:calc(16px*var(--fz,1));font-weight:800;line-height:1.25;word-break:break-word;overflow-wrap:anywhere}
+.cxr-t b i{margin-left:6px;padding:1px 6px;border-radius:8px;font-style:normal;font-size:calc(11px*var(--fz,1));font-weight:800;color:var(--onacc);background:var(--cy);vertical-align:1px}
+.cxr-t>span{display:block;margin-top:1px;font-size:calc(13px*var(--fz,1));color:var(--muted)}
 .fk-cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .fk-cat{flex:none;min-height:42px;padding:0 16px;border-radius:999px;background:var(--fill);border:1px solid var(--line2);color:var(--ink2);font:inherit;font-size:calc(14.5px*var(--fz,1));font-weight:800;cursor:pointer}
 .fk-cat.on{background:linear-gradient(135deg,var(--cy),var(--vi));border-color:transparent;color:var(--onacc)}
@@ -1966,6 +1987,8 @@ html.lgopen,html.lgopen body,html.ksopen,html.ksopen body{overflow:hidden}
 .ksmain.ro{cursor:default}
 .ksav{flex:none;display:grid;place-items:center;width:42px;height:42px;margin-right:12px;border-radius:50%;font-size:calc(14px*var(--fz,1));font-weight:850;color:var(--ink);background:linear-gradient(135deg,rgba(var(--cyRgb),.28),rgba(var(--viRgb),.28));border:1px solid var(--line2)}
 .ksav.m{background:linear-gradient(135deg,var(--cy),var(--vi));color:var(--onacc);border-color:transparent}
+.ksav.ph,.ksav.m.ph{padding:0;overflow:hidden;background:var(--fill);border-color:var(--line2)}
+.ksav img{display:block;width:100%;height:100%;object-fit:cover}
 .kstx{min-width:0;display:block}
 .kstx b{display:block;font-size:calc(15.5px*var(--fz,1));font-weight:800;line-height:1.25;overflow-wrap:anywhere}
 .kstx span{display:block;margin-top:1px;font-size:calc(12.5px*var(--fz,1));line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
@@ -2080,6 +2103,8 @@ html.anim.mfx .pc.fxg{animation:fxpulse .9s ease-out 3}
 .fxpm{position:relative;display:block;width:56px;height:61px;margin-top:14px}
 .fxpm .medal{display:block;width:56px;height:61px}
 .fxpm .fxcr{position:absolute;left:50%;top:-14px;width:34px;height:26px;margin-left:-17px}
+.fxpa{display:block;width:40px;height:40px;margin:8px auto 0;border-radius:50%;overflow:hidden;background:var(--fill);border:2px solid rgba(255,210,74,.7)}
+.fxpa img{display:block;width:100%;height:100%;object-fit:cover}
 .fxpn{display:block;margin-top:6px;font-size:calc(13px*var(--fz,1));font-weight:800;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
 .fxpn i{margin-left:3px;padding:1px 5px;border-radius:8px;font-style:normal;font-size:calc(10px*var(--fz,1));font-weight:800;color:#07101C;background:var(--cy);vertical-align:1px}
 .fxpv{display:block;margin:2px 0 6px;font-size:calc(15px*var(--fz,1));font-weight:900;color:var(--cy)}
@@ -2093,10 +2118,10 @@ html.anim .fxpl .fxpd{transform-origin:50% 100%;animation:fxrise .6s cubic-bezie
 html.anim .fxpl.c3 .fxpd{animation-delay:.25s}
 html.anim .fxpl.c2 .fxpd{animation-delay:.5s}
 html.anim .fxpl.c1 .fxpd{animation-delay:.75s}
-html.anim .fxpl .fxpm,html.anim .fxpl .fxpn,html.anim .fxpl .fxpv{animation:fxfade .45s both}
-html.anim .fxpl.c3 .fxpm,html.anim .fxpl.c3 .fxpn,html.anim .fxpl.c3 .fxpv{animation-delay:.5s}
-html.anim .fxpl.c2 .fxpm,html.anim .fxpl.c2 .fxpn,html.anim .fxpl.c2 .fxpv{animation-delay:.75s}
-html.anim .fxpl.c1 .fxpn,html.anim .fxpl.c1 .fxpv{animation-delay:1s}
+html.anim .fxpl .fxpm,html.anim .fxpl .fxpa,html.anim .fxpl .fxpn,html.anim .fxpl .fxpv{animation:fxfade .45s both}
+html.anim .fxpl.c3 .fxpm,html.anim .fxpl.c3 .fxpa,html.anim .fxpl.c3 .fxpn,html.anim .fxpl.c3 .fxpv{animation-delay:.5s}
+html.anim .fxpl.c2 .fxpm,html.anim .fxpl.c2 .fxpa,html.anim .fxpl.c2 .fxpn,html.anim .fxpl.c2 .fxpv{animation-delay:.75s}
+html.anim .fxpl.c1 .fxpa,html.anim .fxpl.c1 .fxpn,html.anim .fxpl.c1 .fxpv{animation-delay:1s}
 html.anim .fxpl.c1 .fxpm{animation:fxpopm .8s 1s both}
 html.anim .fxpl.c1 .fxcr{animation:fxcrown .7s 1.7s cubic-bezier(.34,1.3,.64,1) both}
 @keyframes fxpin{from{opacity:0;transform:translateY(24px) scale(.94)}}
@@ -4262,7 +4287,7 @@ function buildList(){
     if (o.rank >= 1 && o.rank <= 3) c.root.classList.add('r' + o.rank);
     c.root.style.setProperty('--i', Math.min(pos + 1, 10));
     c.btn.setAttribute('aria-label', o.rank + '. sıra, ' + p.adT + ', genel ' + fg(g) + '. Ayrıntılar için dokunun.');
-    list.appendChild(c.root); CARDS.push(c);
+    list.appendChild(c.root); CARDS.push(c); phMark(c.root, p.adT, '');
   });
   var sc = buildCard(V.sube, V.kisiler.length, true);
   var sg = score(V.sube, ALL);
@@ -4328,7 +4353,7 @@ function buildListG(gi){
     root.style.setProperty('--i', Math.min(pos + 1, 10));
     root.innerHTML = '<div class="dhead"><span class="bdg"></span><span class="pname">' + esc(p.adT) + '</span></div>' + dRows(p);
     setBadge($('.bdg', root), o.rank);
-    list.appendChild(root);
+    list.appendChild(root); phMark(root, p.adT, '');
   });
 }
 
@@ -4674,7 +4699,7 @@ function buildCards(){
       g.f.forEach(function(a){ grid.appendChild(buildField(i, p, a, inputs, fields)); });
       gw.appendChild(h); gw.appendChild(grid); body.appendChild(gw);
     });
-    root.appendChild(btn); root.appendChild(body); list.appendChild(root);
+    root.appendChild(btn); root.appendChild(body); list.appendChild(root); phMark(root, p.adT, '');
     c.body = body; c.inputs = inputs; c.fields = fields; c.gsum = gsum; c.lastt = $('.lastt', btn);
     E.cards.push(c);
     btn.addEventListener('click', function(){ if (root.classList.contains('me')) openCard(c, !root.classList.contains('open')); else kpRow(c); });
@@ -6068,14 +6093,14 @@ function haber(){
 
 /* ----- ekranda uyarı ----- */
 function iniOf(nm){ var w = String(nm).replace(/ · .*$/, '').replace(/\s+/g, ' ').trim().split(' '); return (w[0].charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : '')).toUpperCase(); }
-function showToast(av, title, sub, onTap){
+function showToast(av, title, sub, onTap, photo){
   var t = $('#toast');
   if (!t){
     t = el('div', 'toast'); t.id = 'toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); t.hidden = true;
     t.addEventListener('click', function(){ var f = E.ttTap; hideToast(); if (f) f(); }); document.body.appendChild(t);
   }
   E.ttTap = onTap || null;
-  t.innerHTML = '<span class="av">' + esc(av) + '</span><span class="tt"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span><span class="tx3">şimdi</span>';
+  t.innerHTML = '<span class="av' + (photo ? ' ph' : '') + '">' + (photo ? phImg(photo) : esc(av)) + '</span><span class="tt"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span><span class="tx3">şimdi</span>';
   t.style.top = (($('#top') ? $('#top').offsetHeight : 0) + 8) + 'px';
   t.hidden = false;
   clearTimeout(E.tt); E.tt = setTimeout(hideToast, 5200);
@@ -6127,18 +6152,18 @@ function valList(p, ks, max){
   return l.length > max ? l.slice(0, max).join(', ') + ' +' + (l.length - max) : l.join(', ');
 }
 function remShow(){
-  var nb = E.nb, ps = [], p, nm, title, sub, av;
+  var nb = E.nb, ps = [], p, nm, title, sub, av, pho = '';
   E.nb = {}; E.nbT = 0;
   for (p = 0; p < NP; p++) if (nb[p] && valList(p, nb[p], 9)) ps.push(p);     /* alanların hepsi eski değerine dönmüşse o kişi için uyarı yok */
   if (!ps.length) return;
   if (ps.length === 1){
-    nm = V.kisiler[ps[0]].adT; title = nm + ' veri girdi'; sub = valList(ps[0], nb[ps[0]], 4); av = iniOf(nm);
+    nm = V.kisiler[ps[0]].adT; title = nm + ' veri girdi'; sub = valList(ps[0], nb[ps[0]], 4); av = iniOf(nm); pho = phFind(phTh(''), nm);
   } else {
     title = ps.length + ' kişi veri girdi';
     sub = ps.slice(0, 2).map(function(q){ return V.kisiler[q].adT; }).join(', ') + (ps.length > 2 ? ' ve ' + (ps.length - 2) + ' kişi daha' : '');
     av = String(ps.length);
   }
-  showToast(av, title, sub);
+  showToast(av, title, sub, null, pho);
   haber();
 }
 
@@ -6505,6 +6530,144 @@ function cxAvBig(th, name){
   var d = th.avm ? th.avm[name] : '';
   return d ? '<span class="cav big"><img src="' + esc(d) + '" alt=""></span>' : '<span class="cav big k' + chHue(name) + '">' + esc(iniOf(name)) + '</span>';
 }
+
+/* ================= 31. sürüm — profil fotoğrafı HER YERDE + oda bilgisi =================
+   Fotoğrafı olan kişinin yuvarlak fotoğrafı sohbet ve ayarların dışında da görünür: Kişiler listesi, Giriş / Gereken / Gidişat kartları,
+   Bölge kartları ve «Bugün» satırları, açılış podyumu, yeni mesaj bildirimi. Fotoğrafı olmayanlar eskisi gibi kalır (baş harfler / yalnız yazı).
+   Tablolarda göstermez: ad sütunu 60–86 px, sıra rozeti ve iki satırlık ad zaten sığmıyor.
+   Kaynak: konuşma kaydının av listesi (th.avm: ad -> küçük JPEG). Şube uygulamasında CH; Bölge uygulamasında şube başına bcTh(slug).
+   Ad eşleşmesi büyük/küçük harf ve Türkçe harf farkını yok sayar (nameKey). Bölge'de her şubenin fotoğrafları arka planda en çok 5 dakikada bir yoklanır.
+   Oda bilgisi: sohbet başlığına dokununca o odanın kayıtlı kişileri fotoğraflarıyla açılır; bir kişiye dokununca fotoğrafı büyür. Telefon numarası hiçbir yerde görünmez. */
+var PH = { at:{}, env:{}, ks:0 };
+var PH_EVERY = 300000;
+function phTh(slug){                                                           /* adların fotoğraflarının tutulduğu konuşma kaydı (yoksa null) */
+  var th = null;
+  if (slug){ if (BG.on) th = bcTh(slug); }
+  else if (!BG.on) th = CH;
+  return th ? cxTh(th) : null;
+}
+function phFind(th, name){
+  var k, key, d;
+  if (!th || !th.avm || !name) return '';
+  d = th.avm[name]; if (d) return d;
+  key = nameKey(name); if (!key) return '';
+  for (k in th.avm) if (th.avm.hasOwnProperty(k) && th.avm[k] && nameKey(k) === key) return th.avm[k];
+  return '';
+}
+function phImg(d){ return '<img src="' + esc(d) + '" alt="">'; }
+function phAv(th, name, cls){                                                  /* yuvarlak: fotoğrafı varsa fotoğraf, yoksa baş harfler */
+  var d = phFind(th, name);
+  return d ? '<span class="cav' + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + phImg(d) + '</span>'
+           : '<span class="cav k' + chHue(name) + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + esc(iniOf(name)) + '</span>';
+}
+function phPaintEl(card){                                                      /* kartın adının başına küçük fotoğraf koy / güncelle / kaldır */
+  var pn = card.querySelector('.pname'), d, sp, im;
+  if (!pn) return;
+  d = phFind(phTh(card.getAttribute('data-ps') || ''), card.getAttribute('data-pn') || '');
+  sp = pn.querySelector('.pph');
+  if (!d){ if (sp && sp.parentNode) sp.parentNode.removeChild(sp); return; }
+  if (sp){ im = sp.firstChild; if (im && im.getAttribute('src') !== d) im.setAttribute('src', d); return; }
+  sp = document.createElement('span'); sp.className = 'pph'; sp.setAttribute('aria-hidden', 'true');
+  im = document.createElement('img'); im.setAttribute('alt', ''); im.setAttribute('src', d);
+  sp.appendChild(im); pn.insertBefore(sp, pn.firstChild);
+}
+function phMark(root, name, slug){                                             /* kart kurulurken: kimin kartı olduğunu yaz, fotoğrafı varsa koy */
+  if (!root || !name) return;
+  root.setAttribute('data-pn', name);
+  if (slug) root.setAttribute('data-ps', slug); else root.removeAttribute('data-ps');
+  phPaintEl(root);
+}
+function phScan(){
+  var l = document.querySelectorAll('[data-pn]'), i;
+  for (i = 0; i < l.length; i++) phPaintEl(l[i]);
+}
+function phRepaint(){                                                          /* fotoğraflar değişti: kartlar, Kişiler listesi, oda sayfası */
+  phScan();
+  if (typeof KS !== 'undefined' && KS.open && !KS.sub) ksRender();
+  cxRoomFill();
+}
+function phEnvOf(slug){                                                        /* yalnız fotoğrafları yoklayan, ekrana dokunmayan ortam (kayıt bcEnv ile ortak) */
+  var e = PH.env[slug], b;
+  if (e) return e;
+  b = bcEnv(slug);
+  e = PH.env[slug] = { pre:'ph', root:'ph', slug:slug, th:b.th, url:b.url, render:function(){ phRepaint(); } };
+  return e;
+}
+function phLoad(force){                                                        /* fotoğrafları (gerekirse) yokla */
+  var c, i, s, now = Date.now();
+  if (!BG.on){ hdrAvTick(!!force); return; }
+  c = bmConn();
+  for (i = 0; i < c.length; i++){
+    s = c[i].s;
+    if (!force && PH.at[s] && now - PH.at[s] < PH_EVERY) continue;
+    PH.at[s] = now;
+    cxAvPoll(phEnvOf(s), true);
+  }
+}
+
+/* ----- oda bilgisi: sohbet başlığına dokununca kayıtlı kişiler ----- */
+function cxRoomPeople(ev){
+  var th = cxTh(ev.th()), out = [], seen = {}, me = ev.me(), a, i, k, it, o = null, P = null, pid;
+  function add(n, role, ord){
+    var key = nameKey(n), x;
+    if (!n || !key) return;
+    if (seen.hasOwnProperty(key)){ x = out[seen[key]]; if (role && !x.role){ x.role = role; x.o = ord; } return; }
+    seen[key] = out.length; out.push({ n:n, role:role || '', o:ord, me:!!me && nameKey(me) === key });
+  }
+  if (ev.pre === 'bc'){
+    add(BM.name, 'Bölge müdürü', 0);
+    it = ev.slug ? bmFind(ev.slug) : null;
+    o = it && it.k && KS.d[it.k] ? KS.d[it.k] : null;
+  } else if (ev.pre === 'ch'){
+    for (i = 0; i < NP; i++) add(V.kisiler[i].adT, KS_ROL.p, 4);
+    o = LG.sess && LG.sess.k && KS.d[LG.sess.k] ? KS.d[LG.sess.k] : null;
+  }
+  P = o && o.p ? o.p : null;
+  if (P) for (pid in P) if (P.hasOwnProperty(pid)) add(titleTR(P[pid].n), KS_ROL[P[pid].r] || '', KS_ROLK.indexOf(P[pid].r) + 1);
+  a = ev.all(); for (i = 0; i < a.length; i++) add(a[i].n, '', 9);
+  for (k in th.avm) if (th.avm.hasOwnProperty(k)) add(k, '', 9);
+  out.sort(function(x, y){ return x.o !== y.o ? x.o - y.o : String(x.n).localeCompare(String(y.n), 'tr'); });
+  return out;
+}
+function cxRoomTitle(ev){ var t = $('#' + ev.pre + 'Title'); return t && t.textContent ? t.textContent : 'Sohbet'; }
+function cxRoomHTML(ev){
+  var th = cxTh(ev.th()), ppl = cxRoomPeople(ev), h, i, x, d, row;
+  h = '<div class="cxr-top"><b>' + esc(cxRoomTitle(ev)) + '</b><span>' + (ppl.length ? ppl.length + ' kişi' : 'Henüz kişi görünmüyor') + '</span></div>';
+  if (ppl.length) h += '<div class="cxr-list">';
+  for (i = 0; i < ppl.length; i++){
+    x = ppl[i]; d = phFind(th, x.n);
+    row = phAv(th, x.n, 'cxr-av') + '<span class="cxr-t"><b>' + esc(x.n) + (x.me ? ' <i>Sen</i>' : '') + '</b>' + (x.role ? '<span>' + esc(x.role) + '</span>' : '') + '</span>';
+    h += d ? '<button type="button" class="cxr-p" data-cxs="rpv:' + i + '" aria-label="' + esc(x.n + ': fotoğrafı büyüt') + '">' + row + '</button>' : '<div class="cxr-p">' + row + '</div>';
+  }
+  if (ppl.length) h += '</div>';
+  return h;
+}
+function cxRoomShow(ev){ $('#cxsP').innerHTML = '<div id="cxrBody">' + cxRoomHTML(ev) + '</div>' + cxSB('close', '', 'Kapat', 'g'); }
+function cxRoomSheet(ev){
+  cxSheetOpen(ev, 'room', '');
+  cxRoomShow(ev);
+  try { $('#cxsP').scrollTop = 0; $('#cxsP .cxs-b').focus(); $('#cxsP').scrollTop = 0; } catch(e){}
+  cxRoomLoad(ev);
+}
+function cxRoomFill(){                                                         /* fotoğraf / kayıt listesi sonradan geldi: açık oda sayfasını yenile (büyük fotoğraf açıkken dokunma) */
+  var b = $('#cxrBody'), s = $('#cxs');
+  if (!b || !s || s.hidden || !CXS.sheet || CXS.sheet.id !== 'room') return;
+  b.innerHTML = cxRoomHTML(CXS.sheet.ev);
+}
+function cxRoomLoad(ev){                                                       /* kayıtlı kişiler ve görevleri: yalnız müdür ve Bölge cihazında (Kişiler ekranıyla aynı veri) */
+  var now = Date.now();
+  if (!ksAllowed() || ev.pre === 'rc' || KS.ld > 0 || now - PH.ks < 180000) return;
+  PH.ks = now;
+  ksLoad(function(){ cxRoomFill(); });
+}
+function cxRoomPhoto(ev, i){                                                   /* kişinin fotoğrafı büyük */
+  var ppl = cxRoomPeople(ev), x = ppl[i], d = x ? phFind(cxTh(ev.th()), x.n) : '';
+  if (!x || !d){ cxRoomShow(ev); return; }
+  $('#cxsP').innerHTML = '<div class="cxr-big"><img src="' + esc(d) + '" alt="' + esc(x.n) + '"></div>'
+    + '<div class="cxr-top c"><b>' + esc(x.n) + '</b>' + (x.role ? '<span>' + esc(x.role) + '</span>' : '') + '</div>'
+    + cxSB('rback', IC.back, 'Kişilere dön') + cxSB('close', '', 'Kapat', 'g');
+  try { $('#cxsP .cxs-b').focus(); } catch(e){}
+}
 function cxAttHTML(m){
   if (!m.a) return '';
   if (m.at === 'i') return '<button type="button" class="cim" data-cx="att" aria-label="Fotoğrafı aç">' + (m.th ? '<img src="' + esc(m.th) + '" alt="Fotoğraf">' : '<span class="cph">' + IC.cam + '</span>') + '</button>';
@@ -6805,6 +6968,8 @@ function cxSheetAct(a){
   else if (a === 'copy'){ m = cxViewMsg(ev, id); cxSheetClose(); if (m) copyText(m.m, function(ok){ cxNote(ev, ok ? 'Metin kopyalandı.' : 'Kopyalanamadı.', ok); }); }
   else if (a === 'pick'){ try { $('#cxAvIn').click(); } catch(e){} }
   else if (a === 'avdel'){ cxAvDel(ev); }
+  else if (a.indexOf('rpv:') === 0) cxRoomPhoto(ev, parseInt(a.slice(4), 10));
+  else if (a === 'rback') cxRoomShow(ev);
   else cxAct29(ev, id, a);
 }
 
@@ -6889,14 +7054,37 @@ function cxAttOpen(ev, m){
 }
 
 /* ----- profil fotoğrafı ----- */
-function cxAvDraw(im){                                                         /* 96×96 kare, ≤ 18000 karakter (kural 20000) */
-  var e = 96, q = 0.72, d = '', n;
-  for (n = 0; n < 8; n++){
-    d = cxDraw(im, e, q, true);
-    if (d && d.length <= 18000) return d;
-    if (q > 0.36) q -= 0.08; else e = Math.round(e * 0.85);
+/* 31. sürüm: kare profil fotoğrafı ≈224 piksel (eskiden 96). Kural sınırı (≤ 20000 karakter) AYNI kalır: en büyük kenar, sığan en iyi kaliteyle seçilir.
+   Küçültme adım adım (her adımda yarıya) ve yüksek kalite süzgeciyle yapılır: tek adımda 12 megapikselden 224'e inmek tırtıklı/bulanık çıkarırdı. */
+function cxDrawHQ(im, edge, q){
+  var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, s, sx, sy, cw, n, c = null, c2, g2;
+  if (!(w > 0 && h > 0)) return '';
+  s = Math.min(w, h); sx = Math.floor((w - s) / 2); sy = Math.floor((h - s) / 2); cw = s;
+  while (cw / 2 >= edge){
+    n = Math.max(edge, Math.round(cw / 2));
+    c2 = document.createElement('canvas'); c2.width = n; c2.height = n; g2 = c2.getContext('2d');
+    try { g2.imageSmoothingEnabled = true; if (g2.imageSmoothingQuality !== undefined) g2.imageSmoothingQuality = 'high'; } catch(e){}
+    if (c) g2.drawImage(c, 0, 0, cw, cw, 0, 0, n, n); else g2.drawImage(im, sx, sy, s, s, 0, 0, n, n);
+    c = c2; cw = n;
   }
-  return '';
+  c2 = document.createElement('canvas'); c2.width = edge; c2.height = edge; g2 = c2.getContext('2d');
+  g2.fillStyle = '#fff'; g2.fillRect(0, 0, edge, edge);
+  try { g2.imageSmoothingEnabled = true; if (g2.imageSmoothingQuality !== undefined) g2.imageSmoothingQuality = 'high'; } catch(e){}
+  if (c) g2.drawImage(c, 0, 0, cw, cw, 0, 0, edge, edge); else g2.drawImage(im, sx, sy, s, s, 0, 0, edge, edge);
+  try { return c2.toDataURL('image/jpeg', q); } catch(e){ return ''; }
+}
+var CX_AV_EDGES = [256, 224, 192, 160, 128, 96], CX_AV_Q = [0.72, 0.64, 0.56, 0.48], CX_AV_LIM = 18800;
+function cxAvDraw(im){
+  var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, m = Math.min(w, h), es = [], i, j, d;
+  if (!(m > 0)) return '';
+  for (i = 0; i < CX_AV_EDGES.length; i++) if (CX_AV_EDGES[i] <= m) es.push(CX_AV_EDGES[i]);
+  if (!es.length) es.push(Math.max(32, m));                                   /* küçük kaynak: büyütmeden olduğu gibi */
+  for (i = 0; i < es.length; i++) for (j = 0; j < CX_AV_Q.length; j++){
+    d = cxDrawHQ(im, es[i], CX_AV_Q[j]);
+    if (d && d.length <= CX_AV_LIM) return d;
+  }
+  d = cxDrawHQ(im, 64, 0.5);
+  return d && d.length <= CX_AV_LIM ? d : '';
 }
 function cxAvPut(ev, d, cb){
   var key = ev.key(), me = ev.me(), urls = ev.avUrls(key), n = urls.length, ok = 0, bad = 0, body;
@@ -7102,7 +7290,7 @@ var CHE = {
   put:function(id){ chPutPend(id); },
   avUrls:function(k){ return E.cfg ? [base() + '/av/' + k + '.json?print=silent'] : []; },
   pinOk:function(){ return csMode() !== ''; },                                   /* şube sohbetinde müdür, müdür yardımcısı ve Bölge sabitler */
-  cxChanged:function(){ chFill(); hdrMeUpdate(); shAvRefresh(); if (HDR_PF){ HDR_PF = 0; if ($('#cxs') && !$('#cxs').hidden) cxProfile(CHE); } }
+  cxChanged:function(){ chFill(); hdrMeUpdate(); shAvRefresh(); phRepaint(); if (HDR_PF){ HDR_PF = 0; if ($('#cxs') && !$('#cxs').hidden) cxProfile(CHE); } }
 };
 function chBase(){ return E.cfg ? base() + '/c' : ''; }
 function chUrl(extra){ return chBase() + '.json?orderBy=%22t%22' + extra; }
@@ -7288,7 +7476,7 @@ function chAfter(fresh){
   if (CH.open) chMarkRead(); else chBadge();
   if (c && !CH.open && !document.hidden && PF.bil){
     m = f.m.length > 60 ? f.m.slice(0, 57) + '…' : f.m;
-    showToast(iniOf(f.n), c > 1 ? c + ' yeni sohbet mesajı' : f.n + ' sohbete yazdı', c > 1 ? 'Son: ' + f.n : m, chOpen);
+    showToast(iniOf(f.n), c > 1 ? c + ' yeni sohbet mesajı' : f.n + ' sohbete yazdı', c > 1 ? 'Son: ' + f.n : m, chOpen, c > 1 ? '' : phFind(phTh(''), f.n));
     haber();
   }
 }
@@ -7394,7 +7582,7 @@ function chFit(){
 function chHTML(){
   var f = cxFoot('ch');
   return '<div class="ch-wrap"><div class="ch-top"><button class="ch-back" type="button" data-act="chclose" aria-label="Geri">' + IC.back + '</button>'
-    + '<div class="ch-ti"><b id="chTitle">Şube sohbeti</b><span id="chSub"></span></div>' + cxStarBtn() + '</div>' + kswHTML('ch') + cxPinBox('ch')
+    + '<button type="button" class="ch-ti ch-room" data-cx="room" aria-haspopup="dialog"><b id="chTitle">Şube sohbeti</b><span id="chSub"></span></button>' + cxStarBtn() + '</div>' + kswHTML('ch') + cxPinBox('ch')
     + '<div class="ch-list" id="chList" role="region" aria-label="Mesajlar" tabindex="0"></div>'
     + '<div class="ch-msg" id="chMsg" role="status" aria-live="polite"></div>'
     + '<div class="ch-foot"><div class="ch-as" id="chAsW"><button type="button" class="ch-pf" id="chPf" data-cx="prof" aria-label="Profil fotoğrafı" hidden></button><span class="ch-ast" id="chAsT"></span><span class="ch-chg" id="chChg"></span><select id="chAs" aria-label="Yazan kişiyi seç"></select></div>'
@@ -8064,6 +8252,7 @@ function bgSoon(){ clearTimeout(BG.rt); BG.rt = setTimeout(function(){ bgRender(
 function bgTick(force){
   var d = dayKey(), age = Date.now() - BG.last;
   if (document.hidden && force !== true) return;
+  phLoad(false);                                                              /* şubelerin profil fotoğrafları (şube başına en çok 5 dakikada bir) */
   if (d !== BG.day){
     BG.day = d; BG.sig.b = '';
     BG.list.forEach(function(it){ var s = BG.st[it.s]; if (s){ s.rm = null; s.derr = 0; } });
@@ -8298,7 +8487,7 @@ function bgSecP(it, s, n, ref){                                              /* 
     if (o.rank >= 1 && o.rank <= 3) c.root.classList.add('r' + o.rank);
     c.root.style.setProperty('--i', Math.min(pos + 1, 10));
     c.btn.setAttribute('aria-label', o.rank + '. sıra, ' + p.adT + ', genel ' + fg(g) + '. Ayrıntılar için dokunun.');
-    c.key = key; c.slug = it.s;
+    c.key = key; c.slug = it.s; phMark(c.root, p.adT, it.s);
     c.btn.addEventListener('click', function(){ BG.open[key] = c.root.classList.contains('open'); bgFitIn(c.root); });
     if (BG.open[key]){ c.root.classList.add('open'); c.btn.setAttribute('aria-expanded', 'true'); c.body.hidden = false; }
     cards.push(c);
@@ -8456,7 +8645,7 @@ function bgCardB(it, s, n){
     var pr = el('section', 'pc ec ro stg bgp' + (q.has ? '' : ' bgp0')), ph = el('div', 'pbtn'), pc = {}, pcoll;
     ph.innerHTML = '<span class="phead"><span class="pname">' + esc(q.pe.adT) + '</span><span class="lastt' + (q.son == null ? ' none' : '') + '"><i></i>' + (q.son == null ? 'Giriş yok' : 'Son giriş ' + sonTxt(q.son)) + '</span></span>';
     if (q.has){ pcoll = el('span', 'pcoll'); bgGrid(pcoll, pc, calc(q.vals), q.p, q.pe.m, q.pe.dg, q.vals, q.vals.aksadet || 0); ph.appendChild(pcoll); }
-    pr.appendChild(ph); body.appendChild(pr);
+    pr.appendChild(ph); body.appendChild(pr); phMark(pr, q.pe.adT, it.s);
   });
   root.appendChild(btn); root.appendChild(body);
   btn.addEventListener('click', function(){
@@ -9127,7 +9316,7 @@ function bcEnv(slug){
       th.avTry = true;
       xhr('PUT', bgUrl(it, '/av/m.json?print=silent'), '{"t":{".sv":"timestamp"},"d":' + JSON.stringify(d) + ',"n":' + JSON.stringify(BM.name) + '}', function(st){ if (st >= 200 && st < 300) th.avm[BM.name] = d; });
     },
-    cxChanged:function(){ var pf = $('#bcPf'); if (pf && BC.cur === slug) pf.innerHTML = cxAv(bcTh(slug), BM.name, true); }
+    cxChanged:function(){ var pf = $('#bcPf'); if (pf && BC.cur === slug) pf.innerHTML = cxAv(bcTh(slug), BM.name, true); phRepaint(); }
   };
   return e;
 }
@@ -9401,7 +9590,7 @@ function bcFit(){
 function bcHTML(){
   var f = cxFoot('bc');
   return '<div class="ch-wrap"><div class="ch-top"><button class="ch-back" type="button" data-bc="close" aria-label="Konuşmadan çık">' + IC.back + '</button>'
-    + '<div class="ch-ti"><b id="bcTitle"></b><span id="bcSub"></span></div>' + cxStarBtn() + '</div>' + cxPinBox('bc')
+    + '<button type="button" class="ch-ti ch-room" data-cx="room" aria-haspopup="dialog"><b id="bcTitle"></b><span id="bcSub"></span></button>' + cxStarBtn() + '</div>' + cxPinBox('bc')
     + '<div class="ch-list" id="bcList" role="region" aria-label="Mesajlar" tabindex="0"></div>'
     + '<div class="ch-msg" id="bcMsg" role="status" aria-live="polite"></div>'
     + '<div class="ch-foot"><div class="ch-as"><button type="button" class="ch-pf" id="bcPf" data-cx="prof" aria-label="Profil fotoğrafı"></button><span class="ch-ast" id="bcAs"></span></div>'
@@ -11998,8 +12187,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 46;
-var FUN_VER = 30;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 47;
+var FUN_VER = 31;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -13414,12 +13603,12 @@ function ksXlMissing(it){                                                     /*
   return true;
 }
 function ksRow(it){
-  var p = it.p, on = ksEntered(it), sub = [], may = ksMay(p), hint = '', inner;
+  var p = it.p, on = ksEntered(it), sub = [], may = ksMay(p), hint = '', inner, pd = phFind(phTh(BG.on ? it.s : ''), p.n);
   if (BG.on) sub.push(esc(it.sn));
   if (p.r !== 'p') sub.push(esc(KS_ROL[p.r]));
   sub.push('<span class="ksph">' + esc(lgPhoneShow(p.f)) + '</span>');         /* numara satır sonunda ortadan bölünmesin */
   if (ksXlMissing(it)) hint = '<em class="kshint">Excel listesinde bu ad yok</em>';
-  inner = '<span class="ksav' + (p.r === 'm' ? ' m' : '') + '" aria-hidden="true">' + esc(ksIni(p.n)) + '</span><span class="kstx"><b>' + esc(titleTR(p.n)) + '</b><span>' + sub.join(' · ') + '</span>' + hint + '</span>';
+  inner = '<span class="ksav' + (p.r === 'm' ? ' m' : '') + (pd ? ' ph' : '') + '" aria-hidden="true">' + (pd ? phImg(pd) : esc(ksIni(p.n))) + '</span><span class="kstx"><b>' + esc(titleTR(p.n)) + '</b><span>' + sub.join(' · ') + '</span>' + hint + '</span>';
   return '<div class="ksr' + (on ? ' on' : '') + '">'
     + (may ? '<button type="button" class="ksmain" data-ks="opt" data-k="' + hh(it.k) + '" data-p="' + hh(it.pid) + '">' + inner + '</button>' : '<div class="ksmain ro">' + inner + '</div>')
     + (on ? '<span class="ksok good">Girdi</span>' : (may ? '<button type="button" class="ksb" data-ks="send" data-k="' + hh(it.k) + '" data-p="' + hh(it.pid) + '">Kod gönder</button>' : ''))
@@ -13508,6 +13697,7 @@ function ksOpen(){
   d.hidden = false; document.documentElement.classList.add('ksopen');
   ksRender(true);
   ksRefresh(false);
+  phLoad(false);                                                              /* fotoğraflar (Bölge: şube şube; en çok 5 dakikada bir) */
   clearInterval(KS.tm);
   KS.tm = setInterval(function(){ if (KS.open && !document.hidden && !KS.sub) ksRefresh(true); }, 20000);
 }
@@ -14015,7 +14205,7 @@ var RCE = {
     th.avTry = true;
     xhr('PUT', rcUrl('/av/' + key + '.json?print=silent'), '{"t":{".sv":"timestamp"},"d":' + JSON.stringify(d) + ',"n":' + JSON.stringify(me) + '}', function(st){ if (st >= 200 && st < 300){ th.avm[me] = d; if (RC.open){ rcRender(false); rcFill(); } } });
   },
-  cxChanged:function(){ rcFill(); }
+  cxChanged:function(){ rcFill(); phRepaint(); }
 };
 
 /* ----- kapsam (hangi cihaz, hangi mağaza) ve oda adresi ----- */
@@ -14274,7 +14464,7 @@ function rcAfter(fresh){
   rcRowRefresh();
   if (c && !RC.open && !BG.on && !document.hidden && PF.bil && PF.rcb !== false){
     m = f.m.length > 60 ? f.m.slice(0, 57) + '…' : f.m;
-    showToast(iniOf(f.n), c > 1 ? c + ' yeni Bölge sohbeti mesajı' : f.n + ' Bölge sohbetine yazdı', c > 1 ? 'Son: ' + f.n : m, rcOpen);
+    showToast(iniOf(f.n), c > 1 ? c + ' yeni Bölge sohbeti mesajı' : f.n + ' Bölge sohbetine yazdı', c > 1 ? 'Son: ' + f.n : m, rcOpen, c > 1 ? '' : phFind(cxTh(rcTh()), f.n));
     haber();
   }
 }
@@ -14446,7 +14636,7 @@ function rcFit(){
 function rcHTML(){
   var f = cxFoot('rc');
   return '<div class="ch-wrap"><div class="ch-top"><button class="ch-back" type="button" data-rc="close" aria-label="Geri">' + IC.back + '</button>'
-    + '<div class="ch-ti"><b id="rcTitle">Bölge sohbeti</b><span>Tüm şubeler ve Bölge müdürü · herkes görür</span></div>' + cxStarBtn() + '</div>' + kswHTML('rc') + cxPinBox('rc')
+    + '<button type="button" class="ch-ti ch-room" data-cx="room" aria-haspopup="dialog"><b id="rcTitle">Bölge sohbeti</b><span>Tüm şubeler ve Bölge müdürü · herkes görür</span></button>' + cxStarBtn() + '</div>' + kswHTML('rc') + cxPinBox('rc')
     + '<div class="ch-list" id="rcList" role="region" aria-label="Mesajlar" tabindex="0"></div>'
     + '<div class="ch-msg" id="rcMsg" role="status" aria-live="polite"></div>'
     + '<div class="ch-foot"><div class="ch-as" id="rcAsW"><button type="button" class="ch-pf" id="rcPf" data-cx="prof" aria-label="Profil fotoğrafı" hidden></button><span class="ch-ast" id="rcAs"></span></div>'
@@ -14725,9 +14915,9 @@ function fxPodWant(){
 function fxPodCols(gi){
   var top = gi.slice(0, 3), order = [1, 0, 2], h = '';
   order.forEach(function(pos){
-    var o = top[pos], p = V.kisiler[o.i], g = score(p, ALL);
+    var o = top[pos], p = V.kisiler[o.i], g = score(p, ALL), pd = phFind(phTh(''), p.adT);
     h += '<div class="fxpl c' + (pos + 1) + '"><span class="fxpm">' + medal(o.rank) + (pos === 0 ? FX_CROWN : '') + '</span>'
-      + '<b class="fxpn">' + esc(p.adT) + (E.me === o.i ? ' <i>Sen</i>' : '') + '</b><span class="fxpv">' + esc(fg(g)) + '</span>'
+      + (pd ? '<span class="fxpa">' + phImg(pd) + '</span>' : '') + '<b class="fxpn">' + esc(p.adT) + (E.me === o.i ? ' <i>Sen</i>' : '') + '</b><span class="fxpv">' + esc(fg(g)) + '</span>'
       + '<span class="fxpd" aria-hidden="true">' + o.rank + '</span></div>';
   });
   return h;
@@ -17396,6 +17586,7 @@ function cxClick29(ev, a, b){
   var th = cxTh(ev.th()), id = b && b.getAttribute ? (b.getAttribute('data-p') || b.getAttribute('data-q') || '') : '';
   if (a === 'repx'){ th.rep = null; cxRepRender(ev); return true; }
   if (a === 'starl'){ cxStarSheet(ev); return true; }
+  if (a === 'room'){ cxRoomSheet(ev); return true; }
   if (a === 'pgo'){ cxPinBar(ev); return true; }
   if (a === 'qt'){ cxGoto(ev, id); return true; }
   if (a === 'pdel'){ cxPinDel(ev, id); return true; }
