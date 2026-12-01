@@ -35,8 +35,13 @@ const SUM_AFTER = 15 * MIN;        /* gün sonu özeti: mağaza kapanışından 
 const SUM_GRACE = 180 * MIN;       /* en geç üç saat sonra (gece yarısını geçmez): GitHub zamanlayıcısı seyrek çalışabildiği için geniş tutuldu */
 const BOLGE_AT = 22 * 60 + 20;     /* bölge özeti: 22:20 (en geç kapanan AVM 22:00) */
 
-const NUDGE_A = 'MMA oylaması için müşterine seni Turkcell\'i değil seni değerlendireceğini söylemeyi unutma..';
-const NUDGE_B = 'Fırsat buldukça Google yorumu almayı unutma ..';
+const NUDGE_A = '🗳️ MMA oylaması için müşterine Turkcell\'i değil seni değerlendireceğini söylemeyi unutma.. 😉';
+const NUDGE_B = '⭐ Fırsat buldukça Google yorumu almayı unutma .. 🙏';
+/* düzeltmeden önceki metinler: ntfy'ye «şu saatte ilet» diye bırakılmış iletiler geri alınamaz; aynı dilim ikinci kez bırakılmasın diye bunlar da «var» sayılır */
+const NUDGE_OLD = {
+  A: ['MMA oylaması için müşterine seni Turkcell\'i değil seni değerlendireceğini söylemeyi unutma..'],
+  B: ['Fırsat buldukça Google yorumu almayı unutma ..']
+};
 
 /* dakika cinsinden gün içi saatler */
 const PROFILES = {
@@ -180,7 +185,8 @@ function nudgeSlots(store, now){
 }
 /* bu dilim konuda var mı (gönderilmiş ya da bırakılmış)?  ileti saati dilimin başı (planlı) ya da en geç +NUDGE_GRACE (gecikmeli hemen gönderim) */
 function slotHave(lst, x){
-  return lst.some(function(m){ return m.message === x.text && m.time >= x.at - PLAN_LEAD - 2000 && m.time < x.at + NUDGE_GRACE + 2000; });
+  const alt = [x.text].concat(NUDGE_OLD[String(x.id).charAt(0)] || []);
+  return lst.some(function(m){ return alt.indexOf(m.message) >= 0 && m.time >= x.at - PLAN_LEAD - 2000 && m.time < x.at + NUDGE_GRACE + 2000; });
 }
 function dueNudges(store, now){
   return nudgeSlots(store, now).filter(function(s){ return now >= s.at && now < s.at + NUDGE_GRACE; });
@@ -281,7 +287,7 @@ async function run(cfg, now, opt){
 }
 
 module.exports = { run, loadConfig, dueNudges, nudgeSlots, dueReminder, dueSummary, dueBolge, pendingSummaries, Ntfy, http, sleep, profile, dayStartMs, isSunday,
-  tpDown, tpMgr, tpBolge, tpHash, sha256hex, hhmm, NUDGE_A, NUDGE_B, SUM_TAG, SUM_AFTER, SUM_GRACE, BOLGE_AT, PROFILES, OFF, MIN };
+  tpDown, tpMgr, tpBolge, tpHash, sha256hex, hhmm, NUDGE_A, NUDGE_B, NUDGE_OLD, slotHave, SUM_TAG, SUM_AFTER, SUM_GRACE, BOLGE_AT, PROFILES, OFF, MIN };
 
 if (require.main === module) {
   (async function(){
