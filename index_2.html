@@ -3002,6 +3002,19 @@ html [data-per="ay"] .dt.good .ts.mk .mk-n b{color:var(--c)}
 /* Bölge uygulaması: giriş düğmesi + tam ekran pencere */
 .tg-open{display:flex;align-items:center;width:100%;margin:8px 0 2px;padding:9px 12px;border-radius:14px;border:1px solid rgba(214,158,46,.55);background:linear-gradient(180deg,rgba(255,214,102,.22),rgba(255,214,102,.07)),var(--card);font:inherit;font-size:calc(14px*var(--fz,1));font-weight:800;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tg-open[hidden]{display:none}
+.bgl{margin:8px 0 4px;padding:10px 12px;border-radius:14px;border:1px solid var(--line2);background:var(--fill)}
+.bgl h3{margin:0 0 6px;font-size:calc(15px*var(--fz,1));font-weight:750;color:var(--ink)}
+.bgl h3 small{margin-left:8px;font-size:calc(12px*var(--fz,1));font-weight:600;color:var(--muted)}
+.bgl ol{list-style:none;margin:0;padding:0}
+.bgl-r{position:relative;display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line2);font-size:calc(14px*var(--fz,1))}
+.bgl-r:first-child{border-top:0}
+.bgl-k{flex:none;width:26px;text-align:center;font-weight:750;color:var(--ink2)}
+.bgl-n{flex:1;min-width:0;color:var(--ink);font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bgl-n i{display:block;font-style:normal;font-size:calc(11px*var(--fz,1));font-weight:600;color:var(--muted)}
+.bgl-p{flex:none;font-weight:800;color:var(--ink)}
+.bgl-b{position:absolute;left:34px;right:0;bottom:2px;height:3px;border-radius:2px;background:var(--line2);overflow:hidden}
+.bgl-b u{display:block;height:100%;background:var(--cy);border-radius:2px;text-decoration:none}
+.bgl-r.old{opacity:.6}
 .tg-open .tg-cup{margin-right:8px}
 .tg-open small{margin-left:8px;font-size:calc(11.5px*var(--fz,1));font-weight:600;color:var(--ink2)}
 .tg-open .chev{margin-left:auto;width:18px;height:18px;flex:none}
@@ -8804,6 +8817,20 @@ function bgTbHead(){                                                         /* 
     + TB_COLS.map(function(x){ return '<span class="hc"' + (x[0] === 'aks' ? ' data-s="Aks."' : '') + '><span>' + hh(x[1]) + '</span></span>'; }).join('')
     + '<span class="sp"></span>' + TB_X.map(function(x){ return '<span class="hc x"><span>' + hh(x[1]) + '</span></span>'; }).join('') + '</div>';
 }
+/* ----- Şube Ligi (38. sürüm): şubelerin genel % sırası; veri, kartlardakiyle aynı hesap (score) ----- */
+function bgLeague(){
+  var a = BG.cards.slice(), h = '', i, c, p, md = ['🥇', '🥈', '🥉'], w;
+  if (a.length < 2) return null;
+  a.sort(function(x, y){ var px = x.g.n ? x.g.S / x.g.n : 0, py = y.g.n ? y.g.S / y.g.n : 0; return py - px; });
+  for (i = 0; i < a.length; i++){
+    c = a[i]; p = c.g.n ? c.g.S / c.g.n : 0; w = Math.max(2, Math.min(100, Math.round(p)));
+    h += '<li class="bgl-r' + (c.stale ? ' old' : '') + '"><span class="bgl-k">' + (i < 3 ? md[i] : (i + 1)) + '</span><span class="bgl-n">' + esc(c.nm) + (c.stale ? '<i>' + esc(c.stale) + '</i>' : '') + '</span>'
+      + '<span class="bgl-p">' + esc(fg(c.g)) + '</span><span class="bgl-b" aria-hidden="true"><u style="width:' + w + '%"></u></span></li>';
+  }
+  p = el('section', 'bgl'); p.setAttribute('aria-label', 'Şube Ligi');
+  p.innerHTML = '<h3>Şube Ligi<small>genel % sırası</small></h3><ol>' + h + '</ol>';
+  return p;
+}
 function bgBuildG(ref){
   BG.rev++;
   var root = $('#viewBG'), host = el('div', 'bgcards'), rows = [], tb = el('section'), seg, bts, lv, ch, pc, pt;
@@ -8836,6 +8863,7 @@ function bgBuildG(ref){
   root.appendChild(lv); root.appendChild(seg); root.appendChild(ch);
   var tgb = el('button', 'tg-open', '<span class="tg-cup" aria-hidden="true">\ud83c\udfc6</span>Tüm Bölge Geneli<small>sıralama · ilk ' + TG_TOP + ' ödül</small>' + IC.chev);
   tgb.type = 'button'; tgb.id = 'tgOpenB'; tgb.addEventListener('click', tgBgOpen); root.appendChild(tgb);      /* 36. sürüm */
+  var lg = bgLeague(); if (lg) root.appendChild(lg);      /* 38. sürüm: Şube Ligi */
   root.appendChild(host); root.appendChild(tb); root.appendChild(pc); root.appendChild(pt);
   if (BG.lv === 'per') bgBuildP(ref);
   bgApply(true);
@@ -13308,8 +13336,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 53;
-var FUN_VER = 37;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 54;
+var FUN_VER = 38;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
