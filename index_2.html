@@ -2878,6 +2878,165 @@ body.kpm .sqc.kx .sqtg.go{display:block}
 .hb-tx b{font-size:calc(16px*var(--fz,1))}
 .hb-tx i{margin-top:1px;font-size:calc(13px*var(--fz,1))}
 .hb-em{margin:30px 18px;text-align:center;font-size:calc(15px*var(--fz,1));line-height:1.5;color:var(--ink2)}
+/* ================= 34. sürüm: görünüm paketi (39, 40, 42, 49, 52, 53) ================= */
+/* --- 40: şube kartı HEP AÇIK (⌄ düğmesi ve tek satırlık özet yok); telefon düzeninde kompakt kutular --- */
+.kpc,.kpx,.kprow{display:none!important}
+body.kpm .store .sthead{padding-bottom:4px}
+body.kpm .stin .tr+.tr,body.kpm .pc .tr+.tr{margin-top:3px}
+body.kpm .stin .tr>*+*,body.kpm .pc .tr>*+*{margin-left:3px}
+body.kpm .stin .t,body.kpm .pc .t,body.kpm .store .dt{min-height:0;padding:2px 3px 2px 4px;border-radius:8px}
+body.kpm .stin .tl,body.kpm .pc .tl{font-size:calc(9px*var(--fz,1));line-height:calc(10px*var(--fz,1))}
+body.kpm .stin .tv,body.kpm .pc .tv{font-size:calc(14px*var(--fz,1));line-height:calc(16px*var(--fz,1))}
+body.kpm .stin .tv.x1,body.kpm .pc .tv.x1{font-size:calc(11.5px*var(--fz,1))}
+body.kpm .stin .tv.x2,body.kpm .pc .tv.x2{font-size:calc(10px*var(--fz,1))}
+body.kpm .stin .ts,body.kpm .pc .ts{font-size:calc(8.5px*var(--fz,1));line-height:calc(9px*var(--fz,1))}
+body.kpm .store .dt .tvr{margin-top:1px}
+body.kpm .stin .tx,body.kpm .pc .tx{padding:2px 4px 2px 5px;border-radius:8px}
+body.kpm .stin .txn,body.kpm .pc .txn{font-size:calc(9px*var(--fz,1));line-height:calc(10px*var(--fz,1))}
+body.kpm .stin .txv,body.kpm .pc .txv{font-size:calc(12px*var(--fz,1));line-height:calc(14px*var(--fz,1))}
+body.kpm .stin .txs,body.kpm .pc .txs{font-size:calc(8px*var(--fz,1));line-height:calc(9px*var(--fz,1))}
+body.kpm .stin{padding:4px 5px 5px}
+body.kpm #list .pc{margin-top:7px;border-radius:16px}
+body.kpm #list .pc .pbtn{padding:6px 8px 7px}
+html.sik body.kpm #list .pc .pbtn{padding:4px 8px 5px}          /* «Sıkı» seçiliyken kart başlığı yine bir kademe daralır */
+body.kpm #list .pc .bdg{width:38px;height:38px}
+body.kpm #list .pc .bdg .ring{width:100%;height:100%}
+body.kpm #list .pc .bdg .rk{width:28px;height:28px;font-size:13px}
+body.kpm #list .pc .bdg .medal{width:31px;height:34px}
+body.kpm #list .pc .pname{font-size:calc(15px*var(--fz,1));margin-left:7px}
+body.kpm #list .pc .pscore{font-size:calc(19px*var(--fz,1))}
+body.kpm #list .pc .plab{font-size:calc(10px*var(--fz,1));margin-top:0}
+body.kpm #list .pc .pcoll{margin-top:4px}
+
+/* --- 39: Satış Girişi şube kartı: tek başlık + (i) + «Bugün | Ay sonu» --- */
+.mk-t1{display:block;font-weight:850;color:var(--ink);letter-spacing:-.01em}
+.mk-t2{display:flex;align-items:center;font-size:.9em;font-weight:750;color:var(--ink2);margin-top:1px}
+.mk-i{flex:none;position:relative;box-sizing:border-box;width:17px;height:17px;margin-left:6px;padding:0;border:1.4px solid var(--cy);border-radius:50%;background:rgba(var(--cyRgb),.1);color:var(--cy);font:italic 800 11px/14px Georgia,serif;text-align:center;cursor:pointer}
+.mk-i::after{content:"";position:absolute;left:-13px;right:-13px;top:-13px;bottom:-13px}
+.mk-i:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.seg.mk-sw{flex:none;display:inline-flex;padding:2px;border-radius:9px}
+.seg.mk-sw button{padding:2px 8px;border-radius:7px;font-size:calc(10.5px*var(--fz,1));font-weight:800;line-height:14px;cursor:pointer}
+.phd .mk-sw{margin-left:6px}
+body.kpm #storeE .phd{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-items:center;column-gap:6px;row-gap:2px;padding:0 2px 4px}
+body.kpm #storeE.kpo .phd{padding-bottom:4px}
+body.kpm #storeE .phd .ttl{grid-column:1;grid-row:1 / span 2;order:0;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;font-size:calc(13px*var(--fz,1))}
+body.kpm #storeE .phd .gdate{grid-column:2;grid-row:1;justify-self:end;order:0}
+body.kpm #storeE .phd .mk-sw{grid-column:2;grid-row:2;justify-self:end;margin-left:0}
+body.kpm #storeE .phd .shr{grid-column:3;grid-row:1 / span 2;order:0}
+
+/* --- 39/49: kutunun altında «gereken» şeridi: «10 gerek» · «4 günde 1» · «tamam ✓»; Ay sonu seçiliyken ay sonuna kalan.
+   Şeridin zemini kutunun ::before'udur (kutu iç boşluğu ne olursa olsun kenardan kenara); yazı kutu içeriğiyle hizalı kalır --- */
+.t.dt.hs{padding-bottom:0}
+.t.dt.hs::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:calc(14px*var(--fz,1));box-sizing:border-box;background:rgba(var(--cyRgb),.13);border-top:1px solid rgba(var(--cyRgb),.3);pointer-events:none}
+html .t.dt.hs .ts.mk{display:flex;align-items:center;height:calc(13px*var(--fz,1));margin:auto -3px 0 0;padding:0;overflow:hidden;font-size:calc(9px*var(--fz,1));line-height:calc(12px*var(--fz,1));font-weight:700;letter-spacing:0;color:var(--ink2);white-space:nowrap}
+html .dt .ts.mk .w1{display:block;flex:none;margin-right:3px;font-weight:700;color:var(--ink2)}
+html .dt .ts.mk .w2{display:block;flex:none;font-weight:700;color:var(--ink2)}
+html .dt .ts.mk .wh{display:none}
+.ts.mk .wg{font-style:normal}
+html .dt .ts.mk .mk-n b{font-size:calc(11px*var(--fz,1));font-weight:900;color:var(--cy)}
+html .dt .ts.mk .w2.mk-ok{font-weight:850;color:var(--c)}
+.ts.mk .mk-ok::after{content:" \2713"}
+html .t.dt.hs .ts.mk.x1{font-size:calc(7.5px*var(--fz,1))}
+html .dt .ts.mk.x1 .mk-n b{font-size:calc(9.5px*var(--fz,1))}
+html .t.dt.hs .ts.mk.x2{font-size:calc(6.5px*var(--fz,1));letter-spacing:-.02em}
+html .dt .ts.mk.x2 .mk-n b{font-size:calc(8.5px*var(--fz,1))}
+.t.dt.hs.good::before{background:var(--cw);border-top-color:var(--fb)}
+html .dt.good .ts.mk .mk-n b{color:var(--c)}
+[data-per="ay"] .t.dt.hs::before{background:rgba(var(--viRgb),.15);border-top-color:rgba(var(--viRgb),.38)}
+html [data-per="ay"] .dt .ts.mk .mk-n b{color:var(--vi)}
+[data-per="ay"] .t.dt.hs.good::before{background:var(--cw);border-top-color:var(--fb)}
+html [data-per="ay"] .dt.good .ts.mk .mk-n b{color:var(--c)}
+#entryNote{display:none}
+
+/* --- (i) bilgi penceresi --- */
+#mkov{position:fixed;left:0;top:0;right:0;bottom:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(13,21,50,.42)}
+#mkov[hidden]{display:none}
+.mk-sh{width:100%;max-width:520px;max-height:92%;overflow-y:auto;box-sizing:border-box;padding:16px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--card,#fff);color:var(--ink);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.mk-shh{display:flex;align-items:flex-start;justify-content:space-between}
+.mk-shh b{font-size:calc(15.5px*var(--fz,1));font-weight:850;line-height:1.25}
+.mk-shh b span{display:block;font-size:calc(12.5px*var(--fz,1));font-weight:700;color:var(--ink2)}
+.mk-x{flex:none;box-sizing:border-box;width:34px;height:34px;margin:-4px -4px 0 8px;padding:0;border-radius:50%;border:1px solid var(--line2);background:var(--fill);color:var(--ink2);font-size:20px;line-height:30px;cursor:pointer}
+.mk-demo{display:flex;align-items:center;margin:12px 0 10px;padding:10px;border-radius:14px;background:var(--fill);border:1px solid var(--line2)}
+.mk-demo .t{flex:none;width:92px;min-height:0;margin-right:14px}
+.mk-demo .t .tv{font-size:20px;line-height:22px}
+.mk-leg{flex:1 1 auto;min-width:0}
+.mk-leg p{display:flex;align-items:flex-start;margin:0;font-size:calc(12.5px*var(--fz,1));line-height:1.3;color:var(--ink2)}
+.mk-leg p+p{margin-top:9px}
+.mk-leg b{margin:0 6px 0 0;color:var(--ink);font-weight:850}
+.mk-leg i{flex:none;width:8px;height:8px;margin:5px 7px 0 0;border-radius:50%}
+.mk-leg i.a{background:var(--ink)}
+.mk-leg i.b{background:var(--cy)}
+.mk-ul{margin:0;padding:0;list-style:none}
+.mk-ul li{padding:7px 0;border-top:1px solid var(--line);font-size:calc(12.5px*var(--fz,1));line-height:1.38;color:var(--ink2)}
+.mk-ul li b{color:var(--ink);font-weight:850;margin-right:5px}
+.mk-ok2{display:block;text-align:center;width:100%;margin-top:10px;height:44px;border-radius:14px;border:0;background:linear-gradient(90deg,var(--cy),var(--vi));color:var(--onacc,#fff);font:inherit;font-size:calc(15px*var(--fz,1));font-weight:850;cursor:pointer}
+
+/* --- 42: tema seçimi kompakt (7'li sıra, yuvarlak örnekler) --- */
+.thgrid{margin:0 -2px}
+.th{flex:0 0 14.2857%;max-width:14.2857%;padding:2px 1px}
+.th .sw{width:74%;margin:0 auto;border-radius:50%}
+.th .sw i.b,.th .sw i.c{display:none}
+.th .sw .a{left:50%;right:0;top:0;bottom:0;height:auto;border-radius:0}
+.th span.nm{margin-top:3px;font-size:calc(9.5px*var(--fz,1));letter-spacing:-.02em}
+.th.on .sw{box-shadow:0 0 0 2px var(--cy)}
+
+/* --- 49: noktalı gün çubuğu yok; üst kısım ince; alt başlıklar ana sekmenin hemen altında --- */
+#days{display:none!important}
+html:not(.bolge) body.kpm .top{padding-top:2px}
+html:not(.bolge) body.kpm .trow{min-height:30px;margin-bottom:1px}
+html:not(.bolge) body.kpm .brand{align-items:center;column-gap:8px}
+html:not(.bolge) body.kpm .brand h1{font-size:16px}
+html:not(.bolge) body.kpm .brand span#donem{font-size:11px;line-height:14px;margin-top:0}
+html:not(.bolge) body.kpm .hbtn{width:30px;height:30px;border-radius:10px}
+html:not(.bolge) body.kpm .hbtn svg{width:16px;height:16px}
+/* 53: Bölge ekranında da ince üst kısım */
+html.bolge body.kpm .top{padding-top:2px}
+html.bolge body.kpm .top .trow{min-height:30px;height:auto;margin-bottom:1px}
+html.bolge body.kpm .hbtn{width:30px;height:30px;flex:none;border-radius:10px}
+html.bolge body.kpm .hbtn svg{width:16px;height:16px}
+html.bolge body.kpm .brand h1{font-size:16px}
+html.bolge body.kpm .brand span#donem{font-size:11px;line-height:13px;margin-top:0}
+html.bolge body.kpm .lastin{font-size:11px;line-height:13px;margin-top:0}
+/* küçülen düğmelerin dokunma alanı görünenden geniş kalır */
+body.kpm .top .hicons{gap:10px}
+body.kpm .top .hbtn::before{content:"";position:absolute;left:-6px;right:-6px;top:-7px;bottom:-7px}
+body.kpm .top .hbtn.hav{overflow:visible}
+body.kpm .top .hbtn.hav .cav{overflow:hidden}
+.tabrow{margin:0 0 2px}
+.tabrow .tabs{padding:2px;border-radius:13px}
+.tabrow .tab{padding:8px 2px;font-size:12.5px}
+.tabpill{top:2px;bottom:2px}
+.tab[hidden]{display:none}
+body.kpm #esegrow,body.kpm #segrow{padding-top:0;padding-bottom:3px;background:rgba(var(--bgRgb),.96)}
+body.kpm #esegrow .seg,body.kpm #segrow .seg{padding:2px;border-radius:11px}
+body.kpm #esegrow .seg button,body.kpm #segrow .seg button{padding:4px 11px;font-size:calc(12px*var(--fz,1))}
+.top{border-bottom-color:transparent!important;box-shadow:none!important}
+
+/* --- 52: «Hızlı Erişim» sekme sırasında, Kritik Başlıklar'ın sağında --- */
+.tab.hubt{flex:1 1 auto;cursor:pointer}
+.tab.hubt .hdot{top:1px;right:2px;width:9px;height:9px}
+@media (max-width:389px){
+  .tabrow .tab{font-size:11.5px;letter-spacing:-.02em;padding-left:1px;padding-right:1px}
+  body.kpm #storeE .phd .mk-t2{font-size:.84em}
+  .seg.mk-sw button{padding:2px 7px}
+}
+@media (max-width:349px){
+  .tabrow .tab{font-size:11px}
+  .tab .tq{display:none}
+  body.kpm #storeE .phd{grid-template-columns:auto minmax(0,1fr) auto}
+  body.kpm #storeE .phd .ttl{grid-column:1 / span 2;grid-row:1}
+  body.kpm #storeE .phd .gdate{grid-column:1;grid-row:2;justify-self:start}
+  body.kpm #storeE .phd .mk-sw{grid-column:2;grid-row:2;justify-self:start}
+  body.kpm #storeE .phd .mk-t2{font-size:.9em}
+  body.kpm .stin .txv,body.kpm .pc .txv{font-size:calc(11px*var(--fz,1))}
+  .tr.six .ts.mk .wg,.ts.mk.x2 .wg{display:none}
+}
+@media (min-width:1000px){
+  @supports (display:contents){
+    .store .stin .phd .mk-sw{order:1;margin:0}
+    .store .stin .phd .ttl{white-space:normal}
+  }
+}
 </style>
 </head>
 <body>
@@ -2887,15 +3046,16 @@ body.kpm .sqc.kx .sqtg.go{display:block}
   <div class="wrap">
     <div class="trow">
       <div class="brand"><h1 id="h1"></h1><span id="donem"></span><div class="lastin" id="lastin"><i></i><span id="lastTxt">Bugün henüz giriş yok</span></div></div>
-      <div class="hicons"><button class="hbtn" id="btnHub" type="button" aria-label="Hızlı erişim" hidden></button><button class="hbtn" id="btnChat" type="button" aria-label="Şube sohbeti" hidden></button><button class="hbtn" id="btnRc" type="button" aria-label="Bölge sohbeti" hidden></button><button class="hbtn" id="btnSet" type="button" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><i class="gdot" id="gdot"></i></button><button class="hbtn hav" id="btnMe" type="button" aria-label="Profilim" hidden></button></div>
+      <div class="hicons"><button class="hbtn" id="btnChat" type="button" aria-label="Şube sohbeti" hidden></button><button class="hbtn" id="btnRc" type="button" aria-label="Bölge sohbeti" hidden></button><button class="hbtn" id="btnSet" type="button" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><i class="gdot" id="gdot"></i></button><button class="hbtn hav" id="btnMe" type="button" aria-label="Profilim" hidden></button></div>
     </div>
     <div class="tabrow" id="tabrow">
       <div class="tabs" id="tabs" role="tablist" aria-label="Sekmeler">
         <i class="tabpill" id="pill" aria-hidden="true"></i>
-        <button class="tab" id="tabGir" type="button" role="tab" aria-selected="true" aria-controls="viewGir">Satış Girişi</button>
-        <button class="tab" id="tabGun" type="button" role="tab" aria-selected="false" aria-controls="viewGun" tabindex="-1">Günlük Gereken</button>
+        <button class="tab" id="tabGir" type="button" role="tab" aria-selected="true" aria-controls="viewGir"><span class="tq">Günlük </span>Satış Girişi</button>
+        <button class="tab" id="tabGun" type="button" role="tab" aria-selected="false" aria-controls="viewGun" tabindex="-1" hidden>Günlük Gereken</button>
         <button class="tab" id="tabGid" type="button" role="tab" aria-selected="false" aria-controls="viewGid" tabindex="-1">Gidişat<span class="tbd" id="yrBdT" hidden></span></button>
         <button class="tab crit" id="tabKrt" type="button" role="tab" aria-selected="false" aria-controls="viewKrt" tabindex="-1">Kritik Başlıklar</button>
+        <button class="tab hubt" id="btnHub" type="button" aria-label="Hızlı erişim" aria-haspopup="dialog" hidden></button>
       </div>
     </div>
     <div class="days" id="days" role="img"></div>
@@ -4481,19 +4641,58 @@ function mkTile(key){
   return { r:r, fill:$('.fill', r), ti:$('.ti', r), tv:$('.tv', r), tu:$('.tu', r), ts:$('.ts', r), last:null };
 }
 /* kutu altı yazısı iki parça: [dönem] [miktar] → "bugün 15 gerek" · "7 günde 1 gerek" · "ay hedefi tamam" */
-function tsPut(t, a, b, cls, one){
-  t.ts.className = 'ts' + (one ? ' one' : '') + (cls ? ' ' + cls : '');
-  t.ts.innerHTML = '<span class="w1">' + esc(a) + '</span> <span class="w2">' + esc(b) + '</span>';
+var PER = 'bu';                                                               /* 34. sürüm: şerit → 'bu': bugün gereken · 'ay': ay sonuna kalan */
+/* şerit: [dönem (gizli olabilir)] [sayı «gerek»]. Yazının tamamı (gizli parçalarıyla) eskisi gibi okunur:
+   «bugün 15 gerek» · «7 günde 1 gerek» · «ay hedefi tamam» · «ay sonuna 79 gerek»; ekranda «15 gerek» · «7 günde 1» · «tamam ✓» · «79 gerek» */
+function tsPut(t, a, n, w, cls, one, showA){
+  t.ts.className = 'ts mk' + (one ? ' one' : '') + (cls ? ' ' + cls : '');
+  t.ts.innerHTML = '<span class="w1' + (showA ? '' : ' wh') + '">' + esc(a) + '</span> '
+    + (n === null ? '<span class="w2 mk-ok">' + esc(w) + '</span>' : '<span class="w2 mk-n"><b>' + esc(n) + '</b>' + (showA ? '<i class="wh"> ' + esc(w) + '</i>' : '<i class="wg"> ' + esc(w) + '</i>') + '</span>');
+}
+function setPer(p){                                                           /* «Bugün | Ay sonu» */
+  var sw = $('#perSw'), bs, i, on;
+  PER = p === 'ay' ? 'ay' : 'bu';
+  if (sw){ bs = sw.getElementsByTagName('button'); for (i = 0; i < bs.length; i++){ on = bs[i].getAttribute('data-per') === PER; bs[i].className = on ? 'on' : ''; bs[i].setAttribute('aria-pressed', on ? 'true' : 'false'); } }
+  ['#storeE', '#listE'].forEach(function(q){ var e = $(q); if (e) e.setAttribute('data-per', PER); });
+}
+var GINFO_FROM = null;
+function gInfoClose(){
+  var o = $('#mkov'), f = GINFO_FROM;
+  if (o && o.parentNode) o.parentNode.removeChild(o);
+  GINFO_FROM = null;
+  if (f && f.focus && document.body.contains(f)){ try { f.focus(); } catch(e){} }
+}
+function gInfoOpen(){                                                         /* (i): kutular nasıl okunur */
+  var d;
+  if ($('#mkov')) return;
+  GINFO_FROM = document.activeElement;
+  d = el('div'); d.id = 'mkov';
+  d.innerHTML = '<div class="mk-sh" role="dialog" aria-modal="true" aria-labelledby="mkTi">'
+    + '<div class="mk-shh"><b id="mkTi">Günlük Satış Girişi <span>/ Yapılması Gereken Adetler</span></b><button type="button" class="mk-x" data-mk="x" aria-label="Kapat">×</button></div>'
+    + '<div class="mk-demo" aria-hidden="true"><span class="t dt accent hs"><i class="fill" style="transform:scaleY(.5)"></i><span class="tl">SOL</span><span class="ti"></span><span class="tvr"><b class="tv">1</b></span><span class="ts mk"><span class="w2 mk-n"><b>2</b> gerek</span></span></span>'
+    + '<div class="mk-leg"><p><i class="a"></i><span><b>1</b> Bugün girilen adet</span></p><p><i class="b"></i><span><b>2 gerek</b> Bugün girilmesi gereken adet</span></p></div></div>'
+    + '<ul class="mk-ul"><li><b>Gereken adet</b> Excel\'in ' + esc(GI.tarih) + ' verisindeki ay hedefine ve ayın kalan gün sayısına göre hesaplanır.</li>'
+    + '<li><b>4 günde 1</b> Günlük gereken 1\'den az; 4 günde 1 adet yeterlidir.</li>'
+    + '<li><b>tamam ✓</b> Ay hedefi tamamlandı.</li>'
+    + '<li><b>Yeşil kutu</b> Bugün gereken adet girildi.</li>'
+    + '<li><b>Ay sonu</b> Seçilince kutularda, ay sonuna kadar kalan adet görünür.</li>'
+    + '<li><b>Altın çizgili kutular</b> Toplamları gösterir.</li>'
+    + '<li><b>Girişler</b> Her gün sıfırdan başlar.</li></ul>'
+    + '<button type="button" class="mk-ok2" data-mk="x">Tamam</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click', function(e){ var t = e.target; if (t === d || (t.getAttribute && t.getAttribute('data-mk') === 'x')) gInfoClose(); });
+  try { $('.mk-ok2', d).focus(); } catch(e){}
 }
 /* g = Günlük sekmesindeki aynı kutunun verisi (d: günlük gereken, k: ay sonuna kalan, kT: kalan yazısı, z: ay hedefi tamam) */
 function updTile(t, key, done, need, nt, g, extra){
   var pr = nt ? { s:'', z:false, nd:0, fr:0 } : prog(key, done, need), u = NUN[key], unit = u === 'tl' ? '' : u, txt = fNum(key, done), nd = fNeed(key, pr.nd);
   var one = key === 'aksesuar', days = M.bugun && M.bugun.kalanGun > 0 ? M.bugun.kalanGun : 1, far = false, gg = 1;
+  var ayZ = !nt && PER === 'ay' && !!g && !!g.z, ayOn = !nt && PER === 'ay' && !!g && !g.z && g.k > 0 && !pr.z;      /* Ay sonu: ay hedefi tamam / ay sonuna kalan */
   /* günlük gereken 0'a yuvarlanıyor ama ay sonuna eksik var: "7 günde 1 gerek" (şubede Excel'in gereken hücresi zaten yuvarlıdır; 0 görününce "tamam" sanılmasın) */
   if (!nt && g && !g.z && g.k > 0 && pr.nd <= 0){
     far = true; gg = gcd(g.k, days); pr = { s:(done > 0 ? 'accent' : ''), z:false, nd:0, fr:(done > 0 ? 1 : 0) };
   }
-  t.r.className = 't dt' + (pr.s ? ' ' + pr.s : '') + (nt ? ' nt' : '') + (done === 0 ? ' z0' : '') + (one ? ' aks' : '');
+  t.r.className = 't dt' + (pr.s ? ' ' + pr.s : '') + (nt ? ' nt' : ' hs') + (done === 0 ? ' z0' : '') + (one ? ' aks' : '');
   t.ti.innerHTML = pr.s === 'good' ? IC.check : '';
   setFill(t.fill, pr.fr);
   t.tv.textContent = txt; t.tv.className = 'tv' + fitE(txt + (unit ? '   ' : ''));
@@ -4501,12 +4700,13 @@ function updTile(t, key, done, need, nt, g, extra){
   if (one && extra != null){ t.tu.textContent = fInt(extra) + ' adet'; t.tu.hidden = false; }
   t.tv.removeAttribute('data-fb');
   if (nt){ t.ts.className = 'ts'; t.ts.innerHTML = 'hedef yok'; }
-  else if (pr.z) tsPut(t, 'ay hedefi', 'tamam', 'dn', one);
-  else if (far) tsPut(t, (days / gg) + ' günde', fNeed(key, g.k / gg) + ' gerek', '', one);
-  else tsPut(t, 'bugün', nd + ' gerek', '', one);
+  else if (pr.z || ayZ) tsPut(t, 'ay hedefi', null, 'tamam', 'dn', one);
+  else if (ayOn) tsPut(t, 'ay sonuna', String(g.kT), 'gerek', '', one);
+  else if (far) tsPut(t, (days / gg) + ' günde', fNeed(key, g.k / gg), 'gerek', '', one, true);
+  else tsPut(t, 'bugün', nd, 'gerek', '', one);
   t.ts.removeAttribute('data-fb');
   fitOne(t.tv); fitOne(t.ts);
-  t.r.setAttribute('aria-label', NAR[key] + ': yapılan ' + txt + (unit ? ' ' + unit : '') + (nt ? ', hedef yok' : (pr.z ? ', ay hedefi tamam' : (far ? ', ' + (days / gg) + ' günde ' + fNeed(key, g.k / gg) + (unit ? ' ' + unit : '') + ' gerekiyor' : ', bugün ' + nd + (unit ? ' ' + unit : '') + ' gerekiyor'))) + (pr.s === 'good' ? ', tamam' : ''));
+  t.r.setAttribute('aria-label', NAR[key] + ': yapılan ' + txt + (unit ? ' ' + unit : '') + (nt ? ', hedef yok' : (pr.z || ayZ ? ', ay hedefi tamam' : (ayOn ? ', ay sonuna kadar ' + g.kT + (unit ? ' ' + unit : '') + ' gerekiyor' : (far ? ', ' + (days / gg) + ' günde ' + fNeed(key, g.k / gg) + (unit ? ' ' + unit : '') + ' gerekiyor' : ', bugün ' + nd + (unit ? ' ' + unit : '') + ' gerekiyor')))) + (pr.s === 'good' ? ', tamam' : ''));
   if (t.last !== null && t.last !== txt && anim) bump(t.tv);
   t.last = txt;
 }
@@ -4652,6 +4852,7 @@ function kpToggle(e){
 function kpInit(id){
   var s = $(id), inn = s ? $('.stin', s) : null, hd, k, x, r;
   if (!inn) return;
+  s.classList.add('kpo'); return;                                             /* 34. sürüm: şube kartı hep açık (özet satırı ve ⌄ düğmesi yok) */
   if (!$('.kpc', inn)){
     hd = $('.phd', inn) || $('.sthead', inn);
     k = el('div', 'kpc'); k.setAttribute('role', 'list'); k.setAttribute('aria-label', 'Şube özeti');
@@ -4675,10 +4876,20 @@ function kpRow(c){                                   /* Giriş: diğer kişinin 
 function buildPanelE(){
   var s = $('#storeE'); s.innerHTML = '<div class="stin"></div>';
   var inn = $('.stin', s);
-  inn.appendChild(el('div', 'phd', '<span class="gdate" id="eDate"></span><span class="ttl">Şubenin Günlük Gerçekleşenleri</span><button class="shr" id="btnShare" type="button" aria-label="Günün özetini paylaş">' + IC.share + '</button>'));
+  inn.appendChild(el('div', 'phd', '<span class="gdate" id="eDate"></span>'
+    + '<span class="ttl"><span class="mk-t1">Günlük Satış Girişi /</span><span class="mk-t2">Yapılması Gereken Adetler<button type="button" class="mk-i" id="btnGInfo" aria-label="Bu kutular nasıl okunur?">i</button></span></span>'
+    + '<span class="seg mk-sw" id="perSw" role="group" aria-label="Gereken adet dönemi"><button type="button" data-per="bu" aria-pressed="true" class="on">Bugün</button><button type="button" data-per="ay" aria-pressed="false">Ay sonu</button></span>'
+    + '<button class="shr" id="btnShare" type="button" aria-label="Günün özetini paylaş">' + IC.share + '</button>'));
   E.pn = {};
   buildGrid(E.pn).forEach(function(r){ inn.appendChild(r); });
   $('#btnShare').addEventListener('click', openShare);
+  $('#btnGInfo').addEventListener('click', gInfoOpen);
+  $('#perSw').addEventListener('click', function(e){
+    var b = e.target;
+    while (b && b !== this && !(b.getAttribute && b.getAttribute('data-per'))) b = b.parentNode;
+    if (b && b !== this && b.getAttribute('data-per') !== PER){ setPer(b.getAttribute('data-per')); refreshAll(); }
+  });
+  setPer(PER);
   kpInit('#storeE');
 }
 function buildXl(){
@@ -5655,7 +5866,7 @@ function fitW(e, row, kd){                                              /* gerek
 function fitOne(e){
   var c = ' ' + e.className + ' ', kd = c.indexOf(' txv ') >= 0 ? 'v' : (c.indexOf(' txs ') >= 0 ? 's' : (c.indexOf(' ts ') >= 0 ? 't' : (c.indexOf(' tl ') >= 0 ? 'l' : 'd')));
   var row = (kd === 'd' && e.parentNode && (' ' + e.parentNode.className + ' ').indexOf(' tvr ') >= 0) ? e.parentNode : e;
-  var tu = row !== e ? row.querySelector('.tu') : null, b = e.getAttribute('data-fb'), max = kd === 'd' ? 3 : (kd === 't' ? 1 : ((kd === 's' || kd === 'v') ? 3 : 2)), n, i, cu = [], sv = [];
+  var tu = row !== e ? row.querySelector('.tu') : null, b = e.getAttribute('data-fb'), max = kd === 'd' ? 3 : (kd === 't' ? (c.indexOf(' mk ') >= 0 ? 2 : 1) : ((kd === 's' || kd === 'v') ? 3 : 2)), n, i, cu = [], sv = [];
   if (!row.offsetWidth || !e.offsetWidth) return;                       /* gizli sekme: ölçülemez, sonra yeniden denenir */
   if (b === null){ b = fitLv(e); e.setAttribute('data-fb', String(b)); } else b = +b;
   if (e.getAttribute('data-final') !== null) cu.push(e);
@@ -5809,7 +6020,7 @@ function layoutWide(){
 
 /* ---------- sekmeler ---------- */
 var TAB = 'gir';
-var TABS = ['gir', 'gun', 'gid', 'krt'];
+var TABS = ['gir', 'gid', 'krt'], TABALL = ['gir', 'gun', 'gid', 'krt'];          /* 34. sürüm: «Günlük Gereken» Satış Girişi ile birleşti (görünümü duruyor, sekmesi yok) */
 var TABID = { gir:['#tabGir', '#storeE', '#viewGir'], gun:['#tabGun', '#storeG', '#viewGun'], gid:['#tabGid', '#store', '#viewGid'], krt:['#tabKrt', null, '#viewKrt'] };
 var EVIEW = 'giris';                                  /* Satış Girişi: 'giris' (kartlar) | 'tablo' (tek tablo) */
 var GVIEW = 'kart';                                   /* Gidişat sekmesi: 'kart' (kartlar) | 'tablo' (tek tablo) */
@@ -5836,7 +6047,20 @@ function syncSide(){
     if (tb) tb.hidden = GVIEW !== 'tablo';
     if (yv) yv.hidden = GVIEW !== 'yorum';
   }
+  segAlign();
   stickyAdjust();
+}
+function segAlign(){                                                          /* 34. sürüm: alt başlıklar (Giriş | Tablo · Kartlar | Tablo | MMA) etkin ana sekmenin hemen altında (telefon düzeni) */
+  var tabs = $('#tabs'), act = $('#tabs .tab[aria-selected="true"]'), rows = [$('#esegrow'), $('#segrow')], i, r, sg, room, base;
+  for (i = 0; i < rows.length; i++){
+    r = rows[i]; if (!r) continue;
+    if (!KP.on || !tabs || !act || r.hidden || BG.on || document.body.classList.contains('wide')){ r.style.paddingLeft = ''; continue; }
+    sg = $('.seg', r);
+    r.style.paddingLeft = '';
+    base = tabs.getBoundingClientRect().left - r.getBoundingClientRect().left;
+    room = tabs.offsetWidth - (sg ? sg.offsetWidth : 0);
+    r.style.paddingLeft = Math.max(0, Math.round(base + Math.max(0, Math.min(act.offsetLeft, room)))) + 'px';
+  }
 }
 function stickyAdjust(){
   var t = $('#top'), sw = $('#sidew'), g2 = $('#gtP'), kh = $('.bgh');
@@ -5892,7 +6116,7 @@ function etBuild(){
   for (i = 0; i < cs.length; i++){ c = E.cards[+cs[i].getAttribute('data-i')]; if (c) body += etRow(c, V.kisiler[c.i].adT, c.i === E.me ? 'me' : ''); }
   for (i = 0; i < ET_COLS.length; i++) head += '<th scope="col" class="etv' + (ET_COLS[i][0] === 'post' ? ' tt ta' : (ET_COLS[i][0] === 'prep' ? ' tt tb' : '')) + '"><span>' + hh(ET_COLS[i][1]) + '</span></th>';
   sc = $('.etsc', w); x = sc ? sc.scrollLeft : 0;
-  w.innerHTML = '<div class="eth"><b>Şubenin Günlük Gerçekleşenleri</b><span>' + hh(d ? d.textContent : '') + '</span></div>'
+  w.innerHTML = '<div class="eth"><b>Günlük Satış Girişi</b><span>' + hh(d ? d.textContent : '') + '</span></div>'
     + '<div class="etsc"><table class="etb"><thead>' + head + '</tr>' + etRow(E.pn, 'Şube toplamı', 'et-tot') + '</thead><tbody>' + body + '</tbody></table></div>'
     + '<p class="etnt">Rakamlar Giriş sekmesindeki kutularla aynıdır. En üstteki turuncu satır şubenin toplamıdır.<span class="etsw"> Tüm kalemleri görmek için tabloyu sağa kaydır.</span></p>';
   sc = $('.etsc', w); if (sc && x) sc.scrollLeft = x;
@@ -5923,7 +6147,7 @@ function initEView(){
 function setTab(t, first){
   if (t === TAB && !first) return;
   TAB = t; document.body.setAttribute('data-tab', t);
-  TABS.forEach(function(x){
+  TABALL.forEach(function(x){
     var d = TABID[x], on = x === t, b = $(d[0]);
     b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
     if (d[1]) $(d[1]).hidden = !on;
@@ -5932,7 +6156,7 @@ function setTab(t, first){
   syncSide();
   movePill(first);
   fitAll();
-  LS.set('gk_tab', t);
+  LS.set('gk_tab', t === 'gun' ? 'gir' : t);
   fxSoon();
   if (first) return;
   window.scrollTo(0, 0);
@@ -5946,7 +6170,8 @@ function startTab(){
   var t = LS.get('gk_tab'); return funStartTab(TABS.indexOf(t) >= 0 ? t : 'gir');
 }
 function initTabs(){
-  TABS.forEach(function(x){ $(TABID[x][0]).addEventListener('click', function(){ setTab(x); }); });
+  TABALL.forEach(function(x){ $(TABID[x][0]).addEventListener('click', function(){ setTab(x); }); });
+  document.addEventListener('keydown', function(e){ if ((e.key === 'Escape' || e.keyCode === 27) && $('#mkov')) gInfoClose(); });
   initEView();
   $('#tabs').addEventListener('keydown', function(e){
     var k = e.key; if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
@@ -6069,7 +6294,7 @@ function buildViews(){
   setHH();
   identCheck();
 }
-function setHH(){ var t = $('#top'); if (t) document.documentElement.style.setProperty('--hh', Math.max(0, t.offsetHeight - 1) + 'px'); stickyAdjust(); fitSoon(); }
+function setHH(){ var t = $('#top'); if (t) document.documentElement.style.setProperty('--hh', Math.max(0, t.offsetHeight - 1) + 'px'); stickyAdjust(); try { segAlign(); } catch(e){} fitSoon(); }
 
 /* ================= app14: tercihler (tema, ses, titreşim, bildirim) =================
    Her cihazda ayrı saklanır (gk_pref); mağaza kodundan ve Excel'den bağımsızdır. */
@@ -8907,7 +9132,7 @@ function bgMainClick(e){
   }
 }
 function bgInitUi(){
-  var tabs = $('#tabs'), rb = $('#btnChat');
+  var tabs = $('#tabs'), rb = $('#btnChat'), hb = $('#btnHub');
   document.documentElement.classList.add('bolge');
   document.body.setAttribute('data-tab', 'gid');
   tabs.innerHTML = '<i class="tabpill" id="pill" aria-hidden="true"></i>'
@@ -8915,6 +9140,7 @@ function bgInitUi(){
     + '<button class="tab" id="tabBB" type="button" role="tab" aria-selected="false" aria-controls="viewBB" tabindex="-1">Bugün</button>'
     + '<button class="tab" id="tabBM" type="button" role="tab" aria-selected="false" aria-controls="viewBM" tabindex="-1">Mesaj<span class="tbd" id="bcTab" hidden></span></button>'
     + '<button class="tab" id="tabBY" type="button" role="tab" aria-selected="false" aria-controls="viewBY" tabindex="-1">MMA<span class="tbd" id="yrBdB" hidden></span></button>';
+  if (hb) tabs.appendChild(hb);                                                 /* 34. sürüm: «Hızlı Erişim» Bölge'de de sekme sırasında */
   $('#tabBG').addEventListener('click', function(){ if (BG.tab !== 'gid') bgSetTab('gid'); });
   $('#tabBB').addEventListener('click', function(){ if (BG.tab !== 'bb') bgSetTab('bb'); });
   $('#tabBM').addEventListener('click', function(){ if (BG.tab !== 'msg') bgSetTab('msg'); });
@@ -10998,7 +11224,12 @@ function hubAny(){
   for (i = 0; i < a.length; i++) if (hubRowOn(a[i], ts)) return true;
   return false;
 }
-function hubBtn(){ var b = $('#btnHub'); if (b) b.hidden = !hubAny(); }
+function hubBtn(){                                                            /* 34. sürüm: düğme sekme sırasında; görünürlüğü değişince sekme hapı ve alt başlık yeniden yerleşir */
+  var b = $('#btnHub'), h = !hubAny();
+  if (!b || b.hidden === h) return;
+  b.hidden = h;
+  try { movePill(true); segAlign(); } catch(e){}
+}
 function hubHome(ts){
   var h = '', i, k, any, j;
   if (!ts.length) return '<p class="hb-em">' + (BG.on ? 'Önce bir şubenin bağlantısını ekle.' : 'Önce mağazaya bağlan (Ayarlar).') + '</p>';
@@ -12635,7 +12866,7 @@ function hubInit(){
   var b = $('#btnHub');
   if (!b || HUB.inited) return;
   HUB.inited = true;
-  b.innerHTML = IC.hub + '<i class="hdot" id="hubDot" hidden></i>';
+  b.innerHTML = 'Hızlı Erişim<i class="hdot" id="hubDot" hidden></i>';
   b.addEventListener('click', hubOpen);
   window.addEventListener('online', function(){ hubTick(); });
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) hubTick(); });
@@ -12648,8 +12879,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 49;
-var FUN_VER = 33;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 50;
+var FUN_VER = 34;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -12727,6 +12958,7 @@ function funPrefLoad(o){
   ['qa', 'qb'].forEach(function(h){ if (typeof o[h] === 'number' && o[h] >= 0 && o[h] <= 23 && o[h] === Math.floor(o[h])) PF[h] = o[h]; });
   if (typeof o.em === 'string' && (o.em === '' || FUN_EMO.indexOf(o.em) >= 0)) PF.em = o.em;
   if (typeof o.rc === 'string' && (o.rc === '' || FUN_RC.indexOf(o.rc) >= 0)) PF.rc = o.rc;
+  if (PF.ac === 'gun') PF.ac = 'gir';                                           /* 34. sürüm: «Günlük» sekmesi artık Satış Girişi */
 }
 function funQuiet(d){
   var h, a = PF.qa, b = PF.qb;
@@ -13211,7 +13443,7 @@ function funLookHTML(){                                                         
     + swRow('rk', 'Renk körlüğü uyumlu renkler', 'Yeşil ve kırmızı yerine mavi, sarı ve turuncu kullanılır.')
     + swRow('yk', 'Yüksek kontrast', 'Yazılar ve çizgiler daha belirgin olur.') + '</div>';
 }
-function funAcHTML(){ return '<div class="fgrp">' + funRow('Açılış sekmesi', funSel('ac', [['son', 'Son kaldığım yer'], ['gir', 'Giriş'], ['gun', 'Günlük'], ['gid', 'Gidişat'], ['krt', 'Kritik Başlıklar']], 'Açılış sekmesi'), '') + '</div>'; }
+function funAcHTML(){ return '<div class="fgrp">' + funRow('Açılış sekmesi', funSel('ac', [['son', 'Son kaldığım yer'], ['gir', 'Satış Girişi'], ['gid', 'Gidişat'], ['krt', 'Kritik Başlıklar']], 'Açılış sekmesi'), '') + '</div>'; }
 function funEglHTML(){
   return '<div class="swlist">'
     + swRow('kut', 'Kutlama ve sıra haberleri', 'Hedef tamamlanınca konfeti, sıran değişince kısa haber.')
