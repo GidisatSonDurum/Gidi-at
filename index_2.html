@@ -5206,7 +5206,9 @@ function copyText(t, done){
 }
 function sheetMsg(t, ok){ var m = $('#shmsg'); if (m){ m.className = 'shmsg ' + (ok ? 'ok' : 'er'); m.textContent = t; if (t) accReveal(m); } }
 function renderSheet(){
-  var cfg = E.cfg, t = stText(), h = '', head = shHeadHTML() + funVerHTML() + identRow();
+  var cfg = E.cfg, t = stText(), h = '', head = shHeadHTML() + funVerHTML() + identRow(), sl;
+  if (!BG.on && !hubTargets().length) h += '<span class="shl" style="margin-top:16px">Son Durum Yükle</span><div id="xlSlot"></div>';      /* 33. sürüm: mağazaya bağlı değilken Hızlı erişim yok → çubuk burada */
+  else if (hubXlOn()) h += '<button class="shb g" type="button" data-act="hubxl" style="margin-top:14px">Son Durum Yükle (Hızlı erişim\'de)</button>';
   h += '<span class="shl" style="margin-top:16px">Ortak kayıt</span>';
   h += '<p class="shs">' + (cfg ? 'Girişler ve Excel verisi ortak veri tabanına yazılır; aynı koda bağlı herkes görür.' : 'Şu an girişler yalnızca bu cihazda tutuluyor. Mağaza ortak kullanacaksa aşağıdan bağlan.') + '</p>';
   h += '<div class="shstat ss-' + E.st + '"><i class="dot"></i><b>' + esc(t.v) + '</b><span>' + esc(t.s) + '</span></div>';
@@ -5230,10 +5232,12 @@ function renderSheet(){
     + '<li>Bu pencerede adresi yapıştırıp <b>Bağlan ve dene</b>. Sonra <b>İletişim danışmanı kodunu kopyala</b> ile kodu iletişim danışmanlarına gönder.</li></ol>'
     + '<span class="shl">Kurallar</span><pre class="shpre" id="rulesPre">' + esc(RULES) + '</pre><button class="shb g" type="button" data-act="copyrules">Kuralları kopyala</button></details>';
   h += '<p class="shs sm">Girişlerde yalnızca kişi sırası ve adet/tutar rakamları yazılır. Excel yüklenince iletişim danışmanı adları, bayi kodu ve uygulamadaki Excel rakamları da kayda gider. Müşteri bilgisi tutulmaz.</p>';
-  stashXl();
+  shStashXl();
   $('#sheet').innerHTML = head + accListHTML(h) + lgoHTML();
+  sl = $('#xlSlot'); if (sl && E.xlHost){ sl.appendChild(E.xlHost); xlRole(); }
 }
 function stashXl(){ var st = $('#xlStash'); if (E.xlHost && st && E.xlHost.parentNode !== st) st.appendChild(E.xlHost); }
+function shStashXl(){ var sh = $('#sheet'); if (E.xlHost && sh && sh.contains(E.xlHost)) stashXl(); }          /* çubuk Ayarlar'ın içindeyse sakla (Hızlı erişim'dekine dokunma) */
 /* ---------- 23. sürüm — Ayarlar: 6 açılır başlık + «Hoş geldin» üst başlığı ---------- */
 var SH_ALL = false;                                   /* yalnız deneme derlemesinde true: tüm başlıklar açık gelir (eski sınamalar bozulmasın) */
 var SH_ACC = '';                                      /* açık başlık ('' = hepsi kapalı); pencere yeniden çizilse de korunur, pencere yeniden açılınca sıfırlanır */
@@ -5346,7 +5350,7 @@ function hdrProfile(){
 }
 function hdrAvTick(force){ if (E.cfg && CHE.key()) cxAvPoll(CHE, !!force); }       /* sohbet kapalıyken de profil fotoğraflarını (dakikada en çok bir kez) yokla */
 function openSheet(){ SH_ACC = ''; hdrAvTick(); E.from = document.activeElement; $('#sheetw').hidden = false; renderSheet(); try { $('#sheet').focus(); } catch(e){} }
-function closeSheet(){ ID_ST.ask = false; LGO.ask = false; stashXl(); $('#sheetw').hidden = true; if (E.from && E.from.focus){ try { E.from.focus(); } catch(e){} } }
+function closeSheet(){ ID_ST.ask = false; LGO.ask = false; shStashXl(); $('#sheetw').hidden = true; if (E.from && E.from.focus){ try { E.from.focus(); } catch(e){} } }
 function connectWith(cfg, isNew){
   sheetMsg('Deneniyor…', true);
   testConn(cfg, function(ok, msg){
@@ -5364,6 +5368,7 @@ function onSheetClick(e){
   if (act === 'close') closeSheet();
   else if (act === 'acc'){ accToggle(b.getAttribute('data-k')); return; }
   else if (act === 'prof'){ hdrProfile(); return; }
+  else if (act === 'hubxl'){ closeSheet(); hubOpen(); return; }
   else if (prefAct(act, b) || identAct(act) || lgoAct(act) || ksAct(act) || fikAct(act, b)) return;
   else if (act === 'copytok') copyText(tokenOf(E.cfg), function(ok){ sheetMsg(ok ? 'Kod kopyalandı. WhatsApp\'a yapıştırabilirsin.' : 'Kopyalanamadı. Kodu elle seç: ' + tokenOf(E.cfg), ok); });
   else if (act === 'copylink') copyText(window.location.href.split('#')[0].split('?')[0] + '?gk=' + encodeURIComponent(tokenOf(E.cfg)) + slugQs(), function(ok){ sheetMsg(ok ? 'Link kopyalandı. İletişim danışmanı bu linki açınca otomatik bağlanır.' : 'Kopyalanamadı.', ok); });
@@ -6370,7 +6375,7 @@ function ntfyHTML(){
     + (ios ? '<p class="shs sm">App Store\'daki ntfy uygulaması bazı iPhone\'larda bildirimi kilit ekranına düşürmüyor. Bu yüzden web sürümü kullanılır.</p>' : '')
     + '<p class="shs sm">Bildirimde yalnızca kısa bilgi olur: kim, hangi alan, güncel adet ya da toplam tutar. Telefon numarası ve kişisel bilgi olmaz.</p>';
 }
-function openNtfy(){ stashXl(); $('#sheet').innerHTML = ntfyHTML(); try { $('#sheet').scrollTop = 0; } catch(e){} }
+function openNtfy(){ shStashXl(); $('#sheet').innerHTML = ntfyHTML(); try { $('#sheet').scrollTop = 0; } catch(e){} }
 function setTema(k){
   if (k !== 'otomatik' && !temaVar(k)) return;
   PF.tema = k; prefSave();
@@ -11329,6 +11334,7 @@ function plParse(buf, k){
 
 /* ----- görünüm ----- */
 function plCount(D){ var n = 0, i; for (i = 0; i < D.s.length; i++) n += D.s[i].r.length; return n; }
+function plMasked(D){ var n = 0, i, j, x; for (i = 0; i < D.s.length; i++) for (j = 0; j < D.s[i].r.length; j++){ x = D.s[i].r[j][0]; if (x === '—' || x === 'İZİN') n++; } return n; }      /* adı gösterilemeyen ürün sayısı */
 function plRow(k, r){
   if (k !== 'mf') return '<div class="pl-r"><span class="pl-n">' + esc(r[0]) + '</span><b class="pl-p">' + plTl(r[1], 0) + '</b></div>';
   return '<div class="pl-r mf"><span class="pl-n">' + esc(r[0]) + (r[4] === 'e' ? '<u>Eklendi</u>' : (r[4] === 'c' ? '<u class="c">Çıkar</u>' : '')) + '</span>'
@@ -11377,7 +11383,7 @@ function plView(t, k){
     + (can ? '<p class="hb-hint">Sağ üstteki «Excel yükle» ile fiyat Excel\'ini seç.' + (k === 'mf' ? ' Bu listeyi yalnız müdür, müdür yardımcısı ve Bölge görür.' : ' Herkes görür, bildirim gider.') + '</p>' : '<p class="hb-hint">Müdür ya da yardımcı yükleyince burada görünür.</p>');
   it = L.items[0];
   h = '<div class="pl-hd"><b>' + esc(plName(k)) + '</b><span class="pl-dt">Eklenme tarihi: ' + esc(plDate(it.t)) + '</span><i>Yükleyen ' + esc(it.n) + ' · ' + esc(hubWhen(it.t)) + '</i></div>';
-  if (!L.pl) return h + (L.plerr ? '<p class="hb-em er">' + esc(L.plerr) + '</p><button type="button" class="shb" data-hb="retry">Tekrar dene</button>' : '<p class="hb-em">Liste açılıyor…</p>');
+  if (!L.pl || L.plid !== it.id) return h + (L.plerr && L.plid === it.id ? '<p class="hb-em er">' + esc(L.plerr) + '</p><button type="button" class="shb" data-hb="retry">Tekrar dene</button>' : '<p class="hb-em">Liste açılıyor…</p>');
   h += '<input type="search" id="plQ" class="hb-in pl-q" placeholder="Ürün ara" aria-label="Ürün ara" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(PL.q) + '">';
   h += '<div id="plRes">' + plRows(L.pl, PL.q) + '</div>';
   if (hubCanRm(it)) h += '<button type="button" class="cxs-b g pl-rm" data-hb="rm" data-id="' + it.id + '"><span>Listeyi kaldır</span></button>';
@@ -11433,7 +11439,7 @@ function plPreview(D, t, k){
   var ts = hubTargets(), many = BG.on && ts.length > 1;
   HUB.up = { pl:D, k:k, tid:t.id, busy:false, many:many };
   hubSheetOpen('<div class="cxs-bg" data-hb="sx"></div><div class="cxs-p" role="document"><h3 class="hb-sh">Listeyi yayınla</h3>'
-    + '<p class="cxs-h"><b>' + esc(plName(k)) + ' · ' + esc(plDate(Date.now())) + '</b><br>' + D.s.length + ' bölüm, ' + plCount(D) + ' ürün okundu.</p>'
+    + '<p class="cxs-h"><b>' + esc(plName(k)) + ' · ' + esc(plDate(Date.now())) + '</b><br>' + D.s.length + ' bölüm, ' + plCount(D) + ' ürün okundu.' + (plMasked(D) ? ' Not: ' + plMasked(D) + ' ürünün adında uygulamada gösterilmeyen bir sözcük var; adı «—» görünür.' : '') + '</p>'
     + '<div class="hb-pv pl-pv">' + plRows(D, '') + '</div>'
     + (many ? '<label class="pl-all"><input type="checkbox" id="plAll" checked><span>Bütün şubelere ekle (' + ts.length + ' şube)</span></label>' : '')
     + '<p class="cxs-h">' + (k === 'mf' ? 'Bu listeyi yalnız müdür, müdür yardımcısı ve Bölge görür; bildirim gitmez.' : 'Yayınlarsan ' + (BG.on ? 'şubelerdeki' : 'şubedeki') + ' herkes görür, bildirim gider.') + ' Eski liste değişir.</p>'
@@ -11868,7 +11874,7 @@ function mlMsgText(cf, P, id, cp){                                             /
   if (!x) return '';
   u = cf.read(x.e);
   if (x.t === '001F') return mlUtf16(u, false).replace(/\u0000+$/, '');
-  return mlDec(u, id === '1013' ? mlHtmlCs(u, cp) : cp).replace(/\u0000+$/, '');
+  return mlDec(u, id === '1013' && !cp ? mlHtmlCs(u, '') : cp).replace(/\u0000+$/, '');      /* 33. sürüm: mesajın kendi kod sayfası önce; o yoksa belgedeki <meta charset> */
 }
 /* ----- 32. sürüm: Outlook .msg içinde HTML yoksa gövde sıkıştırılmış RTF'tedir (HTML onun içine sarılıdır): aç ve HTML'i çıkar ----- */
 var ML_LZ = '{\\rtf1\\ansi\\mac\\deff0\\deftab720{\\fonttbl;}{\\f0\\fnil \\froman \\fswiss \\fmodern \\fscript \\fdecor MS Sans SerifSymbolArialTimes New RomanCourier{\\colortbl\\red0\\green0\\blue0\r\n\\par \\pard\\plain\\f0\\fs20\\b\\i\\u\\tab\\tx';
@@ -11895,47 +11901,91 @@ function mlLzfu(u){                                                            /
   }
   return out.subarray(0, o);
 }
-function mlRtfHtml(u){                                                         /* RTF baytları → içine sarılı HTML ('' = yok) */
-  var s = mlBin(u), n = s.length, i = 0, m, cp, out = [], pend = [], st = [], g = { tag:false, skip:false }, off = false, started = false, uc = 1, ucs = 0, ch, w, num, c, first = false, k;
+var ML_FCS = { 77:'10000', 128:'932', 129:'949', 130:'1361', 134:'936', 136:'950', 161:'1253', 162:'1254', 163:'1258', 177:'1255', 178:'1256', 186:'1257', 204:'1251', 222:'874', 238:'1250' };
+function mlRtfCp(n){ n = String(n); return ML_CP[n] || 'windows-' + n; }
+function mlRtfFonts(s){                                                        /* yazı tipi tablosu: {no → karakter kümesi}; yalnız kendi kümesini bildirenler (0/1/2 = belgenin kümesi) */
+  var o = {}, fx = {}, a = s.indexOf('\\fonttbl'), i, d = 0, b, ch, re = /\\f(\d+)|\\fcharset(\d+)|\\cpg(\d+)/g, m, cur = -1, t;
+  if (a < 0) return o;
+  b = s.length;
+  for (i = a; i < s.length; i++){
+    ch = s.charAt(i);
+    if (ch === '\\'){ i++; continue; }
+    if (ch === '{') d++;
+    else if (ch === '}'){ if (d === 0){ b = i; break; } d--; }
+  }
+  t = s.slice(a, b);
+  while ((m = re.exec(t))){
+    if (m[1] != null) cur = parseInt(m[1], 10);
+    else if (cur < 0) continue;
+    else if (m[3] != null){ if (m[3] !== '0'){ o[cur] = mlRtfCp(m[3]); fx[cur] = 1; } }
+    else if (!fx[cur] && ML_FCS[m[2]]) o[cur] = mlRtfCp(ML_FCS[m[2]]);
+  }
+  return o;
+}
+/* RTF baytları → içine sarılı HTML ('' = yok). Grup kapsamı: \htmlrtf, yazı tipi (\fN) ve \ucN grup kapanınca eski hâline döner.
+   Baytlar geçerli yazı tipinin karakter kümesiyle çözülür (yoksa belgenin \ansicpg'si); HTML etiketleri hep belgenin kümesiyle. */
+function mlRtfHtml(u, cp0){
+  var s = mlBin(u), n = s.length, i = 0, m, dcp, fonts, out = [], pend = [], pcp = '', st = [], g = { tag:false, skip:false, off:false, f:-1, uc:1 }, started = false, ucs = 0, deff = -1, ch, w, num, c, first = false, k;
   if (s.indexOf('\\fromhtml') < 0) return '';
-  m = /\\ansicpg(\d+)/.exec(s); cp = m ? (ML_CP[m[1]] || 'windows-' + m[1]) : 'windows-1254';
-  function flush(){ if (pend.length){ out.push(mlDec(new Uint8Array(pend), cp)); pend = []; } }
-  function emitB(b){ if (ucs > 0){ ucs--; return; } if (g.skip || !started || (off && !g.tag)) return; pend.push(b); }
-  function emitS(t){ if (g.skip || !started || (off && !g.tag)) return; flush(); out.push(t); }
+  m = /\\ansicpg(\d+)/.exec(s); dcp = m && m[1] !== '0' ? mlRtfCp(m[1]) : (cp0 || 'windows-1254');
+  fonts = mlRtfFonts(s);
+  function hid(){ return g.skip || !started || (g.off && !g.tag); }
+  function flush(){ if (pend.length){ out.push(mlDec(new Uint8Array(pend), pcp)); pend = []; } }
+  function emitB(b){
+    var cp;
+    if (ucs > 0){ ucs--; return; }
+    if (hid()) return;
+    cp = g.tag ? dcp : (fonts[g.f] || dcp);
+    if (cp !== pcp){ flush(); pcp = cp; }
+    pend.push(b);
+  }
+  function emitS(t){ if (hid()) return; flush(); out.push(t); }
   while (i < n){
     ch = s.charAt(i);
-    if (ch === '{'){ st.push(g); g = { tag:g.tag, skip:g.skip }; first = true; i++; continue; }
+    if (ch === '{'){ st.push(g); g = { tag:g.tag, skip:g.skip, off:g.off, f:g.f, uc:g.uc }; first = true; i++; continue; }
     if (ch === '}'){ if (st.length) g = st.pop(); first = false; i++; continue; }
     if (ch === '\r' || ch === '\n'){ i++; continue; }
-    if (ch !== '\\'){ emitB(s.charCodeAt(i)); first = false; i++; continue; }
+    if (ch !== '\\'){ emitB(s.charCodeAt(i) & 255); first = false; i++; continue; }
     c = s.charAt(i + 1);
     if (c === '\\' || c === '{' || c === '}'){ emitB(c.charCodeAt(0)); i += 2; first = false; continue; }
     if (c === "'"){ k = parseInt(s.substr(i + 2, 2), 16); if (isFinite(k)) emitB(k); i += 4; first = false; continue; }
-    if (c === '*'){ i += 2; m = /^\\(htmltag)(\d*) ?/.exec(s.substr(i, 24)); if (m && first){ g.tag = true; started = true; i += m[0].length; } else if (first) g.skip = true; first = false; continue; }
-    if (c === '~'){ emitS(' '); i += 2; continue; }
-    if (c === '_'){ emitS('-'); i += 2; continue; }
-    if (c === '\r' || c === '\n'){ emitS('\r\n'); i += 2; continue; }
+    if (c === '*'){
+      i += 2; m = /^\\htmltag(\d*) ?/.exec(s.substr(i, 24));
+      if (m && first){ g.tag = true; started = true; i += m[0].length; } else if (first) g.skip = true;
+      first = false; continue;
+    }
+    if (c === '~'){ emitS(' '); i += 2; first = false; continue; }
+    if (c === '_'){ emitS('-'); i += 2; first = false; continue; }
+    if (c === '\r' || c === '\n'){ emitS('\r\n'); i += 2; first = false; continue; }
     m = /^\\([a-zA-Z]+)(-?\d+)? ?/.exec(s.substr(i, 48));
-    if (!m){ i += 2; continue; }
+    if (!m){ i += 2; first = false; continue; }
     w = m[1]; num = m[2] == null ? null : parseInt(m[2], 10); i += m[0].length;
     if (first && /^(fonttbl|colortbl|stylesheet|info|pict|generator|themedata|colorschememapping|datastore|latentstyles|listtable|listoverridetable|rsidtbl)$/.test(w)) g.skip = true;
     first = false;
-    if (w === 'htmlrtf'){ off = num !== 0; continue; }
-    if (w === 'uc'){ uc = num == null ? 1 : num; continue; }
-    if (w === 'u'){ if (num != null){ if (num < 0) num += 65536; emitS(String.fromCharCode(num)); if (!(g.skip || !started || (off && !g.tag))) ucs = uc; } continue; }
-    if (w === 'par' || w === 'line'){ emitS('\r\n'); continue; }
-    if (w === 'tab'){ emitS('\t'); continue; }
-    if (w === 'lquote'){ emitS('‘'); continue; } if (w === 'rquote'){ emitS('’'); continue; }
-    if (w === 'ldblquote'){ emitS('“'); continue; } if (w === 'rdblquote'){ emitS('”'); continue; }
-    if (w === 'bullet'){ emitS('•'); continue; } if (w === 'endash'){ emitS('–'); continue; } if (w === 'emdash'){ emitS('—'); continue; }
+    if (w === 'htmlrtf') g.off = num !== 0;
+    else if (w === 'f'){ if (num != null) g.f = num; }
+    else if (w === 'deff'){ if (num != null){ deff = num; if (g.f < 0) g.f = num; } }
+    else if (w === 'plain') g.f = deff;
+    else if (w === 'uc') g.uc = num == null ? 1 : Math.max(0, num);
+    else if (w === 'u'){ if (num != null){ if (num < 0) num += 65536; emitS(String.fromCharCode(num)); ucs = g.uc; } }
+    else if (w === 'bin'){ if (num > 0) i += num; }
+    else if (w === 'par' || w === 'line') emitS('\r\n');
+    else if (w === 'tab') emitS('\t');
+    else if (w === 'lquote') emitS('‘');
+    else if (w === 'rquote') emitS('’');
+    else if (w === 'ldblquote') emitS('“');
+    else if (w === 'rdblquote') emitS('”');
+    else if (w === 'bullet') emitS('•');
+    else if (w === 'endash') emitS('–');
+    else if (w === 'emdash') emitS('—');
   }
   flush();
   return out.join('');
 }
-function mlMsgRtf(cf, P){
+function mlMsgRtf(cf, P, cp){
   var x = P.s['1009'], r;
   if (!x || x.t !== '0102') return '';
-  try { r = mlLzfu(cf.read(x.e)); return r ? mlRtfHtml(r) : ''; } catch(e){ return ''; }
+  try { r = mlLzfu(cf.read(x.e)); return r ? mlRtfHtml(r, cp) : ''; } catch(e){ return ''; }
 }
 function mlHtmlCs(u, cp){                                                      /* ikili HTML: belgenin kendi <meta charset> bildirimi varsa o geçerli */
   var m = /charset\s*=\s*["']?\s*([A-Za-z0-9_\-]+)/i.exec(mlBin(u, 0, Math.min(u.length, 4096)));
@@ -11959,7 +12009,7 @@ function mlMsg(u){
   m = { subject:sub.replace(/[\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').replace(/^ | $/g, ''), from:nm && ad && nm !== ad ? nm + ' <' + ad + '>' : (nm || ad), date:'', ms:dt > 0 ? dt : NaN,
     html:mlMsgText(cf, P, '1013', cp), text:mlMsgStr(cf, P, '1000', cp), cids:{}, atts:[] };
   if (m.html && !/<(html|body|div|p|table|span|br|img|a)[\s>\/]/i.test(m.html)) m.html = '';
-  if (!m.html){ m.html = mlMsgRtf(cf, P); if (m.html && !/<(html|body|div|p|table|span|br|img|a)[\s>\/]/i.test(m.html)) m.html = ''; }      /* 32. sürüm: Outlook gövdeyi RTF içinde saklamışsa (kalın, renk, tablo korunur) */
+  if (!m.html){ m.html = mlMsgRtf(cf, P, cp); if (m.html && !/<(html|body|div|p|table|span|br|img|a)[\s>\/]/i.test(m.html)) m.html = ''; }      /* 32. sürüm: Outlook gövdeyi RTF içinde saklamışsa (kalın, renk, tablo korunur) */
   for (i = 0; i < P.att.length; i++){
     A = mlProps(cf, P.att[i], 8);
     fn = mlMsgStr(cf, A, '3707', cp) || mlMsgStr(cf, A, '3704', cp) || mlMsgStr(cf, A, '3001', cp);
@@ -12598,8 +12648,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 48;
-var FUN_VER = 32;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 49;
+var FUN_VER = 33;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
