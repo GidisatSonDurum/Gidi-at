@@ -3002,6 +3002,10 @@ html [data-per="ay"] .dt.good .ts.mk .mk-n b{color:var(--c)}
 /* Bölge uygulaması: giriş düğmesi + tam ekran pencere */
 .tg-open{display:flex;align-items:center;width:100%;margin:8px 0 2px;padding:9px 12px;border-radius:14px;border:1px solid rgba(214,158,46,.55);background:linear-gradient(180deg,rgba(255,214,102,.22),rgba(255,214,102,.07)),var(--card);font:inherit;font-size:calc(14px*var(--fz,1));font-weight:800;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tg-open[hidden]{display:none}
+.rmbox{display:flex;align-items:center;gap:10px;margin:8px 0;padding:9px 12px;border-radius:14px;border:1px solid var(--line2);background:var(--fill)}
+.rmbox[hidden]{display:none}
+.rmt{flex:1;min-width:0;font-size:calc(13px*var(--fz,1));line-height:1.35;color:var(--ink2)}
+.rmwa{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:#25D366;color:#073b1b;font-weight:750;font-size:calc(13.5px*var(--fz,1));text-decoration:none}
 .arl{margin-top:2px;font-size:calc(11px*var(--fz,1));line-height:13px;color:var(--muted);font-weight:600}
 .arl[hidden]{display:none}
 .arl.up{color:var(--good,#2fbf71)}
@@ -5135,8 +5139,36 @@ function lastInfo(){
   for (p = 0; p < NP; p++){ s = E.vals[p] ? E.vals[p].son : null; if (sonOk(s) && s > best){ best = s; who = p; } }
   return best < 0 ? null : { m:best, p:who };
 }
+/* ----- Girmeyenlere hatırlat (41. sürüm): müdür / yardımcı; bugün giriş yapmayanlar + WhatsApp hazır mesajı ----- */
+function rmNames(){
+  var out = [], p, s;
+  for (p = 0; p < NP; p++){ s = E.vals[p] ? E.vals[p].son : null; if (!sonOk(s)) out.push(V.kisiler[p].adT); }
+  return out;
+}
+function rmText(names){
+  var d = new Date(), t;
+  t = 'Merhaba 👋 Bugün (' + d.getDate() + ' ' + CH_AY[d.getMonth()] + ') henüz satış girişi yapmayan arkadaşlar:\n' + names.join(', ') + '\nGünlük rakamlarınızı uygulamaya girmeyi unutmayın 🙏';
+  return t;
+}
+function rmUpdate(){
+  var box = $('#rmBox'), host = $('#listE'), names, a, ok;
+  try {
+    ok = !!host && !!V && V.meta && V.meta.src !== 'ornek' && !BG.on && (csMode() === 'm' || csMode() === 'y');
+    names = ok ? rmNames() : [];
+    if (!ok || !names.length){ if (box) box.hidden = true; return; }       /* herkes girdiyse düğme yok */
+    if (!box){
+      box = el('div', 'rmbox'); box.id = 'rmBox';
+      box.innerHTML = '<span class="rmt" id="rmT"></span><a class="rmwa" id="rmWa" target="_blank" rel="noopener">WhatsApp\'ta hatırlat</a>';
+      host.parentNode.insertBefore(box, host);
+    }
+    box.hidden = false;
+    $('#rmT').textContent = names.length + ' kişi bugün girmedi: ' + names.join(', ');
+    $('#rmWa').setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(rmText(names)));
+  } catch(e){}
+}
 function refreshLast(){
   var li = lastInfo(), e = $('#lastTxt'), bx = $('#lastin');
+  rmUpdate();
   if (e) e.innerHTML = li ? 'Son giriş <b>' + sonTxt(li.m) + '</b> · ' + esc(V.kisiler[li.p].adT) : 'Bugün henüz giriş yok';
   if (bx) bx.className = 'lastin' + (li ? '' : ' none');
   E.cards.forEach(function(c, p){
@@ -13373,8 +13405,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 56;
-var FUN_VER = 40;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 57;
+var FUN_VER = 41;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
