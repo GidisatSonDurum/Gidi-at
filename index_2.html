@@ -3023,6 +3023,7 @@ html [data-per="ay"] .dt.good .ts.mk .mk-n b{color:var(--c)}
 .bgl-b{position:absolute;left:34px;right:0;bottom:2px;height:3px;border-radius:2px;background:var(--line2);overflow:hidden}
 .bgl-b u{display:block;height:100%;background:var(--cy);border-radius:2px;text-decoration:none}
 .bgl-r.old{opacity:.6}
+.bgl-rp{display:block;width:100%;min-height:46px;margin-top:10px;border:0;border-radius:12px;background:#25D366;color:#073b1b;font:inherit;font-weight:750;font-size:calc(14px*var(--fz,1));cursor:pointer}
 .tg-open .tg-cup{margin-right:8px}
 .tg-open small{margin-left:8px;font-size:calc(11.5px*var(--fz,1));font-weight:600;color:var(--ink2)}
 .tg-open .chev{margin-left:auto;width:18px;height:18px;flex:none}
@@ -8887,6 +8888,60 @@ function bgTbHead(){                                                         /* 
     + '<span class="sp"></span>' + TB_X.map(function(x){ return '<span class="hc x"><span>' + hh(x[1]) + '</span></span>'; }).join('') + '</div>';
 }
 /* ----- Şube Ligi (38. sürüm): şubelerin genel % sırası; veri, kartlardakiyle aynı hesap (score) ----- */
+/* ----- Tek sayfa rapor resmi (42. sürüm): şube sırası, canvas ile PNG ----- */
+function rpRows(){
+  var a = BG.cards.slice();
+  a.sort(function(x, y){ var px = x.g.n ? x.g.S / x.g.n : 0, py = y.g.n ? y.g.S / y.g.n : 0; return py - px; });
+  return a;
+}
+function rpDraw(){
+  var a = rpRows(), ref = bgRef(), W = 1080, RH = 104, H = 300 + a.length * RH + 120, cv = document.createElement('canvas'), x, i, c, p, k, y0, d = new Date(), F = '"Segoe UI", Roboto, Arial, sans-serif', w, col, gun = '';
+  if (ref && ref.v && ref.v.meta) gun = ref.v.meta.gun + '/' + ref.v.meta.toplam + '. gün';
+  cv.width = W; cv.height = H; x = cv.getContext('2d');
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#0B1B3A'; x.fillRect(0, 0, W, 200);
+  x.fillStyle = '#FFFFFF'; x.font = '700 58px ' + F; x.textBaseline = 'alphabetic'; x.fillText('Şube Gidişat Raporu', 56, 100);
+  x.font = '500 34px ' + F; x.fillStyle = '#B8C7E6'; x.fillText(d.getDate() + ' ' + CH_AY[d.getMonth()] + ' ' + d.getFullYear() + (gun ? ' · ' + gun : ''), 56, 156);
+  x.fillStyle = '#5B6B88'; x.font = '600 28px ' + F; x.fillText('Şube', 160, 262); x.textAlign = 'right'; x.fillText('Genel %', 640, 262);
+  x.fillText('Hedefte', 800, 262); x.fillText('Sınırda', 920, 262); x.fillText('Geride', 1024, 262); x.textAlign = 'left';
+  for (i = 0; i < a.length; i++){
+    c = a[i]; p = c.g.n ? c.g.S / c.g.n : 0; y0 = 290 + i * RH;
+    if (i % 2 === 0){ x.fillStyle = '#F3F6FB'; x.fillRect(32, y0, W - 64, RH - 8); }
+    x.fillStyle = i < 3 ? '#E0A800' : '#8A97B0'; x.beginPath(); x.arc(84, y0 + 44, 26, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#FFFFFF'; x.font = '700 30px ' + F; x.textAlign = 'center'; x.fillText(String(i + 1), 84, y0 + 55); x.textAlign = 'left';
+    x.fillStyle = '#0B1B3A'; x.font = '650 34px ' + F; x.fillText(c.nm, 160, y0 + 44);
+    if (c.stale){ x.fillStyle = '#C0392B'; x.font = '500 24px ' + F; x.fillText(c.stale, 160, y0 + 78); }
+    else { w = Math.max(6, Math.min(100, p) / 100 * 360); x.fillStyle = '#DDE5F2'; x.fillRect(160, y0 + 66, 360, 10); x.fillStyle = p >= 100 ? '#1FA463' : (p >= 90 ? '#E0A800' : '#D64545'); x.fillRect(160, y0 + 66, w, 10); }
+    col = p >= 100 ? '#1FA463' : (p >= 90 ? '#B58900' : '#D64545');
+    x.fillStyle = col; x.font = '750 40px ' + F; x.textAlign = 'right'; x.fillText(arFmt(p), 640, y0 + 56);
+    k = { good:c.g.c.good, warn:c.g.c.warn, bad:c.g.c.bad };
+    try { var mo = BG.st[c.slug].v.sube.mm; if (mo && mo.ok && k.hasOwnProperty(mo.s)) k[mo.s]++; } catch(e){}      /* kartlardaki sayımla aynı: MMA dahil */
+    x.fillStyle = '#1FA463'; x.font = '650 36px ' + F; x.fillText(String(k.good), 800, y0 + 56);
+    x.fillStyle = '#B58900'; x.fillText(String(k.warn), 920, y0 + 56);
+    x.fillStyle = '#D64545'; x.fillText(String(k.bad), 1024, y0 + 56); x.textAlign = 'left';
+  }
+  x.fillStyle = '#8A97B0'; x.font = '500 26px ' + F; x.fillText('Gidişat · genel % her başlığın en çok %140 sayıldığı ortalamadır', 56, H - 56);
+  return cv;
+}
+function rpShare(){
+  var cv;
+  try { cv = rpDraw(); } catch(e){ showToast('!', 'Rapor çizilemedi', 'Tekrar dene', null); return; }
+  function fallback(){
+    try { var w = window.open(cv.toDataURL('image/png'), '_blank'); if (!w) showToast('!', 'Resim açılamadı', 'Açılır pencereye izin ver', null); } catch(e){}
+  }
+  if (!cv.toBlob || typeof File === 'undefined'){ fallback(); return; }
+  cv.toBlob(function(b){
+    var f;
+    try {
+      f = new File([b], 'sube-rapor.png', { type:'image/png' });
+      if (navigator.canShare && navigator.canShare({ files:[f] }) && navigator.share){
+        navigator.share({ files:[f], text:'Şube Gidişat Raporu' }).catch(function(){});
+        return;
+      }
+    } catch(e){}
+    fallback();
+  }, 'image/png');
+}
 function bgLeague(){
   var a = BG.cards.slice(), h = '', i, c, p, md = ['🥇', '🥈', '🥉'], w;
   if (a.length < 2) return null;
@@ -8897,7 +8952,8 @@ function bgLeague(){
       + '<span class="bgl-p">' + esc(fg(c.g)) + '</span><span class="bgl-b" aria-hidden="true"><u style="width:' + w + '%"></u></span></li>';
   }
   p = el('section', 'bgl'); p.setAttribute('aria-label', 'Şube Ligi');
-  p.innerHTML = '<h3>Şube Ligi<small>genel % sırası</small></h3><ol>' + h + '</ol>';
+  p.innerHTML = '<h3>Şube Ligi<small>genel % sırası</small></h3><ol>' + h + '</ol><button type="button" class="bgl-rp" id="rpBtn">Rapor resmi · WhatsApp</button>';
+  $('#rpBtn', p).addEventListener('click', rpShare);
   return p;
 }
 function bgBuildG(ref){
@@ -13405,8 +13461,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 57;
-var FUN_VER = 41;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 58;
+var FUN_VER = 42;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
