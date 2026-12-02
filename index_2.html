@@ -3002,6 +3002,10 @@ html [data-per="ay"] .dt.good .ts.mk .mk-n b{color:var(--c)}
 /* Bölge uygulaması: giriş düğmesi + tam ekran pencere */
 .tg-open{display:flex;align-items:center;width:100%;margin:8px 0 2px;padding:9px 12px;border-radius:14px;border:1px solid rgba(214,158,46,.55);background:linear-gradient(180deg,rgba(255,214,102,.22),rgba(255,214,102,.07)),var(--card);font:inherit;font-size:calc(14px*var(--fz,1));font-weight:800;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tg-open[hidden]{display:none}
+.arl{margin-top:2px;font-size:calc(11px*var(--fz,1));line-height:13px;color:var(--muted);font-weight:600}
+.arl[hidden]{display:none}
+.arl.up{color:var(--good,#2fbf71)}
+.arl.dn{color:var(--bad,#e5586a)}
 .bgl{margin:8px 0 4px;padding:10px 12px;border-radius:14px;border:1px solid var(--line2);background:var(--fill)}
 .bgl h3{margin:0 0 6px;font-size:calc(15px*var(--fz,1));font-weight:750;color:var(--ink)}
 .bgl h3 small{margin-left:8px;font-size:calc(12px*var(--fz,1));font-weight:600;color:var(--muted)}
@@ -13336,8 +13340,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 54;
-var FUN_VER = 38;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 55;
+var FUN_VER = 39;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -13788,7 +13792,41 @@ function funTop(){                                                           /* 
   }
 }
 function funAfterBuild(){ funTop(); funMarks(true); fxDecorate(); }
-function funAfterData(){ funCheck(); funChampFetch(); funMarks(); fxPodKick(false); tgPubSoon(); }
+/* ----- Geçen ay bu gün (39. sürüm): şube genel % günlük arşivi, yalnız bu cihazda ----- */
+function arKey(y, m, d){ return y * 10000 + m * 100 + d; }
+function arLoad(){ var o = jget('gk_ar', null); return o && typeof o === 'object' ? o : {}; }
+function arPct(){ var g; try { g = score(V.sube, ALL); } catch(e){ return null; } return g && g.n ? g.S / g.n : null; }
+function arFmt(p){ return '%' + (Math.round(p * 10) / 10).toFixed(1).replace('.', ','); }
+function arSnap(){
+  var o, p, k, ks, i;
+  try {
+    if (!M || (M.src !== 'excel' && M.src !== 'ortak') || !M.yil || !M.bugun || !M.gun) { arShow(); return; }
+    p = arPct(); if (p === null) { arShow(); return; }
+    o = arLoad(); k = arKey(M.yil, M.bugun.ayNo, M.gun); o[k] = Math.round(p * 10) / 10;
+    ks = Object.keys(o).sort(); while (ks.length > 400) delete o[ks.shift()];
+    jset('gk_ar', o);
+  } catch(e){}
+  arShow();
+}
+function arPrev(o){
+  var y = M.yil, m = M.bugun.ayNo - 1, d = M.gun, i, k;
+  if (m < 1){ m = 12; y--; }
+  for (i = 0; i <= 2; i++){ k = arKey(y, m, d - i); if (o[k] != null) return { v:o[k], d:d - i }; }
+  return null;
+}
+function arShow(){
+  var b = $('.brand'), n = $('#arl'), o, pv, p, df, t;
+  try {
+    if (!b || !M || !M.bugun) return;
+    o = arLoad(); pv = arPrev(o); p = arPct();
+    if (!pv || p === null){ if (n) n.hidden = true; return; }
+    df = Math.round((p - pv.v) * 10) / 10;
+    t = 'Geçen ay bu gün ' + arFmt(pv.v) + ' · şimdi ' + arFmt(p) + ' (' + (df > 0 ? '▲ +' : (df < 0 ? '▼ ' : '= ')) + (df === 0 ? '0' : String(df).replace('.', ',')) + ')';
+    if (!n){ n = el('div', 'arl'); n.id = 'arl'; b.appendChild(n); }
+    n.hidden = false; n.className = 'arl ' + (df > 0 ? 'up' : (df < 0 ? 'dn' : '')); n.textContent = t;
+  } catch(e){}
+}
+function funAfterData(){ arSnap(); funCheck(); funChampFetch(); funMarks(); fxPodKick(false); tgPubSoon(); }
 
 /* ----- günün sözü + özel gün şeridi (sayfanın en üstünde, kapatılabilir) ----- */
 function funLocalDay(){ var d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
