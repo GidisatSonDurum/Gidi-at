@@ -1604,6 +1604,14 @@ html[data-theme="light"] .hb-em.er{color:#B3243F}
 .ch-star svg{width:22px;height:22px}
 .ch-star:active{color:var(--cy)}
 .ch-star:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.ch-srch{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink2);cursor:pointer}
+.ch-srch svg{width:22px;height:22px}
+.ch-srch:active{color:var(--cy)}
+.ch-srch:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.cxs-q{display:block;width:100%;box-sizing:border-box;min-height:48px;margin:0 0 10px;padding:0 14px;border-radius:14px;background:var(--fill);border:1px solid var(--line2);color:var(--ink);font:inherit;font-size:16px}
+.cxs-q:focus{outline:2px solid var(--cy);outline-offset:1px}
+.cxs-sr{max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cxs-n{margin:0 4px 10px;font-size:calc(13.5px*var(--fz,1));color:var(--ink2)}
 .ch-pins{flex:none;border-bottom:1px solid var(--line2);background:var(--card)}
 .ch-pins[hidden]{display:none}
 .cpn{display:flex;align-items:center}
@@ -13300,8 +13308,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 52;
-var FUN_VER = 36;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 53;
+var FUN_VER = 37;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -18531,7 +18539,51 @@ function cxSnip(m, n){                                                         /
   return t.length > n ? t.slice(0, n - 1) + '…' : t;
 }
 function cxSelecting(){ try { var s = window.getSelection ? window.getSelection() : null; return !!s && String(s).length > 0; } catch(e){ return false; } }
-function cxStarBtn(){ return '<button type="button" class="ch-star" data-cx="starl" aria-label="Yıldızlı mesajlar">' + IC.star + '</button>'; }
+/* ----- sohbet içinde arama (#35) ----- */
+function cxTrl(t){ return String(t == null ? '' : t).replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase(); }
+function cxSrchFind(ev, q){
+  var v = cxView(ev.all()), out = [], i, m, hay;
+  q = cxTrl(q).replace(/^\s+|\s+$/g, '');
+  if (q.length < 2) return null;
+  for (i = v.length - 1; i >= 0; i--){
+    m = v[i]; if (m.tomb) continue;
+    hay = cxTrl((cxShowText(m) ? m.m : '') + ' ' + (m.a && m.an ? m.an : '') + ' ' + m.n);
+    if (hay.indexOf(q) >= 0) out.push(m);
+  }
+  return out;
+}
+function cxSrchRun(ev){
+  var inp = $('#cxSq'), box = $('#cxSr'), r, h = '', i, m, th = ev.th();
+  if (!inp || !box) return;
+  r = cxSrchFind(ev, inp.value);
+  if (r === null){ box.innerHTML = '<p class="cxs-n">En az 2 harf yaz.</p>'; return; }
+  if (!r.length) h += '<p class="cxs-e">Bulunamadı.' + (th.more ? ' Daha eski mesajlarda olabilir.' : '') + '</p>';
+  else h += '<p class="cxs-n">' + r.length + ' mesaj bulundu' + (r.length > 30 ? ' (en yeni 30 gösteriliyor)' : '') + '</p>';
+  for (i = 0; i < r.length && i < 30; i++){
+    m = r[i];
+    h += cxListRow(m.n, cxWhen(m.t), cxSnip(m, 160), '<button type="button" class="cxs-sb" data-cxs="sgo:' + m.id + '">Mesaja git</button>');
+  }
+  if (th.more) h += cxSB('sold', '', 'Eski mesajları da yükle', 'g');
+  box.innerHTML = h;
+}
+function cxSrchOpen(ev){
+  var h = '<div class="cxs-h">Mesajlarda ara</div><input type="search" id="cxSq" class="cxs-q" maxlength="60" placeholder="Yazı, ad ya da dosya adı" autocomplete="off" autocapitalize="off" aria-label="Aranacak yazı"><div class="cxs-sr" id="cxSr"></div>' + cxSB('close', '', 'Kapat', 'g'), inp;
+  cxSheetOpen(ev, '', h);
+  inp = $('#cxSq');
+  if (!inp) return;
+  inp.addEventListener('input', function(){ cxSrchRun(ev); });
+  cxSrchRun(ev);
+  try { inp.focus(); } catch(e){}
+}
+function cxSrchOlder(ev){
+  var th = ev.th(), box = $('#cxSr');
+  if (!th.more || th.old) return;
+  if (box) box.insertAdjacentHTML('beforeend', '<p class="cxs-n">Eski mesajlar yükleniyor…</p>');
+  if (ev.pre === 'ch') chOlder(); else if (ev.pre === 'rc') rcOlder(); else if (ev.pre === 'bc') bcOlder();
+  setTimeout(function(){ if (CXS.sheet && CXS.sheet.ev === ev && $('#cxSq')) cxSrchRun(ev); }, 1500);
+}
+function cxStarBtn(){ return '<button type="button" class="ch-star" data-cx="starl" aria-label="Yıldızlı mesajlar">' + IC.star + '</button>'
+  + '<button type="button" class="ch-srch" data-cx="srch" aria-label="Mesajlarda ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>'; }
 function cxPinBox(pre){ return '<div class="ch-pins" id="' + pre + 'Pins" hidden></div>'; }
 function cxWhen(t){ var d = new Date(t); return d.getDate() + ' ' + CH_AY[d.getMonth()] + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
 
@@ -18688,6 +18740,7 @@ function cxAct29(ev, id, a){
   if (k === 'rep'){ cxSheetClose(); cxRepStart(ev, id); }
   else if (k === 'star'){ r = cxStarToggle(ev, id); cxSheetClose(); if (r !== null){ ev.render(false); cxNote(ev, r ? 'Yıldızlandı. Yıldızlılar üstteki ★ düğmesinde.' : 'Yıldız kaldırıldı.', true); } }
   else if (k === 'pin'){ cxSheetClose(); cxPinToggle(ev, id); }
+  else if (k === 'sold'){ cxSrchOlder(ev); }
   else if (k === 'sgo' || k === 'pgo2'){ cxSheetClose(); cxGoto(ev, p); }
   else if (k === 'scp'){
     l = cxStarList(ev); x = null;
@@ -18703,6 +18756,7 @@ function cxClick29(ev, a, b){
   var th = cxTh(ev.th()), id = b && b.getAttribute ? (b.getAttribute('data-p') || b.getAttribute('data-q') || '') : '';
   if (a === 'repx'){ th.rep = null; cxRepRender(ev); return true; }
   if (a === 'starl'){ cxStarSheet(ev); return true; }
+  if (a === 'srch'){ cxSrchOpen(ev); return true; }
   if (a === 'room'){ cxRoomSheet(ev); return true; }
   if (a === 'pgo'){ cxPinBar(ev); return true; }
   if (a === 'qt'){ cxGoto(ev, id); return true; }
