@@ -2947,6 +2947,19 @@ html [data-per="ay"] .dt .ts.mk .mk-n b{color:var(--vi)}
 [data-per="ay"] .t.dt.hs.good::before{background:var(--cw);border-top-color:var(--fb)}
 html [data-per="ay"] .dt.good .ts.mk .mk-n b{color:var(--c)}
 #entryNote{display:none}
+/* ================= 35. sürüm: SWITCH kutusu — 1. sıra 7 kutu (SOL · Rekont · SW · Post top. · Prep top. · Akt. adet · Akt. puan) ================= */
+.t.dt.ro .tv{color:var(--muted)}
+/* telefon düzeninde 7 kutu sığsın diye sıra sıkıştırılır (bilgisayarda ve yatay telefonda yer bol: dokunulmaz) */
+body.kpm .tr.six.seven>*+*{margin-left:2px}
+body.kpm .tr.six.seven .t{padding-left:3px;padding-right:1px}
+html body.kpm .tr.six.seven .t.dt.hs .ts.mk{margin-right:-1px}
+body.kpm .tr.six.seven .dt .tl{font-size:calc(8.2px*var(--fz,1));letter-spacing:-.045em}
+body.kpm .tr.six.seven .dt .tv{font-size:calc(15px*var(--fz,1))}
+body.kpm .tr.six.seven .ts.mk.x2 .wg{display:none}
+@media (max-width:349px){
+  body.kpm .tr.six.seven .dt .tl{font-size:calc(7.4px*var(--fz,1));letter-spacing:-.05em}
+  body.kpm .tr.six.seven .dt .tv{font-size:calc(14px*var(--fz,1))}
+}
 
 /* --- (i) bilgi penceresi --- */
 #mkov{position:fixed;left:0;top:0;right:0;bottom:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(13,21,50,.42)}
@@ -4677,6 +4690,7 @@ function gInfoOpen(){                                                         /*
     + '<li><b>Yeşil kutu</b> Bugün gereken adet girildi.</li>'
     + '<li><b>Ay sonu</b> Seçilince kutularda, ay sonuna kadar kalan adet görünür.</li>'
     + '<li><b>Altın çizgili kutular</b> Toplamları gösterir.</li>'
+    + '<li><b>SW kutusu</b> SWITCH satışı buradan girilmez; kutuda yalnızca gereken adet görünür.</li>'
     + '<li><b>Girişler</b> Her gün sıfırdan başlar.</li></ul>'
     + '<button type="button" class="mk-ok2" data-mk="x">Tamam</button></div>';
   document.body.appendChild(d);
@@ -4684,20 +4698,21 @@ function gInfoOpen(){                                                         /*
   try { $('.mk-ok2', d).focus(); } catch(e){}
 }
 /* g = Günlük sekmesindeki aynı kutunun verisi (d: günlük gereken, k: ay sonuna kalan, kT: kalan yazısı, z: ay hedefi tamam) */
-function updTile(t, key, done, need, nt, g, extra){
+function updTile(t, key, done, need, nt, g, extra, ro){      /* ro: yalnız gösterim (SWITCH) — değer yerinde «–», şerit aynı */
   var pr = nt ? { s:'', z:false, nd:0, fr:0 } : prog(key, done, need), u = NUN[key], unit = u === 'tl' ? '' : u, txt = fNum(key, done), nd = fNeed(key, pr.nd);
   var one = key === 'aksesuar', days = M.bugun && M.bugun.kalanGun > 0 ? M.bugun.kalanGun : 1, far = false, gg = 1;
-  var ayZ = !nt && PER === 'ay' && !!g && !!g.z, ayOn = !nt && PER === 'ay' && !!g && !g.z && g.k > 0 && !pr.z;      /* Ay sonu: ay hedefi tamam / ay sonuna kalan */
+  var ayZ = !nt && PER === 'ay' && !!g && !!g.z, ayOn = !nt && PER === 'ay' && !!g && !g.z && g.k > 0;      /* Ay sonu: ay hedefi tamam / ay sonuna kalan (günlük gereken 0'a yuvarlansa da kalan yazılır) */
   /* günlük gereken 0'a yuvarlanıyor ama ay sonuna eksik var: "7 günde 1 gerek" (şubede Excel'in gereken hücresi zaten yuvarlıdır; 0 görününce "tamam" sanılmasın) */
   if (!nt && g && !g.z && g.k > 0 && pr.nd <= 0){
     far = true; gg = gcd(g.k, days); pr = { s:(done > 0 ? 'accent' : ''), z:false, nd:0, fr:(done > 0 ? 1 : 0) };
   }
-  t.r.className = 't dt' + (pr.s ? ' ' + pr.s : '') + (nt ? ' nt' : ' hs') + (done === 0 ? ' z0' : '') + (one ? ' aks' : '');
+  t.r.className = 't dt' + (pr.s ? ' ' + pr.s : '') + (nt ? ' nt' : ' hs') + (done === 0 ? ' z0' : '') + (one ? ' aks' : '') + (ro ? ' ro' : '');
   t.ti.innerHTML = pr.s === 'good' ? IC.check : '';
   setFill(t.fill, pr.fr);
   t.tv.textContent = txt; t.tv.className = 'tv' + fitE(txt + (unit ? '   ' : ''));
   t.tu.textContent = unit; t.tu.hidden = !unit;
   if (one && extra != null){ t.tu.textContent = fInt(extra) + ' adet'; t.tu.hidden = false; }
+  if (ro){ t.tv.textContent = '\u2013'; t.tv.className = 'tv'; t.tu.textContent = ''; t.tu.hidden = true; }
   t.tv.removeAttribute('data-fb');
   if (nt){ t.ts.className = 'ts'; t.ts.innerHTML = 'hedef yok'; }
   else if (pr.z || ayZ) tsPut(t, 'ay hedefi', null, 'tamam', 'dn', one);
@@ -4707,6 +4722,7 @@ function updTile(t, key, done, need, nt, g, extra){
   t.ts.removeAttribute('data-fb');
   fitOne(t.tv); fitOne(t.ts);
   t.r.setAttribute('aria-label', NAR[key] + ': yapılan ' + txt + (unit ? ' ' + unit : '') + (nt ? ', hedef yok' : (pr.z || ayZ ? ', ay hedefi tamam' : (ayOn ? ', ay sonuna kadar ' + g.kT + (unit ? ' ' + unit : '') + ' gerekiyor' : (far ? ', ' + (days / gg) + ' günde ' + fNeed(key, g.k / gg) + (unit ? ' ' + unit : '') + ' gerekiyor' : ', bugün ' + nd + (unit ? ' ' + unit : '') + ' gerekiyor')))) + (pr.s === 'good' ? ', tamam' : ''));
+  if (ro) t.r.setAttribute('aria-label', String(t.r.getAttribute('aria-label')).replace(': yapılan ' + txt + (unit ? ' ' + unit : '') + ', ', ': ') + ' (bu kutuda giriş yapılmaz)');
   if (t.last !== null && t.last !== txt && anim) bump(t.tv);
   t.last = txt;
 }
@@ -4740,12 +4756,17 @@ function updTwo(t, tf, sl){
   if (t.last !== null && t.last !== key && anim){ bump(t.a); bump(t.s); }
   t.last = key;
 }
-/* Giriş kutu düzeni: [SOL Rekont Post Prep Akt.adet Akt.puan] [SP AKG EGYG IOT Terminal] [Aksesuar | Sorgu] */
-var GROW1 = ['sol', 'rekont', 'post', 'prep', 'aktAdet', 'aktPuan'], GROW2 = ['smart', 'akg', 'egyg', 'iot', 'terminal'];
+/* Giriş kutu düzeni: [SOL Rekont SW Post Prep Akt.adet Akt.puan] [SP AKG EGYG IOT Terminal] [Aksesuar | Sorgu] */
+var GROW1 = ['sol', 'rekont', 'sw', 'post', 'prep', 'aktAdet', 'aktPuan'], GROW2 = ['smart', 'akg', 'egyg', 'iot', 'terminal'];   /* 35. sürüm: SW 1. sırada (yalnız gereken; giriş yok) */
 function buildGrid(h){
-  var r1 = el('span', 'tr six'), r2 = el('span', 'tr five'), r3 = el('span', 'tr three'), a;
+  var r1 = el('span', 'tr six seven'), r2 = el('span', 'tr five'), r3 = el('span', 'tr three'), a;
   h.tiles = {}; h.pp = {};
-  GROW1.forEach(function(k){ if (PPL[k]){ var q = mkPP(k); h.pp[k] = q; r1.appendChild(q.r); } else { var t = mkTile(k); h.tiles[k] = t; r1.appendChild(t.r); } });
+  GROW1.forEach(function(k){
+    var q, t;
+    if (PPL[k]){ q = mkPP(k); h.pp[k] = q; r1.appendChild(q.r); }
+    else if (k === 'sw'){ h.sw = mkTile('sw'); $('.tl', h.sw.r).textContent = 'SW'; r1.appendChild(h.sw.r); }
+    else { t = mkTile(k); h.tiles[k] = t; r1.appendChild(t.r); }
+  });
   GROW2.forEach(function(k){ var t = mkTile(k); h.tiles[k] = t; r2.appendChild(t.r); });
   a = mkTile('aksesuar'); h.tiles.aksesuar = a; r3.appendChild(a.r);
   h.two = mkTwo(); r3.appendChild(h.two.r);
@@ -4753,6 +4774,7 @@ function buildGrid(h){
 }
 function refreshGrid(h, cs, p, m, dg, o, aksN){
   NEEDK.forEach(function(k){ updTile(h.tiles[k], k, cs[k], needOf(p, k), m[k].nt, dg[k], k === 'aksesuar' ? aksN : null); });
+  if (h.sw && m.sw && dg.sw) updTile(h.sw, 'sw', 0, needOf(p, 'sw') || 0, m.sw.nt, dg.sw, null, true);
   updPP(h.pp.post, o.post || 0); updPP(h.pp.prep, o.prep || 0);
   updTwo(h.two, o.tfs || 0, o.sol || 0);
 }
@@ -12879,8 +12901,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 50;
-var FUN_VER = 34;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 51;
+var FUN_VER = 35;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
