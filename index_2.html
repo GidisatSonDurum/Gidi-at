@@ -5831,6 +5831,38 @@ function xlAsk(r, nb, cur){
   E.xlPend = r;
   xlRender();
 }
+/* ----- Excel mantık denetimi (40. sürüm): eski gün / belirgin düşüş ----- */
+function xlAsk2(r, l){
+  E.xlMsg = { t:'Bu Excel beklenenden farklı görünüyor.', ok:false, list:l, ask:true };
+  E.xlPend = r;
+  xlRender();
+}
+function xlLogic(nv){
+  var l = [], o = V, om, nm, op, np, g1, g2, d;
+  try {
+    if (!o || !o.meta || (o.meta.src !== 'excel' && o.meta.src !== 'ortak')) return null;
+    om = o.meta; nm = nv.meta;
+    if (!om.yil || !nm.yil || !om.bugun || !nm.bugun) return null;
+    op = om.yil * 10000 + om.bugun.ayNo * 100 + om.gun; np = nm.yil * 10000 + nm.bugun.ayNo * 100 + nm.gun;
+    if (np < op){
+      l.push('Bu dosya ' + nm.gun + '. gün verisi (ay ' + nm.bugun.ayNo + '); uygulamadaki ise ' + om.gun + '. gün (ay ' + om.bugun.ayNo + ').');
+      l.push('Eski bir dosyayı seçmiş olabilirsin. Yine de yüklersen bugünkü rakamlar bu dosyayla değişir.');
+      return l;
+    }
+    if (np === op || (nm.yil === om.yil && nm.bugun.ayNo === om.bugun.ayNo)){
+      g1 = score(o.sube, ALL); g2 = score(nv.sube, ALL);
+      if (g1.n && g2.n){
+        d = g2.S / g2.n - g1.S / g1.n;
+        if (d <= -2){
+          l.push('Şubenin genel yüzdesi %' + (Math.round(g1.S / g1.n * 10) / 10).toFixed(1).replace('.', ',') + ' iken bu dosyada %' + (Math.round(g2.S / g2.n * 10) / 10).toFixed(1).replace('.', ',') + ' görünüyor (' + (Math.round(d * 10) / 10).toFixed(1).replace('.', ',') + ' puan düşüş).');
+          l.push('Ay içinde yüzde normalde düşmez; yanlış ya da eski bir dosya olabilir.');
+          return l;
+        }
+      }
+    }
+  } catch(e){}
+  return null;
+}
 function xlGate(r, seq){
   var fin = false, tm = 0;
   function go(cur){
@@ -5840,6 +5872,7 @@ function xlGate(r, seq){
       var nb = r.veri.meta.bayi || '', warns = (r.uyari || []).slice();
       if (cur && !nb) warns.push('Bu Excel\'de bayi kodu bulunamadı; hangi mağazaya ait olduğu denetlenemedi.');
       else if (cur && bayiKey(cur) !== bayiKey(nb)){ xlAsk(r, nb, cur); return; }
+      var lg = xlLogic(r.veri); if (lg){ xlAsk2(r, lg); return; }
       installData(r.veri, 'excel', warns);
     } catch(err){ xlShow('Excel yüklenemedi: ' + (err && err.message ? err.message : 'bilinmeyen hata'), false); }
   }
@@ -13340,8 +13373,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 55;
-var FUN_VER = 39;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 56;
+var FUN_VER = 40;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
