@@ -2743,7 +2743,13 @@ html[data-theme="light"] .shb.outbtn{border-color:rgba(204,39,72,.4);background:
 @media (max-width:999px){
   body:not(.wide) .top .hicons{display:contents}
   body:not(.wide) .top .hicons>.hbtn{margin-left:8px}
-  body:not(.wide) .top #btnSet{order:-1;margin:0 8px 0 0}
+  body:not(.wide) .top #btnKs{order:2}
+  body:not(.wide) .top #btnMe{order:4}
+  body:not(.wide) .top #btnRc{order:5}
+  body:not(.wide) .top #btnBm{order:5}
+  body:not(.wide) .top #btnChat{order:6}
+  html.bolge body:not(.wide) .top #btnChat{order:3}
+  body:not(.wide) .top #btnSet{order:9}
 }
 /* ---- 24. sürüm: kompakt ana ekran (telefon, dikey) · ince Hızlı erişim satırları ---- */
 .kpc,.kpx,.kprow{display:none}
@@ -3023,6 +3029,53 @@ html [data-per="ay"] .dt.good .ts.mk .mk-n b{color:var(--c)}
 .bgl-b{position:absolute;left:34px;right:0;bottom:2px;height:3px;border-radius:2px;background:var(--line2);overflow:hidden}
 .bgl-b u{display:block;height:100%;background:var(--cy);border-radius:2px;text-decoration:none}
 .bgl-r.old{opacity:.6}
+.tg-mini{display:inline-flex;align-items:center;gap:5px;flex:none;min-height:36px;padding:0 11px;margin-left:8px;border-radius:12px;border:1px solid rgba(214,158,46,.6);background:linear-gradient(180deg,rgba(255,214,102,.22),rgba(255,214,102,.06));color:var(--ink);font:inherit;font-size:calc(13px*var(--fz,1));font-weight:750;cursor:pointer;white-space:nowrap}
+.tg-mini[hidden]{display:none}
+#segTg{display:none !important}
+@media (max-width:400px){ .bgctl .tg-mini{padding:0 8px;margin-left:6px;gap:4px} .bgctl .lnk{padding-left:6px;padding-right:4px} }
+.bgctl{flex-wrap:wrap;row-gap:6px}
+.oz-lg{display:flex;flex-wrap:wrap;gap:10px;margin:0 2px 10px;font-size:calc(12px*var(--fz,1));color:var(--ink2)}
+.oz-lg span{display:inline-flex;align-items:center;gap:5px}
+.oz-lg i{width:10px;height:10px;border-radius:50%}
+.oz-w{border-radius:14px;border:1px solid var(--line2);background:var(--card);overflow:hidden}
+.oz-t{width:100%;border-collapse:collapse;font-size:calc(12px*var(--fz,1))}
+.oz-t th{background:var(--fill);color:var(--ink2);font-weight:750;padding:8px 2px;font-size:calc(11.5px*var(--fz,1))}
+.oz-t th:first-child{text-align:left;padding-left:10px}
+.oz-t td{border-top:1px solid var(--line2);padding:6px 2px;text-align:center}
+.oz-t .oz-n{text-align:left;padding-left:10px;font-weight:750;color:var(--ink);font-size:calc(12.5px*var(--fz,1));word-break:break-word}
+.oz-c{display:inline-block;min-width:52px;padding:5px 3px;border:0;border-radius:10px;background:none;font:inherit;line-height:1.25;cursor:pointer;color:var(--muted)}
+.oz-c b{display:block;font-size:calc(12px*var(--fz,1))}
+.oz-c i{display:block;font-style:normal;font-size:calc(11px*var(--fz,1))}
+.oz-c.g{background:rgba(31,164,99,.16);color:var(--good,#1FA463)}
+.oz-c.y{background:rgba(224,168,0,.16);color:#C99400}
+.oz-c.r{background:rgba(214,69,69,.16);color:var(--bad,#D64545)}
+.shstat.sm1{margin:10px 0 4px;padding:6px 10px;min-height:0}
+.sgbar.sgb2{position:static;padding-bottom:10px}
+.sgbig em{display:block;margin-top:6px;font-style:normal;font-size:calc(12px*var(--fz,1));font-weight:750;color:var(--ink2)}
+.sgkv{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:10px 0 0}
+.sgkv div{min-width:0}
+.sgkv dt{font-size:calc(11px*var(--fz,1));color:var(--muted);font-weight:650}
+.sgkv dd{margin:1px 0 0;font-size:calc(13px*var(--fz,1));font-weight:750;color:var(--ink);word-break:break-word}
+.sgtabw{position:-webkit-sticky;position:sticky;top:0;z-index:4;margin:0 -12px 8px;padding:0 12px;background:var(--bg);border-bottom:1px solid var(--line2)}
+#tabs{gap:3px}
+#tabs .tab{box-shadow:inset 0 0 0 1px rgba(150,165,205,.30);border-radius:11px}
+#tabs .tab[aria-selected="true"]{box-shadow:none}
+@media (max-width:440px){ #tabs .tab{flex:1 1 auto;min-width:0;padding:5px 5px;white-space:normal;text-align:center;line-height:1.08;letter-spacing:-.01em;font-size:calc(11.8px*var(--fz,1))} }
+@media (max-width:340px){ #tabs .tab{font-size:calc(10.8px*var(--fz,1));padding:4px 3px} }
+.bbctl{margin:0 0 10px}
+#viewBB[data-bv="tablo"] > section.bgb,#viewBB[data-bv="tablo"] > .bgnone{display:none}
+#viewBB[data-bv="kart"] > .bbtw{display:none}
+.bbt{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--line2);background:var(--card)}
+.bbt table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:calc(12px*var(--fz,1))}
+.bbt th,.bbt td{padding:6px 7px;border-bottom:1px solid var(--line2);text-align:center;white-space:nowrap}
+.bbt thead th{position:sticky;top:0;background:var(--fill);color:var(--ink2);font-weight:700;font-size:calc(11px*var(--fz,1))}
+.bbt .bbn{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;font-weight:750;color:var(--ink)}
+.bbt thead .bbn{z-index:2;background:var(--fill)}
+.bbt .bbn small{display:block;font-weight:600;font-size:calc(10.5px*var(--fz,1));color:var(--muted)}
+.bbt td b{display:block;font-size:calc(14px*var(--fz,1));color:var(--ink)}
+.bbt td i{display:block;font-style:normal;font-size:calc(10.5px*var(--fz,1));color:var(--muted)}
+.bbt td.g b{color:var(--good,#1FA463)}
+.bbt td.na{color:var(--muted)}
 .pl-tb{display:flex;gap:6px;margin:0 0 10px;padding:4px;border-radius:14px;background:var(--fill);border:1px solid var(--line2)}
 .pl-tbb{flex:1;min-height:42px;text-align:center;border:0;border-radius:10px;background:none;color:var(--ink2);font:inherit;font-weight:700;font-size:calc(14px*var(--fz,1));cursor:pointer}
 .pl-tbb.on{background:var(--cy);color:#041018}
@@ -3235,6 +3288,7 @@ body.kpm #esegrow .seg button,body.kpm #segrow .seg button{padding:4px 11px;font
         <button class="tab" id="tabGun" type="button" role="tab" aria-selected="false" aria-controls="viewGun" tabindex="-1" hidden>Günlük Gereken</button>
         <button class="tab" id="tabGid" type="button" role="tab" aria-selected="false" aria-controls="viewGid" tabindex="-1">Gidişat<span class="tbd" id="yrBdT" hidden></span></button>
         <button class="tab crit" id="tabKrt" type="button" role="tab" aria-selected="false" aria-controls="viewKrt" tabindex="-1">Kritik Başlıklar</button>
+        <button class="tab" id="tabTg" type="button" role="tab" aria-selected="false" aria-controls="viewGid" tabindex="-1" hidden>Bölge</button>
         <button class="tab hubt" id="btnHub" type="button" aria-label="Hızlı erişim" aria-haspopup="dialog" hidden></button>
       </div>
     </div>
@@ -5637,7 +5691,6 @@ function sheetMsg(t, ok){ var m = $('#shmsg'); if (m){ m.className = 'shmsg ' + 
 function renderSheet(){
   var cfg = E.cfg, t = stText(), h = '', head = shHeadHTML() + funVerHTML() + identRow(), sl;
   if (!BG.on && !hubTargets().length) h += '<span class="shl" style="margin-top:16px">Son Durum Yükle</span><div id="xlSlot"></div>';      /* 33. sürüm: mağazaya bağlı değilken Hızlı erişim yok → çubuk burada */
-  else if (hubXlOn()) h += '<button class="shb g" type="button" data-act="hubxl" style="margin-top:14px">Son Durum Yükle (Hızlı erişim\'de)</button>';
   h += '<span class="shl" style="margin-top:16px">Ortak kayıt</span>';
   h += '<p class="shs">' + (cfg ? 'Girişler ve Excel verisi ortak veri tabanına yazılır; aynı koda bağlı herkes görür.' : 'Şu an girişler yalnızca bu cihazda tutuluyor. Mağaza ortak kullanacaksa aşağıdan bağlan.') + '</p>';
   h += '<div class="shstat ss-' + E.st + '"><i class="dot"></i><b>' + esc(t.v) + '</b><span>' + esc(t.s) + '</span></div>';
@@ -5662,6 +5715,7 @@ function renderSheet(){
     + '<span class="shl">Kurallar</span><pre class="shpre" id="rulesPre">' + esc(RULES) + '</pre><button class="shb g" type="button" data-act="copyrules">Kuralları kopyala</button></details>';
   h += '<p class="shs sm">Girişlerde yalnızca kişi sırası ve adet/tutar rakamları yazılır. Excel yüklenince iletişim danışmanı adları, bayi kodu ve uygulamadaki Excel rakamları da kayda gider. Müşteri bilgisi tutulmaz.</p>';
   shStashXl();
+  if (cfg && LG.sess) head += '<div class="shstat sm1 ss-' + E.st + '"><i class="dot"></i><b>' + esc(t.v) + '</b><span>' + esc(t.s) + '</span></div>';
   $('#sheet').innerHTML = head + accListHTML(h) + lgoHTML();
   sl = $('#xlSlot'); if (sl && E.xlHost){ sl.appendChild(E.xlHost); xlRole(); }
 }
@@ -5690,6 +5744,7 @@ function accSub(id){                                                            
   if (id === 'egl') return 'Kutlama, günün sözü, madalya, özel günler';
   if (id === 'fik') return 'Öneri, sorun ya da teşekkür yaz';
   if (id === 'kis') return 'Açılış sekmesi · simgem · beni üstte göster';
+  if (id === 'bag' && BG.on) return BG.list.length + ' şube · bildirim seçimi · şube ekle';
   if (id === 'bag'){ t = stText(); return t.v + ' · ' + t.s; }
   return 'Genel yüzde ve sıralamanın hesabı';
 }
@@ -5707,7 +5762,7 @@ function accListHTML(bag){                                                      
     + accHTML('egl', 'Eğlence', funEglHTML())
     + accHTML('kis', 'Kişisel', funKisHTML())
     + (fikShow() ? accHTML('fik', 'Fikrin var mı?', fikHTML()) : '')
-    + accHTML('bag', 'Bağlantı', bag)
+    + (LG.sess ? '' : accHTML('bag', 'Bağlantı', bag))
     + accHTML('puan', 'Puan nasıl hesaplanır?', funPuanHTML());
 }
 function accSet(a, on){
@@ -6320,6 +6375,13 @@ function stickyAdjust(){
   if (g2 && sw && t) g2.style.top = (t.offsetHeight + (sw.hidden ? 0 : sw.offsetHeight) - 3) + 'px';
   if (kh && t) kh.style.top = Math.max(0, t.offsetHeight - 2) + 'px';
 }
+function tgTabSync(){                                                         /* 50. sürüm: «Bölge» sekmesi = Gidişat ▸ Bölge görünümü */
+  var tt = $('#tabTg'), g = $('#tabGid'), on = !!tt && !tt.hidden && TAB === 'gid' && GVIEW === 'bolge';
+  if (!tt) return;
+  tt.setAttribute('aria-selected', on ? 'true' : 'false'); tt.tabIndex = on ? 0 : -1;
+  if (g && TAB === 'gid'){ g.setAttribute('aria-selected', on ? 'false' : 'true'); g.tabIndex = on ? -1 : 0; }
+}
+function tgTabGo(){ if (!tgCan()) return; if (TAB !== 'gid') setTab('gid'); setGView('bolge'); }
 function setGView(v, first){
   if (v === 'bolge' && !tgCan()) v = 'kart';
   if (v !== 'kart' && v !== 'tablo' && v !== 'yorum' && v !== 'bolge') v = 'kart';
@@ -6333,6 +6395,7 @@ function setGView(v, first){
   syncSide();
   if (v === 'yorum') yrShow();
   if (v === 'bolge') tgShow();
+  tgTabSync(); movePill();
   if (!first && TAB === 'gid'){ window.scrollTo(0, 0); if (v === 'kart') playIn($('#viewGid')); }
   fxSoon();
 }
@@ -6410,6 +6473,7 @@ function setTab(t, first){
     $(d[2]).hidden = !on;
   });
   syncSide();
+  tgTabSync();
   movePill(first);
   fitAll();
   LS.set('gk_tab', t === 'gun' ? 'gir' : t);
@@ -8099,8 +8163,8 @@ function chPutPend(id){
    böylece yazan kendi mesajının bildirimini almaz. Şube büyükse eski yol: şubenin genel konusu. */
 function chPush(who){
   var t = ntfyName(), m = who + ' sohbete mesaj yazdı';
-  if (tpNamed() && who){ ntfySend(t, m, null, false, tpFrom(E.cfg.k, who)); ntfySend(t, m, null, false, tpUp(E.cfg.k)); }
-  else ntfySend(t, m, null, false);
+  if (tpNamed() && who) ntfySend(t, m, null, false, tpFrom(E.cfg.k, who));
+  else ntfySend(t, m, null, false, tpDown(E.cfg.k));                         /* Bölge bu konuyu dinlemez: şube grubu bildirimi Bölge'ye düşmez */
 }
 function chFlushPend(){ var id; for (id in CH.pend) if (CH.pend.hasOwnProperty(id)) chPutPend(id); }
 function chSend(){
@@ -9331,8 +9395,7 @@ function bgLeague(){
       + '<span class="bgl-p">' + esc(fg(c.g)) + '</span><span class="bgl-b" aria-hidden="true"><u style="width:' + w + '%"></u></span></li>';
   }
   p = el('section', 'bgl'); p.setAttribute('aria-label', 'Şube Ligi');
-  p.innerHTML = '<h3>Şube Ligi<small>genel % sırası</small></h3><ol>' + h + '</ol><button type="button" class="bgl-rp" id="rpBtn">Rapor resmi · WhatsApp</button>';
-  $('#rpBtn', p).addEventListener('click', rpShare);
+  p.innerHTML = '<h3>Şube Ligi<small>genel % sırası</small></h3><ol>' + h + '</ol>';
   return p;
 }
 function bgBuildG(ref){
@@ -9365,8 +9428,9 @@ function bgBuildG(ref){
     + BG.list.map(function(it){ return '<button type="button" role="tab" class="bgchip" data-f="' + esc(it.s) + '">' + esc(bgName(it.s)) + '</button>'; }).join('');
   pc = el('div', 'bgpcards'); pt = el('section'); pt.id = 'tbp'; pt.setAttribute('aria-label', 'İletişim danışmanlarının gidişat tablosu');
   root.appendChild(lv); root.appendChild(seg); root.appendChild(ch);
-  var tgb = el('button', 'tg-open', '<span class="tg-cup" aria-hidden="true">\ud83c\udfc6</span>Tüm Bölge Geneli<small>sıralama · ilk ' + TG_TOP + ' ödül</small>' + IC.chev);
-  tgb.type = 'button'; tgb.id = 'tgOpenB'; tgb.addEventListener('click', tgBgOpen); root.appendChild(tgb);      /* 36. sürüm */
+  var tgb = el('button', 'tg-mini', '<span aria-hidden="true">\ud83c\udfc6</span>Bölge');
+  tgb.type = 'button'; tgb.id = 'tgOpenB'; tgb.setAttribute('aria-label', 'Tüm Bölge Geneli: sıralama, ilk ' + TG_TOP + ' ödül'); tgb.addEventListener('click', tgBgOpen);
+  $('.seg', seg).parentNode.insertBefore(tgb, $('#bgAll', seg));      /* 50. sürüm: Kartlar | Tablo satırında */
   var lg = bgLeague(); if (lg) root.appendChild(lg);      /* 38. sürüm: Şube Ligi */
   if (FEAT_GV) root.appendChild(gvBzBtn());                 /* 43. sürüm: Görevler */
   root.appendChild(host); root.appendChild(tb); root.appendChild(pc); root.appendChild(pt);
@@ -9567,6 +9631,35 @@ function bgCardB(it, s, n){
   root.style.setProperty('--i', Math.min(n + 1, 10));
   return root;
 }
+/* ----- 50. sürüm: Bölge ▸ Bugün — Kartlar | Tablo (kartlar hep çizilir: gün sonu özeti onları okur) ----- */
+function bbView(root, head){
+  var v = LS.get('gk_bbv') === 'tablo' ? 'tablo' : 'kart', sg = el('div', 'bgctl bbctl'), tb, ks = [], cols = [], i, j, it, s, o, h = '', c;
+  sg.innerHTML = '<div class="seg" role="tablist" aria-label="Bugün görünümü">' + bgSegHTML() + '</div>';
+  (function(){ var bt = sg.getElementsByTagName('button'), n, w; for (n = 0; n < bt.length; n++){ w = n ? 'tablo' : 'kart'; bt[n].setAttribute('data-bv', w); bt[n].className = w === v ? 'on' : ''; bt[n].setAttribute('aria-selected', w === v ? 'true' : 'false'); } })();
+  root.insertBefore(sg, head.nextSibling);
+  for (i = 0; i < BG.list.length; i++){ s = BG.st[BG.list[i].s]; if (s && s.oz){ for (j = 0; j < s.oz.length; j++) if (ks.indexOf(s.oz[j].k) < 0){ ks.push(s.oz[j].k); cols.push(s.oz[j].l); } } }
+  h += '<div class="bbt"><table><thead><tr><th class="bbn">Şube</th>';
+  for (j = 0; j < cols.length; j++) h += '<th><span>' + esc(cols[j]) + '</span></th>';
+  h += '</tr></thead><tbody>';
+  for (i = 0; i < BG.list.length; i++){
+    it = BG.list[i]; s = BG.st[it.s];
+    h += '<tr><th class="bbn">' + esc(bgName(it.s)) + (s && s.oz ? '<small>' + (s.ozA ? s.ozA + '/' + s.ozN + ' girdi' : 'giriş yok') + '</small>' : '') + '</th>';
+    for (j = 0; j < ks.length; j++){
+      o = null; if (s && s.oz) for (c = 0; c < s.oz.length; c++) if (s.oz[c].k === ks[j]) o = s.oz[c];
+      h += o ? '<td class="' + (o.g ? 'g' : '') + '"><b>' + esc(o.v) + '</b>' + (o.s ? '<i>' + esc(String(o.s).replace(/^bugün\s+/i, '')) + '</i>' : '') + '</td>' : '<td class="na">—</td>';
+    }
+    h += '</tr>';
+  }
+  h += '</tbody></table></div>';
+  tb = el('section', 'bbtw', h); tb.setAttribute('aria-label', 'Bugünkü girişler tablosu');
+  root.appendChild(tb);
+  root.setAttribute('data-bv', v);
+  sg.addEventListener('click', function(e){
+    var b = e.target; while (b && b !== sg && !b.getAttribute('data-bv')) b = b.parentNode;
+    if (!b || b === sg) return;
+    LS.set('gk_bbv', b.getAttribute('data-bv')); bgBuildB();
+  });
+}
 function bgBuildB(){
   BG.rev++;
   var root = $('#viewBB'), di = dayInfo(BG.day), q = BG.day.split('-'), ent = 0, h;
@@ -9587,6 +9680,7 @@ function bgBuildB(){
   });
   h = el('div', 'bgday', '<b>' + esc(di.wd) + ' ' + esc(di.dd) + '.' + esc(q[0].slice(2)) + '</b><span>' + ent + '/' + BG.list.length + ' şubede giriş var</span>');
   root.insertBefore(h, root.firstChild);
+  bbView(root, h);
 }
 /* ----- 25. sürüm — Gün sonu özeti için rakam çıkışı (yalnız Bölge ekranı) -----
    Zamanlayıcı (GitHub Actions) uygulamayı başsız tarayıcıda Bölge kipinde açar ve window.gkOzet() ile «Bugün» sekmesindeki kutu yazılarını AYNEN okur;
@@ -9705,12 +9799,26 @@ function bgSetTab(t, first){
 }
 
 /* ----- Ayarlar penceresi (Bölge) ----- */
+function bgHdrInit(){                                                         /* 50. sürüm: Bölge başlığı mağaza uygulamaları gibi: profil · mesaj · ayarlar */
+  var set = $('#btnSet'), me = $('#btnMe'), c;
+  if (set && !$('#btnBm')){ c = el('button', 'hbtn'); c.id = 'btnBm'; c.type = 'button'; c.setAttribute('aria-label', 'Mesajlar'); c.innerHTML = IC.chat + '<span class="cbadge" id="bgMsgBd" hidden></span>'; set.parentNode.insertBefore(c, set); c.addEventListener('click', function(){ bgSetTab('msg'); }); }
+  if (me){ me.hidden = false; me.addEventListener('click', function(e){ e.stopPropagation(); bgProf(); }); }
+  bgHdrTick(); setInterval(bgHdrTick, 3000);
+}
+function bgHdrTick(){
+  var me = $('#btnMe'), t = $('#bcTab'), b = $('#bgMsgBd'), nm = BM.name || 'Bölge Müdürü', d = LS.get('gk_bav') || '', sg;
+  if (me){ if (!CX_JPG.test(d)) d = ''; sg = nm + '|' + d.length; if (me.getAttribute('data-sg') !== sg){ me.setAttribute('data-sg', sg); me.innerHTML = d ? '<span class="cav"><img src="' + esc(d) + '" alt=""></span>' : '<span class="cav k' + chHue(nm) + '">' + esc(iniOf(nm)) + '</span>'; me.setAttribute('aria-label', 'Profilim: ' + nm); } }
+  if (b && t){ b.hidden = t.hidden; b.textContent = t.textContent; }
+}
 function bgSheetRender(){
-  var h = '', on = !!PF.push;
-  h += '<div class="shh"><h2 id="shtitle">Ayarlar</h2><button class="shx" type="button" data-act="close" aria-label="Kapat">×</button></div>';
-  h += funVerHTML() + themeHTML();
-  h += '<span class="shl" style="margin-top:16px">Giriş listesi</span><p class="shs">Şubenin iletişim danışmanlarına kod gönder, kişi ekle ya da çıkar.</p><button class="shb" type="button" data-act="kisi">Kişiler</button>';
-  h += '<span class="shl" style="margin-top:16px">Bildirim</span>';
+  var h = '', on = !!PF.push, nm = BM.name || 'Bölge Müdürü', bil = '', sub = '', bag = '';
+  h += '<div class="shh wel" data-sh="ayar"><button type="button" class="wav" data-act="bprof" aria-label="Profil fotoğrafını değiştir">' + bgAvBig(nm) + '<i class="wcam">' + IC.cam + '</i></button>'
+    + '<div class="wt"><h2 id="shtitle">' + (nm === BM_DEF ? 'Hoş geldin' : 'Hoş geldin, ' + esc(String(nm).split(' ')[0])) + '</h2><small>Bölge Müdürü · ' + BG.list.length + ' şube</small></div><button class="shx" type="button" data-act="close" aria-label="Kapat">×</button></div>';
+  h += funVerHTML();
+  h += '<button class="shb" type="button" data-act="kisi" style="margin-top:12px">Kişiler</button><p class="shs sm">Şubelerin iletişim danışmanlarına kod gönder, kişi ekle ya da çıkar.</p>';
+  BG.acc = 1;
+  h += accHTML('gor', 'Görünüm', themeHTML() + funLookHTML());
+  h += '<span class="bgacc-b" hidden>';
   h += '<p class="shs">Şubelerde biri satış girince bu telefona bildirim düşer. Başlıkta şube adı, altında kişi ve rakamlar olur.</p>';
   h += '<div class="pcard" id="pushCard">' + pushCardInner() + '</div>';
   h += rcBgSwHTML();
@@ -9725,7 +9833,22 @@ function bgSheetRender(){
   h += '<span class="shl" style="margin-top:16px">Bu ekranı başka telefona kur</span><button class="shb g" type="button" data-act="bcopy">Bölge linkini kopyala</button>'
     + '<p class="shs sm">Bu link bütün şubelerin kodunu taşır. Yalnızca kendin kullan, kimseyle paylaşma.</p>';
   h += '<div class="shmsg" id="shmsg" role="status" aria-live="polite"></div>';
-  $('#sheet').innerHTML = h;
+  $('#sheet').innerHTML = bgAccWrap(h);
+}
+/* ----- 50. sürüm: Bölge Ayarlar mağaza uygulamaları gibi (açılır başlıklar) ----- */
+function bgAvBig(nm){ var d = LS.get('gk_bav') || ''; if (!CX_JPG.test(d)) d = ''; return d ? '<span class="cav big"><img src="' + esc(d) + '" alt=""></span>' : '<span class="cav big k' + chHue(nm) + '">' + esc(iniOf(nm)) + '</span>'; }
+function bgAccWrap(h){                                                         /* eski düz içerik → başlıklara bölünür */
+  var i = h.indexOf('<span class="bgacc-b" hidden>'), head = h.slice(0, i), rest = h.slice(i + '<span class="bgacc-b" hidden>'.length), a, b, c, msg;
+  msg = '<div class="shmsg" id="shmsg" role="status" aria-live="polite"></div>';
+  rest = rest.replace(msg, '');
+  a = rest.indexOf('<span class="shl" style="margin-top:16px">Hangi şubeden bildirim gelsin</span>');
+  b = rest.indexOf('<span class="shl" style="margin-top:16px">Şube ekle veya değiştir</span>');
+  c = rest.slice(b);
+  return head
+    + accHTML('bil', 'Bildirim ve ses', rest.slice(0, a) + rest.slice(a, b))
+    + accHTML('egl', 'Eğlence', funEglHTML())
+    + accHTML('bag', 'Şubeler ve bağlantı', c)
+    + msg;
 }
 function bgOpenSheet(){ E.from = document.activeElement; $('#sheetw').hidden = false; bgSheetRender(); try { $('#sheet').focus(); } catch(e){} }
 function bgCloseSheet(){ $('#sheetw').hidden = true; if (E.from && E.from.focus){ try { E.from.focus(); } catch(e){} } }
@@ -9748,6 +9871,22 @@ function bgJoin(slug, text, msgEl){
   bgRender(true); bgRefresh();
   return true;
 }
+function bgProf(){                                                             /* 50. sürüm: Bölge müdürünün fotoğrafı: bütün şubelerin «av/m» kaydına + Bölge sohbetine */
+  var c = bmConn(), ev, th;
+  if (!c.length){ bgMsgSheet('Önce bir şube bağla.'); return; }
+  ev = bcEnv(c[0].s); th = bcTh(c[0].s);
+  if (th.cx !== true) th.cx = true;                                             /* av kuralı canlıda var (Yazışmalar'daki fotoğrafla aynı kayıt) */
+  if (!BC.avHook){
+    BC.avHook = 1;
+    ev.avLocal = function(d){
+      if (d) LS.set('gk_bav', d); else LS.del('gk_bav');
+      if (RC.rk && rcDb()) xhr('PUT', rcUrl('/av/m.json?print=silent'), d ? '{"t":{".sv":"timestamp"},"d":' + JSON.stringify(d) + ',"n":' + JSON.stringify(BM.name) + '}' : 'null', function(){});
+      if (!$('#sheetw').hidden) bgSheetRender();
+    };
+  }
+  cxProfile(ev);
+}
+function bgMsgSheet(t){ var m = $('#shmsg'); if (m){ m.className = 'shmsg ok'; m.textContent = t; } }
 function bgSheetClick(e){
   var b = e.target, act, k, m, inp;
   if (b.id === 'shbg'){ bgCloseSheet(); return; }
@@ -9755,6 +9894,8 @@ function bgSheetClick(e){
   if (!b || b === this) return;
   act = b.getAttribute('data-act'); k = b.getAttribute('data-k');
   if (act === 'close') bgCloseSheet();
+  else if (act === 'acc'){ accToggle(b.getAttribute('data-k')); return; }
+  else if (act === 'bprof'){ bgProf(); return; }
   else if (prefAct(act, b)) return;
   else if (act === 'kisi'){ bgCloseSheet(); ksOpen(); }
   else if (act === 'bmute'){
@@ -9785,8 +9926,8 @@ function bgInitUi(){
   document.documentElement.classList.add('bolge');
   document.body.setAttribute('data-tab', 'gid');
   tabs.innerHTML = '<i class="tabpill" id="pill" aria-hidden="true"></i>'
-    + '<button class="tab" id="tabBG" type="button" role="tab" aria-selected="true" aria-controls="viewBG">Gidişatlar</button>'
-    + '<button class="tab" id="tabBB" type="button" role="tab" aria-selected="false" aria-controls="viewBB" tabindex="-1">Bugün</button>'
+    + '<button class="tab" id="tabBB" type="button" role="tab" aria-selected="true" aria-controls="viewBB">Bugün</button>'
+    + '<button class="tab" id="tabBG" type="button" role="tab" aria-selected="false" aria-controls="viewBG" tabindex="-1">Gidişatlar</button>'
     + '<button class="tab" id="tabBM" type="button" role="tab" aria-selected="false" aria-controls="viewBM" tabindex="-1">Mesaj<span class="tbd" id="bcTab" hidden></span></button>'
     + '<button class="tab" id="tabBY" type="button" role="tab" aria-selected="false" aria-controls="viewBY" tabindex="-1">MMA<span class="tbd" id="yrBdB" hidden></span></button>';
   if (hb) tabs.appendChild(hb);                                                 /* 34. sürüm: «Hızlı Erişim» Bölge'de de sekme sırasında */
@@ -9795,18 +9936,18 @@ function bgInitUi(){
   $('#tabBM').addEventListener('click', function(){ if (BG.tab !== 'msg') bgSetTab('msg'); });
   $('#tabBY').addEventListener('click', function(){ if (BG.tab !== 'yr') bgSetTab('yr'); });
   tabs.addEventListener('keydown', function(e){
-    var k = e.key, o = ['gid', 'bb', 'msg', 'yr'], i;
+    var k = e.key, o = ['bb', 'gid', 'msg', 'yr'], i;
     if (k !== 'ArrowRight' && k !== 'ArrowLeft') return;
     e.preventDefault();
     i = Math.max(0, Math.min(3, o.indexOf(BG.tab) + (k === 'ArrowRight' ? 1 : -1)));
-    bgSetTab(o[i]); $('#tab' + ['BG', 'BB', 'BM', 'BY'][i]).focus();
+    bgSetTab(o[i]); $('#tab' + ['BB', 'BG', 'BM', 'BY'][i]).focus();
   });
   bmInit(); bcInit(); rcInit(); sqInit(); kzInit(); sgInit();
   rb.hidden = false; rb.className = 'hbtn'; rb.setAttribute('aria-label', 'Yenile');
   rb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>';
   rb.addEventListener('click', function(){ BG.last = 0; bgRefresh(); });
   $('#btnSet').addEventListener('click', bgOpenSheet);
-  ksBtnInit();
+  ksBtnInit(); bgHdrInit();
   $('#sheetw').addEventListener('click', bgSheetClick);
   document.addEventListener('keydown', function(e){ if ((e.key === 'Escape' || e.keyCode === 27) && !$('#sheetw').hidden) bgCloseSheet(); });
   $('#main').addEventListener('click', bgMainClick);
@@ -9837,7 +9978,7 @@ function bgInit(){
   bgInitUi();
   hubInit(); tgInit();
   pwaUpdate();
-  bgSetTab(LS.get('gk_btab') === 'bb' ? 'bb' : 'gid', true);
+  bgSetTab(LS.get('gk_btab') === 'gid' ? 'gid' : 'bb', true);
   bgRender(true);
   pushBoot();
   applyAnim();
@@ -9856,6 +9997,7 @@ function bgInit(){
    ortak kayda yazılan TEK şey sohbet mesajıdır (bu sekme ve «Yazışmalar», js_bchat.js).
    Kural: sohbet düğümü (c) Firebase kurallarında vardır; yoksa yazma reddedilir ve ekranda tek seferlik ayar yönergesi çıkar. */
 var BM = { to:null, name:'Bölge Müdürü', confirm:false, busy:false, res:null, hist:[], rules:false, rulesNew:false, probeAt:0, probing:false, edit:false, sig:'', loaded:false };
+var BC_SUBE = false;
 var BM_MAX = 500, BM_DEF = 'Bölge Müdürü', BM_HIST = 20;
 
 /* ----- yardımcılar ----- */
@@ -10327,7 +10469,7 @@ function bcTick(){
   var now = Date.now(), c, i, th, iv;
   clearTimeout(BC.tm); BC.tm = 0;
   if (document.hidden) return;
-  c = bmConn();
+  c = BC_SUBE ? bmConn() : [];                                                 /* Bölge müdürü şube gruplarında değil: yalnızca Bölge sohbeti + Toplu mesaj */
   for (i = 0; i < c.length; i++){
     th = bcTh(c[i].s);
     iv = BC.cur === c[i].s ? BC_FAST : (BG.tab === 'msg' && BC.sub === 'chat' ? BC_LIST : BC_BG);
@@ -10345,7 +10487,7 @@ function bcUnread(slug){
   for (id in th.map) if (th.map.hasOwnProperty(id) && th.map[id].t > rt && th.map[id].n !== BM.name && cxUnreadOk(th.map[id])) n++;
   return n;
 }
-function bcUnreadAll(){ var n = 0; bmConn().forEach(function(x){ n += bcUnread(x.s); }); return n + rcUnread(); }
+function bcUnreadAll(){ var n = 0; if (BC_SUBE) bmConn().forEach(function(x){ n += bcUnread(x.s); }); return n + rcUnread(); }
 function bcMark(slug){
   var th = BC.th[slug];
   if (th && th.ready && (BC.rd[slug] == null || BC.rd[slug] < th.lastT)){ BC.rd[slug] = th.lastT; bcSaveRead(); }
@@ -10435,6 +10577,13 @@ function bcRenderList(){
   var box = $('#bcBox'), rows, h = '', sg, bad = false;
   if (!box || BC.sub !== 'chat') return;
   rows = bcRows();
+  if (!BC_SUBE){
+    sg = 'x|' + rcSig() + '|' + rows.length;
+    if (sg === BC.sig && box.firstChild) return;
+    BC.sig = sg;
+    box.innerHTML = '<div class="bcl">' + rcRowHTML() + '</div><p class="bmnote">Şube gruplarında değilsin. Şubelere yazmak için «Toplu mesaj»ı kullan; mesajın seçtiğin şubelerin grubuna gider.</p>';
+    return;
+  }
   rows.forEach(function(r){ if (r.th && r.th.err === 'rules') bad = true; });
   sg = rows.map(function(r){
     return r.it.s + ':' + (r.last ? r.last.id + r.last.t : '') + ':' + (r.th ? r.th.lastT : 0) + ':' + r.un + ':' + (r.th ? (r.th.ready ? 1 : 0) + r.th.err + (r.th.bad > 2 ? 'b' : '') : '-');
@@ -10551,6 +10700,7 @@ function bcOlder(){
   });
 }
 function bcOpen(slug){
+  if (!BC_SUBE) return;
   var it = bmFind(slug), c;
   if (!it || !it.k) return;
   if (!BM.loaded) bmLoad();
@@ -11616,6 +11766,7 @@ function hubVdView(t){
   sh = m.sh[HUB.vi]; z = hubVdZ(sh);
   cap = Math.max(110, Math.round(window.innerWidth * 0.42));
   me = BG.on ? '' : vdAscii(hubMe());
+  yoMark(t, { id:ozVdId(V.t) });                                               /* 50. sürüm: vardiyayı açan «okudu» sayılır */
   h = '<div class="hb-meta"><b>' + esc(sh.l || sh.n) + '</b><i>' + (V.u ? 'Yükleyen ' + esc(V.u) + ' · ' : '') + esc(hubWhen(V.t)) + '</i></div><div class="hb-vt">';
   if (m.sh.length > 1){
     h += '<span class="hb-seg" role="tablist" aria-label="Çizelge">';
@@ -11941,6 +12092,70 @@ function hubBtn(){                                                            /*
   b.hidden = h;
   try { movePill(true); segAlign(); } catch(e){}
 }
+/* ===== 50. sürüm: Bölge ▸ Hızlı Erişim ▸ «Yayın özeti» — şube × (Yarışma, Fiyat, Kampanya, Vardiya): son yayın tarihi + okuyan/toplam ===== */
+var OZ = { open:false, tm:0, sel:null };
+var OZ_COL = [['sy', 'Yarışma'], ['pf', 'Fiyat'], ['km', 'Kampanya'], ['vd', 'Vardiya']];
+function ozVdId(t){ return typeof t === 'number' && t > 0 ? 'vd' + ('00000000' + Math.floor(t).toString(36)).slice(-8) : ''; }
+function ozLast(tid, k){                                                     /* { id, t, n, k } ya da null */
+  var s = hubSt(tid), a, b, x;
+  if (k === 'vd') return s.vd && s.vd.ok && s.vd.m && s.vd.t > 0 ? { id:ozVdId(s.vd.t), t:s.vd.t, k:'vd', n:'Vardiya' } : null;
+  if (k === 'km'){ a = ozLast(tid, 'tk'); b = ozLast(tid, 'mk'); return a && b ? (a.t >= b.t ? a : b) : (a || b); }
+  a = s[k] && s[k].items; if (!a || !a.length) return null;
+  x = a[0]; return { id:x.id, t:x.t, k:k, n:hubPubTi(x) };
+}
+function ozGot(tid, k){ var s = hubSt(tid); if (k === 'km') return !!(s.tk.items && s.mk.items); if (k === 'vd') return !!(s.vd.ok || s.vd.err); return !!(s[k] && s[k].items); }
+function ozCell(t, k){
+  var x = ozLast(t.id, k), sp, n, cls, d;
+  if (!ozGot(t.id, k)) return '<td><span class="oz-c n">…</span></td>';
+  if (!x) return '<td><span class="oz-c n">—</span></td>';
+  d = new Date(x.t); d = hubP2(d.getDate()) + '.' + hubP2(d.getMonth() + 1);
+  if (!YO.d[t.id]) return '<td><button type="button" class="oz-c n" data-hb="ozc" data-t="' + esc(t.id) + '" data-k="' + k + '"><b>' + d + '</b><i>…</i></button></td>';
+  sp = yoSplit(t, x.id); n = sp.yes.length + sp.no.length;
+  cls = !n ? 'n' : (sp.no.length === 0 ? 'g' : (sp.yes.length * 2 >= n ? 'y' : 'r'));
+  return '<td><button type="button" class="oz-c ' + cls + '" data-hb="ozc" data-t="' + esc(t.id) + '" data-k="' + k + '"><b>' + d + '</b><i>' + sp.yes.length + '/' + n + '</i></button></td>';
+}
+function ozHTML(){
+  var ts = hubTargets(), h = '', i, j;
+  h += '<div class="oz-lg"><span><i style="background:#2fbf71"></i>herkes okudu</span><span><i style="background:#e0a800"></i>yarıdan çoğu</span><span><i style="background:#d64545"></i>az okundu</span><span>— yayın yok</span></div>';
+  h += '<div class="oz-w"><table class="oz-t"><thead><tr><th>Şube</th>';
+  for (j = 0; j < OZ_COL.length; j++) h += '<th>' + OZ_COL[j][1] + '</th>';
+  h += '</tr></thead><tbody>';
+  for (i = 0; i < ts.length; i++){
+    h += '<tr><td class="oz-n">' + esc(ts[i].name) + '</td>';
+    for (j = 0; j < OZ_COL.length; j++) h += ozCell(ts[i], OZ_COL[j][0]);
+    h += '</tr>';
+  }
+  h += '</tbody></table></div><p class="hb-hint">Her kutuda: üstte son yayının tarihi, altta okuyan / toplam İletişim Danışmanı. Kutuya dokun: kimin okuduğu ve «Aç».</p>';
+  return h;
+}
+function ozLoad(){
+  var ts = hubTargets(), ks = ['sy', 'pf', 'tk', 'mk'], i, j, s;
+  for (i = 0; i < ts.length; i++){
+    s = hubSt(ts[i].id);
+    for (j = 0; j < ks.length; j++) if (!s[ks[j]].items && !s[ks[j]].busy) hubLoad(ts[i].id, ks[j]);
+    if (!s.vd.ok && !s.vd.busy) hubLoad(ts[i].id, 'vd');
+    YO.at[ts[i].id] = 0; yoFetch(ts[i]);
+  }
+}
+function ozOpen(){
+  OZ.open = true; HUB.page = 'oz'; ozLoad(); hubRender();
+  clearInterval(OZ.tm); OZ.tm = setInterval(function(){ if (!HUB.open || HUB.page !== 'oz'){ clearInterval(OZ.tm); OZ.open = false; return; } var b = $('#hubBody'); if (b && !$('#hubSheet:not([hidden])')) b.innerHTML = ozHTML(); }, 1500);
+}
+function ozSheet(tid, k){
+  var t = hubTgt(tid), x = t ? ozLast(tid, k) : null, sp, nm = '', i;
+  if (!x) return;
+  for (i = 0; i < OZ_COL.length; i++) if (OZ_COL[i][0] === k) nm = OZ_COL[i][1];
+  sp = yoSplit(t, x.id); OZ.sel = { tid:tid, k:x.k };
+  hubSheetOpen('<div class="cxs-bg" data-hb="sx"></div><div class="cxs-p" role="document"><h3 class="hb-sh">' + esc(t.name) + ' · ' + esc(nm) + '</h3><p class="cxs-h">' + esc(hubWhen(x.t)) + (x.k !== 'vd' ? ' · «' + esc(x.n) + '»' : '') + '</p>'
+    + '<div class="yo-g"><b>Okudu (' + sp.yes.length + ')</b><p>' + (sp.yes.length ? esc(sp.yes.join(', ')) : 'Henüz kimse açmadı.') + '</p></div>'
+    + '<div class="yo-g no"><b>Okumadı (' + sp.no.length + ')</b><p>' + (sp.no.length ? esc(sp.no.join(', ')) : 'Herkes okudu ✓') + '</p></div>'
+    + '<button type="button" class="cxs-b hb-pub" data-hb="ozgo"><span>Aç</span></button><button type="button" class="cxs-b g" data-hb="sx"><span>Kapat</span></button></div>');
+}
+function ozGo(){
+  var o = OZ.sel; if (!o) return;
+  hubSheetClose(true); HUB.tid = o.tid; HUB.page = 'sec'; HUB.sec = o.k; hubEnsure(false); hubRender();
+}
+function ozTile(){ return '<button type="button" class="hb-tile" data-hb="oz"><span class="hb-ti">📊</span><span class="hb-tx"><b>Yayın özeti</b><i>Şube şube son yayınlar ve kimin okuduğu</i></span><span class="hb-go">' + IC.hchev + '</span></button>'; }
 function hubHome(ts){
   var h = '', i, k, any, j;
   if (!ts.length) return '<p class="hb-em">' + (BG.on ? 'Önce bir şubenin bağlantısını ekle.' : 'Önce mağazaya bağlan (Ayarlar).') + '</p>';
@@ -11950,6 +12165,7 @@ function hubHome(ts){
   if (hubRowOn('sg', ts)) h += sgHubTile();
   if (hubRowOn('cs', ts)) h += csHubTile();
   if (hubRowOn('fb', ts)) h += fbHubTile();
+  if (BG.on && FEAT_GV) h += ozTile();
   for (i = 0; i < HB_SEC.length; i++){
     k = HB_SEC[i].k; any = false;
     if (!hubRowOn(k, ts)) continue;
@@ -12007,6 +12223,10 @@ function hubRender(){
     tg.hidden = ts.length < 2; if (!tg.hidden) tg.innerHTML = csChips(ts);
     act.hidden = true;
     h = csSee() ? csView() : '<p class="hb-em">Bu bölümü görmek için giriş yapmalısın.</p>';
+  } else if (HUB.page === 'oz'){
+    title = 'Yayın özeti'; sub = 'Bölge · ' + ts.length + ' şube';
+    tg.hidden = true; act.hidden = true;
+    h = ozHTML();
   } else if (HUB.page === 'fb'){
     title = 'Geri bildirimler'; sub = 'Bölge · ' + ts.length + ' şube';
     tg.hidden = true; act.hidden = true;
@@ -12429,6 +12649,7 @@ function tgShow(){                                                           /* 
 function tgBtn(){                                                            /* «Bölge» alt başlığı: yalnız bölge odasına bağlı şube cihazında */
   var b = $('#segTg'), can = tgCan();
   if (b && b.hidden === can){ b.hidden = !can; segAlign(); }
+  var tt = $('#tabTg'); if (tt && tt.hidden === can){ tt.hidden = !can; movePill(true); }
   if (can){ tgPubSoon(); return; }
   if (GVIEW === 'bolge') setGView('kart');
   if (!BG.on){ TG.rec = null; TG.at = 0; }
@@ -12467,7 +12688,8 @@ function tgBgBtn(){                                                          /* 
   if (BG.on && has) tgBgSync();
 }
 function tgInit(){
-  var v = $('#tgv'), sb = $('#segTg');
+  var v = $('#tgv'), sb = $('#segTg'), tt = $('#tabTg');
+  if (tt) tt.addEventListener('click', tgTabGo);
   if (v) v.addEventListener('click', tgClick);
   if (sb) sb.addEventListener('click', function(){ setGView('bolge'); });
   document.addEventListener('keydown', function(e){ if ((e.key === 'Escape' || e.keyCode === 27) && $('#tgov') && !$('#tgov').hidden) tgBgClose(); });
@@ -13836,6 +14058,9 @@ function hubClick(e){
   else if (a === 'sq') sqOpen();
   else if (a === 'kz') kzOpen();
   else if (a === 'sg') sgOpen();
+  else if (a === 'oz') ozOpen();
+  else if (a === 'ozc') ozSheet(b.getAttribute('data-t'), b.getAttribute('data-k'));
+  else if (a === 'ozgo'){ OZ.back = true; ozGo(); }
   else if (a === 'cs') csOpen();
   else if (a === 'fb') fbOpen();
   else if (a === 'fbcp') fbCopy(b.getAttribute('data-i'));
@@ -13852,7 +14077,8 @@ function hubAct(){
 function hubBack(){
   var s = $('#hubSheet');
   if (s && !s.hidden){ hubSheetClose(false); return; }
-  if (HUB.page === 'sec' || HUB.page === 'cs' || HUB.page === 'fb'){ HUB.page = 'home'; HUB.sec = ''; hubNote('', true); hubRender(); return; }
+  if (HUB.page === 'sec' && OZ.sel && OZ.back){ OZ.back = false; HUB.page = 'oz'; HUB.sec = ''; hubRender(); return; }
+  if (HUB.page === 'sec' || HUB.page === 'cs' || HUB.page === 'fb' || HUB.page === 'oz'){ HUB.page = 'home'; HUB.sec = ''; hubNote('', true); hubRender(); return; }
   hubClose();
 }
 function hubBuild(){
@@ -13926,8 +14152,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 65;
-var FUN_VER = 49;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 66;
+var FUN_VER = 50;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -18375,7 +18601,7 @@ function sgDerive(k){
   SG.dc[k] = c;
   return c;
 }
-function sgMode(){ return BG.on ? 'b' : (lgRole() === 'm' ? 'm' : ''); }
+function sgMode(){ var r = lgRole(); return BG.on ? 'b' : (r === 'm' || r === 'y' || r === 'p' ? 'm' : ''); }      /* 50. sürüm: şubedeki herkes görür */
 function sgDb(){ return BG.on ? DEFAULT_DB : (E.cfg ? E.cfg.u : ''); }
 function sgCacheKey(mk){ return 'gk_sgc_' + String(mk).slice(0, 12); }
 function sgMk(){                                                                  /* müdür oturumu: bu mağazanın yolu ('' = yok) */
@@ -18713,14 +18939,21 @@ function sgPane(d, i){
   for (j = 0; j < d.metrics.length; j++) h += sgTrow(d, d.metrics[j].n);
   return h + '</table></div><div class="sgnt">Excel\'deki sütun başlıklarının aynısı. Sağa kaydırarak tümünü görebilirsiniz.</div></div></section>';
 }
+function sgKvKeep(k, v, d){                                                    /* 50. sürüm: başlıkta zaten yazanlar tekrar edilmez */
+  var t = String(v).toLocaleUpperCase ? String(v).toUpperCase() : String(v);
+  if (k === 'Şube' || k === 'İlçe' || k === 'Konum' || k === 'Segment' || k === 'Sıra' || k === 'Kulvar bayi adedi') return false;
+  if (k === 'Kulvar' && d.konum && String(d.konum).toUpperCase() === t) return false;
+  if (k === 'İl' && d.ilce && String(d.ilce).toUpperCase() === t) return false;
+  return true;
+}
 function sgDetailHTML(d, name, canBack){
   var pane = Math.max(0, Math.min(SG_TABS.length - 1, SG.pane)), info = [['Şube', name], ['Bayi kodu', d.code], ['Bayi adı', d.name], ['İl', d.il], ['İlçe', d.ilce], ['Konum', d.konum], ['Bölge', d.bolge], ['Direktörlük', d.dir], ['Bölge Müdürü', d.bm],
     ['Turkcell SY', d.tsy], ['Kulvar', d.kulvar], ['Segment', d.segment], ['Kulvar bayi adedi', d.kulvarAdet], ['Sıra', d.sira + '/' + d.kulvarAdet]], h, i, tabs = '';
   for (i = 0; i < SG_TABS.length; i++) tabs += '<button type="button" role="tab" aria-selected="' + (i === pane) + '" class="' + (i === pane ? 'on' : '') + '" data-sg="pane" data-i="' + i + '">' + SG_TABS[i] + '</button>';
-  h = '<div class="sgbar"><div class="sgr1"><div class="sgnm">' + (canBack ? '<button type="button" class="sgbk" data-sg="back">‹ Şubeler</button>' : '') + '<b>' + esc(name) + '</b><span>' + esc(d.ilce || d.il) + ' · ' + esc(d.konum) + '</span><p>' + sgSeg(d.segment) + '</p></div>'
-    + '<div class="sgbig">' + sgNf(d.skor, 1) + '<small>mağaza skoru</small></div></div><div class="sgtabs" role="tablist" aria-label="Segment bölümleri">' + tabs + '</div></div><div class="sginfo">';
-  for (i = 0; i < info.length; i++) if (info[i][1] != null && info[i][1] !== '') h += '<span>' + info[i][0] + ': <b>' + esc(String(info[i][1])) + '</b></span>';
-  h += '</div>' + (d.analiz ? '<div class="sgan ' + (d.anDir === 'up' ? 'up' : d.anDir === 'dn' ? 'dn' : '') + '">' + esc(d.analiz) + '</div>' : '');
+  h = '<div class="sgbar sgb2"><div class="sgr1"><div class="sgnm">' + (canBack ? '<button type="button" class="sgbk" data-sg="back">‹ Şubeler</button>' : '') + '<b>' + esc(name) + '</b><span>' + esc(d.ilce || d.il) + (d.konum && !(d.kulvar && String(d.kulvar).toUpperCase().indexOf(String(d.konum).toUpperCase()) === 0) ? ' · ' + esc(d.konum) : '') + '</span><p>' + sgSeg(d.segment) + '</p></div>'
+    + '<div class="sgbig">' + sgNf(d.skor, 1) + '<small>mağaza skoru</small>' + (d.sira ? '<em>Kulvarda ' + esc(String(d.sira)) + '. / ' + esc(String(d.kulvarAdet)) + '</em>' : '') + '</div></div><dl class="sgkv">';
+  for (i = 0; i < info.length; i++) if (info[i][1] != null && info[i][1] !== '' && sgKvKeep(info[i][0], info[i][1], d)) h += '<div><dt>' + info[i][0] + '</dt><dd>' + esc(String(info[i][1])) + '</dd></div>';
+  h += '</dl></div><div class="sgtabw"><div class="sgtabs" role="tablist" aria-label="Segment bölümleri">' + tabs + '</div></div>' + (d.analiz ? '<div class="sgan ' + (d.anDir === 'up' ? 'up' : d.anDir === 'dn' ? 'dn' : '') + '">' + esc(d.analiz) + '</div>' : '');
   return h + sgPane(d, pane);
 }
 
@@ -18919,6 +19152,10 @@ function sgRender(force){
   $('#sgMsg').className = 'hb-msg' + (nt && ((SG.fileMsg && !SG.fileOk) || SG.err === 'rules' || (!SG.fileMsg && SG.net !== 'ok' && SG.net !== 'bekle')) ? ' er' : '');
   body.innerHTML = h;
   body.scrollTop = top;
+  if (SG.pj){                                                                     /* 50. sürüm: sekme değişti → yeni bölüm başından görünsün (eski kaydırma yerinde kalmasın) */
+    SG.pj = 0;
+    (function(){ var bar = body.querySelector('.sgbar.sgb2'), at; if (!bar) return; at = bar.getBoundingClientRect().bottom - body.getBoundingClientRect().top + body.scrollTop; if (body.scrollTop > at) body.scrollTop = at; })();
+  }
   nodes = body.querySelectorAll('.sgtabs button.on');
   if (nodes.length && nodes[0].parentNode) nodes[0].parentNode.scrollLeft = Math.max(0, nodes[0].offsetLeft - 12);
   if (fk){ nodes = c.querySelectorAll('[data-sg]'); for (i = 0; i < nodes.length; i++) if (sgFocusKey(nodes[i]) === fk){ try { nodes[i].focus(); } catch(e){} break; } }
@@ -19044,7 +19281,7 @@ function sgClick(e){
   a = b.getAttribute('data-sg'); v = b.getAttribute('data-v');
   if (a === 'close') sgBack();
   else if (a === 'back'){ SG.sel = ''; SG.pane = 0; SG.sig = ''; sgRender(true); try { $('#sgBody').scrollTop = 0; } catch(x){} }
-  else if (a === 'pane'){ v = parseInt(b.getAttribute('data-i'), 10); if (v >= 0 && v < SG_TABS.length && v !== SG.pane){ SG.pane = v; SG.sig = ''; sgRender(true); } }
+  else if (a === 'pane'){ v = parseInt(b.getAttribute('data-i'), 10); if (v >= 0 && v < SG_TABS.length && v !== SG.pane){ SG.pane = v; SG.sig = ''; SG.pj = 1; sgRender(true); } }
   else if (a === 'view'){ if (v !== SG.view){ SG.view = v === 'c' ? 'c' : 'l'; SG.sig = ''; sgRender(true); try { $('#sgBody').scrollTop = 0; } catch(x2){} } }
   else if (a === 'seg'){ SG.seg = v || 'ALL'; SG.sig = ''; sgRender(true); }
   else if (a === 'cmp'){ SG.cmp = v === 'pct' || v === 'ad' ? v : 'skor'; SG.sig = ''; sgRender(true); }
@@ -19064,7 +19301,7 @@ function sgHubSub(){
 function sgHubSig(){ return sgMode() ? [sgMode(), sgHave() ? 1 : 0, sgNewest(), SG.seen].join(':') : ''; }
 function sgHubTile(){
   if (!sgMode()) return '';
-  return '<button type="button" class="hb-tile sghub" data-hb="sg"><span class="hb-ti sgic">' + IC.sgi + '</span><span class="hb-tx"><b>Segment<em class="sglk">' + IC.kzl + 'yalnız müdür ve Bölge</em></b><i>' + esc(sgHubSub()) + '</i></span>'
+  return '<button type="button" class="hb-tile sghub" data-hb="sg"><span class="hb-ti sgic">' + IC.sgi + '</span><span class="hb-tx"><b>Segment<em class="sglk">' + IC.kzl + 'şubede herkes görür</em></b><i>' + esc(sgHubSub()) + '</i></span>'
     + (sgIsNew() ? '<span class="hb-nw">Yeni</span>' : '') + '<span class="hb-go">' + IC.hchev + '</span></button>';
 }
 
