@@ -9065,7 +9065,7 @@ function rpShare(){
    Bölge → şube: g/<kod>/gv/<id> = { t: sunucu saati, m: görev (1-300), n: yazan (1-40) }
    Şube (müdür / müdür yardımcısı) → «Yaptım»: g/<kod>/gy/<id> = { t: sunucu saati, n: yapan (1-40), f?: fotoğraf (jpeg, ≤ 60000 karakter) }
    Bildirim: yeni görev → şubenin müdür konusu (tpMgr); yapıldı → Bölge'nin dinlediği «yukarı» konusu (tpUp). Görev metni bildirime YAZILMAZ. */
-var FEAT_GV = false;                                                       /* 43–44. sürüm: Firebase kuralı (gv, gy, yo) canlıya eklenince true */
+var FEAT_GV = true;                                                        /* 43–44. sürüm: Firebase kuralı (gv, gy, yo) canlıya eklenince true */
 var GV = { at:0, busy:false, gv:{}, gy:{}, pend:'', bz:{ busy:0, rows:{}, sel:{}, msg:'' } };
 var GV_MAX = 300, GV_FMAX = 60000, GV_KEEP = 86400000;
 function gvTxt(t){ return String(t == null ? '' : t).replace(/\s+/g, ' ').replace(/^ | $/g, ''); }
@@ -13901,8 +13901,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 62;
-var FUN_VER = 46;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 63;
+var FUN_VER = 47;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
