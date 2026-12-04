@@ -3453,6 +3453,84 @@ html:not([data-theme="light"]) .dmr-a .cav[class*=" k"]{color:#0B0F1E}
 .cxr-big img{display:block;width:64vw;height:64vw;max-width:280px;max-height:280px;border-radius:24px;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .cxr-top.c{text-align:center}
 
+/* ================= 78. sürüm: Mesaj bilgisi · yuvarlak profil · sola kaydır · okundu n/N ================= */
+/* mesaj köşesinde: cyan çift tik + okuyan/alıcı (5/8); kimse okumadıysa tek gri tik */
+.cr{display:inline-flex;align-items:center;gap:3px;margin-left:4px;vertical-align:-3px;font-size:calc(11.5px*var(--fz,1));font-weight:700;letter-spacing:0;line-height:1;opacity:.6}
+.cr svg{width:15px;height:15px;flex:none}
+.cr i{font-style:normal}
+.cr.rd{opacity:1;color:var(--cy);font-weight:850}
+.cr.rd svg{width:17px;height:17px}
+/* mesajı sola kaydır */
+.cm{position:relative;touch-action:pan-y}
+.ch-list{overflow-x:hidden}
+.cm.swp{will-change:transform}
+.cm.swb{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.mi-sw{position:absolute;left:100%;top:50%;width:64px;margin-top:-26px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--cy);opacity:0;pointer-events:none}
+.mi-sw i{display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--cy);border-radius:50%;transition:background .12s,color .12s}
+.mi-sw i svg{width:19px;height:19px}
+.mi-sw b{font-size:calc(11px*var(--fz,1));font-weight:800;color:var(--ink2)}
+.mi-sw.on i{background:var(--cy);color:var(--onacc)}
+/* Mesaj bilgisi */
+.mi-top,.pf-bar{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.mi-top b{font-size:calc(22px*var(--fz,1));font-weight:850;letter-spacing:-.02em}
+.mi-x,.pf-x{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--fill);color:var(--ink);cursor:pointer}
+.mi-x svg,.pf-x svg{width:18px;height:18px}
+.mi-msg{margin:0 0 6px;padding:10px 12px 8px;border-radius:16px;background:linear-gradient(rgba(var(--cyRgb),.22),rgba(var(--cyRgb),.22)) var(--card);color:var(--ink);box-shadow:0 1px 1.5px rgba(0,0,0,.13)}
+.mi-msg.o{background:var(--card)}
+html[data-theme="light"] .mi-msg{background:linear-gradient(rgba(var(--cyRgb),.13),rgba(var(--cyRgb),.13)) #fff}
+html[data-theme="light"] .mi-msg.o{background:#fff}
+.mi-tx{font-size:calc(15.5px*var(--fz,1));line-height:1.35;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.mi-mt{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:4px;font-size:calc(11.5px*var(--fz,1));color:var(--muted)}
+.mi-sec{display:flex;align-items:center;gap:8px;margin:16px 2px 8px;font-size:calc(16.5px*var(--fz,1));font-weight:850}
+.mi-si{display:grid;place-items:center;color:var(--cy)}
+.mi-si svg{width:21px;height:21px}
+.mi-n{margin-left:auto;min-width:32px;padding:3px 10px;border-radius:999px;background:var(--fill);font-size:calc(13.5px*var(--fz,1));font-weight:850;text-align:center}
+.mi-list{border-radius:16px;background:var(--fill);border:1px solid var(--line2);overflow:hidden}
+.mi-r{display:flex;align-items:center;width:100%;min-height:64px;padding:8px 10px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mi-r:first-child{border-top:0}
+.mi-r:active{background:rgba(var(--cyRgb),.08)}
+.mi-r .cav{width:46px;height:46px;margin-right:12px;font-size:calc(16px*var(--fz,1))}
+.mi-t{flex:1 1 auto;min-width:0;display:block}
+.mi-t b{display:block;font-size:calc(16px*var(--fz,1));font-weight:800;line-height:1.25;word-break:break-word;overflow-wrap:anywhere}
+.mi-t span{display:block;margin-top:1px;font-size:calc(13px*var(--fz,1));color:var(--muted)}
+.mi-w{flex:none;margin:0 4px 0 10px;font-size:calc(14px*var(--fz,1));font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mi-w.no{display:grid;place-items:center;color:var(--muted)}
+.mi-w.no svg{width:17px;height:17px}
+.mi-c{flex:none;display:grid;place-items:center;width:20px;color:var(--muted)}
+.mi-c svg{width:17px;height:17px}
+.mi-e{margin:2px 4px 6px;font-size:calc(14px*var(--fz,1));color:var(--muted)}
+.mi-fn{margin:12px 4px 2px;text-align:center;font-size:calc(12.5px*var(--fz,1));color:var(--muted)}
+/* yuvarlak profil */
+.pf-back{display:inline-flex;align-items:center;min-height:44px;margin-left:-6px;padding:0 6px 0 0;border:0;background:none;color:var(--cy);font:inherit;font-size:calc(17px*var(--fz,1));font-weight:800;cursor:pointer}
+.pf-back svg{width:22px;height:22px}
+.pf-hero{display:flex;justify-content:center;margin:2px 0 14px}
+.pf-ring{position:relative;display:block;width:min(46vw,188px);height:min(46vw,188px);padding:4px;border:0;border-radius:50%;background:linear-gradient(135deg,var(--cy),var(--vi));box-shadow:0 0 36px rgba(var(--cyRgb),.28);font:inherit}
+button.pf-ring{cursor:pointer}
+.pf-in{display:block;width:100%;height:100%;border:5px solid var(--bg);border-radius:50%;overflow:hidden;background:var(--bg)}
+.pf-av.cav{display:grid;width:100%;height:100%;margin:0;border:0;border-radius:0;font-size:calc(54px*var(--fz,1));background:var(--fill)}
+.pf-cam{position:absolute;right:2px;bottom:6px;display:grid;place-items:center;width:46px;height:46px;padding:0;border:4px solid var(--bg);border-radius:50%;background:var(--cy);color:var(--onacc);cursor:pointer}
+.pf-cam svg{width:21px;height:21px}
+.pf-name{margin:0;text-align:center;font-size:calc(26px*var(--fz,1));font-weight:850;letter-spacing:-.02em;line-height:1.15;word-break:break-word;overflow-wrap:anywhere}
+.pf-role{margin-top:4px;text-align:center;font-size:calc(16px*var(--fz,1));color:var(--ink2)}
+.pf-pill{display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:100%;margin:12px auto 0;padding:7px 15px;border-radius:999px;background:rgba(var(--cyRgb),.12);border:1px solid rgba(var(--cyRgb),.4);color:var(--cy);font-size:calc(15px*var(--fz,1));font-weight:800}
+.pf-pill svg{width:19px;height:19px;flex:none}
+.pf-pill.no{background:var(--fill);border-color:var(--line2);color:var(--ink2)}
+.pf-acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 12px}
+.pf-acts.one{grid-template-columns:1fr}
+.pf-act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:10px 8px;border-radius:18px;background:var(--fill);border:1px solid var(--line2);color:var(--cy);font:inherit;font-size:calc(15.5px*var(--fz,1));font-weight:800;text-align:center;cursor:pointer}
+.pf-act svg{width:24px;height:24px}
+.pf-act.er{color:#FF9DB0;border-color:rgba(255,157,176,.4)}
+html[data-theme="light"] .pf-act.er{color:#CC2748;border-color:rgba(204,39,72,.35)}
+.pf-tbl{border-radius:16px;background:var(--fill);border:1px solid var(--line2);overflow:hidden}
+.pf-tr{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 16px;border-top:1px solid var(--line);font-size:calc(16px*var(--fz,1))}
+.pf-tr:first-child{border-top:0}
+.pf-tr span{flex:none;color:var(--muted)}
+.pf-tr b{min-width:0;text-align:right;font-weight:800;word-break:break-word;overflow-wrap:anywhere}
+.pf-n{margin:12px 4px 4px;text-align:center;font-size:calc(14px*var(--fz,1));line-height:1.45;color:var(--muted)}
+#cxsP:focus{outline:0}
+.mi-r:focus-visible,.mi-x:focus-visible,.pf-back:focus-visible,.pf-x:focus-visible,.pf-ring:focus-visible,.pf-cam:focus-visible,.pf-act:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+@media (max-width:360px){ .pf-name{font-size:calc(23px*var(--fz,1))} .mi-r .cav{width:42px;height:42px} }
+
 /* 54. sürüm: klavye açıkken */
 html.kbd .ch-foot{padding-bottom:6px}
 html.kbd .ch-note{display:none}
@@ -7517,13 +7595,14 @@ function cxRoomPeople(ev){
 }
 function cxRoomTitle(ev){ var t = $('#' + ev.pre + 'Title'); return t && t.textContent ? t.textContent : 'Sohbet'; }
 function cxRoomHTML(ev){
-  var th = cxTh(ev.th()), ppl = cxRoomPeople(ev), h, i, x, d, row;
+  var th = cxTh(ev.th()), ppl = cxRoomPeople(ev), h, i, x, row;
+  CXS.rm = { ev:ev, ppl:ppl };                                                 /* ekrandaki sıra ile dokunma anındaki sıra aynı kalsın */
   h = '<div class="cxr-top"><b>' + esc(cxRoomTitle(ev)) + '</b><span>' + (ppl.length ? ppl.length + ' kişi' : 'Henüz kişi görünmüyor') + '</span></div>';
   if (ppl.length) h += '<div class="cxr-list">';
   for (i = 0; i < ppl.length; i++){
-    x = ppl[i]; d = phFind(th, x.n);
+    x = ppl[i];
     row = phAv(th, x.n, 'cxr-av') + '<span class="cxr-t"><b>' + esc(x.n) + (x.me ? ' <i>Sen</i>' : '') + '</b>' + (x.role ? '<span>' + esc(x.role) + '</span>' : '') + '</span>';
-    h += '<div class="cxr-w">' + (d ? '<button type="button" class="cxr-p" data-cxs="rpv:' + i + '" aria-label="' + esc(x.n + ': fotoğrafı büyüt') + '">' + row + '</button>' : '<div class="cxr-p">' + row + '</div>')
+    h += '<div class="cxr-w"><button type="button" class="cxr-p" data-cxs="rpf:' + i + '" aria-label="' + esc(x.n + ': profili aç') + '">' + row + '</button>'
       + (!x.me && dmCanTo(ev, x.n) ? '<button type="button" class="cxr-m" data-cxs="rdm:' + i + '" aria-label="' + esc(x.n + ': özel mesaj yaz') + '">' + IC.chat + '</button>' : '') + '</div>';
   }
   if (ppl.length) h += '</div>';
@@ -7547,15 +7626,6 @@ function cxRoomLoad(ev){                                                       /
   PH.ks = now;
   ksLoad(function(){ cxRoomFill(); });
 }
-function cxRoomPhoto(ev, i){                                                   /* kişinin fotoğrafı büyük */
-  var ppl = cxRoomPeople(ev), x = ppl[i], d = x ? phFind(cxTh(ev.th()), x.n) : '';
-  if (!x || !d){ cxRoomShow(ev); return; }
-  setTimeout(function(){ cxHqLoad(ev, x.n, $('#cxsP .cxr-big img')); }, 0);
-  $('#cxsP').innerHTML = '<div class="cxr-big"><img src="' + esc(d) + '" alt="' + esc(x.n) + '"></div>'
-    + '<div class="cxr-top c"><b>' + esc(x.n) + '</b>' + (x.role ? '<span>' + esc(x.role) + '</span>' : '') + '</div>'
-    + (!x.me && dmCanTo(ev, x.n) ? cxSB('rdm:' + i, IC.chat, 'Mesaj yaz') : '') + cxSB('rback', IC.back, 'Kişilere dön') + cxSB('close', '', 'Kapat', 'g');
-  try { $('#cxsP .cxs-b').focus(); } catch(e){}
-}
 function cxIsVidName(n){ return /\.(mp4|mov|m4v|webm|3gp|avi)$/i.test(String(n || '')); }
 function cxAttHTML(m){
   if (!m.a) return '';
@@ -7569,14 +7639,16 @@ function cxReaders(ev, m){
   for (k in th.rd) if (th.rd.hasOwnProperty(k) && k !== mk && th.rd[k].u >= m.t) out.push(th.rd[k].n);
   return out;
 }
-function cxTicks(ev, m){
-  var n;
+function cxTicks(ev, m, ppl){                                                  /* 78. sürüm: cyan çift tik + okuyan/alıcı (5/8); kimse okumadıysa tek gri tik */
+  var r, g;
   if (ev.th().cx !== true) return '';
-  n = cxReaders(ev, m).length;
-  return n ? ' <span class="cr rd" role="img" aria-label="' + n + ' kişi okudu">✓✓ ' + n + '</span>' : ' <span class="cr" role="img" aria-label="Gönderildi">✓</span>';
+  r = cxRcpt(ev, m, ppl);
+  if (!r.n) return ' <span class="cr" role="img" aria-label="Gönderildi">' + IC.mchk1 + '</span>';
+  g = r.N > 1;
+  return ' <span class="cr rd" role="img" aria-label="' + (g ? r.N + ' kişiden ' + r.n + ' kişi okudu' : 'Okundu') + '">' + IC.mchk + (g ? '<i>' + r.n + '/' + r.N + '</i>' : '') + '</span>';
 }
 function cxMsgs(ev, a){
-  var th = ev.th(), v = cxView(a), me = ev.me(), h = '', last = '', pn = '', pt = 0, i, m, own, d, dt, sn, tm, sm = cxStarMap(ev), pm = cxPinMap(th);
+  var th = ev.th(), v = cxView(a), me = ev.me(), h = '', last = '', pn = '', pt = 0, i, m, own, d, dt, sn, tm, sm = cxStarMap(ev), pm = cxPinMap(th), ppl = th.cx === true ? cxRoomPeople(ev) : null;
   for (i = 0; i < v.length; i++){
     m = v[i]; d = chDay(m.t); dt = new Date(m.t);
     if (d !== last){ h += '<div class="ch-day"><span>' + esc(d) + '</span></div>'; last = d; pn = ''; }
@@ -7591,11 +7663,298 @@ function cxMsgs(ev, a){
       + '<div class="cb">' + (sn ? '<span class="cn k' + chHue(cxDispN(ev, m.n)) + '">' + esc(cxDispN(ev, m.n)) + '</span>' : '')
       + cxQuoteHTML(m) + cxAttHTML(m) + (cxShowText(m) ? '<span class="cx">' + esc(m.m) + '</span>' : '');
     tm = pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()) + (m.ed ? ' · düzenlendi' : '') + (pm[m.id] ? ' · sabit' : '') + (sm[m.id] ? ' ★' : '')
-      + (m.wait ? (m.fail ? ' · gitmedi, bağlanınca gider' : ' · gönderiliyor') : (own ? cxTicks(ev, m) : ''));
+      + (m.wait ? (m.fail ? ' · gitmedi, bağlanınca gider' : ' · gönderiliyor') : (own ? cxTicks(ev, m, ppl) : ''));
     h += '<span class="ctg" aria-hidden="true">' + tm + '</span><span class="ct">' + tm + '</span></div></div>';
     pn = m.n; pt = m.t;
   }
   return h;
+}
+
+/* ================= 78. sürüm: Mesaj bilgisi · yuvarlak profil · sola kaydır · okundu n/N =================
+   Alıcılar = odanın kişileri (cxRoomPeople) − ben − mesajı yazan. Okuyanlar = ortak kayıttaki rd/<kişi> { t, u, n } içinde u ≥ mesaj saati olanlar.
+   Gösterilen saat = rd.t (kişinin telefonunun «şu mesaja kadar gördüm» yazdığı sunucu saati): kişinin bu mesajı EN GEÇ ne zaman gördüğüdür.
+   YENİ KAYIT YOLU YOK: yalnız var olan rd/<kişi> okunur (t alanı eskiden de yazılıyordu, yalnız saklanmıyordu); Firebase kuralı değişmez. */
+IC.mchk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.8l4.5 4.5L16 7.8"/><path d="M10.6 16.6l.7.7L21.8 7.8"/></svg>';
+IC.mchk1 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.6 4.6L19 8"/></svg>';
+IC.minfo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".7" fill="currentColor"/></svg>';
+IC.mexp = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+IC.mrt = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+var MI = { ev:null, id:'', rows:[], view:'', pf:null };
+var SW = { row:null, hint:null, tg:null, ev:null, x0:0, y0:0, lock:'', hit:false };
+var SW_GO = 64, SW_MAX = 92;
+
+function cxPFocus(p){                                                         /* yeni sayfa görünümü: odağı panele al (düğmede görünür halka çıkmasın), başa kaydır */
+  try { p.setAttribute('tabindex', '-1'); p.scrollTop = 0; p.focus({ preventScroll:true }); p.scrollTop = 0; } catch(e){}
+}
+function cxClk(t){                                                            /* bugün «14:21» · dün «Dün 14:21» · daha eski «3 Ara 14:21» */
+  var d = new Date(t), n = new Date(), y = new Date(n.getFullYear(), n.getMonth(), n.getDate() - 1), hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  if (d.toDateString() === n.toDateString()) return hm;
+  if (d.toDateString() === y.toDateString()) return 'Dün ' + hm;
+  return d.getDate() + ' ' + CH_AY[d.getMonth()].slice(0, 3) + ' ' + hm;
+}
+function cxAvName(th, name){                                                  /* fotoğrafın kayıtlı olduğu tam ad (büyük kopyayı bulmak için) */
+  var k, key;
+  if (!th || !th.avm || !name) return '';
+  if (th.avm[name]) return name;
+  key = nameKey(name); if (!key) return '';
+  for (k in th.avm) if (th.avm.hasOwnProperty(k) && th.avm[k] && nameKey(k) === key) return k;
+  return '';
+}
+function cxPfRole(ev, name){
+  var ppl = cxRoomPeople(ev), k = nameKey(name), i;
+  for (i = 0; i < ppl.length; i++) if (nameKey(ppl[i].n) === k) return ppl[i].role || '';
+  return '';
+}
+/* bir mesajın alıcıları: { rd:[{p,t,u}] okuyanlar (erken → geç), un:[{p}] okumayanlar, n, N } */
+function cxRcpt(ev, m, ppl){
+  var th = ev.th(), mk = ev.key(), me = ev.me(), meK = me ? nameKey(me) : '', au = nameKey(m.n), idx = {}, used = {}, seen = {}, rd = [], un = [], k, r, key, i, x;
+  ppl = ppl || cxRoomPeople(ev);
+  for (i = 0; i < ppl.length; i++) idx[nameKey(ppl[i].n)] = i;
+  for (k in th.rd) if (th.rd.hasOwnProperty(k) && k !== mk){
+    r = th.rd[k];
+    if (!r || !(r.u >= m.t)) continue;
+    key = nameKey(r.n);
+    if (!key || key === au || key === meK || seen[key]) continue;
+    seen[key] = 1;
+    if (idx.hasOwnProperty(key)){ used[key] = 1; x = ppl[idx[key]]; } else x = { n:r.n, role:'', o:9, me:false };
+    rd.push({ p:x, t:r.t || 0, u:r.u });
+  }
+  for (i = 0; i < ppl.length; i++){
+    x = ppl[i]; key = nameKey(x.n);
+    if (x.me || key === au || key === meK || used[key]) continue;
+    un.push({ p:x });
+  }
+  rd.sort(function(a, b){ return (a.t || a.u) - (b.t || b.u) || String(a.p.n).localeCompare(String(b.p.n), 'tr'); });
+  return { rd:rd, un:un, n:rd.length, N:rd.length + un.length };
+}
+
+/* ----- Mesaj bilgisi sayfası ----- */
+function cxMiRow(th, e, i, read){
+  var p = e.p, w = read ? cxClk(e.t || e.u) : '';
+  return '<button type="button" class="mi-r" data-cxs="pf:' + i + '" aria-label="' + esc(p.n + (read ? ', okudu ' + w : ', henüz okumadı') + '. Profili aç') + '">'
+    + phAv(th, p.n, 'mi-av') + '<span class="mi-t"><b>' + esc(p.n) + '</b>' + (p.role ? '<span>' + esc(p.role) + '</span>' : '') + '</span>'
+    + (read ? '<span class="mi-w">' + esc(w) + '</span>' : '<span class="mi-w no">' + IC.mchk1 + '</span>') + '<span class="mi-c">' + IC.mrt + '</span></button>';
+}
+function cxMiHTML(ev, m){
+  var th = cxTh(ev.th()), own = m.n === ev.me(), r = cxRcpt(ev, m), rows = [], h, i, e, prev;
+  prev = m.a ? (m.at === 'i' ? 'Fotoğraf' : m.an) + (cxShowText(m) ? ' · ' + m.m : '') : m.m;
+  if (prev.length > 220) prev = prev.slice(0, 217) + '…';
+  h = '<div class="mi-top"><b>Mesaj bilgisi</b><button type="button" class="mi-x" data-cxs="close" aria-label="Kapat">' + IC.xx + '</button></div>';
+  h += '<div class="mi-msg' + (own ? '' : ' o') + '"><div class="mi-tx">' + esc(prev) + '</div><div class="mi-mt"><span>' + esc(cxClk(m.t)) + '</span>'
+    + (own && r.n ? '<span class="cr rd">' + IC.mchk + (r.N > 1 ? '<i>' + r.n + '/' + r.N + '</i>' : '') + '</span>' : '') + '</div></div>';
+  if (!r.N){ MI.rows = rows; return h + '<p class="mi-e">Bu odada başka kişi görünmüyor.</p>'; }
+  h += '<div class="mi-sec"><span class="mi-si">' + IC.mchk + '</span><b>Okuyanlar</b><span class="mi-n">' + r.n + '</span></div>';
+  if (r.rd.length){
+    h += '<div class="mi-list">';
+    for (i = 0; i < r.rd.length; i++){ e = r.rd[i]; rows.push({ p:e.p, read:true, t:e.t || e.u }); h += cxMiRow(th, e, rows.length - 1, true); }
+    h += '</div>';
+  } else h += '<p class="mi-e">Henüz kimse okumadı.</p>';
+  h += '<div class="mi-sec"><b>Henüz okumayanlar</b><span class="mi-n">' + r.un.length + '</span></div>';
+  if (r.un.length){
+    h += '<div class="mi-list">';
+    for (i = 0; i < r.un.length; i++){ e = r.un[i]; rows.push({ p:e.p, read:false, t:0 }); h += cxMiRow(th, e, rows.length - 1, false); }
+    h += '</div>';
+  } else h += '<p class="mi-e">Herkes okudu.</p>';
+  if (r.rd.length) h += '<p class="mi-fn">Saat: kişinin bu mesajı gördüğü en geç an.</p>';
+  MI.rows = rows;
+  return h;
+}
+function cxMiShow(ev, id){                                                    /* açık alt sayfanın içeriğini Mesaj bilgisi yap (geri dönüşte de bu) */
+  var m = cxViewMsg(ev, id), p = $('#cxsP');
+  if (!m || m.tomb || !p) return;
+  MI.ev = ev; MI.id = id; MI.pf = null;
+  p.innerHTML = cxMiHTML(ev, m);
+  MI.view = 'info';
+  cxPFocus(p);
+}
+function cxMiRefresh(ev){                                                     /* okundu bilgisi / fotoğraf sonradan geldi: açık Mesaj bilgisi yenilenir */
+  var p = $('#cxsP'), s = $('#cxs'), m, st;
+  if (MI.view !== 'info' || MI.ev !== ev || !p || !s || s.hidden) return;
+  m = cxViewMsg(ev, MI.id);
+  if (!m || m.tomb) return;
+  st = p.scrollTop; p.innerHTML = cxMiHTML(ev, m); p.scrollTop = st;
+}
+function cxMsgInfo(ev, id){                                                   /* sola kaydırınca */
+  var m = cxViewMsg(ev, id);
+  if (!m || m.tomb || m.wait || ev.th().cx !== true) return;
+  cxSheetOpen(ev, id, '');
+  cxMiShow(ev, id);
+}
+
+/* ----- yuvarlak profil (kendi profilin + başkasının profili) ----- */
+function cxSheetEnsure(ev, id){
+  var s = $('#cxs');
+  if (s && !s.hidden && CXS.sheet && CXS.sheet.ev === ev) return;
+  cxSheetOpen(ev, id, '');
+}
+function cxPf(ev, o){
+  var th = cxTh(ev.th()), me = !!o.me, n = o.n, dn = n, sub = o.role || '', cx = th.cx === true, back = o.back || 'close', na = 0, acts = '', rows = '', h, i, d, an = '', has, st = '';
+  if (!n) return;
+  i = n.indexOf(' · ');
+  if (i > 0){ dn = n.slice(0, i); st = n.slice(i + 3); sub = (sub ? sub + ' · ' : '') + st; }
+  d = phFind(th, n); has = !!d; if (has) an = cxAvName(th, n);
+  cxSheetEnsure(ev, back === 'room' ? 'room' : '');
+  MI.view = ''; MI.pf = { ev:ev, n:n, back:back, mid:o.mid || '' };
+  h = '<div class="pf-bar"><button type="button" class="pf-back" data-cxs="pfback">' + IC.back + '<span>' + (back === 'info' ? 'Mesaj bilgisi' : (back === 'room' ? 'Kişiler' : 'Sohbet')) + '</span></button>'
+    + '<button type="button" class="pf-x" data-cxs="close" aria-label="Kapat">' + IC.xx + '</button></div>';
+  h += '<div class="pf-hero">';
+  if (!me && has) h += '<button type="button" class="pf-ring" data-cxs="pfph" aria-label="' + esc(dn + ': fotoğrafı aç') + '"><span class="pf-in">' + phAv(th, n, 'pf-av') + '</span></button>';
+  else h += '<span class="pf-ring"><span class="pf-in">' + phAv(th, n, 'pf-av') + '</span>'
+    + (me && cx ? '<button type="button" class="pf-cam" data-cxs="pick" aria-label="' + (has ? 'Fotoğrafı değiştir' : 'Fotoğraf çek veya seç') + '">' + IC.cam + '</button>' : '') + '</span>';
+  h += '</div><h2 class="pf-name">' + esc(dn) + '</h2>' + (sub ? '<div class="pf-role">' + esc(sub) + '</div>' : '');
+  if (me) h += '<div class="pf-pill me"><span>Sen</span></div>';
+  else if (o.mid) h += o.read ? '<div class="pf-pill">' + IC.mchk + '<span>Mesajı okudu · ' + esc(cxClk(o.t)) + '</span></div>' : '<div class="pf-pill no">' + IC.mchk1 + '<span>Henüz okumadı</span></div>';
+  if (me){
+    if (cx){
+      acts += '<button type="button" class="pf-act" data-cxs="pick">' + IC.cam + '<span>' + (has ? 'Fotoğrafı değiştir' : 'Fotoğraf çek veya seç') + '</span></button>'; na++;
+      if (has){ acts += '<button type="button" class="pf-act er" data-cxs="avdel">' + IC.xx + '<span>Fotoğrafı kaldır</span></button>'; na++; }
+    }
+  } else {
+    if (dmCanTo(ev, n)){ acts += '<button type="button" class="pf-act" data-cxs="pfdm">' + IC.chat + '<span>Mesaj yaz</span></button>'; na++; }
+    if (has){ acts += '<button type="button" class="pf-act" data-cxs="pfph">' + IC.mexp + '<span>Fotoğrafı aç</span></button>'; na++; }
+  }
+  if (na) h += '<div class="pf-acts' + (na === 1 ? ' one' : '') + '">' + acts + '</div>';
+  if (!me){
+    if (o.role) rows += '<div class="pf-tr"><span>Görev</span><b>' + esc(o.role) + '</b></div>';
+    if (st) rows += '<div class="pf-tr"><span>Şube</span><b>' + esc(st) + '</b></div>';
+    if (o.mid) rows += '<div class="pf-tr"><span>Bu mesaj</span><b>' + (o.read ? 'Okudu · ' + esc(cxClk(o.t)) : 'Henüz okumadı') + '</b></div>';
+    if (rows) h += '<div class="pf-tbl">' + rows + '</div>';
+    h += '<p class="pf-n">Telefon numarası görünmez.</p>';
+  } else h += cx ? '<p class="pf-n">Fotoğrafını sohbetteki herkes görür.</p>' : '<p class="pf-n">Profil fotoğrafı için ortak kaydın yeni kuralları bir kez yapıştırılmalı. Bölge müdürü bunu yaptığında burada açılır.</p>';
+  $('#cxsP').innerHTML = h;
+  cxPFocus($('#cxsP'));
+  if (has) setTimeout(function(){ cxHqLoad(ev, an, $('#cxsP .pf-av img')); }, 0);       /* varsa net kopyayı getir */
+}
+function cxPfRow(i){                                                          /* Mesaj bilgisi satırı → profil */
+  var x = MI.rows[i];
+  if (!x || !MI.ev) return;
+  cxPf(MI.ev, { n:x.p.n, role:x.p.role, me:false, back:'info', mid:MI.id, read:x.read, t:x.t });
+}
+function cxPfRoom(ev, i){                                                     /* Kişiler satırı → profil (kendi satırın: kendi profilin) */
+  var x = (CXS.rm && CXS.rm.ev === ev ? CXS.rm.ppl : cxRoomPeople(ev))[i];
+  if (!x) return;
+  if (x.me) cxProfile(ev, 'room'); else cxPf(ev, { n:x.n, role:x.role, me:false, back:'room' });
+}
+function cxPfBack(ev){
+  var p = MI.pf || {};
+  if (p.back === 'info' && p.mid) cxMiShow(ev, p.mid);
+  else if (p.back === 'room') cxRoomShow(ev);
+  else cxSheetClose();
+}
+function cxPfPhoto(ev){                                                       /* «Fotoğrafı aç»: tam ekran görüntüleyici (varsa net kopya) */
+  var p = MI.pf, th = cxTh(ev.th()), n = p ? p.n : '', d = n ? phFind(th, n) : '', an = d ? cxAvName(th, n) : '', v, im;
+  if (!d) return;
+  v = cxViewEl();
+  CXS.view = { aid:'', name:n, blob:null, from:document.activeElement };
+  $('#cxvT').textContent = n.indexOf(' · ') > 0 ? n.slice(0, n.indexOf(' · ')) : n;
+  $('#cxvB').innerHTML = '<img class="cxv-img" alt="">'; im = $('.cxv-img', $('#cxvB')); im.src = d;
+  $('#cxvA').innerHTML = ''; v.hidden = false; zoomSync();
+  try { $('.cxv-x', v).focus(); } catch(e){}
+  cxHqLoad(ev, an, im);
+}
+function cxPfName(ev, name){                                                  /* sohbette bir adın / yuvarlağın üstüne dokununca: aynı yuvarlak profil (eski kurallarda false → eski küçük kart) */
+  var th = cxTh(ev.th()), ppl, k = nameKey(name), i, x = null;
+  if (th.cx !== true || !name || !k) return false;
+  ppl = cxRoomPeople(ev);
+  for (i = 0; i < ppl.length; i++) if (nameKey(ppl[i].n) === k){ x = ppl[i]; break; }
+  if (x && x.me) return false;
+  cxSheetOpen(ev, '', '');
+  cxPf(ev, { n:x ? x.n : name, role:x ? x.role : '', me:false, back:'close' });
+  return true;
+}
+function cxPfDm(ev){
+  var p = MI.pf, o;
+  if (!p) return;
+  o = dmParse(ev, p.n);
+  try { cxSheetClose(); } catch(e){}
+  dmlShell(); dmLoad(); dmStart(o.n, o.s);
+}
+
+/* ----- mesajı sola kaydır → Mesaj bilgisi ----- */
+function cxSwipeBind(ev){
+  var L = $('#' + ev.pre + 'List');
+  if (!L || L.getAttribute('data-sw')) return;
+  L.setAttribute('data-sw', '1');
+  L.addEventListener('touchstart', function(e){ cxSwStart(ev, e); }, { passive:true });
+}
+/* hareket/bitiş dinleyicileri, parmağın bastığı öğenin kendisine bağlanır: liste kaydırma sırasında yeniden çizilirse
+   (yeni mesaj, okundu güncellemesi) öğe DOM'dan çıksa bile dokunuş olayları ona gelmeye devam eder */
+function cxSwOnMove(e){ cxSwMove(e); }
+function cxSwOnEnd(){ cxSwEnd(true); }
+function cxSwOnCancel(){ cxSwEnd(false); }
+function cxSwReset(anim){
+  var r = SW.row, h = SW.hint, g = SW.tg;
+  if (g){
+    g.removeEventListener('touchmove', cxSwOnMove);
+    g.removeEventListener('touchend', cxSwOnEnd);
+    g.removeEventListener('touchcancel', cxSwOnCancel);
+  }
+  if (r){
+    r.style.transform = ''; r.classList.remove('swp');
+    if (anim){ r.classList.add('swb'); setTimeout(function(){ r.classList.remove('swb'); }, 260); }
+  }
+  if (h){ if (anim) setTimeout(function(){ if (h.parentNode) h.parentNode.removeChild(h); }, 220); else if (h.parentNode) h.parentNode.removeChild(h); }
+  SW.row = null; SW.hint = null; SW.tg = null; SW.lock = ''; SW.hit = false;
+}
+function cxSwHint(){
+  var h = document.createElement('span');
+  h.className = 'mi-sw'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = '<i>' + IC.minfo + '</i><b>Bilgi</b>';
+  SW.row.appendChild(h); SW.hint = h;
+  if (SW.hit) h.classList.add('on');
+}
+function cxSwAdopt(){                                                          /* satır yeniden çizildiyse yenisini bul ve oradan devam et */
+  var r = SW.row, id, L, c, i;
+  if (!r) return false;
+  if (document.documentElement.contains(r)) return true;
+  id = r.getAttribute('data-mid');
+  L = SW.ev ? $('#' + SW.ev.pre + 'List') : null;
+  c = L ? L.querySelectorAll('.cm') : [];
+  for (i = 0; i < c.length; i++) if (c[i].getAttribute('data-mid') === id) break;
+  if (i >= c.length){ cxSwReset(false); return false; }                        /* mesaj artık yok */
+  SW.row = c[i];
+  if (SW.lock === 'h'){ SW.row.classList.add('swp'); cxSwHint(); }
+  return true;
+}
+function cxSwStart(ev, e){
+  var t = e.touches, b = e.target, g = e.target;
+  cxSwReset(false);
+  if (!t || t.length !== 1 || ev.th().cx !== true || (CXS.sheet && !$('#cxs').hidden)) return;
+  while (b && !(b.classList && b.classList.contains('cm'))) b = b.parentNode;
+  if (!b || !b.getAttribute('data-mid') || b.classList.contains('tomb') || b.classList.contains('wait')) return;
+  SW.row = b; SW.ev = ev; SW.x0 = t[0].clientX; SW.y0 = t[0].clientY; SW.lock = ''; SW.hit = false;
+  SW.tg = g;
+  g.addEventListener('touchmove', cxSwOnMove, { passive:true });
+  g.addEventListener('touchend', cxSwOnEnd, { passive:true });
+  g.addEventListener('touchcancel', cxSwOnCancel, { passive:true });
+}
+function cxSwMove(e){
+  var t = e.touches && e.touches[0], dx, dy, tx, on;
+  if (!SW.row || !t) return;
+  if (!cxSwAdopt()) return;
+  dx = t.clientX - SW.x0; dy = t.clientY - SW.y0;
+  if (!SW.lock){
+    if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)){ cxSwReset(false); return; }              /* dikey kaydırma: yazışmayı kaydırıyor */
+    if (dx < -10 && -dx > Math.abs(dy) * 1.4){
+      SW.lock = 'h'; SW.row.classList.add('swp'); cxSwHint();
+    } else return;
+  }
+  tx = dx > 0 ? 0 : (dx < -SW_MAX ? -SW_MAX + (dx + SW_MAX) * 0.25 : dx);
+  SW.row.style.transform = 'translateX(' + Math.round(tx) + 'px)';
+  if (SW.hint) SW.hint.style.opacity = String(Math.min(1, -dx / 44));
+  on = dx <= -SW_GO;
+  if (on !== SW.hit){
+    SW.hit = on;
+    if (SW.hint) SW.hint.classList.toggle('on', on);
+    if (on){ try { if (navigator.vibrate) navigator.vibrate(8); } catch(x){} }
+  }
+}
+function cxSwEnd(ok){
+  var go, id = '', ev = SW.ev;
+  if (SW.row) cxSwAdopt();
+  go = ok && SW.lock === 'h' && SW.hit && SW.row;
+  if (go) id = SW.row.getAttribute('data-mid');
+  cxSwReset(true);
+  if (go && id) cxMsgInfo(ev, id);
 }
 
 /* ----- alt çubuk: ek düğmeleri, hazırlık şeridi ----- */
@@ -7861,14 +8220,14 @@ function cxSheetEl(){
 }
 function cxSheetOpen(ev, id, html){
   var s = cxSheetEl();
-  CXS.sheet = { ev:ev, id:id, from:document.activeElement };
+  CXS.sheet = { ev:ev, id:id, from:document.activeElement }; MI.view = '';
   $('#cxsP').innerHTML = html; s.hidden = false;
   try { $('#cxsP .cxs-b').focus(); } catch(e){}
 }
 function cxSheetClose(){
   var s = $('#cxs'), f = CXS.sheet && CXS.sheet.from;
   if (s) s.hidden = true;
-  CXS.sheet = null;
+  CXS.sheet = null; MI.view = '';
   if (f && f.focus && document.body.contains(f)){ try { f.focus(); } catch(e){} }
 }
 function cxSB(act, ic, t, cls){ return '<button type="button" class="cxs-b' + (cls ? ' ' + cls : '') + '" data-cxs="' + act + '">' + (ic ? '<span class="cxs-i">' + ic + '</span>' : '') + '<span>' + t + '</span></button>'; }
@@ -7888,8 +8247,8 @@ function cxMsgSheet(ev, id){
   if (th.cx === true){
     if (own) h += cxSB('edit', IC.edit, 'Düzelt') + cxSB('ret', IC.undo, 'Geri al');
     else if (mod) h += cxSB('rm', IC.undo, 'Mesajı kaldır');
-    rd = cxReaders(ev, m);
-    h += '<div class="cxs-rd"><b>Okuyanlar</b><span>' + (rd.length ? esc(rd.join(', ')) : 'Henüz kimse okumadı') + '</span></div>';
+    rd = cxRcpt(ev, m);
+    h += cxSB('info', IC.minfo, 'Mesaj bilgisi' + (rd.N ? ' · ' + rd.n + '/' + rd.N + ' okudu' : ''));          /* kim okudu / okumadı: ayrı sayfa (sola kaydırınca da açılır) */
   }
   h += cxSB('close', '', 'Kapat', 'g');
   cxSheetOpen(ev, id, h);
@@ -7913,7 +8272,12 @@ function cxSheetAct(a){
   else if (a === 'copy'){ m = cxViewMsg(ev, id); cxSheetClose(); if (m) copyText(m.m, function(ok){ cxNote(ev, ok ? 'Metin kopyalandı.' : 'Kopyalanamadı.', ok); }); }
   else if (a === 'pick'){ try { $('#cxAvIn').click(); } catch(e){} }
   else if (a === 'avdel'){ cxAvDel(ev); }
-  else if (a.indexOf('rpv:') === 0) cxRoomPhoto(ev, parseInt(a.slice(4), 10));
+  else if (a === 'info') cxMiShow(ev, id);
+  else if (a.indexOf('pf:') === 0) cxPfRow(parseInt(a.slice(3), 10));
+  else if (a.indexOf('rpf:') === 0) cxPfRoom(ev, parseInt(a.slice(4), 10));
+  else if (a === 'pfback') cxPfBack(ev);
+  else if (a === 'pfph') cxPfPhoto(ev);
+  else if (a === 'pfdm') cxPfDm(ev);
   else if (a.indexOf('rdm:') === 0){ dmFromRoom(ev, parseInt(a.slice(4), 10)); }
   else if (a === 'rback') cxRoomShow(ev);
   else cxAct29(ev, id, a);
@@ -8097,14 +8461,10 @@ function cxAvSet(ev, file){
 function cxAvDel(ev){
   cxAvPut(ev, '-', function(ok, bad){ if (ok) cxHqPut(ev, ''); cxAvDone(ev, '-', ok, bad); });
 }
-function cxProfile(ev){
-  var th = cxTh(ev.th()), me = ev.me(), has = !!(th.avm && th.avm[me]), h;
+function cxProfile(ev, back){                                                  /* kendi profilin: 78. sürümde büyük yuvarlak fotoğraf + kamera rozeti (cxPf) */
+  var me = ev.me();
   if (!me) return;
-  h = '<div class="cxp-top">' + cxAvBig(th, me) + '<b>' + esc(me) + '</b></div>';
-  if (th.cx === true) h += cxSB('pick', IC.cam, has ? 'Fotoğrafı değiştir' : 'Fotoğraf çek veya seç') + (has ? cxSB('avdel', IC.xx, 'Fotoğrafı kaldır') : '') + '<p class="cxp-n">Fotoğrafını sohbetteki herkes görür.</p>';
-  else h += '<p class="cxp-n">Profil fotoğrafı için ortak kaydın yeni kuralları bir kez yapıştırılmalı. Bölge müdürü bunu yaptığında burada açılır.</p>';
-  h += cxSB('close', '', 'Kapat', 'g');
-  cxSheetOpen(ev, '', h);
+  cxPf(ev, { n:me, role:cxPfRole(ev, me), me:true, back:back || 'close' });
 }
 
 /* ----- yeni özellikler açık mı? (av dizinli sorgu) + profil fotoğrafları ----- */
@@ -8143,15 +8503,15 @@ function cxRdPoll(ev){
   if (th.cx !== true || Date.now() - th.rdAt < 4500) return;
   th.rdAt = Date.now();
   xhr('GET', ev.url('/rd.json'), null, function(st, j){
-    var k, r, ch = false, o;
+    var k, r, ch = false, o, tt;
     if (gen !== th.gen || !th.cxi || st !== 200 || !j || typeof j !== 'object') return;
     for (k in j) if (j.hasOwnProperty(k) && CX_KEY.test(k)){
       r = j[k];
       if (!r || typeof r.u !== 'number' || !isFinite(r.u) || typeof r.n !== 'string' || !r.n || r.n.length > 40) continue;
-      o = th.rd[k];
-      if (!o || o.u !== r.u || o.n !== r.n){ ch = true; th.rd[k] = { u:r.u, n:r.n }; }
+      o = th.rd[k]; tt = typeof r.t === 'number' && isFinite(r.t) ? r.t : 0;
+      if (!o || o.u !== r.u || o.n !== r.n || o.t !== tt){ ch = true; th.rd[k] = { u:r.u, n:r.n, t:tt }; }
     }
-    if (ch) ev.render(false);
+    if (ch){ ev.render(false); cxMiRefresh(ev); }
   });
 }
 function cxRdMark(ev){                                                         /* gördüğüm en son mesajın saatini ortak kayda yaz (kısa bekletmeyle) */
@@ -8168,7 +8528,7 @@ function cxRdSend(ev){
   xhr('PUT', ev.url('/rd/' + key + '.json?print=silent'), '{"t":{".sv":"timestamp"},"u":' + Math.floor(u) + ',"n":' + JSON.stringify(me) + '}', function(st){
     if (gen !== th.gen || !th.cxi) return;
     th.rdBusy = false;
-    if (st >= 200 && st < 300){ th.rdU = u; th.rd[key] = { u:u, n:me }; if (th.lastT > u) cxRdMark(ev); }
+    if (st >= 200 && st < 300){ th.rdU = u; th.rd[key] = { u:u, n:me, t:Date.now() }; if (th.lastT > u) cxRdMark(ev); }
     else if (st === 400 || st === 401 || st === 403){ th.cx = false; cxToolsShow(ev); ev.render(false); }
   });
 }
@@ -8252,6 +8612,7 @@ function cxBind(ev){
   if (f) f.addEventListener('change', function(){ var x = this.files && this.files[0], e = ev.cur(); this.value = ''; if (x && e) cxPick(e, x, false); });
   m = $('#' + ev.pre + 'Mail');
   if (m) m.addEventListener('change', function(){ var x = this.files && this.files[0], e = ev.cur(); this.value = ''; if (x && e) cxPick(e, x, false, true); });
+  cxSwipeBind(ev);                                                              /* 78. sürüm: mesajı sola kaydır → Mesaj bilgisi */
 }
 /* ================= app15: şube sohbeti =================
    Mesajlar ortak kayıtta g/<kod>/c/<kimlik> altında durur: { t: sunucu saati (ms), n: yazan adı, m: metin }.
@@ -14543,8 +14904,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 77;
-var FUN_VER = 61;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 78;
+var FUN_VER = 62;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -15728,7 +16089,7 @@ function dmParse(ev, label){                                                  /*
 }
 function dmCanTo(ev, label){ var o; if (!dmOk() || (ev && ev.pre !== 'ch' && ev.pre !== 'rc')) return false; o = dmParse(ev, label); return !!(o.s && bmNameOk(o.n) && dmIdOf(o.n, o.s) !== dmMyId()); }
 function dmFromRoom(ev, i){
-  var x = cxRoomPeople(ev)[i], o;
+  var x = (CXS.rm && CXS.rm.ev === ev ? CXS.rm.ppl : cxRoomPeople(ev))[i], o;
   if (!x) return;
   o = dmParse(ev, x.n);
   try { cxSheetClose(); } catch(e){}
@@ -15747,7 +16108,8 @@ function dmNameTap(e){                                                          
   e.stopPropagation(); e.preventDefault();
   dmLoad();
   dmDirGet(function(){});
-  if (pre === 'ch') dmCard(nm, rcSlug()); else dmCardFromLabel(nm, '');
+  if (pre === 'ch'){ if (!cxPfName(CHE, nm)) dmCard(nm, rcSlug()); }
+  else if (!cxPfName(RCE, nm)) dmCardFromLabel(nm, '');
 }
 
 /* ----- zamanlayıcı ----- */
