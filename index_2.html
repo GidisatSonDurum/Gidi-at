@@ -3452,6 +3452,12 @@ html:not([data-theme="light"]) .dmr-a .cav[class*=" k"]{color:#0B0F1E}
 .cxr-big{display:flex;justify-content:center;margin:6px 0 12px}
 .cxr-big img{display:block;width:64vw;height:64vw;max-width:280px;max-height:280px;border-radius:24px;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .cxr-top.c{text-align:center}
+
+/* 54. sürüm: klavye açıkken */
+html.kbd .ch-foot{padding-bottom:6px}
+html.kbd .ch-note{display:none}
+html.kbd .ch-as{min-height:0;padding-top:0;padding-bottom:2px}
+html.kbd .dml-fab{display:none}
 </style>
 </head>
 <body>
@@ -8454,6 +8460,7 @@ function chFill(){
 }
 function chGrow(){ var t = $('#chIn'); if (!t) return; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; }
 function chFit(){
+  kbdSync();
   var c = $('#chat'), v = window.visualViewport, L;
   if (!c || c.hidden) return;
   if (v){ c.style.height = Math.round(v.height) + 'px'; c.style.top = Math.round(v.offsetTop) + 'px'; }
@@ -10917,6 +10924,7 @@ function bcThState(){
 }
 function bcGrow(){ var t = $('#bcIn'); if (!t) return; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; }
 function bcFit(){
+  kbdSync();
   var c = $('#bchat'), v = window.visualViewport, L;
   if (!c || c.hidden) return;
   if (v){ c.style.height = Math.round(v.height) + 'px'; c.style.top = Math.round(v.offsetTop) + 'px'; }
@@ -14429,8 +14437,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 69;
-var FUN_VER = 53;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 70;
+var FUN_VER = 54;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -15268,8 +15276,23 @@ function dmShell(){
   $('#dmList').addEventListener('scroll', function(){ var th = DM.cur ? DM.th[DM.cur] : null; if (th && this.scrollTop < 50 && th.more && !th.old) dmOlder(); });
   return c;
 }
+function dmlFit(){                                                             /* Sohbetler ve Yeni sohbet: aramaya dokununca klavye ekranı itmesin */
+  var v = window.visualViewport, ids = ['dml', 'dmn'], i, c;
+  for (i = 0; i < ids.length; i++){
+    c = $('#' + ids[i]);
+    if (!c || c.hidden) continue;
+    if (v){ c.style.height = Math.round(v.height) + 'px'; c.style.top = Math.round(v.offsetTop) + 'px'; }
+    else { c.style.height = window.innerHeight + 'px'; c.style.top = '0px'; }
+  }
+  kbdSync();
+}
+function kbdSync(){                                                             /* klavye açıkken alt boşluklar ve not gizlenir */
+  var v = window.visualViewport, on = !!(v && window.innerHeight - v.height > 140);
+  if (on !== document.documentElement.classList.contains('kbd')) document.documentElement.classList.toggle('kbd', on);
+}
 function dmGrow(){ var t = $('#dmIn'); if (!t) return; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; }
 function dmFit(){
+  kbdSync();
   var c = $('#dchat'), v = window.visualViewport, L;
   if (!c || c.hidden) return;
   if (v){ c.style.height = Math.round(v.height) + 'px'; c.style.top = Math.round(v.offsetTop) + 'px'; }
@@ -15385,13 +15408,14 @@ function dmlShell(){
     else if (act === 'dm'){ dmOpen(b.getAttribute('data-k')); }
   });
   $('#dmlQ').addEventListener('input', function(){ DM.lq = this.value; dmListRefresh(true); });
+  $('#dmlQ').addEventListener('focus', function(){ setTimeout(function(){ try { window.scrollTo(0, 0); } catch(e){} dmlFit(); }, 250); });
   return c;
 }
 function dmlOpen(){
   var c = dmlShell();
   dmLoad();
   c.hidden = false; document.documentElement.classList.add('chopen');
-  dmListRefresh(true);
+  dmlFit(); dmListRefresh(true);
   dmIbPoll();
   try { $('.ch-back', c).focus(); } catch(e){}
 }
@@ -15471,11 +15495,12 @@ function dmNewOpen(){
       else if (act === 'p') dmStart(b.getAttribute('data-n'), b.getAttribute('data-s'));
     });
     $('#dmnQ').addEventListener('input', function(){ DM.nq = this.value; dmNewRender(); });
+    $('#dmnQ').addEventListener('focus', function(){ setTimeout(function(){ try { window.scrollTo(0, 0); } catch(e){} dmlFit(); }, 250); });
   }
-  c.hidden = false; DM.nq = ''; $('#dmnQ').value = '';
+  c.hidden = false; DM.nq = ''; $('#dmnQ').value = ''; dmlFit();
   dmNewRender();
   dmDirGet(function(){ dmNewRender(); });
-  try { $('#dmnQ').focus(); } catch(e){}
+  try { $('.ch-back', c).focus(); } catch(e){}
 }
 function dmNewClose(){ var c = $('#dmn'); if (c) c.hidden = true; }
 function dmNewRender(){
@@ -15590,7 +15615,9 @@ function dmInit(){
   DM.inited = true;
   document.addEventListener('click', dmNameTap, true);
   window.addEventListener('resize', dmFit);
-  if (window.visualViewport) window.visualViewport.addEventListener('resize', dmFit);
+  if (window.visualViewport){ window.visualViewport.addEventListener('resize', dmFit); window.visualViewport.addEventListener('scroll', dmFit); }
+  window.addEventListener('resize', dmlFit);
+  if (window.visualViewport){ window.visualViewport.addEventListener('resize', dmlFit); window.visualViewport.addEventListener('scroll', dmlFit); }
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape' && e.keyCode !== 27) return;
     if ($('#dmcw') && !$('#dmcw').hidden){ dmCardHide(); return; }
@@ -17538,6 +17565,7 @@ function rcState(){
 }
 function rcGrow(){ var t = $('#rcIn'); if (!t) return; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; }
 function rcFit(){
+  kbdSync();
   var c = $('#rchat'), v = window.visualViewport, L;
   if (!c || c.hidden) return;
   if (v){ c.style.height = Math.round(v.height) + 'px'; c.style.top = Math.round(v.offsetTop) + 'px'; }
