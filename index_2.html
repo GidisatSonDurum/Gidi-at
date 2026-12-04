@@ -3443,6 +3443,15 @@ html:not([data-theme="light"]) .dmr-a .cav[class*=" k"]{color:#0B0F1E}
 .cm .cn,.cm .cav{cursor:pointer}
 /* MMA ve diğer sekme rozetleri yazının üstüne binmesin */
 .tab .tbd{top:-9px;right:-7px;min-width:16px;height:16px;line-height:16px;font-size:calc(9.5px*var(--fz,1))}
+
+/* 53. sürüm */
+.cxr-w{display:flex;align-items:stretch;gap:8px;margin:0 0 8px}
+.cxr-w .cxr-p{flex:1;min-width:0;margin:0}
+.cxr-m{flex:none;width:52px;border:1px solid var(--line2);border-radius:16px;background:rgba(var(--cyRgb),.12);color:var(--cy);display:grid;place-items:center;cursor:pointer}
+.cxr-m svg{width:22px;height:22px}
+.cxr-big{display:flex;justify-content:center;margin:6px 0 12px}
+.cxr-big img{display:block;width:64vw;height:64vw;max-width:280px;max-height:280px;border-radius:24px;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.cxr-top.c{text-align:center}
 </style>
 </head>
 <body>
@@ -7384,6 +7393,8 @@ function phLoad(force){                                                        /
 }
 
 /* ----- oda bilgisi: sohbet başlığına dokununca kayıtlı kişiler ----- */
+function cxDispN(ev, n){ var b; if (ev && ev.pre === 'rc' && nameKey(n) === nameKey(BM_DEF)){ b = cxBmNow(ev); if (b) return b; } return n; }
+function cxBmNow(ev){ var th = ev && ev.th ? ev.th() : null; return th && th.avk && th.avk.m ? th.avk.m : ''; }
 function cxRcDedupe(a){                                                       /* 52. sürüm: aynı kişinin eski / kısa adları birleşir */
   var o = [], full = {}, i, x, k, bolge = false;
   for (i = 0; i < a.length; i++){ x = a[i]; if (x.n.indexOf(' · ') > 0){ full[nameKey(x.n.slice(0, x.n.indexOf(' · ')))] = 1; if (/ · Bölge$/.test(x.n)) bolge = true; } }
@@ -7427,7 +7438,8 @@ function cxRoomHTML(ev){
   for (i = 0; i < ppl.length; i++){
     x = ppl[i]; d = phFind(th, x.n);
     row = phAv(th, x.n, 'cxr-av') + '<span class="cxr-t"><b>' + esc(x.n) + (x.me ? ' <i>Sen</i>' : '') + '</b>' + (x.role ? '<span>' + esc(x.role) + '</span>' : '') + '</span>';
-    h += d ? '<button type="button" class="cxr-p" data-cxs="rpv:' + i + '" aria-label="' + esc(x.n + ': fotoğrafı büyüt') + '">' + row + '</button>' : '<div class="cxr-p">' + row + '</div>';
+    h += '<div class="cxr-w">' + (d ? '<button type="button" class="cxr-p" data-cxs="rpv:' + i + '" aria-label="' + esc(x.n + ': fotoğrafı büyüt') + '">' + row + '</button>' : '<div class="cxr-p">' + row + '</div>')
+      + (!x.me && dmCanTo(ev, x.n) ? '<button type="button" class="cxr-m" data-cxs="rdm:' + i + '" aria-label="' + esc(x.n + ': özel mesaj yaz') + '">' + IC.chat + '</button>' : '') + '</div>';
   }
   if (ppl.length) h += '</div>';
   return h;
@@ -7455,7 +7467,7 @@ function cxRoomPhoto(ev, i){                                                   /
   if (!x || !d){ cxRoomShow(ev); return; }
   $('#cxsP').innerHTML = '<div class="cxr-big"><img src="' + esc(d) + '" alt="' + esc(x.n) + '"></div>'
     + '<div class="cxr-top c"><b>' + esc(x.n) + '</b>' + (x.role ? '<span>' + esc(x.role) + '</span>' : '') + '</div>'
-    + cxSB('rback', IC.back, 'Kişilere dön') + cxSB('close', '', 'Kapat', 'g');
+    + (!x.me && dmCanTo(ev, x.n) ? cxSB('rdm:' + i, IC.chat, 'Mesaj yaz') : '') + cxSB('rback', IC.back, 'Kişilere dön') + cxSB('close', '', 'Kapat', 'g');
   try { $('#cxsP .cxs-b').focus(); } catch(e){}
 }
 function cxIsVidName(n){ return /\.(mp4|mov|m4v|webm|3gp|avi)$/i.test(String(n || '')); }
@@ -7488,8 +7500,8 @@ function cxMsgs(ev, a){
     }
     sn = !own && (m.n !== pn || m.t - pt > 300000);
     h += '<div class="cm' + (m.n !== pn || m.t - pt > 300000 ? ' g1' : '') + (own ? ' own' : '') + (m.wait ? ' wait' : '') + (m.a ? ' att' : '') + '" data-mid="' + m.id + '">'
-      + (own ? '' : cxAv(th, m.n, sn))
-      + '<div class="cb">' + (sn ? '<span class="cn k' + chHue(m.n) + '">' + esc(m.n) + '</span>' : '')
+      + (own ? '' : cxAv(th, cxDispN(ev, m.n), sn))
+      + '<div class="cb">' + (sn ? '<span class="cn k' + chHue(cxDispN(ev, m.n)) + '">' + esc(cxDispN(ev, m.n)) + '</span>' : '')
       + cxQuoteHTML(m) + cxAttHTML(m) + (cxShowText(m) ? '<span class="cx">' + esc(m.m) + '</span>' : '');
     tm = pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()) + (m.ed ? ' · düzenlendi' : '') + (pm[m.id] ? ' · sabit' : '') + (sm[m.id] ? ' ★' : '')
       + (m.wait ? (m.fail ? ' · gitmedi, bağlanınca gider' : ' · gönderiliyor') : (own ? cxTicks(ev, m) : ''));
@@ -7815,6 +7827,7 @@ function cxSheetAct(a){
   else if (a === 'pick'){ try { $('#cxAvIn').click(); } catch(e){} }
   else if (a === 'avdel'){ cxAvDel(ev); }
   else if (a.indexOf('rpv:') === 0) cxRoomPhoto(ev, parseInt(a.slice(4), 10));
+  else if (a.indexOf('rdm:') === 0){ dmFromRoom(ev, parseInt(a.slice(4), 10)); }
   else if (a === 'rback') cxRoomShow(ev);
   else cxAct29(ev, id, a);
 }
@@ -14416,8 +14429,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 68;
-var FUN_VER = 52;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 69;
+var FUN_VER = 53;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -15191,6 +15204,7 @@ function dmDirGet(cb){
 }
 function dmFindPerson(n, s){                                                    /* rehberde (ya da yazıştıklarımda) bu kişi var mı */
   var k = nameKey(n), i, d = DM.dir || [], pk;
+  if (!k && s){ for (i = 0; i < d.length; i++) if (d[i].s === s) return d[i]; return null; }
   for (i = 0; i < d.length; i++) if (nameKey(d[i].n) === k && (!s || d[i].s === s)) return d[i];
   for (pk in DM.peers) if (DM.peers.hasOwnProperty(pk) && nameKey(DM.peers[pk].n) === k && (!s || DM.peers[pk].s === s)) return { n:DM.peers[pk].n, s:DM.peers[pk].s, r:'' };
   return null;
@@ -15519,6 +15533,22 @@ function dmCardShow(h, fn){
   c.fn = fn; $('#dmcP').innerHTML = h; c.hidden = false;
 }
 function dmCardHide(){ var c = $('#dmcw'); if (c) c.hidden = true; }
+function dmParse(ev, label){                                                  /* sohbetteki ad → { ad, şube } */
+  var s = String(label || ''), i = s.indexOf(' · '), n = i > 0 ? s.slice(0, i) : s, sn = i > 0 ? s.slice(i + 3) : '', sl = '', k;
+  if (ev && ev.pre === 'ch') return { n:s, s:rcSlug() };
+  if (/^bölge$/i.test(sn) || nameKey(s) === nameKey(BM_DEF)) sl = 'bolge';
+  else if (sn) for (k in SUBE_IKON) if (SUBE_IKON.hasOwnProperty(k) && SUBE_IKON[k].ad === sn) sl = k;
+  if (nameKey(s) === nameKey(BM_DEF)){ var p = dmFindPerson('', 'bolge'); n = p ? p.n : n; }
+  return { n:n, s:sl };
+}
+function dmCanTo(ev, label){ var o; if (!dmOk() || (ev && ev.pre !== 'ch' && ev.pre !== 'rc')) return false; o = dmParse(ev, label); return !!(o.s && bmNameOk(o.n) && dmIdOf(o.n, o.s) !== dmMyId()); }
+function dmFromRoom(ev, i){
+  var x = cxRoomPeople(ev)[i], o;
+  if (!x) return;
+  o = dmParse(ev, x.n);
+  try { cxSheetClose(); } catch(e){}
+  dmlShell(); dmLoad(); dmStart(o.n, o.s);
+}
 function dmNameTap(e){                                                          /* şube grubu ve Bölge sohbetinde ada / yuvarlağa dokununca */
   var t = e.target, cm, nm, pre, w;
   if (!t || !t.closest) return;
@@ -17517,7 +17547,7 @@ function rcFit(){
 function rcHTML(){
   var f = cxFoot('rc');
   return '<div class="ch-wrap"><div class="ch-top"><button class="ch-back" type="button" data-rc="close" aria-label="Geri">' + IC.back + '</button><span class="ch-rav" aria-hidden="true">' + IC.rcg + '</span>'
-    + '<button type="button" class="ch-ti ch-room" data-cx="room" aria-haspopup="dialog"><b id="rcTitle">Bölge sohbeti</b><span>Tüm şubeler ve Bölge müdürü · herkes görür</span></button>' + cxStarBtn() + '</div>' + kswHTML('rc') + cxPinBox('rc')
+    + '<button type="button" class="ch-ti ch-room" data-cx="room" aria-haspopup="dialog"><b id="rcTitle">Bölge sohbeti</b><span>Tüm şubeler · herkes görür</span></button>' + cxStarBtn() + '</div>' + kswHTML('rc') + cxPinBox('rc')
     + '<div class="ch-list" id="rcList" role="region" aria-label="Mesajlar" tabindex="0"></div>'
     + '<div class="ch-msg" id="rcMsg" role="status" aria-live="polite"></div>'
     + '<div class="ch-foot"><div class="ch-as" id="rcAsW"><button type="button" class="ch-pf" id="rcPf" data-cx="prof" aria-label="Profil fotoğrafı" hidden></button><span class="ch-ast" id="rcAs"></span></div>'
