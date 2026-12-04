@@ -7537,6 +7537,7 @@ function cxRoomLoad(ev){                                                       /
 function cxRoomPhoto(ev, i){                                                   /* kişinin fotoğrafı büyük */
   var ppl = cxRoomPeople(ev), x = ppl[i], d = x ? phFind(cxTh(ev.th()), x.n) : '';
   if (!x || !d){ cxRoomShow(ev); return; }
+  setTimeout(function(){ cxHqLoad(ev, x.n, $('#cxsP .cxr-big img')); }, 0);
   $('#cxsP').innerHTML = '<div class="cxr-big"><img src="' + esc(d) + '" alt="' + esc(x.n) + '"></div>'
     + '<div class="cxr-top c"><b>' + esc(x.n) + '</b>' + (x.role ? '<span>' + esc(x.role) + '</span>' : '') + '</div>'
     + (!x.me && dmCanTo(ev, x.n) ? cxSB('rdm:' + i, IC.chat, 'Mesaj yaz') : '') + cxSB('rback', IC.back, 'Kişilere dön') + cxSB('close', '', 'Kapat', 'g');
@@ -8051,17 +8052,37 @@ function cxAvDone(ev, d, ok, bad){
   ev.render(false); if (ev.cxChanged) ev.cxChanged();
   cxNote(ev, ok ? (d === '-' ? 'Profil fotoğrafı kaldırıldı.' : 'Profil fotoğrafın güncellendi.') + (bad ? ' (' + bad + ' şubeye ulaşamadı)' : '') : 'Kaydedilemedi. İnternet bağlantını kontrol edip tekrar dene.', !!ok);
 }
+function cxHqId(key){ return 'zzzzzzzzav' + key; }                          /* «zzzzzzzz»: eski ek temizliği bu kaydı silmez */
+function cxHqPut(ev, hq){                                                      /* büyük kopya: profil fotoğrafının yazıldığı her yere + Bölge sohbetine */
+  var key = ev.key(), urls = ev.avUrls(key), body, d;
+  if (!key) return;
+  d = hq ? String(hq).replace(/^data:image\/jpeg;base64,/, '') : '';
+  body = d ? '{"t":{".sv":"timestamp"},"d":' + JSON.stringify(d) + ',"y":"image/jpeg"}' : 'null';
+  urls.forEach(function(u){ var p = u.replace(/\/av\/[^\/?]+\.json/, '/p/' + cxHqId(key) + '.json'); if (p !== u) xhr('PUT', p, body, function(){}, 60000); });
+  if (RC.rk && rcDb() && ev.pre !== 'rc' && rcKey()) xhr('PUT', rcUrl('/p/' + cxHqId(rcKey()) + '.json?print=silent'), body, function(){}, 60000);
+}
+function cxHqLoad(ev, name, img){                                              /* büyük görünümde: varsa net kopyayı getir */
+  var th = cxTh(ev.th()), k, key = '';
+  if (th.avk) for (k in th.avk) if (th.avk.hasOwnProperty(k) && th.avk[k] === name) key = k;
+  if (!key) return;
+  cxBlobGet(ev, cxHqId(key), function(st, j){
+    if (!j || !j.d || !img || !document.body.contains(img)) return;
+    img.src = 'data:image/jpeg;base64,' + j.d;
+  });
+}
 function cxAvSet(ev, file){
   var p = $('#cxsP');
   if (p) p.innerHTML = '<div class="cxs-h">Fotoğraf hazırlanıyor…</div>';
   cxLoadImg(file, function(err, im){
-    var d = err ? '' : cxAvDraw(im);
+    var d = err ? '' : cxAvDraw(im), hq = '', mm;
     if (!d){ cxSheetClose(); cxNote(ev, 'Bu fotoğraf hazırlanamadı. Başka bir fotoğraf dene.', false); return; }
-    cxAvPut(ev, d, function(ok, bad){ cxAvDone(ev, d, ok, bad); });
+    try { mm = Math.min(im.naturalWidth || im.width, im.naturalHeight || im.height); hq = cxDrawHQ(im, Math.max(64, Math.min(720, mm)), 0.86); } catch(e){ hq = ''; }
+    if (hq && hq.length > 1200000) hq = '';
+    cxAvPut(ev, d, function(ok, bad){ if (ok && hq) cxHqPut(ev, hq); cxAvDone(ev, d, ok, bad); });
   });
 }
 function cxAvDel(ev){
-  cxAvPut(ev, '-', function(ok, bad){ cxAvDone(ev, '-', ok, bad); });
+  cxAvPut(ev, '-', function(ok, bad){ if (ok) cxHqPut(ev, ''); cxAvDone(ev, '-', ok, bad); });
 }
 function cxProfile(ev){
   var th = cxTh(ev.th()), me = ev.me(), has = !!(th.avm && th.avm[me]), h;
@@ -14509,8 +14530,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 75;
-var FUN_VER = 59;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 76;
+var FUN_VER = 60;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
