@@ -3499,6 +3499,31 @@ html.kbd .ch-foot{padding-bottom:7px}
 .ch-send,html[data-theme="light"] .ch-send{flex:none;width:40px;height:40px;margin:0 0 0 2px;border:0;border-radius:50%;background:var(--cy);color:#fff;box-shadow:none}
 .ch-send svg{width:20px;height:20px}
 .ch-note{display:none}
+
+/* 59. sürüm: sesli mesaj */
+.ch-mic{display:none;flex:none;width:40px;height:40px;margin:0 0 0 2px;border:0;border-radius:50%;background:var(--cy);color:#fff;place-items:center;cursor:pointer}
+.ch-mic svg{width:21px;height:21px}
+.ch-foot.emp .ch-mic{display:grid}
+.ch-foot.emp .ch-in .ch-send{display:none}
+.ch-foot{position:relative}
+.ch-foot.vrec .ch-in{visibility:hidden}
+.vrbar{position:absolute;left:8px;right:8px;bottom:calc(7px + env(safe-area-inset-bottom));height:40px;display:flex;align-items:center;gap:8px;z-index:2}
+html.kbd .vrbar{bottom:7px}
+.vr-x{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--fill);color:#D8213E;display:grid;place-items:center;cursor:pointer}
+.vr-x svg{width:20px;height:20px}
+.vr-r{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:21px;background:var(--fill);font-size:calc(14px*var(--fz,1));color:var(--muted)}
+.vr-r b{color:var(--ink);font-variant-numeric:tabular-nums;font-size:calc(16px*var(--fz,1))}
+.vr-r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vr-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#E8334F;animation:vrb 1s infinite}
+@keyframes vrb{50%{opacity:.25}}
+.vrbar .vr-s{display:grid !important;place-items:center}
+.cau{display:flex;align-items:center;gap:10px;min-width:210px;margin:2px 0 4px;padding:2px 0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.cau-p{flex:none;width:36px;height:36px;border-radius:50%;background:var(--cy);color:#fff;display:grid;place-items:center}
+.cau-p svg{width:16px;height:16px}
+.cau.ld .cau-p{opacity:.55}
+.cau-w{flex:1;height:22px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(var(--cyRgb),.35) 0 3px,transparent 3px 6px);position:relative;overflow:hidden}
+.cau-w i{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(90deg,var(--cy) 0 3px,transparent 3px 6px)}
+.cau-d{flex:none;font-size:calc(12.5px*var(--fz,1));color:var(--muted);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -7520,6 +7545,7 @@ function cxRoomPhoto(ev, i){                                                   /
 function cxIsVidName(n){ return /\.(mp4|mov|m4v|webm|3gp|avi)$/i.test(String(n || '')); }
 function cxAttHTML(m){
   if (!m.a) return '';
+  if (m.at === 'f' && vrIsAud(m.an)) return vrAttHTML(m);
   if (m.at === 'f' && cxIsVidName(m.an)) return '<button type="button" class="cfl vid" data-cx="att" aria-label="' + esc('Videoyu aç: ' + m.an) + '"><span class="cfi">\ud83c\udfac</span><span class="cfn"><b>' + esc(m.an) + '</b><i>' + esc('Video · ' + cxSize(m.as)) + '</i></span></button>';
   if (m.at === 'i') return '<button type="button" class="cim" data-cx="att" aria-label="Fotoğrafı aç">' + (m.th ? '<img src="' + esc(m.th) + '" alt="Fotoğraf">' : '<span class="cph">' + IC.cam + '</span>') + '</button>';
   return '<button type="button" class="cfl" data-cx="att" aria-label="' + esc('Dosyayı aç: ' + m.an) + '"><span class="cfi">' + IC.clip + '</span><span class="cfn"><b>' + esc(m.an) + '</b><i>' + esc(cxSize(m.as)) + '</i></span></button>';
@@ -7937,6 +7963,7 @@ function cxBlobGet(ev, aid, cb){
   }, 90000);
 }
 function cxAttOpen(ev, m){
+  if (m.at === 'f' && vrIsAud(m.an)){ vrPlay(ev, m); return; }
   var v = cxViewEl(), body = $('#cxvB'), act = $('#cxvA'), cur;
   CXS.view = cur = { aid:m.a, name:m.an, blob:null, from:document.activeElement };
   $('#cxvT').textContent = m.an;
@@ -8517,6 +8544,7 @@ function chHTML(){
     + '<div class="ch-foot"><div class="ch-as" id="chAsW"><button type="button" class="ch-pf" id="chPf" data-cx="prof" aria-label="Profil fotoğrafı" hidden></button><span class="ch-ast" id="chAsT"></span><span class="ch-chg" id="chChg"></span><select id="chAs" aria-label="Yazan kişiyi seç"></select></div>'
     + f.rep + f.stg
     + '<div class="ch-in">' + f.tools + '<textarea id="chIn" rows="1" maxlength="' + CH_MAX + '" placeholder="Mesaj yaz" aria-label="Mesaj"></textarea>'
+    + '<button type="button" class="ch-mic" data-vr="ch" aria-label="Sesli mesaj kaydet">' + IC.mic + '</button>'
     + '<button type="button" class="ch-send" id="chSend" data-act="chsend" aria-label="Gönder">' + IC.send + '</button></div>'
     + '<p class="ch-note">Telefon numarası ve kişisel bilgi paylaşma.</p></div></div>';
 }
@@ -8534,6 +8562,7 @@ function chSetMe(v){                                                          /*
 function chOpen(){
   var c = $('#chat');
   if (!E.cfg) return;
+  setTimeout(vrSync, 0);
   if (!c){
     c = el('div'); c.id = 'chat'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-labelledby', 'chTitle'); c.hidden = true;
     c.innerHTML = chHTML(); document.body.appendChild(c);
@@ -8568,6 +8597,7 @@ function chClose(){
   var c = $('#chat');
   CH.open = false;
   if (c) c.hidden = true;
+  setTimeout(function(){ try { dmListRefresh(true); } catch(e){} }, 0);
   document.documentElement.classList.remove('chopen');
   chBadge(); chSched();
   if (CH.from && CH.from.focus){ try { CH.from.focus(); } catch(e){} }
@@ -10267,7 +10297,7 @@ function bgInitUi(){
     i = Math.max(0, Math.min(3, o.indexOf(BG.tab) + (k === 'ArrowRight' ? 1 : -1)));
     bgSetTab(o[i]); $('#tab' + ['BB', 'BG', 'BM', 'BY'][i]).focus();
   });
-  bmInit(); bcInit(); rcInit(); dmInit(); sqInit(); kzInit(); sgInit();
+  bmInit(); bcInit(); rcInit(); dmInit(); vrInit(); sqInit(); kzInit(); sgInit();
   rb.hidden = false; rb.className = 'hbtn'; rb.setAttribute('aria-label', 'Yenile');
   rb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>';
   rb.addEventListener('click', function(){ BG.last = 0; bgRefresh(); });
@@ -10981,6 +11011,7 @@ function bcHTML(){
     + '<div class="ch-foot"><div class="ch-as"><button type="button" class="ch-pf" id="bcPf" data-cx="prof" aria-label="Profil fotoğrafı"></button><span class="ch-ast" id="bcAs"></span></div>'
     + f.rep + f.stg
     + '<div class="ch-in">' + f.tools + '<textarea id="bcIn" rows="1" maxlength="' + BC_MAX + '" placeholder="Mesaj yaz" aria-label="Mesaj"></textarea>'
+    + '<button type="button" class="ch-mic" data-vr="bc" aria-label="Sesli mesaj kaydet">' + IC.mic + '</button>'
     + '<button type="button" class="ch-send" data-bc="send" aria-label="Gönder">' + IC.send + '</button></div></div></div>';
 }
 function bcShellThread(){
@@ -14478,8 +14509,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 74;
-var FUN_VER = 58;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 75;
+var FUN_VER = 59;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -15288,6 +15319,7 @@ function dmHTML(){
     + '<div class="ch-foot"><div class="ch-as" id="dmAsW"><button type="button" class="ch-pf" id="dmPf" data-cx="prof" aria-label="Profil fotoğrafı" hidden></button><span class="ch-ast" id="dmAs"></span></div>'
     + f.rep + f.stg
     + '<div class="ch-in">' + f.tools + '<textarea id="dmIn" rows="1" maxlength="' + RC_MAX + '" placeholder="Mesaj yaz" aria-label="Mesaj"></textarea>'
+    + '<button type="button" class="ch-mic" data-vr="dm" aria-label="Sesli mesaj kaydet">' + IC.mic + '</button>'
     + '<button type="button" class="ch-send" data-dm="send" aria-label="Gönder">' + IC.send + '</button></div>'
     + '<p class="ch-note">🎙️ Konuşarak yazmak için klavyedeki mikrofona dokun.</p></div></div>';
 }
@@ -15387,7 +15419,7 @@ function dmOpen(pk){
   c.hidden = false; document.documentElement.classList.add('chopen');
   cxTh(dmTh(pk));
   dmFill(); dmFit(); dmRender(true); dmMark(); cxOpen(dmEnv(pk));
-  dmPoll(pk);
+  dmPoll(pk); setTimeout(vrSync, 0);
   try { $('.ch-back', c).focus(); } catch(e){}
 }
 function dmClose(){
@@ -15484,7 +15516,7 @@ function dmLast(a, me){ var i; for (i = a.length - 1; i >= 0; i--) if (!a[i].r) 
 function dmSnip(m, me){
   var t;
   if (!m) return '';
-  t = m.a ? (m.at === 'i' ? '📷 Fotoğraf' : '📎 ' + (m.an || 'Dosya')) + (m.m && cxShowText(m) ? ' · ' + m.m : '') : String(m.m || '');
+  t = m.a ? (m.at === 'i' ? '📷 Fotoğraf' : vrIsAud(m.an) ? '🎤 Sesli mesaj (' + vrClock(vrDur(m.an)) + ')' : '📎 ' + (m.an || 'Dosya')) + (m.m && cxShowText(m) ? ' · ' + m.m : '') : String(m.m || '');
   t = t.replace(/\s+/g, ' ');
   return (m.n === me ? 'Sen: ' : '') + (t.length > 70 ? t.slice(0, 67) + '…' : t);
 }
@@ -15737,6 +15769,167 @@ function dmInit(){
     if ($('#dml') && !$('#dml').hidden && !RC.open && !CH.open) dmlClose();
   });
   setTimeout(dmTick, 2500);
+}
+
+/* ================= 59. sürüm: sesli mesaj =================
+   Yazma kutusu boşken gönder düğmesinin yerinde 🎤. Dokun → kayıt başlar (● süre, İptal, Gönder). En çok 60 sn.
+   Kayıt sıradan bir ek olarak gider (ad: sesli-mesaj-<sn>sn.m4a); eski sürümler onu «📎 dosya» olarak görür. */
+var VR = { on:false, w:'', ev:null, rec:null, st:null, ch:[], t0:0, tm:0, y:'', cancel:false, au:null, aid:'', iv:0 };
+var VR_MAX = 60;
+IC.mic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>';
+IC.play = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+IC.pause = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
+function vrOk(){ return !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.FileReader && window.Blob); }
+function vrMime(){
+  var c = ['audio/mp4', 'audio/aac', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'], i;
+  try { for (i = 0; i < c.length; i++) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c[i])) return c[i]; } catch(e){}
+  return '';
+}
+function vrExt(y){ return /mp4|aac|m4a/.test(y) ? 'm4a' : (/ogg/.test(y) ? 'ogg' : 'weba'); }
+function vrIsAud(n){ return /^sesli-mesaj-\d{1,3}sn\.(m4a|weba|ogg)$/.test(String(n || '')); }
+function vrDur(n){ var m = /-(\d{1,3})sn\./.exec(String(n || '')); return m ? +m[1] : 0; }
+function vrClock(s){ s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + pad2(s % 60); }
+function vrEnv(w){
+  if (w === 'ch') return CHE;
+  if (w === 'rc') return RCE;
+  if (w === 'dm') return DM.cur ? dmEnv(DM.cur) : null;
+  if (w === 'bc') return BC.cur ? bcEnv(BC.cur) : null;
+  return null;
+}
+function vrSendFn(w){ return w === 'ch' ? chSend : w === 'rc' ? rcSend : w === 'dm' ? dmSend : w === 'bc' ? bcSend : null; }
+function vrFoot(w){ var t = $('#' + w + 'In'); return t ? t.closest('.ch-foot') : null; }
+function vrStart(w){
+  var ev = vrEnv(w), th;
+  if (VR.on || !ev) return;
+  th = cxTh(ev.th());
+  if (!vrOk()){ cxNote(ev, 'Bu cihaz ya da tarayıcı ses kaydedemiyor.', false); return; }
+  if (th.cx !== true){ cxNote(ev, 'Bu sohbette ek gönderilemiyor (ortak kayıt kuralı eksik).', false); return; }
+  VR.on = true; VR.w = w; VR.ev = ev; VR.ch = []; VR.cancel = false; VR.t0 = 0;
+  vrBar('wait');
+  navigator.mediaDevices.getUserMedia({ audio:true }).then(function(st){
+    var y = vrMime(), o = { audioBitsPerSecond:32000 }, rec = null;
+    if (!VR.on){ st.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} }); return; }
+    VR.st = st;
+    try { if (y) o.mimeType = y; rec = new MediaRecorder(st, o); } catch(e){ try { rec = new MediaRecorder(st); } catch(e2){ rec = null; } }
+    if (!rec){ vrEnd(); cxNote(ev, 'Ses kaydı başlatılamadı.', false); return; }
+    VR.rec = rec; VR.y = rec.mimeType || y || 'audio/mp4';
+    rec.ondataavailable = function(e){ if (e.data && e.data.size) VR.ch.push(e.data); };
+    rec.onstop = vrDone;
+    try { rec.start(1000); } catch(e){ vrEnd(); cxNote(ev, 'Ses kaydı başlatılamadı.', false); return; }
+    VR.t0 = Date.now(); vrBar('rec');
+    clearInterval(VR.tm); VR.tm = setInterval(vrTickUi, 250);
+    try { navigator.vibrate && navigator.vibrate(15); } catch(e){}
+  }, function(){ vrEnd(); cxNote(ev, 'Mikrofon izni verilmedi. Telefonun Ayarlar bölümünden bu uygulamaya mikrofon izni ver.', false); });
+}
+function vrTickUi(){
+  var s = VR.t0 ? (Date.now() - VR.t0) / 1000 : 0, e = $('#vrT');
+  if (e) e.textContent = vrClock(s);
+  if (s >= VR_MAX) vrStop(false);
+}
+function vrStop(cancel){
+  if (!VR.on) return;
+  VR.cancel = !!cancel;
+  if (VR.rec && VR.rec.state !== 'inactive'){ try { VR.rec.stop(); } catch(e){ vrEnd(); } }
+  else vrEnd();
+}
+function vrDone(){
+  var dur = VR.t0 ? Math.round((Date.now() - VR.t0) / 1000) : 0, ev = VR.ev, w = VR.w, y = String(VR.y || 'audio/mp4').split(';')[0], ch = VR.ch, cancel = VR.cancel, blob, fr;
+  vrEnd();
+  if (cancel || !ch.length) return;
+  if (dur < 1){ cxNote(ev, 'Kayıt çok kısa. Mikrofona dokun, konuş, sonra «Gönder»e bas.', false); return; }
+  try { blob = new Blob(ch, { type:y }); } catch(e){ return; }
+  if (blob.size > 1000000){ cxNote(ev, 'Kayıt çok büyük oldu, daha kısa dene.', false); return; }
+  fr = new FileReader();
+  fr.onload = function(){
+    var s = String(fr.result), i = s.indexOf(','), th = cxTh(ev.th()), fn = vrSendFn(w);
+    if (i < 0) return;
+    th.stg = { kind:'f', d:s.slice(i + 1), y:y, name:'sesli-mesaj-' + Math.min(dur, VR_MAX) + 'sn.' + vrExt(y), size:blob.size, th:'' };
+    if (fn) fn();
+    vrSync();
+  };
+  fr.readAsDataURL(blob);
+}
+function vrEnd(){
+  clearInterval(VR.tm); VR.tm = 0;
+  if (VR.st) VR.st.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} });
+  VR.st = null; VR.rec = null; VR.on = false;
+  vrBar('end');
+}
+function vrBar(mode){
+  var f = vrFoot(VR.w), b;
+  if (!f) return;
+  b = $('.vrbar', f);
+  if (mode === 'end'){ if (b) b.parentNode.removeChild(b); f.classList.remove('vrec'); return; }
+  if (!b){
+    b = el('div', 'vrbar'); b.setAttribute('role', 'status');
+    b.innerHTML = '<button type="button" class="vr-x" data-vr="cancel" aria-label="Kaydı iptal et">' + IC.trash + '</button>'
+      + '<span class="vr-r"><i class="vr-dot"></i><b id="vrT">0:00</b><span id="vrS">Hazırlanıyor…</span></span>'
+      + '<button type="button" class="ch-send vr-s" data-vr="send" aria-label="Sesli mesajı gönder">' + IC.send + '</button>';
+    f.appendChild(b);
+  }
+  f.classList.add('vrec');
+  $('#vrS').textContent = mode === 'rec' ? 'Kaydediliyor · en çok 1 dk' : 'Mikrofon açılıyor…';
+}
+function vrSync(){                                                             /* yazı yokken 🎤, yazı ya da ek varken ➤ */
+  var ws = ['ch', 'rc', 'dm', 'bc'], i, t, f, ev, th, emp;
+  for (i = 0; i < ws.length; i++){
+    t = $('#' + ws[i] + 'In'); if (!t) continue;
+    f = t.closest('.ch-foot'); if (!f) continue;
+    ev = vrEnv(ws[i]); th = ev ? ev.th() : null;
+    emp = !cxClean(t.value) && !(th && (th.stg || th.edit)) && vrOk();
+    if (emp !== f.classList.contains('emp')) f.classList.toggle('emp', emp);
+  }
+}
+/* ----- dinleme ----- */
+function vrAttHTML(m){
+  var d = vrDur(m.an), on = VR.aid === m.a && VR.au && !VR.au.paused;
+  return '<button type="button" class="cau' + (on ? ' pl' : '') + '" data-cx="att" data-a="' + esc(m.a) + '" aria-label="' + esc('Sesli mesaj, ' + vrClock(d) + (on ? ', duraklat' : ', dinle')) + '">'
+    + '<span class="cau-p">' + (on ? IC.pause : IC.play) + '</span><span class="cau-w"><i style="width:' + (on && VR.au.duration ? Math.round(VR.au.currentTime / VR.au.duration * 100) : 0) + '%"></i></span><span class="cau-d">' + vrClock(d) + '</span></button>';
+}
+function vrPlayUi(){
+  var bs = document.querySelectorAll('.cau'), i, b, on, p, a = VR.au;
+  for (i = 0; i < bs.length; i++){
+    b = bs[i]; on = b.getAttribute('data-a') === VR.aid && a && !a.paused;
+    b.className = 'cau' + (on ? ' pl' : '') + (b.getAttribute('data-a') === VR.aid && VR.ld ? ' ld' : '');
+    $('.cau-p', b).innerHTML = on ? IC.pause : IC.play;
+    p = b.getAttribute('data-a') === VR.aid && a && a.duration ? a.currentTime / a.duration : 0;
+    $('.cau-w i', b).style.width = Math.round(Math.min(1, p) * 100) + '%';
+    if (b.getAttribute('data-a') === VR.aid && a && a.duration && !a.paused) $('.cau-d', b).textContent = vrClock(a.currentTime);
+  }
+}
+function vrPlay(ev, m){
+  var U = window.URL || window.webkitURL;
+  if (VR.aid === m.a && VR.au){ if (VR.au.paused) { try { VR.au.play(); } catch(e){} } else VR.au.pause(); vrPlayUi(); return; }
+  if (VR.au){ try { VR.au.pause(); } catch(e){} }
+  VR.au = null; VR.aid = m.a; VR.ld = true; vrPlayUi();
+  cxBlobGet(ev, m.a, function(st, j){
+    var a, blob;
+    if (VR.aid !== m.a) return;
+    VR.ld = false;
+    if (!j){ VR.aid = ''; vrPlayUi(); cxNote(ev, st === 404 ? 'Bu sesli mesaj artık yok.' : 'Sesli mesaj açılamadı. İnternet bağlantını kontrol et.', false); return; }
+    try { blob = cxB64Blob(j.d, /^audio\//.test(j.y) ? j.y : 'audio/mp4'); a = new Audio(U.createObjectURL(blob)); } catch(e){ VR.aid = ''; vrPlayUi(); return; }
+    VR.au = a;
+    a.addEventListener('timeupdate', vrPlayUi);
+    a.addEventListener('pause', vrPlayUi);
+    a.addEventListener('ended', function(){ try { a.currentTime = 0; } catch(e){} vrPlayUi(); });
+    a.addEventListener('error', function(){ cxNote(ev, 'Bu cihaz bu sesi çalamıyor.', false); VR.aid = ''; vrPlayUi(); });
+    try { var pr = a.play(); if (pr && pr.then) pr.then(vrPlayUi, function(){ vrPlayUi(); }); } catch(e){}
+    vrPlayUi();
+  });
+}
+function vrInit(){
+  document.addEventListener('click', function(e){
+    var b = e.target, w, act;
+    while (b && b !== document && !(b.getAttribute && b.getAttribute('data-vr'))) b = b.parentNode;
+    if (!b || b === document) return;
+    act = b.getAttribute('data-vr');
+    e.preventDefault(); e.stopPropagation();
+    if (act === 'cancel') vrStop(true);
+    else if (act === 'send') vrStop(false);
+    else { w = act; vrStart(w); }
+  }, true);
+  document.addEventListener('input', function(e){ if (e.target && e.target.tagName === 'TEXTAREA') vrSync(); }, true);
+  setInterval(function(){ if (document.documentElement.classList.contains('chopen')) vrSync(); }, 700);
 }
 
 /* ----- "Yeni sürüm hazır · Güncelle" (surum.json: {"b": derleme numarası}) ----- */
@@ -17692,6 +17885,7 @@ function rcHTML(){
     + '<div class="ch-foot"><div class="ch-as" id="rcAsW"><button type="button" class="ch-pf" id="rcPf" data-cx="prof" aria-label="Profil fotoğrafı" hidden></button><span class="ch-ast" id="rcAs"></span></div>'
     + f.rep + f.stg
     + '<div class="ch-in">' + f.tools + '<textarea id="rcIn" rows="1" maxlength="' + RC_MAX + '" placeholder="Bölge sohbetine yaz" aria-label="Mesaj"></textarea>'
+    + '<button type="button" class="ch-mic" data-vr="rc" aria-label="Sesli mesaj kaydet">' + IC.mic + '</button>'
     + '<button type="button" class="ch-send" data-rc="send" aria-label="Gönder">' + IC.send + '</button></div>'
     + '<p class="ch-note">Telefon numarası ve kişisel bilgi paylaşma.</p></div></div>';
 }
@@ -17721,6 +17915,7 @@ function rcShell(){
 function rcOpen(){
   var c;
   if (!RC.rk) return;
+  setTimeout(vrSync, 0);
   c = rcShell();
   RC.from = document.activeElement; RC.open = true;
   if (E.ttTap === rcOpen) hideToast();                                          /* "Bölge sohbetine yazdı" uyarısı: oda açılınca gizlenir */
@@ -17733,6 +17928,7 @@ function rcOpen(){
 function rcClose(){
   var c = $('#rchat'), f = RC.from, r = null;
   RC.open = false;
+  setTimeout(function(){ try { dmListRefresh(true); } catch(e){} }, 0);
   if (c) c.hidden = true;
   document.documentElement.classList.remove('chopen');
   rcMark(); rcBadge(); rcRowRefresh();
@@ -20960,7 +21156,7 @@ function init(){
   lgInit();
   initEntry();
   chInit();
-  rcInit(); dmInit();
+  rcInit(); dmInit(); vrInit();
   sqInit();
   kzInit();
   sgInit();
