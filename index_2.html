@@ -5661,8 +5661,9 @@ function loadCfg(){
   var c = jget('gk_cfg', null);
   if (!c || typeof c.u !== 'string' || typeof c.k !== 'string') return null;
   var u = normUrl(c.u); if (!u || !/^[a-z0-9]{20,64}$/.test(c.k)) return null;
-  return { u:u, k:c.k };
+  return { u:u, k:c.k, s:typeof c.s === 'string' && /^[a-z0-9-]{1,40}$/.test(c.s) ? c.s : '' };
 }
+function urlSlug(){ var m = /[?&]s=([a-z0-9-]{1,40})(?=[&#]|$)/.exec(String(window.location.search)); return m ? m[1] : ''; }
 function saveCfg(c){ E.cfg = c; if (c) jset('gk_cfg', c); else LS.del('gk_cfg'); pwaUpdate(); chCfg(); pushCfg(); identBar(); identCheck(); hubCfg(); }
 function base(){ return E.cfg.u + '/g/' + E.cfg.k; }
 function xhr(m, url, body, cb, ms){
@@ -6797,10 +6798,11 @@ function isStandalone(){
    İkon dosyaları sayfanın yanında durur (icon-ad-kodu.png); ad/dosya tablosu derlemede yazılır (gizli bir şey içermez). */
 var SUBE_IKON = {"uskudar-extra":{"ad":"Üsküdar Extra","ikon":"icon-uskudar-extra.png"},"istinyepark":{"ad":"İstinyePark","ikon":"icon-istinyepark.png"},"akasya":{"ad":"Akasya","ikon":"icon-akasya.png"},"uskudar-carsi":{"ad":"Üsküdar Çarşı","ikon":"icon-uskudar-carsi.png"},"umraniye-carsi":{"ad":"Ümraniye Çarşı","ikon":"icon-umraniye-carsi.png"},"capitol":{"ad":"Capitol","ikon":"icon-capitol.png"},"sariyer":{"ad":"Sarıyer","ikon":"icon-sariyer.png"},"ozdilek":{"ad":"Özdilek","ikon":"icon-ozdilek.png"},"bolge":{"ad":"Bölge","ikon":"icon-bolge.png"}};
 function ikonOf(){
-  var m = /[?&]s=([a-z0-9-]{1,40})(?=[&#]|$)/.exec(String(window.location.search)), r;
-  if (!m || !Object.prototype.hasOwnProperty.call(SUBE_IKON, m[1])) return null;
-  r = SUBE_IKON[m[1]];
-  return r && typeof r.ad === 'string' && typeof r.ikon === 'string' && /^icon-[a-z0-9-]+\.png$/.test(r.ikon) ? { slug:m[1], ad:r.ad, ikon:r.ikon } : null;
+  var sl = urlSlug(), r;
+  if (!BG.on && E.cfg && E.cfg.s && E.cfg.s !== sl) sl = E.cfg.s;          /* 61. sürüm: bu cihaz hangi mağazaya bağlıysa ikon ve ad onun */
+  if (!sl || !Object.prototype.hasOwnProperty.call(SUBE_IKON, sl)) return null;
+  r = SUBE_IKON[sl];
+  return r && typeof r.ad === 'string' && typeof r.ikon === 'string' && /^icon-[a-z0-9-]+\.png$/.test(r.ikon) ? { slug:sl, ad:r.ad, ikon:r.ikon } : null;
 }
 function slugQs(){ var ik = ikonOf(); return ik ? '&s=' + ik.slug : ''; }
 function pwaUpdate(){
@@ -6833,9 +6835,18 @@ function pwaUpdate(){
 function initEntry(){
   E.day = dayKey();
   E.cfg = loadCfg();
-  var tk = LG.sess ? null : parseToken(String(window.location.search) + String(window.location.hash));      /* link ?gk=… veya #gk=… biçiminde olabilir */
+  var tk = LG.sess ? null : parseToken(String(window.location.search) + String(window.location.hash)), us = urlSlug(), pq;      /* link ?gk=… veya #gk=… biçiminde olabilir */
+  if (tk && us) tk.s = us;
   if (tk && !E.cfg) saveCfg(tk);
-  else if (tk && E.cfg && (tk.k !== E.cfg.k || tk.u !== E.cfg.u)) E.linkDiff = true;     /* bu cihaz başka bir mağazaya bağlı: sessizce geçme, uyar */
+  else if (tk && E.cfg && (tk.k !== E.cfg.k || tk.u !== E.cfg.u)){
+    pq = jget('gk_q', {});                                                     /* 61. sürüm: gönderilmemiş giriş yoksa linkteki mağazaya geç */
+    if (!pq || typeof pq !== 'object' || !Object.keys(pq).length){
+      LS.del('gk_me2'); LS.del('gk_me'); try { Object.keys(localStorage).forEach(function(k){ if (/^gk_[wv]_/.test(k)) localStorage.removeItem(k); }); } catch(e){}
+      saveCfg(tk); E.linkSw = true;
+    } else E.linkDiff = true;                                                  /* gönderilmemiş giriş var: önce gitsin; uyar */
+  }
+  else if (tk && E.cfg && us && E.cfg.s !== us){ E.cfg.s = us; jset('gk_cfg', E.cfg); }   /* aynı mağaza: kısa adını da sakla */
+  else if (!tk && !LG.sess && E.cfg && E.cfg.s && us && us !== E.cfg.s) E.slugDiff = us;    /* kodsuz link başka şubenin adını taşıyor */
   var mr = LS.get('gk_me2'), me = null, lg;
   if (mr != null && /^\d{1,9}$/.test(mr)){ E.meRid = +mr; if (RIDX[E.meRid] != null) me = RIDX[E.meRid]; }
   else { lg = LS.get('gk_me'); if (lg != null && /^\d+$/.test(lg) && +lg < NP){ me = +lg; E.meRid = RID[me]; LS.set('gk_me2', String(E.meRid)); LS.del('gk_me'); } }
@@ -6859,7 +6870,9 @@ function initEntry(){
   });
   setInterval(function(){ checkDay(); watchStream(); applyDeferred(); }, 15000);
   if (E.cfg) startNet(); else setState('local');
-  if (E.linkDiff){ openSheet(); sheetMsg('Bu link başka bir mağazaya ait; bu cihaz hâlâ eskisine bağlı. Geçmek için “Bağlantıyı kaldır”a dokun, sonra sayfayı yenile.', false); }
+  if (E.linkDiff){ openSheet(); sheetMsg('Bu link başka bir mağazaya ait. Bu cihazda henüz gönderilmemiş girişler var; önce internete bağlanıp gönderilmelerini bekle, sonra linki yeniden aç.', false); }
+  if (E.linkSw) setTimeout(function(){ showToast('✓', 'Bağlantı değişti', 'Bu cihaz artık ' + (ikonOf() ? ikonOf().ad : 'yeni mağaza') + ' için çalışıyor.', null, ''); }, 1200);
+  if (E.slugDiff){ openSheet(); sheetMsg('Bu cihaz ' + (SUBE_IKON[E.cfg.s] ? SUBE_IKON[E.cfg.s].ad : 'başka bir mağaza') + ' için kurulu. Açtığın bağlantı ' + (SUBE_IKON[E.slugDiff] ? SUBE_IKON[E.slugDiff].ad : 'başka bir şube') + ' için ama içinde mağaza kodu yok. O mağazanın tam linkini aç.', false); }
   else if (!E.cfg && isStandalone() && !lgOn()){ openSheet(); sheetMsg('Bu uygulama henüz bir mağazaya bağlı değil. Mağaza kodunu veya giriş linkinin tamamını yapıştırıp “Kodla bağlan”a dokun.', false); }
 }
 
@@ -14530,8 +14543,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 76;
-var FUN_VER = 60;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 77;
+var FUN_VER = 61;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
