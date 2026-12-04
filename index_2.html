@@ -3458,6 +3458,25 @@ html.kbd .ch-foot{padding-bottom:6px}
 html.kbd .ch-note{display:none}
 html.kbd .ch-as{min-height:0;padding-top:0;padding-bottom:2px}
 html.kbd .dml-fab{display:none}
+
+/* 55. sürüm */
+.dmrw{position:relative;display:flex;align-items:stretch}
+.dmrw .dmr{flex:1;min-width:0}
+.dmrw + .dmrw .dmr-m{border-top:1px solid var(--line)}
+.dmr-x{flex:none;width:40px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;opacity:.75}
+.dmr-x svg{width:18px;height:18px}
+.dmr{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.dmc-m{align-items:stretch;text-align:left}
+.dmc-m > b{margin-top:0}
+.dmc-l{display:flex;flex-direction:column;margin-top:14px;border-radius:16px;overflow:hidden;background:var(--fill)}
+.dmc-i{display:flex;align-items:center;gap:14px;padding:14px 16px;border:0;background:none;color:var(--ink);font:inherit;font-size:calc(16px*var(--fz,1));font-weight:650;text-align:left;cursor:pointer}
+.dmc-i + .dmc-i{border-top:1px solid var(--line)}
+.dmc-i svg{flex:none;width:21px;height:21px;color:var(--cy)}
+.dmc-i span{display:flex;flex-direction:column}
+.dmc-i small{font-size:calc(12.5px*var(--fz,1));font-weight:500;color:var(--muted);margin-top:2px}
+.dmc-i.r,.dmc-i.r svg{color:#D8213E}
+html:not([data-theme="light"]) .dmc-i.r,html:not([data-theme="light"]) .dmc-i.r svg{color:#FF6B7F}
+.dml-l{padding-bottom:24px}
 </style>
 </head>
 <body>
@@ -14437,8 +14456,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 70;
-var FUN_VER = 54;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 71;
+var FUN_VER = 55;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -14983,9 +15002,13 @@ function funDecoInit(){
    Gelen kutusu: rc/<ik>/c/<id> = { t, n: yazan, m: '{"k":pk,"s":şube,"a":ad}' } (MESAJ METNİ YOK; yalnız «kim yazdı»).
    Rehber (Yeni sohbet listesi): rc/<dk>/gs/<şube> = { t, s, j: '[[ad, unvan], …]' }; her şube kendi listesini yazar.
    Kimlik: şube + ad (Bölge: 'bolge' + adın). Uçtan uca şifreli DEĞİL; yazışma yalnız iki kişinin listesinde görünür. */
-var DM = { cur:'', th:{}, env:{}, peers:{}, rd:{}, my:'', open:false, from:null, tm:0, hc:{},
+var DM = { clr:{}, hid:{}, cur:'', th:{}, env:{}, peers:{}, rd:{}, my:'', open:false, from:null, tm:0, hc:{},
   ib:{ lastT:0, ready:false, busy:false, at:0, bad:0, gen:0 }, dir:null, dirAt:0, dirBusy:false, pubAt:0, ping:{}, push:{}, inited:false, lq:'', lf:'all', nq:'' };
 var DM_FIRST = 60, DM_OLD = 80;
+IC.dots = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
+IC.check2 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12l5 5L18 6"/><path d="M12 16l1 1L22 8"/></svg>';
+IC.broom = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 3l-7 7"/><path d="M9 11l4 4"/><path d="M5 21c0-4 2-8 5-9l2 2c-1 3-5 5-7 7z"/></svg>';
+IC.trash = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
 IC.pen = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 IC.lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 IC.mega = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6"/><path d="M19 6a7 7 0 0 1 0 12"/></svg>';
@@ -15009,7 +15032,7 @@ function dmSlugOk(s){ return typeof s === 'string' && /^[a-z0-9-]{1,40}$/.test(s
 function dmLoad(){
   var my = dmMyId(), o;
   if (my === DM.my) return;
-  DM.my = my; DM.peers = {}; DM.rd = {}; DM.th = {}; DM.env = {}; DM.cur = '';
+  DM.my = my; DM.peers = {}; DM.rd = {}; DM.th = {}; DM.env = {}; DM.cur = ''; DM.clr = {}; DM.hid = {};
   DM.ib = { lastT:0, ready:false, busy:false, at:0, bad:0, gen:DM.ib.gen + 1 };
   if (!my) return;
   o = jget('gk_dmp', null);
@@ -15017,9 +15040,12 @@ function dmLoad(){
     if (o.p && typeof o.p === 'object') DM.peers = o.p;
     if (o.d && typeof o.d === 'object') DM.rd = o.d;
     if (typeof o.t === 'number') DM.ib.lastT = o.t;
+    if (o.c && typeof o.c === 'object') DM.clr = o.c;
+    if (o.h && typeof o.h === 'object') DM.hid = o.h;
   }
 }
-function dmSave(){ if (DM.my) jset('gk_dmp', { m:DM.my, r:dmH('gk-dmr\n' + RC.rk), p:DM.peers, d:DM.rd, t:DM.ib.lastT }); }
+function dmSave(){ if (DM.my) jset('gk_dmp', { m:DM.my, r:dmH('gk-dmr\n' + RC.rk), p:DM.peers, d:DM.rd, t:DM.ib.lastT, c:DM.clr, h:DM.hid }); }
+function dmClrT(k){ return DM.clr && DM.clr[k] ? DM.clr[k] : 0; }                /* «Sohbeti temizle»: bu andan önceki mesajlar bende görünmez */
 
 /* ----- konuşma (oda) durumu ----- */
 function dmTh(pk){
@@ -15027,8 +15053,8 @@ function dmTh(pk){
   return DM.th[pk];
 }
 function dmAll(pk){
-  var th = dmTh(pk), a = [], pe = [], id;
-  for (id in th.map) if (th.map.hasOwnProperty(id)) a.push(th.map[id]);
+  var th = dmTh(pk), a = [], pe = [], id, ct = dmClrT(pk);
+  for (id in th.map) if (th.map.hasOwnProperty(id) && th.map[id].t > ct) a.push(th.map[id]);
   a.sort(function(x, y){ return x.t - y.t || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0); });
   for (id in th.pend) if (th.pend.hasOwnProperty(id) && !th.map[id]) pe.push(cxPendItem(id, th.pend[id]));
   pe.sort(function(x, y){ return x.t - y.t; });
@@ -15129,6 +15155,7 @@ function dmUnread(pk){
   var th = DM.th[pk], r = DM.rd[pk], me = rcMe(), id, n = 0, m;
   if (!th || !th.ready) return 0;
   if (r == null) r = 0;
+  if (dmClrT(pk) > r) r = dmClrT(pk);
   for (id in th.map) if (th.map.hasOwnProperty(id)){ m = th.map[id]; if (m.t > r && m.n !== me && cxUnreadOk(m)) n++; }
   return n;
 }
@@ -15287,7 +15314,7 @@ function dmlFit(){                                                             /
   kbdSync();
 }
 function kbdSync(){                                                             /* klavye açıkken alt boşluklar ve not gizlenir */
-  var v = window.visualViewport, on = !!(v && window.innerHeight - v.height > 140);
+  var v = window.visualViewport, a = document.activeElement, on = !!(v && window.innerHeight - v.height > 140) || !!(a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && /^(text|search)$/.test(a.type))) && document.documentElement.classList.contains('chopen'));
   if (on !== document.documentElement.classList.contains('kbd')) document.documentElement.classList.toggle('kbd', on);
 }
 function dmGrow(){ var t = $('#dmIn'); if (!t) return; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; }
@@ -15388,7 +15415,7 @@ function dmlHTML(){
     + '<div class="dml-sr">' + IC.srch + '<input id="dmlQ" type="search" placeholder="Kişi veya sohbet ara" aria-label="Sohbetlerde ara" autocomplete="off"></div>'
     + '<div class="dml-f" role="tablist" aria-label="Süzgeç"><button type="button" data-dl="f" data-v="all" class="on">Tümü</button><button type="button" data-dl="f" data-v="un">Okunmamış</button><button type="button" data-dl="f" data-v="grp">Gruplar</button><button type="button" data-dl="f" data-v="dm">Kişiler</button></div>'
     + '<div class="dml-l" id="dmlBox" role="list"></div>'
-    + '<button type="button" class="dml-fab" data-dl="new" aria-label="Yeni sohbet">' + IC.pen + '</button></div>';
+    + '</div>';
 }
 function dmlShell(){
   var c = $('#dml');
@@ -15402,12 +15429,14 @@ function dmlShell(){
     if (act === 'close') dmlClose();
     else if (act === 'new') dmNewOpen();
     else if (act === 'f'){ DM.lf = b.getAttribute('data-v'); $$('#dml .dml-f button').forEach(function(x){ x.className = x === b ? 'on' : ''; }); dmListRefresh(true); }
-    else if (act === 'ch'){ chOpen(); }
-    else if (act === 'rc'){ rcOpen(); }
+    else if (act === 'ch'){ if (DM.pressed){ DM.pressed = false; return; } chOpen(); }
+    else if (act === 'rc'){ if (DM.pressed){ DM.pressed = false; return; } rcOpen(); }
     else if (act === 'bm'){ dmlClose(); bgSetTab('msg'); try { bcSetSub('all'); } catch(x){} }
-    else if (act === 'dm'){ dmOpen(b.getAttribute('data-k')); }
+    else if (act === 'dm'){ if (DM.pressed){ DM.pressed = false; return; } dmOpen(b.getAttribute('data-k')); }
+    else if (act === 'more'){ e.stopPropagation(); dmRowMenu(b.getAttribute('data-k'), b.getAttribute('data-w')); return; }
   });
   $('#dmlQ').addEventListener('input', function(){ DM.lq = this.value; dmListRefresh(true); });
+  dmPressBind($('#dmlBox'));
   $('#dmlQ').addEventListener('focus', function(){ setTimeout(function(){ try { window.scrollTo(0, 0); } catch(e){} dmlFit(); }, 250); });
   return c;
 }
@@ -15417,10 +15446,14 @@ function dmlOpen(){
   c.hidden = false; document.documentElement.classList.add('chopen');
   dmlFit(); dmListRefresh(true);
   dmIbPoll();
+  (function(){ var k; for (k in DM.peers) if (DM.peers.hasOwnProperty(k) && !dmTh(k).ready && !dmTh(k).busy) dmPoll(k); })();
   try { $('.ch-back', c).focus(); } catch(e){}
 }
 function dmlClose(){ var c = $('#dml'); if (c) c.hidden = true; if (!DM.open && (!RC.open) && !CH.open) document.documentElement.classList.remove('chopen'); }
 function dmRowHTML(o){
+  return '<div class="dmrw">' + dmRowBtn(o) + (o.act !== 'bm' && (o.k || o.un) ? '<button type="button" class="dmr-x" data-dl="more" data-w="' + o.act + '"' + (o.k ? ' data-k="' + esc(o.k) + '"' : '') + ' aria-label="' + esc(o.n + ': seçenekler') + '">' + IC.dots + '</button>' : '') + '</div>';
+}
+function dmRowBtn(o){
   return '<button type="button" class="dmr" role="listitem" data-dl="' + o.act + '"' + (o.k ? ' data-k="' + esc(o.k) + '"' : '') + ' aria-label="' + esc(o.n + '. ' + o.sn + (o.un ? '. ' + o.un + ' okunmamış' : '')) + '">'
     + '<span class="dmr-a">' + o.av + '</span><span class="dmr-m"><span class="dmr-1"><b>' + esc(o.n) + '</b><small class="' + (o.un ? 'un' : '') + '">' + (o.t ? esc(bcWhen(o.t)) : '') + '</small></span>'
     + '<span class="dmr-2"><span class="' + (o.un ? 'un' : '') + '">' + esc(o.sn) + '</span>' + (o.un ? '<i>' + (o.un > 99 ? '99+' : o.un) + '</i>' : '') + '</span></span></button>';
@@ -15446,7 +15479,8 @@ function dmListRows(){
   if (BG.on) rows.push({ act:'bm', g:1, n:'Toplu mesaj', av:'<span class="cav dmg tm">' + IC.mega + '</span>', sn:'Seçtiğin şubelerin grubuna yaz', t:0, un:0 });
   if (dmOk()) for (pk in DM.peers) if (DM.peers.hasOwnProperty(pk)){
     p = DM.peers[pk]; th = DM.th[pk]; a = th ? dmAll(pk) : []; l = dmLast(a); un = dmUnread(pk);
-    rows.push({ act:'dm', k:pk, g:0, n:p.n, av:dmPeerAv(p, th ? cxTh(th) : null), sn:l ? dmSnip(l, me) : dmPeerSub(p), t:l ? l.t : (p.t || 0), un:un });
+    if (DM.hid[pk] && !(l && l.t > DM.hid[pk]) && !un) continue;
+    rows.push({ act:'dm', k:pk, g:0, n:p.n, av:dmPeerAv(p, th ? cxTh(th) : null), sn:l ? dmSnip(l, me) : (th && th.ready ? dmPeerSub(p) + ' · henüz mesaj yok' : dmPeerSub(p)), t:l ? l.t : (p.t || 0), un:un });
   }
   for (i = 0; i < rows.length; i++){
     r = rows[i];
@@ -15466,13 +15500,51 @@ function dmListRefresh(force){
   for (i = 0; i < rows.length; i++) h += dmRowHTML(rows[i]);
   if (!rows.length) h = '<p class="dml-e">' + (DM.lq ? 'Aramana uyan sohbet yok.' : 'Burada sohbet yok.') + '</p>';
   if (!dmOk()) h += '<p class="dml-n">Kişiye özel yazışma için ' + (BG.on ? 'Ayarlar\'dan adını kaydet.' : 'önce adını seç (Giriş sekmesi) ya da giriş yap.') + '</p>';
-  else h += '<p class="dml-n">✎ ile bölgeden birini seçip ona özel yazabilirsin.</p>';
+
   sg = h;
   if (!force && box.getAttribute('data-sg') === String(sg.length) + ':' + fnv(sg)) return;
   box.setAttribute('data-sg', String(sg.length) + ':' + fnv(sg));
   box.innerHTML = h;
 }
 function dmListBadge(){}
+function dmPressBind(box){                                                      /* sohbet satırına basılı tut (telefon) ya da sağ tık (bilgisayar) */
+  var tm = 0, row = null, x0 = 0, y0 = 0;
+  function cancel(){ clearTimeout(tm); tm = 0; row = null; }
+  box.addEventListener('touchstart', function(e){
+    var b = e.target; while (b && b !== box && !(b.classList && b.classList.contains('dmr'))) b = b.parentNode;
+    if (!b || b === box) return;
+    row = b; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    clearTimeout(tm); tm = setTimeout(function(){ if (row){ DM.pressed = true; dmRowMenu(row.getAttribute('data-k') || '', row.getAttribute('data-dl')); try { navigator.vibrate && navigator.vibrate(12); } catch(x){} } }, 520);
+  }, { passive:true });
+  box.addEventListener('touchmove', function(e){ if (row && (Math.abs(e.touches[0].clientX - x0) > 10 || Math.abs(e.touches[0].clientY - y0) > 10)) cancel(); }, { passive:true });
+  box.addEventListener('touchend', function(){ clearTimeout(tm); tm = 0; setTimeout(function(){ DM.pressed = false; }, 400); });
+  box.addEventListener('contextmenu', function(e){
+    var b = e.target; while (b && b !== box && !(b.classList && b.classList.contains('dmr'))) b = b.parentNode;
+    if (!b || b === box) return;
+    e.preventDefault(); dmRowMenu(b.getAttribute('data-k') || '', b.getAttribute('data-dl'));
+  });
+}
+function dmRowMenu(pk, w){
+  var p = pk ? DM.peers[pk] : null, nm = p ? p.n : (w === 'ch' ? 'Şube grubu' : w === 'rc' ? 'Bölge sohbeti' : 'Toplu mesaj'), h, un;
+  if (w === 'bm') return;
+  un = p ? dmUnread(pk) : (w === 'ch' ? chUnread() : rcUnread());
+  h = '<div class="dmc dmc-m"><b>' + esc(nm) + '</b>' + (p ? '<span>' + esc(dmPeerSub(p)) + '</span>' : '') + '<div class="dmc-l">'
+    + (un ? '<button type="button" class="dmc-i" data-dc="read">' + IC.check2 + '<span>Okundu say</span></button>' : '')
+    + (p ? '<button type="button" class="dmc-i" data-dc="clr">' + IC.broom + '<span>Sohbeti temizle<small>Mesajlar yalnız senin ekranından silinir</small></span></button>'
+         + '<button type="button" class="dmc-i r" data-dc="del">' + IC.trash + '<span>Sohbeti sil<small>Listenden kalkar; yeni mesaj gelirse geri gelir</small></span></button>' : '')
+    + '</div><div class="dmc-b"><button type="button" class="shb g" data-dc="close">Vazgeç</button></div></div>';
+  if (!un && !p){ return; }
+  dmCardShow(h, function(act){
+    var th;
+    if (act === 'read'){
+      if (p){ th = dmTh(pk); DM.rd[pk] = Math.max(th.lastT, DM.rd[pk] || 0); dmSave(); }
+      else if (w === 'ch'){ try { CH.readT = CH.lastT || Date.now(); chSaveRead(); } catch(e){} }
+      else { try { RC.readT = RC.th ? RC.th.lastT : Date.now(); rcSaveRead(); } catch(e){} }
+    } else if (act === 'clr' && p){ th = dmTh(pk); DM.clr[pk] = Math.max(th.lastT, Date.now() - 1); DM.rd[pk] = Math.max(DM.rd[pk] || 0, DM.clr[pk]); dmSave(); if (DM.open && DM.cur === pk) dmRender(true); }
+    else if (act === 'del' && p){ th = dmTh(pk); DM.hid[pk] = Math.max(th.lastT, Date.now() - 1); DM.clr[pk] = DM.hid[pk]; DM.rd[pk] = Math.max(DM.rd[pk] || 0, DM.hid[pk]); dmSave(); }
+    dmCardHide(); dmBadges(); dmListRefresh(true);
+  });
+}
 
 /* ----- Yeni sohbet: bölgedeki kişiler ----- */
 function dmNewHTML(){
@@ -15613,6 +15685,8 @@ function dmTick(){
 function dmInit(){
   if (DM.inited) return;
   DM.inited = true;
+  document.addEventListener('focusin', function(){ setTimeout(kbdSync, 30); });
+  document.addEventListener('focusout', function(){ setTimeout(kbdSync, 120); });
   document.addEventListener('click', dmNameTap, true);
   window.addEventListener('resize', dmFit);
   if (window.visualViewport){ window.visualViewport.addEventListener('resize', dmFit); window.visualViewport.addEventListener('scroll', dmFit); }
