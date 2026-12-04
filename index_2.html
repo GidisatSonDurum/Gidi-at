@@ -3482,6 +3482,10 @@ html:not([data-theme="light"]) .dmc-i.r,html:not([data-theme="light"]) .dmc-i.r 
 .ch-list,.dml-l,#cxsP{overscroll-behavior:contain}
 #chat,#bchat,#rchat,#dchat,#dml,#dmn{overscroll-behavior:none;touch-action:pan-y}
 html.chopen{overscroll-behavior:none}
+
+/* 57. sürüm: sohbet ekranının altı (klavyenin arkası) da dolu: arkadaki sayfa hiç görünmez */
+#chat::after,#bchat::after,#rchat::after,#dchat::after,#dml::after,#dmn::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:var(--card);pointer-events:none}
+#chat::before,#bchat::before,#rchat::before,#dchat::before,#dml::before,#dmn::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--card);pointer-events:none}
 </style>
 </head>
 <body>
@@ -14461,8 +14465,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 72;
-var FUN_VER = 56;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 73;
+var FUN_VER = 57;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
