@@ -3477,6 +3477,11 @@ html.kbd .dml-fab{display:none}
 .dmc-i.r,.dmc-i.r svg{color:#D8213E}
 html:not([data-theme="light"]) .dmc-i.r,html:not([data-theme="light"]) .dmc-i.r svg{color:#FF6B7F}
 .dml-l{padding-bottom:24px}
+
+/* 56. sürüm: sohbet açıkken arka plan */
+.ch-list,.dml-l,#cxsP{overscroll-behavior:contain}
+#chat,#bchat,#rchat,#dchat,#dml,#dmn{overscroll-behavior:none;touch-action:pan-y}
+html.chopen{overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -14456,8 +14461,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 71;
-var FUN_VER = 55;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
+var FUN_BUILD = 72;
+var FUN_VER = 56;                                                        /* ekranda görünen sürüm: ZIP numarası (derleme − 16) */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -15682,9 +15687,24 @@ function dmTick(){
   }
   DM.tm = setTimeout(dmTick, DM.open ? 1000 : 3000);
 }
+var PGLOCK = { on:false, y:0 };
+function pgLockSync(){                                                         /* sohbet ekranı açıkken arkadaki sayfa yerinde sabit: kaymaz, kenardan görünmez */
+  var on = document.documentElement.classList.contains('chopen'), b = document.body;
+  if (on === PGLOCK.on || !b) return;
+  PGLOCK.on = on;
+  if (on){
+    PGLOCK.y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    b.style.position = 'fixed'; b.style.top = (-PGLOCK.y) + 'px'; b.style.left = '0'; b.style.right = '0'; b.style.width = '100%';
+  } else {
+    b.style.position = ''; b.style.top = ''; b.style.left = ''; b.style.right = ''; b.style.width = '';
+    try { window.scrollTo(0, PGLOCK.y); } catch(e){}
+  }
+}
 function dmInit(){
   if (DM.inited) return;
   DM.inited = true;
+  try { new MutationObserver(pgLockSync).observe(document.documentElement, { attributes:true, attributeFilter:['class'] }); } catch(e){}
+  pgLockSync();
   document.addEventListener('focusin', function(){ setTimeout(kbdSync, 30); });
   document.addEventListener('focusout', function(){ setTimeout(kbdSync, 120); });
   document.addEventListener('click', dmNameTap, true);
