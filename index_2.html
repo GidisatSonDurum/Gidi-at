@@ -3667,10 +3667,14 @@ html.mbot.mbsg #segrow,html.mbot.mbsg #esegrow,html.mbot.mbsg .bbctl{display:non
 html.mbot.mbsg .bgctl>.seg{display:none}
 html.mbot.mbsg .bgctl{justify-content:flex-end}
 html.mbot body.kpm .fupd{bottom:calc(var(--bh,0px) + 10px)}
-html.mbot .etsc{max-height:calc(100vh - var(--bh,0px) - 96px)}
-@supports (height:100dvh){ html.mbot .etsc{max-height:calc(100dvh - var(--bh,0px) - 96px)} }
-html.mbot .ntsc{max-height:calc(100vh - var(--bh,0px) - 150px)}
-html.mbot #viewBB .ntsc{max-height:calc(100vh - var(--bh,0px) - 170px)}
+html.mbot .etsc{max-height:calc(100vh - var(--bh,0px) - var(--hh,0px) - 96px)}
+@supports (height:100dvh){ html.mbot .etsc{max-height:calc(100dvh - var(--bh,0px) - var(--hh,0px) - 96px)} }
+html.mbot .ntsc{max-height:calc(100vh - var(--bh,0px) - var(--hh,0px) - 150px)}
+html.mbot #viewBB .ntsc{max-height:calc(100vh - var(--bh,0px) - var(--hh,0px) - 170px)}
+/* Günün sözü şeridi altta modunda: sayfanın en üstünde SABİT (kaydırınca kaybolmaz); özet kart ve tablo başlıkları --hh ile hemen altına yapışır */
+html.mbot body.kpm .fsb{--cw:560px;position:sticky;top:0;z-index:26;margin:-8px 0 0;padding:7px max(14px,calc((100% - var(--cw))/2 + 14px)) 5px;background:rgba(var(--bgRgb),.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2);box-shadow:0 8px 18px -12px rgba(0,0,0,.55)}
+@media (min-width:600px){ html.mbot body.kpm .fsb{--cw:760px} }
+@media (min-width:800px) and (max-width:999px){ html.mbot body.kpm .fsb{--cw:940px} }
 </style>
 </head>
 <body>
@@ -7055,7 +7059,7 @@ function buildViews(){
 }
 function setHH(){
   var t = $('#top'), st = document.documentElement.style, mb = mbOn();
-  if (t){ st.setProperty('--hh', mb ? '0px' : Math.max(0, t.offsetHeight - 1) + 'px'); st.setProperty('--bh', mb ? t.offsetHeight + 'px' : '0px'); }   /* altta: yapışan üst boşluk 0, alt çubuğun yüksekliği --bh */
+  if (t){ st.setProperty('--hh', mb ? Math.max(0, mbFsbH() - 1) + 'px' : Math.max(0, t.offsetHeight - 1) + 'px'); st.setProperty('--bh', mb ? t.offsetHeight + 'px' : '0px'); }   /* altta: yapışan üst boşluk = söz şeridi (yoksa 0), alt çubuğun yüksekliği --bh */
   stickyAdjust(); try { segAlign(); } catch(e){} fitSoon();
 }
 
@@ -7066,11 +7070,12 @@ function setHH(){
 var MB = { bound:false, src:null, sig:'', ro:null, mo:null, mo2:null, iv:0, vh:0 };
 function kpWant(){ var w = window.innerWidth, h = window.innerHeight; return w < 1000 && !(w > h && h < 520) && !window.__NOKP; }      /* kpLayout ile aynı ölçü */
 function mbOn(){ return document.documentElement.classList.contains('mbot'); }
-function mbTopH(){ var t = $('#top'); return t && !mbOn() ? t.offsetHeight : 0; }                  /* üstte yapışan çubuğun yüksekliği (altta olunca 0) */
-function mbPlace(on){                                                                              /* günün sözü şeridi: altta modunda içeriğin en üstünde durur */
-  var q = $('#fsb'), mn = $('#main'), dc = $('#fdeco'), wr = $('#top .wrap');
+function mbFsbH(){ var q = $('#fsb'); return q && !q.hidden && q.parentNode && q.parentNode.id === 'shell' ? q.offsetHeight : 0; }   /* altta modunda: en üstte sabit duran Günün sözü şeridinin yüksekliği (yoksa 0) */
+function mbTopH(){ var t = $('#top'); return t ? (mbOn() ? mbFsbH() : t.offsetHeight) : 0; }          /* üstte yapışan şeridin yüksekliği: üstte modda çubuk, altta modda yalnız söz şeridi */
+function mbPlace(on){                                                                              /* günün sözü şeridi: altta modunda sayfanın en üstünde SABİT durur (üstte modda çubuğun içinde sabit duruyordu) */
+  var q = $('#fsb'), sh = $('#shell'), wr = $('#top .wrap');
   if (!q) return;
-  if (on){ if (mn && q.parentNode !== mn) mn.insertBefore(q, dc && dc.parentNode === mn ? dc.nextSibling : mn.firstChild); }
+  if (on){ if (sh && q.parentNode !== sh) sh.insertBefore(q, sh.firstChild); }
   else if (wr && q.parentNode !== wr) wr.insertBefore(q, wr.firstChild);
 }
 function mbShown(n){ while (n && n !== document.body){ if (n.hidden) return false; n = n.parentNode; } return !!n; }
@@ -7123,7 +7128,7 @@ function mbBind(){
       ['#viewBB', '#viewBG'].forEach(function(q){ var n = $(q); if (n) MB.mo2.observe(n, { childList:true }); });
     }
   } catch(e){}
-  try { if (window.ResizeObserver && t){ MB.ro = new ResizeObserver(function(){ if (mbOn()) setHH(); }); MB.ro.observe(t); } } catch(e2){}
+  try { if (window.ResizeObserver && t){ MB.ro = new ResizeObserver(function(){ if (mbOn()) setHH(); }); MB.ro.observe(t); if ($('#fsb')) MB.ro.observe($('#fsb')); } } catch(e2){}
   MB.iv = setInterval(function(){ if (mbOn() && !document.hidden) mbSync(); }, 400);              /* güvenlik ağı */
   document.addEventListener('focusin', mbKbd);
   document.addEventListener('focusout', function(){ setTimeout(mbKbd, 80); });
@@ -15199,8 +15204,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 79;
-var FUN_VER = 1;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 80;
+var FUN_VER = 2;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -15737,7 +15742,7 @@ function funDecoInit(){
     qh = document.createElement('div'); qh.id = 'fsb'; qh.className = 'fsb'; qh.hidden = true;
     wrap.insertBefore(qh, wrap.firstChild);
     qh.addEventListener('click', funDecoClick);
-    try { mbPlace(mbOn()); } catch(e){}
+    try { mbPlace(mbOn()); if (MB.ro) MB.ro.observe(qh); } catch(e){}
   }
   funDecoRefresh();
 }
@@ -18825,7 +18830,7 @@ function fxPlayCard(c, rk){
 }
 function fxTopEdge(){                                                        /* yapışkan üst şeritlerin altı: madalya bunların arkasındaysa gösteri başlamaz */
   var e = 0, n, r;
-  (mbOn() ? ['#sidew'] : ['#top', '#sidew']).forEach(function(s){ n = $(s); if (n && !n.hidden){ r = n.getBoundingClientRect(); if (r.bottom > e && r.height > 0) e = r.bottom; } });
+  (mbOn() ? ['#fsb', '#sidew'] : ['#top', '#sidew']).forEach(function(s){ n = $(s); if (n && !n.hidden){ r = n.getBoundingClientRect(); if (r.bottom > e && r.height > 0) e = r.bottom; } });
   return e;
 }
 function fxScan(){
