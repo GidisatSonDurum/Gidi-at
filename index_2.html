@@ -3333,6 +3333,30 @@ html[data-theme="light"] .rmc.dir,html[data-theme="light"] .rmwa{border-color:rg
 .wsq:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 html[data-theme="light"] .wsq{color:#0A7A50;background:#E3F5EC;border-color:rgba(10,122,80,.65)}
 html[data-theme="light"] .wsq.done{color:#fff;background:#0A7A50;border-color:#0A7A50}
+/* 88. sürüm: Aksesuar «Satış ekle» */
+.eadd{width:100%;padding:0 3px 8px}
+.eaw{padding:9px 6px 10px;border-radius:16px;background:rgba(var(--cyRgb),.07);border:1px solid rgba(var(--cyRgb),.3)}
+.eah{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 4px 7px;font-size:calc(13px*var(--fz,1));color:var(--ink)}
+.eah b{font-weight:850}
+.eah small{font-size:calc(11px*var(--fz,1));font-weight:650;color:var(--ink2);text-align:right}
+.eaw .egrid{margin:0 -3px}
+.eaw .et{width:50%}
+.eaw.one .et{width:100%}
+.eab{display:flex;align-items:center;justify-content:center;width:calc(100% - 6px);height:48px;margin:3px 3px 0;padding:0 12px;border:0;border-radius:13px;font:inherit;font-size:calc(17px*var(--fz,1));font-weight:850;letter-spacing:.01em;color:#06101C;background:#34F0A0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.eab:active{transform:scale(.98)}
+.eab.ok{background:rgba(var(--cyRgb),.2);color:var(--ink);box-shadow:inset 0 0 0 1.5px #34F0A0}
+.eab:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.eam{margin:8px 5px 0;font-size:calc(12.5px*var(--fz,1));font-weight:700;line-height:1.35;color:#FFC94D}
+.eal{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 5px 0;font-size:calc(12px*var(--fz,1));line-height:1.35;color:var(--ink2)}
+.eal b{font-weight:800;color:var(--ink)}
+.eal button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);font:inherit;font-size:calc(12.5px*var(--fz,1));font-weight:800;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.eal button:active{transform:scale(.96)}
+.eaw .et.tl .ev::placeholder{color:var(--muted);opacity:1}
+html[data-theme="light"] .eaw{background:rgba(var(--La1Rgb),.06);border-color:rgba(var(--La1Rgb),.28)}
+html[data-theme="light"] .eab{color:#fff;background:#0A7A50}
+html[data-theme="light"] .eab.ok{color:var(--ink);background:#E3F5EC;box-shadow:inset 0 0 0 1.5px #0A7A50}
+html[data-theme="light"] .eam{color:#8A5200}
+html[data-theme="light"] .eal button{border-color:var(--line2);background:#fff}
 .arl{margin-top:2px;font-size:calc(11px*var(--fz,1));line-height:13px;color:var(--muted);font-weight:600}
 .arl[hidden]{display:none}
 .arl.up{color:var(--good,#2fbf71)}
@@ -5638,7 +5662,7 @@ var NLB = { aktAdet:'Akt. adet', aktPuan:'Akt. puan', aksesuar:'Aksesuar', termi
 var NAR = { aktAdet:'Aktivasyon adet (toplam)', aktPuan:'Aktivasyon puan (toplam)', aksesuar:'Aksesuar', terminal:'Terminal (toplam)', smart:'SP (iPhone + SP)', rekont:'Rekontrat', sw:'Switch (Switch&Data)', sol:'SOL (Fiber + Sprbox + Ortak alt yapı)', akg:'AKG', iot:'IOT', egyg:'EGYG' };
 var TOTK = { aktAdet:1, aktPuan:1, terminal:1 };      /* Excel'deki "TOP." sütunları: AKT ADET TOP., AKT PUAN TOP., TOP TER -> kutular altın işaretlenir */
 var NUN = { aktAdet:'adet', aktPuan:'puan', aksesuar:'tl', terminal:'adet', smart:'adet', rekont:'adet', sw:'adet', sol:'adet', akg:'adet', iot:'adet', egyg:'adet' };
-var TAGS = { egyg:'2.000₺+', vas:'ciro' };
+var TAGS = { aks:'toplam', aksadet:'toplam', egyg:'2.000₺+', vas:'ciro' };
 var WDAY = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
 var MAXN = 999, MAXT = 999999.99;
 var HOST_RE = /^[a-z0-9][a-z0-9-]*(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/;
@@ -6032,6 +6056,7 @@ function buildCards(){
       var gw = el('div', 'egrp'), h = el('div', 'egh', '<span>' + esc(g.n) + '</span><small></small>'), grid = el('div', 'egrid');
       gsum[g.n] = $('small', h);
       g.f.forEach(function(a){ grid.appendChild(buildField(i, p, a, inputs, fields)); });
+      eaBuild(i, grid, c, g, fields);                                        /* 88. sürüm: Aksesuar ve VAS «Satış ekle» */
       gw.appendChild(h); gw.appendChild(grid); body.appendChild(gw);
     });
     root.appendChild(btn); root.appendChild(body); list.appendChild(root); phMark(root, p.adT, '');
@@ -6081,6 +6106,7 @@ function refreshCard(p){
   c.gsum.Terminal.textContent = 'toplam ' + fInt(cs.terminal);
   c.gsum.Sorgu.textContent = 'sorgu adedi';
   GF.forEach(function(a){ c.fields[a.k].className = 'et' + (a.u === 'tl' ? ' tl' : '') + (o[a.k] ? ' has' : ''); });
+  eaRefresh(p);
 }
 function refreshPanel(){
   var s = calcStore(), o = { post:0, prep:0, tfs:0, sol:0 }, an = 0, p;
@@ -6218,24 +6244,35 @@ function commit(p, k, x){
 }
 function onListClick(e){
   var b = e.target;
+  while (b && b !== this && !(b.getAttribute && b.getAttribute('data-ea'))) b = b.parentNode;      /* 88. sürüm: «Satış ekle» düğmeleri */
+  if (b && b !== this){ eaClick(b); return; }
+  b = e.target;
   while (b && b !== this && !(b.className && /(^|\s)eb(\s|$)/.test(b.className))) b = b.parentNode;
   if (!b || b === this || !b.getAttribute) return;
   var p = +b.getAttribute('data-p'), k = b.getAttribute('data-k'), d = +b.getAttribute('data-d');
   commit(p, k, gv(p, k) + d);
 }
 function onFocusIn(e){
-  var t = e.target; if (t.tagName !== 'INPUT' || !t.getAttribute('data-k')) return;
+  var t = e.target; if (t.tagName === 'INPUT' && t.getAttribute('data-ea')){ try { t.select(); } catch(x){} return; }
+  if (t.tagName !== 'INPUT' || !t.getAttribute('data-k')) return;
   var p = +t.getAttribute('data-p'), k = t.getAttribute('data-k');
   t.value = editText(k, gv(p, k));
   try { t.select(); } catch(x){}
 }
 function onFocusOut(e){
-  var t = e.target; if (t.tagName !== 'INPUT' || !t.getAttribute('data-k')) return;
+  var t = e.target, c, x; if (t.tagName === 'INPUT' && t.getAttribute('data-ea') === 'nin'){ c = E.cards[+t.getAttribute('data-p')]; x = eaCh(c, t.getAttribute('data-ch')); if (x) t.value = String(eaN(x)); return; }
+  if (t.tagName !== 'INPUT' || !t.getAttribute('data-k')) return;
   var p = +t.getAttribute('data-p'), k = t.getAttribute('data-k');
   commit(p, k, parseIn(k, t.value)); t.value = fmtIn(k, gv(p, k));
   setTimeout(applyDeferred, 0);
 }
-function onKeyDown(e){ if ((e.key === 'Enter' || e.keyCode === 13) && e.target.tagName === 'INPUT') e.target.blur(); }
+function onKeyDown(e){
+  var t = e.target;
+  if ((e.key === 'Enter' || e.keyCode === 13) && t.tagName === 'INPUT'){
+    if (t.getAttribute('data-ea')){ e.preventDefault(); eaAdd(+t.getAttribute('data-p'), t.getAttribute('data-ch')); return; }     /* 88. sürüm: tutarı yazıp Enter = Ekle */
+    t.blur();
+  }
+}
 
 /* ----- saklama: bu cihaz -----
    Girişler kişi SIRASINA değil kişinin KİMLİĞİNE (RID) göre saklanır: Excel'de liste değişse de giriş sahibinde kalır.
@@ -6259,6 +6296,7 @@ function loadDay(){
   }
   E.valsRid = RID.slice();
   E.vals = RID.map(function(r){ var src = E.loc[r], c = {}, k; if (src) for (k in src) if (src.hasOwnProperty(k)) c[k] = src[k]; return c; });
+  eaLoad();
 }
 function saveDay(){
   var p, o, k, n;
@@ -6271,7 +6309,7 @@ function saveDay(){
 }
 function pruneOld(){
   var lim = dayKey(new Date(Date.now() - 4 * 86400000));
-  LS.keys().forEach(function(k){ if ((k.indexOf('gk_v_') === 0 || k.indexOf('gk_w_') === 0) && k.slice(5) < lim) LS.del(k); });
+  LS.keys().forEach(function(k){ if ((k.indexOf('gk_v_') === 0 || k.indexOf('gk_w_') === 0 || k.indexOf('gk_a_') === 0) && k.slice(5) < lim) LS.del(k); });
 }
 var PK_RE = /^(\d{4}-\d{2}-\d{2})\/r(\d{1,9})\/([a-z]+)$/, PK_OLD = /^(\d{4}-\d{2}-\d{2})\/(\d{1,2})\/([a-z]+)$/;
 function pkey(day, rid, k){ return day + '/r' + rid + '/' + k; }
@@ -10959,6 +10997,130 @@ function wsKeyDown(e){
 }
 document.addEventListener('click', wsClick, true);
 document.addEventListener('keydown', wsKeyDown, true);
+/* ===== 88. sürüm: Aksesuar ve VAS «Satış ekle» =====
+   Aksesuar (ve VAS) kutusu günün TOPLAM tutarını tutuyor; yeni satışı eklemek için kişi eski rakamı silip toplamı elle yazmak zorundaydı, adet de ayrı kutuda unutuluyordu.
+   Şimdi: «Satış ekle» satırına satışın tutarı (Aksesuar'da ayrıca adedi) yazılır, «Ekle» günlük toplama ekler; «Geri al» son eklemeyi çıkarır.
+   VAS'ta adet yoktur: «VAS ekle» yalnız tutar ekler.
+   Eklenenlerin listesi yalnız bu telefonda (gk_a_<gün>) durur: Firebase'e yeni alan / kural yok, ortak kayıtta yine yalnız toplamlar (aks, aksadet, vas) gider.
+   Toplam kutuları (Aksesuar, Aks. adet, VAS) eskisi gibi düzeltmek için yazılabilir. */
+var EA_DEF = [
+  { id:'aks', k:'aks', ak:'aksadet', t:'Satış ekle', lb:'aksesuar', first:true },
+  { id:'vas', k:'vas', ak:'', t:'VAS ekle', lb:'VAS', first:false }
+];
+var EA = { day:'', log:{ aks:{}, vas:{} } };
+var EA_LOG = 40;
+function eaDefOf(id){ var i; for (i = 0; i < EA_DEF.length; i++) if (EA_DEF[i].id === id) return EA_DEF[i]; return null; }
+function eaHas(g, d){ var a = false, n = !d.ak; g.f.forEach(function(x){ if (x.k === d.k) a = true; if (d.ak && x.k === d.ak) n = true; }); return a && n; }
+function eaKey(){ return 'gk_a_' + E.day; }
+function eaLoad(){
+  var raw = jget(eaKey(), null), out = { aks:{}, vas:{} };
+  EA.day = E.day;
+  if (raw && typeof raw === 'object' && !(raw instanceof Array)) EA_DEF.forEach(function(d){
+    var s = raw[d.id];
+    if (!s || typeof s !== 'object' || s instanceof Array) return;
+    Object.keys(s).forEach(function(r){
+      var src = s[r], l = [], i, x;
+      if (!/^\d{1,9}$/.test(r) || !(src instanceof Array)) return;
+      for (i = 0; i < src.length && l.length < EA_LOG; i++){
+        x = src[i];
+        if (x && typeof x === 'object' && isFinite(x.a) && x.a > 0 && (!d.ak || isFinite(x.n))) l.push({ a:cleanVal(d.k, x.a), n:d.ak ? cleanVal(d.ak, x.n) : 0, t:sonOk(x.t) ? Math.floor(x.t) : 0 });
+      }
+      if (l.length) out[d.id][r] = l;
+    });
+  });
+  EA.log = out;
+}
+function eaSave(){ if (EA.day === E.day) jset(eaKey(), EA.log); }
+function eaTxt(x, d){ return '₺' + fTL2(x.a) + (d.ak ? ' · ' + fInt(x.n) + ' adet' : ''); }
+function eaBox(i, d, nm){
+  var one = !d.ak, ai = ' data-ch="' + d.id + '" data-p="' + i + '"';
+  return '<div class="eaw' + (one ? ' one' : '') + '"><div class="eah"><b>' + esc(d.t) + '</b><small>yazdığın toplama eklenir</small></div>'
+    + '<div class="egrid">'
+    + '<div class="et tl"><div class="eti"><span class="el"><span class="en">Satış tutarı</span></span><span class="ec2"><span class="eu" aria-hidden="true">₺</span>'
+    + '<input class="ev eat" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" data-ea="in"' + ai + ' value="" placeholder="0" aria-label="' + esc(nm + ' ' + d.lb + ' satış tutarı, lira') + '"></span></div></div>'
+    + (one ? '' : '<div class="et"><div class="eti"><span class="el"><span class="en">Satış adedi</span></span><span class="ec2">'
+      + '<button type="button" class="eb m" data-ea="m"' + ai + ' aria-label="' + esc(nm + ' satış adedini azalt') + '">−</button>'
+      + '<input class="ev ean" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-ea="nin"' + ai + ' value="1" aria-label="' + esc(nm + ' ' + d.lb + ' satış adedi') + '">'
+      + '<button type="button" class="eb p" data-ea="p"' + ai + ' aria-label="' + esc(nm + ' satış adedini artır') + '">+</button></span></div></div>')
+    + '</div>'
+    + '<button type="button" class="eab" data-ea="add"' + ai + '><span class="eabt">+ Ekle</span></button>'
+    + '<p class="eam" role="status" aria-live="polite" hidden></p>'
+    + '<div class="eal" hidden><span class="ealt"></span><button type="button" data-ea="undo"' + ai + '>Geri al</button></div></div>';
+}
+function eaBuild(i, grid, c, g, fields){                                       /* kişi kartının grubuna satırları koyar: Aksesuar grubun başına, VAS kendi kutusunun önüne */
+  var nm = V.kisiler[i].adT;
+  EA_DEF.forEach(function(d){
+    var w;
+    if (!eaHas(g, d)) return;
+    w = el('div', 'eadd'); w.innerHTML = eaBox(i, d, nm);
+    if (d.first || !fields[d.k]) grid.insertBefore(w, grid.firstChild); else grid.insertBefore(w, fields[d.k]);
+    if (!c.ea) c.ea = {};
+    c.ea[d.id] = { w:w, t:$('.eat', w), n:d.ak ? $('.ean', w) : null, btn:$('.eab', w), bt:$('.eabt', w), msg:$('.eam', w), last:$('.eal', w), lt:$('.ealt', w), tm:0, mt:0 };
+  });
+}
+function eaCh(c, id){ return c && c.ea ? (c.ea[id] || null) : null; }
+function eaN(e){ var x = e && e.n ? parseFloat(String(e.n.value).replace(',', '.')) : 0; return isFinite(x) ? Math.max(0, Math.min(MAXN, Math.floor(x + 1e-9))) : 0; }
+function eaMsg(e, t){
+  var m = e.msg;
+  clearTimeout(e.mt);
+  m.textContent = t; m.hidden = !t;
+  if (t) e.mt = setTimeout(function(){ m.hidden = true; m.textContent = ''; }, 3800);
+}
+function eaFlash(e){
+  e.btn.classList.add('ok'); e.bt.textContent = '✓ Eklendi';
+  clearTimeout(e.tm); e.tm = setTimeout(function(){ e.btn.classList.remove('ok'); e.bt.textContent = '+ Ekle'; }, 1500);
+}
+function eaList(id, p){ var m = EA.log[id]; return m && m[RID[p]] ? m[RID[p]] : null; }
+function eaRefresh(p){
+  var c = E.cards[p], i, d, e, l, x, g = null, s;
+  if (!c || !c.ea) return;
+  for (i = 0; i < EA_DEF.length; i++){
+    d = EA_DEF[i]; e = c.ea[d.id]; if (!e) continue;
+    l = eaList(d.id, p); x = l && l.length ? l[l.length - 1] : null;
+    e.last.hidden = !x;
+    if (x) e.lt.innerHTML = 'Son eklenen: <b>' + esc(eaTxt(x, d)) + '</b>' + (sonOk(x.t) && x.t ? ' · ' + sonTxt(x.t) : '');
+  }
+  for (i = 0; i < GROUPS.length; i++) if (c.ea.aks && eaHas(GROUPS[i], EA_DEF[0])) g = c.gsum[GROUPS[i].n];
+  if (g){
+    s = '₺' + fTL2(gv(p, 'aks')) + ' · ' + fInt(gv(p, 'aksadet')) + ' adet';
+    if (c.ea.vas) s += ' · VAS ₺' + fTL2(gv(p, 'vas'));
+    g.textContent = s;
+  }
+}
+function eaAdd(p, id){
+  var c = E.cards[p], d = eaDefOf(id), e = eaCh(c, id), a, n, l, rid = RID[p];
+  if (!d || !e || p !== E.me) return;
+  a = parseIn(d.k, e.t.value); n = d.ak ? eaN(e) : 0;
+  if (!(a > 0)){ eaMsg(e, 'Önce satışın tutarını yaz.'); try { e.t.focus(); } catch(x){} return; }
+  if (gv(p, d.k) + a > MAXT){ eaMsg(e, 'Toplam tutar çok büyük oluyor. Rakamı kontrol et.'); return; }
+  if (d.ak && gv(p, d.ak) + n > MAXN){ eaMsg(e, 'Toplam adet çok büyük oluyor. Rakamı kontrol et.'); return; }
+  commit(p, d.k, gv(p, d.k) + a);
+  if (n) commit(p, d.ak, gv(p, d.ak) + n);
+  l = EA.log[id][rid] || (EA.log[id][rid] = []);
+  l.push({ a:a, n:n, t:nowSec() });
+  while (l.length > EA_LOG) l.shift();
+  eaSave();
+  e.t.value = ''; if (e.n) e.n.value = '1';
+  eaMsg(e, ''); eaRefresh(p); eaFlash(e);
+  try { e.t.blur(); if (e.n) e.n.blur(); } catch(x){}
+}
+function eaUndo(p, id){
+  var c = E.cards[p], d = eaDefOf(id), e = eaCh(c, id), rid = RID[p], l = d ? EA.log[id][rid] : null, x;
+  if (!d || !e || p !== E.me || !l || !l.length) return;
+  x = l.pop();
+  commit(p, d.k, Math.max(0, gv(p, d.k) - x.a));
+  if (d.ak && x.n) commit(p, d.ak, Math.max(0, gv(p, d.ak) - x.n));
+  if (!l.length) delete EA.log[id][rid];
+  eaSave(); eaRefresh(p);
+  eaMsg(e, eaTxt(x, d) + ' geri alındı.');
+}
+function eaClick(b){
+  var a = b.getAttribute('data-ea'), id = b.getAttribute('data-ch'), p = +b.getAttribute('data-p'), e = eaCh(E.cards[p], id);
+  if (!e) return;
+  if (a === 'add') eaAdd(p, id);
+  else if (a === 'undo') eaUndo(p, id);
+  else if ((a === 'm' || a === 'p') && e.n) e.n.value = String(Math.max(0, Math.min(MAXN, eaN(e) + (a === 'p' ? 1 : -1))));
+}
 /* ===== 43. sürüm: Görevler (#168) =====
    Bölge → şube: g/<kod>/gv/<id> = { t: sunucu saati, m: görev (1-300), n: yazan (1-40) }
    Şube (müdür / müdür yardımcısı) → «Yaptım»: g/<kod>/gy/<id> = { t: sunucu saati, n: yapan (1-40), f?: fotoğraf (jpeg, ≤ 60000 karakter) }
@@ -16265,8 +16427,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 87;
-var FUN_VER = 9;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 88;
+var FUN_VER = 10;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
