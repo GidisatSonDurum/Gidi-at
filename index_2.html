@@ -3323,6 +3323,16 @@ html [data-per="ay"] .dt.good .ts.mk .mk-n b{color:var(--c)}
 .rmwa{display:flex;align-items:center;justify-content:center;margin-top:10px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(31,164,99,.7);border:1.5px solid color-mix(in srgb,var(--good,#1FA463) 72%,transparent);background:transparent;color:var(--ink);font-weight:750;font-size:calc(13.5px*var(--fz,1));text-decoration:none;box-sizing:border-box}
 html[data-theme="light"] .rmc.dir i,html[data-theme="light"] .rmc.done i{color:#0A7A50}
 html[data-theme="light"] .rmc.dir,html[data-theme="light"] .rmwa{border-color:rgba(10,122,80,.65);border-color:color-mix(in srgb,#0A7A50 65%,transparent)}
+/* 87. sürüm: Bölge — şubeye ve kişiye WhatsApp'tan resim gönder */
+.wsnr{display:flex;align-items:center;min-width:0}
+.wsq{display:inline-grid;place-items:center;vertical-align:middle;position:relative;z-index:1;flex:none;width:28px;height:28px;margin:-5px 0 -5px 9px;border-radius:50%;color:#34F0A0;background:rgba(52,240,160,.14);border:1.5px solid rgba(52,240,160,.6);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wsq svg{display:block;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.wsq::after{content:"";position:absolute;left:-10px;right:-10px;top:-10px;bottom:-10px}
+.wsq.done{color:#06101C;background:#34F0A0;border-color:#34F0A0}
+.wsq:active{transform:scale(.92)}
+.wsq:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+html[data-theme="light"] .wsq{color:#0A7A50;background:#E3F5EC;border-color:rgba(10,122,80,.65)}
+html[data-theme="light"] .wsq.done{color:#fff;background:#0A7A50;border-color:#0A7A50}
 .arl{margin-top:2px;font-size:calc(11px*var(--fz,1));line-height:13px;color:var(--muted);font-weight:600}
 .arl[hidden]{display:none}
 .arl.up{color:var(--good,#2fbf71)}
@@ -8318,7 +8328,7 @@ function cxRoomHTML(ev){
   return '<div class="cxf" id="cxfRoom">' + cxfTop('', 'close', 'Geri')
     + '<div class="cxf-hero"><span class="gi-gav' + (ev.pre === 'md' ? ' md' : '') + '" aria-hidden="true">' + (ev.pre === 'md' ? IC.mdg : IC.rcg) + '</span><h2 class="cxf-name">' + esc(cxRoomTitle(ev)) + '</h2>'
     + '<div class="cxf-sub" id="giSub">' + esc(cxGiSub(ppl.length)) + '</div><div class="cxf-desc">' + esc(cxGrpDesc(ev)) + '</div></div>'
-    + '<div class="cxf-acts c3">'
+    + '<div class="cxf-acts c' + (ev.pre === 'rc' ? 2 : 3) + '">'
     + '<button type="button" class="cxf-act" data-cxs="srch">' + IC.gsr + '<span>Ara</span></button>'
     + '<button type="button" class="cxf-act" data-cxs="starl">' + IC.star + '<span>Yıldızlı</span></button>'
     + mtActHTML(ev) + '</div>'
@@ -10561,7 +10571,7 @@ function bgCardG(it, s, n, ref){
   if (o.mm.ok) k[o.mm.s]++;
   r.setAttribute('data-i', it.s); r.className += ' bgc';
   c.body.id = 'pb-bg' + n; c.btn.setAttribute('aria-controls', 'pb-bg' + n);
-  $('.pname', r).innerHTML = '<b class="bgn">' + esc(nm) + '</b><span class="bgsub"><span class="bgcn" role="img" aria-label="' + k.good + ' başlık hedefte, ' + k.warn + ' sınırda, ' + k.bad + ' geride">'
+  $('.pname', r).innerHTML = '<span class="wsnr"><b class="bgn">' + esc(nm) + '</b>' + wsBtn('g', it.s, '', '', nm + ' gidişat: WhatsApp ile gönder') + '</span><span class="bgsub"><span class="bgcn" role="img" aria-label="' + k.good + ' başlık hedefte, ' + k.warn + ' sınırda, ' + k.bad + ' geride">'
     + cn('good', k.good) + cn('warn', k.warn) + cn('bad', k.bad) + '</span>' + (st ? '<span class="bgst warn">' + esc(st) + '</span>' : '') + '</span>';
   c.bdg.innerHTML = ringHTML(g.n ? g.S / g.n / 100 : 0) + '<span class="rk sico" aria-hidden="true">' + IC.mag + '</span>';
   c.btn.setAttribute('aria-label', nm + ', genel ' + fg(g) + '. Ayrıntılar için dokunun.');
@@ -10649,6 +10659,306 @@ function rpShare(){
     fallback();
   }, 'image/png');
 }
+/* ================= 87. sürüm — Bölge: şubeye ve kişiye WhatsApp'tan resim gönder =================
+   Bölge ▸ Bugün ve Gidişatlar'da şube ve kişi adının yanında yeşil bir WhatsApp düğmesi durur. Dokununca kartın temiz resmi (açık zeminli PNG) hazırlanır ve
+   telefonun paylaşma ekranı doğrudan açılır: WhatsApp'ı ve kişiyi sen seçersin (WhatsApp, resimde kişiyi önceden seçtirmez). Bilgisayarda resim indirilir.
+   Rakamlar ekrandaki kutulardan AYNEN okunur (resim ile ekran hiçbir zaman ayrışmaz). Firebase'e ne yazılır ne okunur; kural değişikliği yok.
+   Paylaşılan kartın düğmesinde (yalnız bugün, yalnız bu telefonda) ✓ kalır. */
+var WS = { busy:0 };
+var WS_KEY = 'gk_wsm', WS_W = 1080;
+var WS_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+var WS_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var WS_F = '-apple-system, "SF Pro Text", "Segoe UI", Roboto, Arial, sans-serif';
+var WS_C = { bg:'#E9EEF6', card:'#FFFFFF', ink:'#0B1B3A', mut:'#5B6B88', mut2:'#34445F', line:'#D5DDEB', trk:'#E3E9F3',
+  g:['#1FA463', '#E6F6EE'], m:['#2B7FD1', '#E8F1FB'], l:['#E5802B', '#FDF0E4'], n:['#C9D3E3', '#F4F7FB'], t:['#D9B24C', '#FFF6DA'],
+  good:['#1FA463', '#E6F6EE'], warn:['#D9A400', '#FFF6D6'], bad:['#D64545', '#FDECEC'] };
+
+/* ----- gönderildi işareti (yalnız bugün, yalnız bu telefonda) ----- */
+function wsKey(w, slug, pk){ return w + ':' + slug + ':' + (pk == null ? '' : pk); }
+function wsMarks(){ var o = jget(WS_KEY, null); return o && o.d === BG.day && o.m && typeof o.m === 'object' ? o.m : {}; }
+function wsPaint(b, t){
+  b.className = 'wsq' + (t ? ' done' : '');
+  b.innerHTML = t ? WS_OK : WS_IC;
+  b.setAttribute('aria-label', String(b.getAttribute('data-l') || 'WhatsApp ile gönder') + (t ? ' (bugün ' + lgHM(t) + ' paylaşıldı)' : ''));
+}
+function wsMark(key){
+  var m = wsMarks(), a = document.querySelectorAll('.wsq'), i;
+  m[key] = Date.now(); jset(WS_KEY, { d:BG.day, m:m });
+  for (i = 0; i < a.length; i++) if (a[i].getAttribute('data-k') === key) wsPaint(a[i], m[key]);
+}
+function wsBtn(w, slug, pn, pk, lab){                                              /* kartın adının yanındaki düğme (düğme içinde olduğu için span role=button) */
+  var key = wsKey(w, slug, pk), t = wsMarks()[key];
+  return '<span class="wsq' + (t ? ' done' : '') + '" role="button" tabindex="0" data-ws="go" data-w="' + w + '" data-s="' + hh(slug) + '" data-pn="' + hh(pn || '') + '" data-pk="' + hh(pk == null ? '' : pk)
+    + '" data-k="' + hh(key) + '" data-l="' + hh(lab) + '" aria-label="' + hh(lab + (t ? ' (bugün ' + lgHM(t) + ' paylaşıldı)' : '')) + '">' + (t ? WS_OK : WS_IC) + '</span>';
+}
+
+/* ----- ekrandaki kutuları okuma ----- */
+function wsTxt(e){ return e ? String(e.textContent).replace(/\s+/g, ' ').replace(/^ | $/g, '') : ''; }
+function wsOwn(e){                                                                 /* yalnız kendi metni (alt etiketler hariç) */
+  var s = '', n;
+  if (!e) return '';
+  for (n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) s += n.nodeValue;
+  return s.replace(/\s+/g, ' ').replace(/^ | $/g, '');
+}
+function wsTilesB(coll){                                                           /* Bugün kutuları, ekrandaki sırayla */
+  var out = [], all = coll ? coll.querySelectorAll('.t') : [], i, j, t, o, em, qg, s, f, c;
+  for (i = 0; i < all.length; i++){
+    t = all[i]; o = null; c = ' ' + t.className + ' ';
+    if (c.indexOf(' two ') >= 0){
+      qg = t.querySelectorAll('.qg'); o = { k:'sorgu', lab:wsTxt(t.querySelector('.tl')), two:[], lv:'', plain:true, wide:true };
+      for (j = 0; j < qg.length; j++) o.two.push([wsTxt(qg[j].querySelector('small')), wsTxt(qg[j].querySelector('b'))]);
+    } else if (c.indexOf(' bnx ') >= 0){
+      em = t.querySelector('.bnl em');
+      o = { k:t.getAttribute('data-k') || t.getAttribute('data-pp') || '', lab:wsOwn(t.querySelector('.bnl')), un:em ? wsTxt(em) : '', lv:t.getAttribute('data-lv') || '',
+        plain:c.indexOf(' bnp ') >= 0, wide:c.indexOf(' bnw ') >= 0, ro:c.indexOf(' ro ') >= 0, nt:c.indexOf(' nt ') >= 0, tot:t.hasAttribute('data-tot') || t.hasAttribute('data-pp') };
+      if (o.wide){ o.val = wsOwn(t.querySelector('.bnv')); o.ng = wsTxt(t.querySelector('.bnv em')); }
+      else { o.val = wsTxt(t.querySelector('.bnv')); o.ng = wsTxt(t.querySelector('.bng')); }
+      s = t.querySelector('.bnb s'); f = s ? parseFloat(s.style.width) / 100 : NaN; o.f = isFinite(f) ? Math.max(0, Math.min(1, f)) : 0;
+      o.far = o.plain && !o.tot && !o.ro && !o.nt && /günde/.test(o.ng);
+    }
+    if (o) out.push(o);
+  }
+  return out;
+}
+function wsSegs(b){ var a = [], i, x; if (!b) return a; for (i = 0; i < b.n; i++){ x = b.rows[i]; a.push(x.good ? 'g' : (x.r >= 0.5 ? 'm' : 'l')); } return a; }
+function wsUp(e, cls){ while (e && e !== document){ if (e.classList && e.classList.contains(cls)) return e; e = e.parentNode; } return null; }
+function wsFind(slug){ var i; for (i = 0; i < BG.list.length; i++) if (BG.list[i].s === slug) return BG.list[i]; return null; }
+function wsDayTxt(day){ var di = dayInfo(day), q = day.split('-'); return di.wd + ' ' + di.dd + '.' + q[0]; }
+
+function wsModel(btn){                                                              /* düğmenin bulunduğu kartın ekran verisi */
+  var w = btn.getAttribute('data-w'), slug = btn.getAttribute('data-s'), pn = btn.getAttribute('data-pn') || '', pk = btn.getAttribute('data-pk') || '',
+      it = wsFind(slug), s = it ? BG.st[slug] : null, card = wsUp(btn, 'pc'), m, b, rd, k, st, cnt, mt;
+  if (!it || !s || !s.v || !card) return null;
+  m = { w:w, who:pn ? 'p' : 's', slug:slug, k:it.k, nm:bgName(slug), pn:pn, key:wsKey(w, slug, pk), day:BG.day, tiles:[], has:true };
+  if (w === 'b'){
+    if (m.who === 's'){
+      b = s.bb; m.tiles = wsTilesB(card.firstChild ? card.firstChild.querySelector('.pcoll') : null);
+      m.has = !!s.ozA && !!b; m.cnt = s.ozK || ''; m.last = s.ozS || '';
+      m.title = m.nm + ' · Bugün'; m.sub = m.has ? (b ? '%' + b.p + ' tamam · ' : '') + m.cnt + (m.last ? ' · son giriş ' + m.last : '') : 'Bugün henüz giriş yok';
+    } else {
+      b = s.bbp ? s.bbp[pk] : null; m.tiles = wsTilesB(card.querySelector('.pcoll'));
+      m.has = !!b && m.tiles.length > 0; m.last = wsTxt(card.querySelector('.lastt')).replace(/^Son giriş\s*/i, '').replace(/^Giriş yok$/i, '');
+      m.title = pn + ' · Bugün'; m.sub = m.nm + (m.last ? ' · son giriş ' + m.last : ' · giriş yok');
+    }
+    if (b){ m.p = b.p; m.lv = b.lv; m.segs = wsSegs(b); }
+  } else {
+    rd = readCard(card); mt = s.v.meta || {};
+    m.cells = rd.cells; m.extras = rd.extras; m.genel = rd.genel; m.gp = parseFloat(String(rd.genel).replace('%', '').replace(',', '.'));
+    m.ay = (mt.ay || '') + ' ' + (mt.yil || ''); m.gun = (mt.gun || '') + '/' + (mt.toplam || '') + '. gün'; m.stamp = bgStamp(s);
+    cnt = { good:0, warn:0, bad:0 };
+    for (k = 0; k < TB_COLS.length; k++){ st = TB_COLS[k][0] === 'aks' ? (rd.extras.aks ? rd.extras.aks.st : '') : (rd.cells[TB_COLS[k][0]] ? rd.cells[TB_COLS[k][0]].st : ''); if (cnt.hasOwnProperty(st)) cnt[st]++; }
+    m.counts = cnt;
+    m.title = (m.who === 's' ? m.nm : pn) + ' · Gidişat'; m.sub = (m.who === 'p' ? m.nm + ' · ' : '') + 'Genel ' + m.genel + ' · ' + m.gun;
+  }
+  return m;
+}
+
+/* ----- resim (canvas, hep açık zeminli) ----- */
+function wsRR(x, px, py, w, h, r){
+  x.beginPath(); x.moveTo(px + r, py); x.lineTo(px + w - r, py); x.arcTo(px + w, py, px + w, py + r, r); x.lineTo(px + w, py + h - r); x.arcTo(px + w, py + h, px + w - r, py + h, r);
+  x.lineTo(px + r, py + h); x.arcTo(px, py + h, px, py + h - r, r); x.lineTo(px, py + r); x.arcTo(px, py, px + r, py, r); x.closePath();
+}
+function wsFit(x, txt, wgt, size, min, maxW){
+  var s = size;
+  x.font = wgt + ' ' + s + 'px ' + WS_F;
+  while (s > min && x.measureText(txt).width > maxW){ s -= 2; x.font = wgt + ' ' + s + 'px ' + WS_F; }
+  return s;
+}
+function wsClip(x, txt, maxW){
+  var t = String(txt);
+  if (x.measureText(t).width <= maxW) return t;
+  while (t.length > 1 && x.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+function wsT(x, txt, px, py, wgt, size, col, al, maxW, min){                       /* sığmazsa küçültür, yine sığmazsa «…» */
+  var s = maxW ? wsFit(x, txt, wgt, size, min || 16, maxW) : size;
+  x.font = wgt + ' ' + s + 'px ' + WS_F; x.fillStyle = col; x.textAlign = al || 'left';
+  x.fillText(maxW ? wsClip(x, txt, maxW) : txt, px, py);
+  return s;
+}
+function wsBar(x, px, py, w, f, col){
+  wsRR(x, px, py, w, 10, 5); x.fillStyle = WS_C.trk; x.fill();
+  if (f > 0){ wsRR(x, px, py, Math.max(10, w * f), 10, 5); x.fillStyle = col; x.fill(); }
+}
+function wsPill(x, txt, rx, cy, col, bg, edge){                                    /* sağa hizalı hap */
+  var s = 38, w, h = 64;
+  x.font = '800 ' + s + 'px ' + WS_F; w = Math.ceil(x.measureText(txt).width) + 52;
+  wsRR(x, rx - w, cy - h / 2, w, h, h / 2); x.fillStyle = bg; x.fill(); x.lineWidth = 3; x.strokeStyle = edge; x.stroke();
+  x.fillStyle = col; x.textAlign = 'center'; x.fillText(txt, rx - w / 2, cy + 13);
+  return w;
+}
+function wsCheck(x, cx, cy, r, col){
+  x.save(); x.strokeStyle = col; x.lineWidth = 5; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(cx - r * .5, cy + r * .02); x.lineTo(cx - r * .1, cy + r * .42); x.lineTo(cx + r * .55, cy - r * .4); x.stroke(); x.restore();
+}
+function wsFrame(H, title, pill, sub1, sub2, dots){                                  /* ortak üst alan: kart, başlık, hap, alt satırlar */
+  var cv = document.createElement('canvas'), x, P = 40, IN = 44, cx = P + IN, cw = WS_W - 2 * P - 2 * IN, pw;
+  cv.width = WS_W; cv.height = H; x = cv.getContext('2d');
+  x.fillStyle = WS_C.bg; x.fillRect(0, 0, WS_W, H);
+  x.save(); x.shadowColor = 'rgba(11,27,58,.16)'; x.shadowBlur = 30; x.shadowOffsetY = 8;
+  wsRR(x, P, P, WS_W - 2 * P, H - 2 * P, 38); x.fillStyle = WS_C.card; x.fill(); x.restore();
+  wsRR(x, P, P, WS_W - 2 * P, H - 2 * P, 38); x.lineWidth = 2; x.strokeStyle = WS_C.line; x.stroke();
+  x.textBaseline = 'alphabetic';
+  pw = wsPill(x, pill.t, cx + cw, P + IN + 30, pill.c, pill.bg, pill.e);
+  wsT(x, title, cx, P + IN + 52, '800', 64, WS_C.ink, 'left', cw - pw - 28, 36);
+  wsT(x, sub1, cx, P + IN + 102, '600', 32, WS_C.mut2, 'left', cw, 22);
+  if (dots){                                                                       /* renkli noktalı sayaçlar */
+    var dx = cx, i;
+    for (i = 0; i < dots.length; i++){
+      x.beginPath(); x.arc(dx + 11, P + IN + 140, 11, 0, Math.PI * 2); x.fillStyle = dots[i].c; x.fill();
+      x.font = '700 32px ' + WS_F; x.fillStyle = WS_C.mut2; x.textAlign = 'left'; x.fillText(dots[i].t, dx + 30, P + IN + 152);
+      dx += 30 + Math.ceil(x.measureText(dots[i].t).width) + 34;
+    }
+  } else wsT(x, sub2, cx, P + IN + 146, '600', 32, WS_C.mut2, 'left', cw, 22);
+  return { cv:cv, x:x, cx:cx, cw:cw, y:P + IN };
+}
+function wsFoot(x, cx, cw, y, left){
+  var d = new Date();
+  wsT(x, left, cx, y, '600', 24, WS_C.mut, 'left', cw * .62, 16);
+  wsT(x, pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + lgHM(d.getTime()), cx + cw, y, '600', 24, WS_C.mut, 'right');
+}
+function wsPillOf(lv, p){ var c = { g:['#0F7A4B', '#E6F6EE', '#1FA463'], m:['#1B5FA8', '#E8F1FB', '#2B7FD1'], l:['#B85E10', '#FDF0E4', '#E5802B'] }[lv] || ['#34445F', '#F4F7FB', '#C9D3E3']; return { t:'%' + p + ' tamam', c:c[0], bg:c[1], e:c[2] }; }
+
+function wsTileB(x, t, px, py, w, h){
+  var col = t.tot ? WS_C.t : (t.lv ? WS_C[t.lv] : WS_C.n), tw = w - 36, vs, bar = !t.plain && !t.two, vx;
+  wsRR(x, px, py, w, h, 22); x.fillStyle = col[1]; x.fill(); x.lineWidth = t.lv || t.tot ? 3.5 : 2.5; x.strokeStyle = t.tot ? WS_C.t[0] : col[0]; x.stroke();
+  if (t.two){
+    wsT(x, t.lab, px + 18, py + 40, '700', 28, WS_C.mut2, 'left', tw, 18);
+    var half = w / 2, i, q;
+    x.fillStyle = WS_C.line; x.fillRect(px + half - 1, py + 60, 2, h - 84);
+    for (i = 0; i < t.two.length; i++){
+      q = t.two[i]; vx = px + 18 + i * half;
+      wsT(x, q[0], vx, py + 82, '700', 24, WS_C.mut, 'left', half - 36, 16);
+      wsT(x, q[1], vx, py + 136, '800', 56, WS_C.ink, 'left', half - 36, 30);
+    }
+    return;
+  }
+  wsT(x, t.lab, px + 18, py + 40, '700', 28, WS_C.mut2, 'left', tw - (t.lv === 'g' ? 40 : 0) - (t.wide && t.un ? 150 : 0), 18);
+  if (t.wide && t.un) wsT(x, t.un, px + w - 18 - (t.lv === 'g' ? 46 : 0), py + 40, '700', 26, WS_C.mut, 'right', 140, 16);
+  if (t.lv === 'g') wsCheck(x, px + w - 36, py + 30, 26, WS_C.g[0]);
+  vs = wsT(x, t.val, px + 18, py + 98, '800', 58, WS_C.ink, 'left', t.wide ? w * .58 : tw, 28);
+  x.font = '800 ' + vs + 'px ' + WS_F;
+  if (t.wide){ if (t.ng) wsT(x, t.ng, px + 18 + Math.ceil(x.measureText(t.val).width) + 14, py + 98, '700', 30, WS_C.mut, 'left', w - 36 - Math.ceil(x.measureText(t.val).width) - 14, 18); }
+  else if (t.ng) wsT(x, t.ng, px + 18, py + 130, '700', 26, t.lv === 'g' ? '#0F7A4B' : WS_C.mut, 'left', tw, 16);
+  if (bar) wsBar(x, px + 18, py + h - 24, tw, t.lv === 'g' ? 1 : t.f, col[0]);
+}
+function wsDrawB(m){
+  var cols = 4, gap = 16, th = 168, rows = [], cur = [], used = 0, i, t, span, fr, x, y, H, tw, r, j, o, foot;
+  for (i = 0; i < m.tiles.length; i++){
+    t = m.tiles[i]; span = t.wide ? 2 : 1;
+    if (used + span > cols){ rows.push(cur); cur = []; used = 0; }
+    cur.push({ t:t, c:used, s:span }); used += span;
+  }
+  if (cur.length) rows.push(cur);
+  H = 40 + 44 + 176 + (m.segs && m.segs.length ? 44 : 0) + rows.length * (th + gap) - gap + 142;
+  fr = wsFrame(H, m.who === 's' ? m.nm : m.pn, wsPillOf(m.lv, m.p), 'Bugün · ' + wsDayTxt(m.day), m.who === 's' ? m.cnt + ' girdi' + (m.last ? ' · son giriş ' + m.last : '') : m.nm + (m.last ? ' · son giriş ' + m.last : ''));
+  x = fr.x; tw = (fr.cw - gap * (cols - 1)) / cols; y = fr.y + 176;
+  if (m.segs && m.segs.length){
+    for (i = 0; i < m.segs.length; i++){
+      o = (fr.cw - 10 * (m.segs.length - 1)) / m.segs.length;
+      wsRR(x, fr.cx + i * (o + 10), y, o, 14, 7); x.fillStyle = WS_C[m.segs[i]][0]; x.fill();
+    }
+    y += 44;
+  }
+  for (j = 0; j < rows.length; j++){
+    for (i = 0; i < rows[j].length; i++){ r = rows[j][i]; wsTileB(x, r.t, fr.cx + r.c * (tw + gap), y + j * (th + gap), tw * r.s + gap * (r.s - 1), th); }
+  }
+  foot = y + rows.length * (th + gap) - gap + 62;
+  wsFoot(x, fr.cx, fr.cw, foot, 'Bölge Gidişat · günlük giriş');
+  return fr.cv;
+}
+
+function wsStC(st){ return st === 'good' ? WS_C.good : (st === 'warn' ? WS_C.warn : (st === 'bad' ? WS_C.bad : WS_C.n)); }
+function wsIcon(x, st, cx, cy, col){
+  x.save(); x.strokeStyle = col; x.lineWidth = 5; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath();
+  if (st === 'good'){ x.moveTo(cx - 12, cy + 1); x.lineTo(cx - 4, cy + 9); x.lineTo(cx + 13, cy - 9); }
+  else if (st === 'warn'){ x.moveTo(cx - 12, cy); x.lineTo(cx + 12, cy); }
+  else { x.moveTo(cx - 11, cy - 7); x.lineTo(cx, cy + 9); x.lineTo(cx + 11, cy - 7); }
+  x.stroke(); x.restore();
+}
+function wsTileG(x, k, lab, c, px, py, w, h){
+  var col = wsStC(c.st), tw = w - 36;
+  wsRR(x, px, py, w, h, 22); x.fillStyle = col[1]; x.fill(); x.lineWidth = c.st ? 3.5 : 2.5; x.strokeStyle = col[0]; x.stroke();
+  wsT(x, lab, px + 18, py + 40, '700', 28, WS_C.mut2, 'left', tw - (c.st ? 40 : 0), 18);
+  if (c.st) wsIcon(x, c.st, px + w - 38, py + 31, col[0]);
+  wsT(x, c.v, px + 18, py + 100, '800', 58, WS_C.ink, 'left', tw, 28);
+  if (c.sub && !c.st) wsT(x, c.sub, px + 18, py + 138, '700', 24, WS_C.mut, 'left', tw, 16);
+  if (c.st) wsBar(x, px + 18, py + h - 26, tw, c.s == null || !isFinite(c.s) ? 0 : Math.max(0, Math.min(1, c.s)), col[0]);
+}
+function wsDrawG(m){
+  var cols = 4, gap = 16, th = 168, i, k, lab, c, x, y, fr, tw, H, ex, xs, cw3, ch = 104, e, v, sb, r, cn = m.counts, gp = m.gp, st, ps, tot, yy;
+  st = gp >= 100 ? 'good' : (gp >= 90 ? 'warn' : 'bad'); ps = WS_C[st];
+  xs = [];
+  if (m.cells && m.cells.pterm) xs.push(['P. Term.', m.cells.pterm.v, 'adet']);
+  if (m.extras && m.extras.aks) xs.push(['Aks. tutar', m.extras.aks.v, m.extras.aks.a]);
+  ['kasa', 'sepete', 'ozel', 'vas'].forEach(function(q, n){ var e = m.extras ? m.extras[q] : null; if (e) xs.push([['Kasa K.', 'Sepete taksit', 'Özel no', 'VAS'][n], e.v, e.sub]); });
+  tot = Math.ceil(xs.length / 3);
+  H = 40 + 44 + 176 + 3 * (th + gap) + 16 + tot * (ch + gap) - gap + 142;
+  fr = wsFrame(H, m.who === 's' ? m.nm : m.pn, { t:'Genel ' + m.genel, c:{ good:'#0F7A4B', warn:'#8A6A00', bad:'#B02A2A' }[st], bg:ps[1], e:ps[0] },
+    'Gidişat · ' + m.ay + ' · ' + m.gun + (m.who === 'p' ? ' · ' + m.nm : ''), '',
+    [{ c:WS_C.good[0], t:cn.good + ' hedefte' }, { c:WS_C.warn[0], t:cn.warn + ' sınırda' }, { c:WS_C.bad[0], t:cn.bad + ' geride' }]);
+  x = fr.x; tw = (fr.cw - gap * (cols - 1)) / cols; y = fr.y + 176;
+  for (i = 0; i < TB_COLS.length; i++){
+    k = TB_COLS[i][0]; lab = k === 'aks' ? 'Aksesuar' : TB_COLS[i][1];
+    c = k === 'aks' ? (m.extras.aks ? { st:m.extras.aks.st, v:m.extras.aks.c, s:parseFloat(String(m.extras.aks.c).replace('%', '').replace(',', '.')) / 100, sub:'' } : null) : m.cells[k];
+    if (!c) c = { st:'', v:'–', s:0, sub:'' };
+    wsTileG(x, k, lab, c, fr.cx + (i % cols) * (tw + gap), y + Math.floor(i / cols) * (th + gap), tw, th);
+  }
+  y += 3 * (th + gap) + 16; cw3 = (fr.cw - gap * 2) / 3;
+  for (i = 0; i < xs.length; i++){
+    e = xs[i]; r = { px:fr.cx + (i % 3) * (cw3 + gap), py:y + Math.floor(i / 3) * (ch + gap) };
+    wsRR(x, r.px, r.py, cw3, ch, 20); x.fillStyle = WS_C.n[1]; x.fill(); x.lineWidth = 2; x.strokeStyle = WS_C.line; x.stroke();
+    wsT(x, e[0], r.px + 16, r.py + 32, '700', 24, WS_C.mut, 'left', cw3 - 32, 16);
+    wsT(x, e[1], r.px + 16, r.py + 74, '800', 38, WS_C.ink, 'left', cw3 - 32, 22);
+    if (e[2]) wsT(x, e[2], r.px + 16, r.py + 98, '600', 22, WS_C.mut, 'left', cw3 - 32, 14);
+  }
+  yy = y + tot * (ch + gap) - gap + 62;
+  wsFoot(x, fr.cx, fr.cw, yy, 'Bölge Gidişat · ' + m.stamp);
+  return fr.cv;
+}
+
+/* ----- dokununca: resim hazırlanır, paylaşma ekranı açılır ----- */
+function wsFileName(m){ return String(m.slug).replace(/[^a-z0-9-]/g, '') + (m.who === 'p' ? '-kisi' : '-sube') + (m.w === 'b' ? '-bugun' : '-gidisat') + '.png'; }
+function wsBytes(url){                                                              /* data:image/png;base64,… → bayt dizisi (eşzamanlı: dokunuş izni bozulmasın) */
+  var b = atob(url.split(',')[1]), u = new Uint8Array(b.length), i;
+  for (i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return u;
+}
+function wsGo(btn){
+  var m = wsModel(btn), u, f = null, a, url;
+  if (!m || WS.busy) return;
+  if (!m.has){ showToast('', m.who === 's' ? m.nm : m.pn, 'Bugün henüz giriş yok, gönderilecek resim yok.', null, ''); return; }
+  try { u = wsBytes((m.w === 'b' ? wsDrawB(m) : wsDrawG(m)).toDataURL('image/png')); }
+  catch(e){ showToast('', 'Resim hazırlanamadı', 'Biraz sonra tekrar dene.', null, ''); return; }
+  try { f = new File([u], wsFileName(m), { type:'image/png' }); } catch(e){ f = null; }
+  try {
+    if (f && navigator.canShare && navigator.share && navigator.canShare({ files:[f] })){
+      WS.busy = 1;
+      navigator.share({ files:[f] }).then(function(){ WS.busy = 0; wsMark(m.key); }, function(){ WS.busy = 0; });
+      return;
+    }
+  } catch(e){ WS.busy = 0; }
+  try {                                                                             /* bilgisayar: resmi indir, WhatsApp'a sen eklersin */
+    url = URL.createObjectURL(new Blob([u], { type:'image/png' }));
+    a = document.createElement('a'); a.href = url; a.download = wsFileName(m); a.rel = 'noopener'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 20000);
+    wsMark(m.key);
+    showToast('✓', 'Resim indirildi', 'WhatsApp\'a ekleyip gönder', null);
+  } catch(e){ showToast('', 'Resim hazırlanamadı', 'Biraz sonra tekrar dene.', null, ''); }
+}
+function wsClick(e){
+  var b = e.target;
+  while (b && b !== document && !(b.getAttribute && b.getAttribute('data-ws'))) b = b.parentNode;
+  if (!b || b === document) return;
+  e.stopPropagation(); e.preventDefault();                                          /* düğme kartın başlık düğmesinin içinde: kartı açıp kapatmasın */
+  wsGo(b);
+}
+function wsKeyDown(e){
+  var k = e.key, t = e.target;
+  if ((k === 'Enter' || k === ' ' || k === 'Spacebar') && t && t.getAttribute && t.getAttribute('data-ws') === 'go'){ e.preventDefault(); e.stopPropagation(); wsGo(t); }
+}
+document.addEventListener('click', wsClick, true);
+document.addEventListener('keydown', wsKeyDown, true);
 /* ===== 43. sürüm: Görevler (#168) =====
    Bölge → şube: g/<kod>/gv/<id> = { t: sunucu saati, m: görev (1-300), n: yazan (1-40) }
    Şube (müdür / müdür yardımcısı) → «Yaptım»: g/<kod>/gy/<id> = { t: sunucu saati, n: yapan (1-40), f?: fotoğraf (jpeg, ≤ 60000 karakter) }
@@ -10982,6 +11292,7 @@ function bgSecP(it, s, n, ref){                                              /* 
     c.root.style.setProperty('--i', Math.min(pos + 1, 10));
     c.btn.setAttribute('aria-label', o.rank + '. sıra, ' + p.adT + ', genel ' + fg(g) + '. Ayrıntılar için dokunun.');
     c.key = key; c.slug = it.s; phMark(c.root, p.adT, it.s);
+    $('.pname', c.root).insertAdjacentHTML('beforeend', wsBtn('g', it.s, p.adT, RID[o.i], p.adT + ' gidişat: WhatsApp ile gönder'));
     c.btn.addEventListener('click', function(){ BG.open[key] = c.root.classList.contains('open'); bgFitIn(c.root); });
     if (BG.open[key]){ c.root.classList.add('open'); c.btn.setAttribute('aria-expanded', 'true'); c.body.hidden = false; }
     cards.push(c);
@@ -11122,10 +11433,11 @@ function bgCardB(it, s, n){
     if (q.son != null && q.son > last){ last = q.son; who = q.p; }
   });
   s.info = last >= 0 ? { m:last, ad:people[who].pe.adT, nm:nm } : null;
+  s.bbp = {};                                                                                           /* 87. sürüm: kişilerin kendi özeti (WhatsApp'a gönder) */
   cnt = act + '/' + NP + ' kişi';
   sub = act ? '<span class="bgst ok">' + esc(cnt) + (last >= 0 ? ' · son giriş ' + sonTxt(last) : '') + '</span>' : '<span class="bgst none">Bugün henüz giriş yok</span>';
   btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'pb-bb' + n);
-  btn.innerHTML = '<span class="phead"><span class="pname"><b class="bgn">' + esc(nm) + '</b><span class="bgsub">' + sub + '</span></span>' + IC.chev + '</span>';
+  btn.innerHTML = '<span class="phead"><span class="pname"><span class="wsnr"><b class="bgn">' + esc(nm) + '</b>' + wsBtn('b', it.s, '', '', nm + ' bugün: WhatsApp ile gönder') + '</span><span class="bgsub">' + sub + '</span></span>' + IC.chev + '</span>';
   bgGrid(coll, c, tot.s, null, V.sube.m, V.sube.dg, tot.o, tot.an);
   s.oz = gkRead(c); s.ozA = act; s.ozN = NP; s.ozK = cnt; s.ozS = last >= 0 ? sonTxt(last) : '';        /* gün sonu özeti: kutuların yazısı */
   s.bb = bbSkin(c);                                                                                   /* 85. sürüm: sade kutular (s.oz'a dokunmaz) */
@@ -11140,8 +11452,8 @@ function bgCardB(it, s, n){
   });
   order.forEach(function(q){
     var pr = el('section', 'pc ec ro stg bgp' + (q.has ? '' : ' bgp0')), ph = el('div', 'pbtn'), pc = {}, pcoll;
-    ph.innerHTML = '<span class="phead"><span class="pname">' + esc(q.pe.adT) + '</span><span class="lastt' + (q.son == null ? ' none' : '') + '"><i></i>' + (q.son == null ? 'Giriş yok' : 'Son giriş ' + sonTxt(q.son)) + '</span></span>';
-    if (q.has){ pcoll = el('span', 'pcoll'); bgGrid(pcoll, pc, calc(q.vals), q.p, q.pe.m, q.pe.dg, q.vals, q.vals.aksadet || 0); bbSkin(pc); ph.appendChild(pcoll); }
+    ph.innerHTML = '<span class="phead"><span class="pname">' + esc(q.pe.adT) + wsBtn('b', it.s, q.pe.adT, RID[q.p], q.pe.adT + ' bugün: WhatsApp ile gönder') + '</span><span class="lastt' + (q.son == null ? ' none' : '') + '"><i></i>' + (q.son == null ? 'Giriş yok' : 'Son giriş ' + sonTxt(q.son)) + '</span></span>';
+    if (q.has){ pcoll = el('span', 'pcoll'); bgGrid(pcoll, pc, calc(q.vals), q.p, q.pe.m, q.pe.dg, q.vals, q.vals.aksadet || 0); s.bbp[RID[q.p]] = bbSkin(pc); ph.appendChild(pcoll); }
     pr.appendChild(ph); body.appendChild(pr); phMark(pr, q.pe.adT, it.s);
   });
   root.appendChild(btn); root.appendChild(body);
@@ -15953,8 +16265,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 86;
-var FUN_VER = 8;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 87;
+var FUN_VER = 9;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -20541,7 +20853,7 @@ function mtTime(ms){ var s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(
 
 /* ----- oda: hangi sohbetin toplantısı? (Bölge, Müdürler, şube sohbeti, Bölge ▸ şube odası) ----- */
 function mtEnvOf(pre){
-  if (pre === 'rc') return RCE;
+  if (pre === 'rc') return null;                                                /* 87. sürüm: Bölge sohbetinde toplantı yok (Müdürler, şube ve Bölge ▸ şube odalarında var) */
   if (pre === 'md') return MDE;
   if (pre === 'ch') return CHE;
   if (pre === 'bc') return BC.cur ? bcEnv(BC.cur) : null;
@@ -20550,8 +20862,7 @@ function mtEnvOf(pre){
 function mtRoom(ev){
   var pre = ev && ev.pre, id = '', title = '', it, db = rcDb(), r, t;
   if (!db || !pre) return null;
-  if (pre === 'rc' && RC.rk){ id = 'rc:' + RC.rk; title = 'Bölge toplantısı'; }
-  else if (pre === 'md' && mdOn()){ id = 'md:' + mdKey(); title = 'Müdürler toplantısı'; }
+  if (pre === 'md' && mdOn()){ id = 'md:' + mdKey(); title = 'Müdürler toplantısı'; }
   else if (pre === 'ch' && E.cfg && E.cfg.k){ id = 'st:' + E.cfg.k; title = 'Şube toplantısı'; }
   else if (pre === 'bc' && ev.slug){ it = bmFind(ev.slug); if (it && it.k){ id = 'st:' + it.k; t = $('#bcTitle'); title = (t && t.textContent ? t.textContent : 'Şube') + ' toplantısı'; } }
   if (!id) return null;
@@ -20634,6 +20945,7 @@ function mtWatchTick(){
 
 /* ----- sohbette «Toplantı sürüyor» çubuğu ve Grup bilgisinde «Toplantı» düğmesi ----- */
 function mtBannerHTML(pre){
+  if (pre === 'rc') return '';                                                  /* 87. sürüm: Bölge sohbetinde toplantı yok */
   return '<div class="m2-live" id="mtLv-' + pre + '" data-pre="' + pre + '" hidden><i></i><div><b>Toplantı sürüyor</b><span class="m2-ls"></span></div>'
     + '<button type="button" class="m2-jn" data-mt="join" data-pre="' + pre + '">Katıl</button></div>';
 }
@@ -20653,6 +20965,7 @@ function mtLiveRender(){
   mtActRefresh();
 }
 function mtActHTML(ev){
+  if (ev && ev.pre === 'rc') return '';                                         /* 87. sürüm: Bölge sohbetinde toplantı düğmesi yok */
   var r = mtRoom(ev), w = r ? MT.watch[r.key] : null, lv = !!(w && mtLiveOk(w));
   if (!r) return '<button type="button" class="cxf-act soon" disabled aria-disabled="true">' + IC.gvid + '<span>Toplantı</span><em class="cxf-soon">yakında</em></button>';
   return '<button type="button" class="cxf-act mtact' + (lv ? ' live' : '') + '" id="mtAct" data-cxs="mt:go">' + IC.gvid + '<span>' + (lv ? 'Katıl' : 'Toplantı') + '</span></button>';
