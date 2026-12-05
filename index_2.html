@@ -2718,6 +2718,14 @@ button.cs-dr:active{background:var(--fill)}
 .kzrl{margin:6px 0 10px;padding:11px 13px;border-radius:14px;background:var(--fill);border:1px solid var(--line2);font-size:calc(14px*var(--fz,1));line-height:1.45;color:var(--ink2)}
 .kzrl.warn{border-color:rgba(255,200,87,.55)}
 .kzrl b{color:var(--ink)}
+/* 89. sürüm: Müdür güncel / ay sonu tahmini */
+.kzt.mh{display:flex;flex-direction:column;background:rgba(var(--cyRgb),.08);border-color:rgba(var(--cyRgb),.38)}
+.kzt.mh b{margin-top:auto;padding-top:3px;color:var(--ink)}
+.kzt.mh i{color:var(--ink2)}
+.kzt.mh.on{border-color:var(--cy);box-shadow:inset 0 0 0 1px var(--cy)}
+.kzn>span.kzmhl{margin-top:2px;font-weight:800;color:var(--ink2)}
+html[data-theme="light"] .kzt.mh{background:rgba(var(--La1Rgb),.07);border-color:rgba(var(--La1Rgb),.34)}
+html[data-theme="light"] .kzt.mh.on{border-color:var(--cy)}
 .kzrl ol{margin:6px 0 10px 18px;padding:0}
 .kzrl li{margin:0 0 4px}
 .kzrl .shb{display:flex;width:100%;margin:6px 0 0;text-align:center;text-decoration:none;box-sizing:border-box}
@@ -16427,8 +16435,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 88;
-var FUN_VER = 10;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 89;
+var FUN_VER = 11;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -24038,6 +24046,7 @@ function kzTilesHTML(d, tab){
   var cut = kzCut(d), sg = kzSumC(d.s.g), sa = kzSumC(d.s.a), gt = kzCt(d.s.gt), at = kzCt(d.s.at), h = '', why = '', i;
   h += '<div class="kzt' + (tab === 'g' ? ' on' : '') + '"><small>Güncel toplam</small><b>' + kzF(gt) + '</b><i>' + (cut ? 'kesinti öncesi ' + kzF(sg) : 'mağaza · ' + d.k.length + ' kişi') + '</i></div>';
   h += '<div class="kzt' + (tab === 'a' ? ' on' : '') + '"><small>Ay sonu tahmini</small><b>' + kzF(at) + '</b><i>' + (cut ? 'kesinti öncesi ' + kzF(sa) : 'kesinti yok') + '</i></div>';
+  h += mhTilesHTML(d, tab);                                                       /* 89. sürüm: Müdür güncel / ay sonu tahmini */
   if (cut){
     if (d.oz.neden instanceof Array && d.oz.neden.length && kzNum(d.oz.alt)){ for (i = 0; i < d.oz.neden.length; i++) why += (i ? ', ' : '') + String(d.oz.neden[i]); why = 'Alt sınırın (' + kzP(d.oz.alt) + ') altında: ' + why; }
     else why = 'Gidişat alt sınırın altında';
@@ -24117,7 +24126,7 @@ function kzBListHTML(tab){
   nm = tot.cutN.length > 3 ? tot.cutN.slice(0, 3).join(' · ') + ' +' + (tot.cutN.length - 3) : tot.cutN.join(' · ');
   h += '<div class="kzts"><div class="kzt' + (tab === 'g' ? ' on' : '') + '"><small>Güncel toplam</small><b>' + kzF(tot.gt) + '</b><i>' + tot.n + ' şube</i></div>'
     + '<div class="kzt' + (tab === 'a' ? ' on' : '') + '"><small>Ay sonu tahmini</small><b>' + kzF(tot.at) + '</b><i>net, kesinti sonrası</i></div>'
-    + '<div class="kzt' + (tot.cut ? ' a' : ' g') + '"><small>Kesinti olan şube</small><b>' + tot.cut + '</b><i>' + esc(tot.cut ? nm : 'hiçbirinde kesinti yok') + '</i></div>'
+    + mhBTilesHTML(items, tab, tot) + '<div class="kzt' + (tot.cut ? ' a' : ' g') + '"><small>Kesinti olan şube</small><b>' + tot.cut + '</b><i>' + esc(tot.cut ? nm : 'hiçbirinde kesinti yok') + '</i></div>'
     + '<div class="kzt' + (tot.cut ? ' a' : '') + '"><small>Kesinti tutarı</small><b>' + kzF(-tot.cutAmt) + '</b><i>' + (tab === 'a' ? 'ay sonu tahmini' : 'güncel') + '</i></div></div>';
   if (tot.other) h += '<p class="kznote">' + tot.other + ' şubenin verisi başka bir dönemde; toplamlara girmedi (' + esc(kzUp1(tot.ay)) + ' dönemi gösteriliyor).</p>';
   h += '<div class="kzcs">';
@@ -24125,7 +24134,7 @@ function kzBListHTML(tab){
     it = has[i]; d = it.d;
     h += '<button type="button" class="kzc kzsb" data-kz="store" data-s="' + esc(it.s) + '"><span class="kzn"><b>' + esc(it.name)
       + (kzCut(d) ? '<em class="kzchip">Kesinti ' + kzX(d.oz.cars) + '</em>' : '') + (kzPer(d) !== tot.per ? '<em class="kzchip o">' + esc(kzUp1(d.ay)) + '</em>' : '') + '</b>'
-      + '<span>' + (tab === 'g' ? 'Ay sonu ' : 'Güncel ') + kzF(kzCt(kzTot(d.s, tab === 'g' ? 'a' : 'g'))) + '</span></span>'
+      + '<span>' + (tab === 'g' ? 'Ay sonu ' : 'Güncel ') + kzF(kzCt(kzTot(d.s, tab === 'g' ? 'a' : 'g'))) + '</span>' + mhRowHTML(it.s, d, tab) + '</span>'
       + '<span class="kzv"><b>' + kzF(kzCt(kzTot(d.s, tab))) + '</b><span>' + (tab === 'g' ? 'güncel' : 'ay sonu') + ' ›</span></span></button>';
   }
   h += '</div>';
@@ -24324,6 +24333,44 @@ function kzInit(){
   setTimeout(kzTick, 1200);
 }
 /*KZ-END*/
+
+/*MH-BEGIN*/
+/* ===== 89. sürüm: «Müdür güncel» ve «Müdür ay sonu tahmini» (kz ekranı) =====
+   Müdür tutarı = şubenin personele ödenen NET toplamı × şubenin skala yüzdesi (Excel'deki müdür sütunuyla aynı formül: toplam × skala).
+   Güncel için s.gt (güncel net), ay sonu için s.at (ay sonu tahmini net) kullanılır; kesinti çarpanı bu toplamlara zaten işlenmiştir.
+   Skala yüzdeleri şubenin kısa adına (slug) bağlı sabit tablodadır (MH_PCT); yüzde değişirse yeni sürüm gerekir. Firebase'e hiçbir şey yazılmaz, yeni kayıt okunmaz.
+   Müdür yalnız kendi şubesinin ekranını görür (bu ekran zaten yalnız müdür + Bölge içindir); Bölge hepsini görür.
+   Tabloda olmayan şubede (ör. yeni şube) bu kutular hiç görünmez; rakam uydurulmaz.
+   Ekranda yalnız «Müdür güncel» ve «Müdür ay sonu tahmini» yazar; başka ad kullanılmaz. */
+var MH_PCT = { 'akasya':17, 'capitol':25, 'istinyepark':17, 'ozdilek':30, 'sariyer':28, 'umraniye-carsi':25, 'uskudar-carsi':28, 'uskudar-extra':25 };
+function mhPct(slug){ return typeof slug === 'string' && MH_PCT.hasOwnProperty(slug) ? MH_PCT[slug] : 0; }
+function mhC(cents, p){ return Math.floor(cents * p / 100 + 0.5 + 1e-9); }       /* kuruş × yüzde → kuruş (yarım yukarı) */
+function mhP(p){ return '%' + String(p).replace('.', ','); }
+function mhSlug(){ return kzMode() === 'b' ? KZ.sel : rcSlug(); }                /* Bölge: açılan şube; müdür: kendi şubesi */
+function mhTilesHTML(d, tab){                                                     /* mağaza ekranı: güncel + ay sonu tahmini kutuları */
+  var p = mhPct(mhSlug()), gt, at;
+  if (!p) return '';
+  gt = kzCt(d.s.gt); at = kzCt(d.s.at);
+  return '<div class="kzt mh' + (tab === 'g' ? ' on' : '') + '"><small>Müdür güncel</small><b>' + kzF(mhC(gt, p)) + '</b><i>' + mhP(p) + ' × ' + kzF(gt) + '</i></div>'
+    + '<div class="kzt mh' + (tab === 'a' ? ' on' : '') + '"><small>Müdür ay sonu tahmini</small><b>' + kzF(mhC(at, p)) + '</b><i>' + mhP(p) + ' × ' + kzF(at) + '</i></div>';
+}
+function mhBTilesHTML(items, tab, tot){                                           /* Bölge listesi: şubelerin müdür toplamı (yalnız ana dönemdeki ve yüzdesi olan şubeler) */
+  var g = 0, a = 0, n = 0, i, d, p;
+  for (i = 0; i < items.length; i++){
+    d = items[i].d; if (!d || kzPer(d) !== tot.per) continue;
+    p = mhPct(items[i].s);
+    if (!p) continue;
+    n++; g += mhC(kzCt(d.s.gt), p); a += mhC(kzCt(d.s.at), p);
+  }
+  if (!n) return '';
+  return '<div class="kzt mh' + (tab === 'g' ? ' on' : '') + '"><small>Müdür güncel</small><b>' + kzF(g) + '</b><i>' + n + ' şubenin toplamı</i></div>'
+    + '<div class="kzt mh' + (tab === 'a' ? ' on' : '') + '"><small>Müdür ay sonu tahmini</small><b>' + kzF(a) + '</b><i>' + n + ' şubenin toplamı</i></div>';
+}
+function mhRowHTML(slug, d, tab){                                                 /* Bölge listesinde şube satırının altına küçük satır */
+  var p = mhPct(slug);
+  return p ? '<span class="kzmhl">Müdür\u00A0' + kzF(mhC(kzCt(kzTot(d.s, tab)), p)) + '\u00A0· ' + mhP(p) + '</span>' : '';   /* dar ekranda yalnız yüzde alt satıra iner */
+}
+/*MH-END*/
 
 /*SG-BEGIN*/
 /* ================= 26. sürüm: Segment ekranı — YALNIZ müdür + Bölge görür =================
