@@ -4160,6 +4160,130 @@ html body .bnx.bnp .bng.x3{white-space:normal;line-height:1.05}
 #viewBB:not([data-eks="1"]) .bne{display:none}
 #viewBB[data-eks="1"] .bnc>.pbtn>.pcoll{display:none}
 #viewBB[data-eks="1"] .bnc .bns{margin:6px 0 2px}
+/* ================= 13. sürüm (derleme 91): Birebir görüntülü / sesli arama ================= */
+/* sohbet başlığında kamera düğmesi */
+.ch-call{flex:none;margin-left:auto;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(var(--cyRgb),.14);color:var(--cy);box-shadow:0 0 0 1.5px rgba(var(--cyRgb),.5) inset;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ch-call svg{width:23px;height:23px}
+.ch-call:active{background:rgba(var(--cyRgb),.26)}
+.ch-call:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.ch-call + .ch-star{margin-left:2px}
+#dchat .ch-top .ch-ti{flex:1 1 auto;min-width:0}
+#dchat .ch-top .ch-ti b,#dchat .ch-top .ch-ti span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dchat .ch-top .ch-room b::after{display:none}
+/* Kişi bilgisi: Mesaj · Görüntülü · Sesli · Ara */
+.cxf-acts.c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-left:12px;padding-right:12px}
+.cxf-acts.c4 .cxf-act{padding-left:2px;padding-right:2px}
+.cxf-acts.c4 .cxf-act span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(13.5px*var(--fz,1))}
+@media (max-width:340px){ .cxf-acts.c4{gap:6px;padding-left:8px;padding-right:8px} .cxf-acts.c4 .cxf-act span{font-size:calc(12px*var(--fz,1))} }
+.cxf-act.clx{box-shadow:0 0 0 1.5px rgba(var(--cyRgb),.45) inset}
+/* sohbette arama kayıtları */
+.cm.clg .cb{min-width:0}
+.cl-card{display:flex;align-items:center;gap:11px;min-width:224px;padding:3px 2px 2px}
+.cl-ci{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(var(--cyRgb),.16);color:var(--cy)}
+.cl-ci svg{width:21px;height:21px}
+.cl-ct{min-width:0}
+.cl-ct b{display:block;font-size:calc(15.5px*var(--fz,1));font-weight:800;line-height:1.25}
+.cl-ct span{display:block;margin-top:1px;font-size:calc(12.5px*var(--fz,1));color:var(--muted)}
+.cl-card.miss .cl-ci{background:rgba(229,72,77,.2);color:#E5484D}
+.cl-card.miss .cl-ct b{color:#E5484D}
+html:not([data-theme="light"]) .cl-card.miss .cl-ci{color:#FF8A8A}
+html:not([data-theme="light"]) .cl-card.miss .cl-ct b{color:#FF9A9A}
+.cl-pill{flex:none;margin-left:auto;padding:7px 13px;border:0;border-radius:999px;background:rgba(var(--cyRgb),.16);color:var(--cy);font:inherit;font-size:calc(13.5px*var(--fz,1));font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cl-pill:active{background:rgba(var(--cyRgb),.3)}
+html[data-theme="light"] .cl-pill{background:rgba(var(--cyRgb),.14)}
+
+/* tam ekran arama katmanı: hep koyu, toplantı ekranının üstünde */
+#clscr{--ink:#F2F5FF;--ink2:#B7C1E3;--muted:#8D99C2;--cy:#3CD7FF;--vi:#8B7BFF;--line:rgba(140,160,255,.16);
+  position:fixed;left:0;right:0;top:0;bottom:0;z-index:84;display:flex;flex-direction:column;background:#05070F;color:#F2F5FF;overflow:hidden;color-scheme:dark;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#clscr[hidden],#clscr [hidden]{display:none!important}
+#clscr *{box-sizing:border-box}
+#clscr button{font:inherit;color:inherit}
+#clscr .cl-bg{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden}
+#clscr .cl-bgi{position:absolute;left:-25%;right:-25%;top:-15%;bottom:-15%;background-size:cover;background-position:center;filter:blur(36px) saturate(1.25);opacity:.58}
+#clscr .cl-shade{position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(180deg,rgba(5,7,15,.5) 0%,rgba(5,7,15,.28) 38%,rgba(5,7,15,.9) 100%)}
+#clscr .cl-top{position:relative;flex:none;display:flex;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 14px 0}
+#clscr .cl-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.11);font-size:13.5px;font-weight:750;color:#DCE4FF}
+#clscr .cl-chip svg{width:16px;height:16px}
+#clscr .cl-self{position:absolute;right:14px;top:calc(62px + env(safe-area-inset-top));z-index:3;width:96px;height:132px;border-radius:16px;border:2px solid rgba(255,255,255,.3);overflow:hidden;background:#111836;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#clscr .cl-self video{position:absolute;left:0;right:0;top:0;bottom:0;width:100%;height:100%;object-fit:cover;background:#000}
+#clscr .cl-self.mir video{transform:scaleX(-1)}
+#clscr .cl-lbl{position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:9px;background:rgba(0,0,0,.45);font-size:11.5px;font-weight:800}
+#clscr .cl-mid{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px 40px;text-align:center}
+#clscr .cl-avw{position:relative;flex:none;width:150px;height:150px;margin-bottom:56px;display:grid;place-items:center}
+#clscr .cl-avw i{position:absolute;border-radius:50%;border:2px solid rgba(60,215,255,.4);animation:clpulse 2.4s ease-out infinite}
+#clscr .cl-avw i:nth-child(1){left:-20px;right:-20px;top:-20px;bottom:-20px;opacity:.65}
+#clscr .cl-avw i:nth-child(2){left:-44px;right:-44px;top:-44px;bottom:-44px;opacity:.32;animation-delay:.4s}
+#clscr .cl-avw i:nth-child(3){left:-70px;right:-70px;top:-70px;bottom:-70px;opacity:.14;animation-delay:.8s}
+#clscr .cl-avw.still i{display:none}
+#clscr .cl-av{position:relative;width:150px;height:150px;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:3px solid rgba(255,255,255,.24);box-shadow:0 12px 44px rgba(0,0,0,.5);font-size:52px;font-weight:850;color:#fff;background:#111836}
+#clscr .cl-av img{width:100%;height:100%;object-fit:cover;display:block}
+#clscr .cl-av.k0{background:#C2307E}#clscr .cl-av.k1{background:#8F6200}#clscr .cl-av.k2{background:#0A74B8}#clscr .cl-av.k3{background:#0A8056}
+#clscr .cl-av.k4{background:#5B3FD0}#clscr .cl-av.k5{background:#B5500F}#clscr .cl-av.k6{background:#0E7A70}#clscr .cl-av.k7{background:#8E3BB0}
+#clscr .cl-avw.dim .cl-av{filter:grayscale(.6) brightness(.8)}
+@keyframes clpulse{0%{transform:scale(.94);opacity:0}30%{opacity:.7}100%{transform:scale(1.04);opacity:.05}}
+#clscr h2{margin:0;max-width:100%;font-size:30px;font-weight:850;letter-spacing:-.015em;line-height:1.15;overflow-wrap:anywhere}
+#clscr .cl-sub{margin-top:5px;max-width:100%;font-size:16px;color:var(--ink2);overflow-wrap:anywhere}
+#clscr .cl-st{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:18px;font-weight:750;color:#CFE9FF}
+#clscr .cl-st.bad{color:#FFB4B4}
+#clscr .cl-dots{display:inline-flex;gap:4px}
+#clscr .cl-dots i{width:6px;height:6px;border-radius:50%;background:#CFE9FF;opacity:.3;animation:cldot 1.2s infinite}
+#clscr .cl-dots i:nth-child(2){animation-delay:.2s}
+#clscr .cl-dots i:nth-child(3){animation-delay:.4s}
+@keyframes cldot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#clscr .cl-fine{margin-top:8px;font-size:13px;color:var(--muted)}
+#clscr .cl-bot{position:relative;flex:none;padding:0 14px calc(22px + env(safe-area-inset-bottom))}
+#clscr .m2-ctl{display:flex;justify-content:center;gap:10px}
+#clscr .m2-cw{display:flex;flex-direction:column;align-items:center;gap:6px;width:62px}
+#clscr .m2-cw small{font-size:11.5px;color:#9DA9D6;font-weight:700;white-space:nowrap}
+#clscr .m2-c{position:relative;display:grid;place-items:center;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+#clscr .m2-c svg{width:24px;height:24px}
+#clscr .m2-c.off{background:rgba(229,72,77,.26);color:#FF8A8A}
+#clscr .m2-c.end{background:#E5484D;color:#fff}
+#clscr .m2-c:active{transform:scale(.94)}
+#clscr .cl-acc{display:flex;justify-content:center;gap:76px;padding:0 6px 18px}
+#clscr .cl-ab{display:flex;flex-direction:column;align-items:center;gap:10px}
+#clscr .cl-ab small{font-size:14.5px;font-weight:750;color:#D7DEF7}
+#clscr .cl-bt{display:grid;place-items:center;width:74px;height:74px;padding:0;border:0;border-radius:50%;color:#fff;cursor:pointer}
+#clscr .cl-bt svg{width:32px;height:32px}
+#clscr .cl-bt.red{background:#E5484D;box-shadow:0 8px 26px rgba(229,72,77,.45)}
+#clscr .cl-bt.grn{background:#1FBF75;box-shadow:0 8px 26px rgba(31,191,117,.45)}
+#clscr .cl-bt:active{transform:scale(.94)}
+#clscr .cl-big{display:flex;flex-direction:column;gap:12px;width:100%;max-width:300px;margin-top:34px}
+#clscr .cl-go{display:flex;align-items:center;justify-content:center;gap:9px;height:54px;padding:0 16px;border:0;border-radius:17px;background:linear-gradient(135deg,var(--cy),var(--vi));color:#06101C;font-size:17px;font-weight:850;cursor:pointer}
+#clscr .cl-go svg{width:22px;height:22px}
+#clscr .cl-go.alt{background:rgba(255,255,255,.12);color:#EAF0FF}
+#clscr .cl-lnk{padding:8px;border:0;background:none;text-align:center;font-size:15px;font-weight:750;color:#9DA9D6;cursor:pointer}
+#clscr.cl-wide .cl-av,#clscr.cl-wide .cl-avw{width:130px;height:130px}
+#clscr.cl-wide .cl-avw{margin-bottom:44px}
+@media (max-height:560px){
+  #clscr .cl-avw{width:96px;height:96px;margin-bottom:34px}
+  #clscr .cl-av{width:96px;height:96px;font-size:34px}
+  #clscr .cl-avw i:nth-child(3){display:none}
+  #clscr h2{font-size:24px}
+  #clscr .cl-mid{padding-bottom:12px}
+  #clscr .cl-self{width:72px;height:98px}
+  #clscr .cl-big{margin-top:18px;gap:8px}
+  #clscr .cl-go{height:46px}
+}
+@media (min-width:820px){
+  #clscr .cl-self{width:150px;height:200px;top:calc(70px + env(safe-area-inset-top));right:24px}
+  #clscr .cl-bot{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+}
+/* görüşme: karşı taraf büyük, kendi görüntün köşede (yalnız «konuşan büyük» görünümde) */
+#mtroom.cl .m2-stage{position:relative}
+#mtroom.cl .m2-stage.big{flex-direction:column;gap:0;padding:0 6px}
+#mtroom.cl .m2-stage.big.wide{padding:12px 12px 0}
+#mtroom.cl .m2-stage.big .m2-grid{position:absolute;right:16px;top:10px;z-index:6;display:block;width:104px;height:146px;max-height:none;padding:0;overflow:hidden;border-radius:16px;border:2px solid rgba(255,255,255,.35);box-shadow:0 8px 22px rgba(0,0,0,.5)}
+#mtroom.cl .m2-stage.big.wide .m2-grid{right:24px;top:24px;width:220px;height:124px}
+#mtroom.cl .m2-stage.big .m2-grid .m2-t{position:absolute;left:0;right:0;top:0;bottom:0;width:auto;height:auto;border-radius:0;aspect-ratio:auto}
+#mtroom.cl .m2-stage.big .m2-grid .m2-t em{left:5px;bottom:4px;font-size:11px}
+#mtroom.cl .m2-main>.m2-t{border-radius:22px}
+html:not(.anim) #clscr .cl-avw i,html:not(.anim) #clscr .cl-dots i{animation:none}
+html:not(.anim) #clscr .cl-dots i{opacity:.7}
+@media (prefers-reduced-motion:reduce){
+  #clscr .cl-avw i,#clscr .cl-dots i{animation:none}
+  #clscr .cl-dots i{opacity:.7}
+}
 </style>
 </head>
 <body>
@@ -8191,7 +8315,7 @@ function cxView(a){
 function cxViewMsg(ev, id){ var v = cxView(ev.all()), i; for (i = 0; i < v.length; i++) if (v[i].id === id) return v[i]; return null; }
 /* son görünen mesaj (liste önizlemesi için): düzeltilmiş metin, ek yazısı ya da "geri aldı" */
 function cxLastView(a){ var v = cxView(a); return v.length ? v[v.length - 1] : null; }
-function cxUnreadOk(m){ return !m.r; }                                         /* düzeltme/geri alma kayıtları "yeni mesaj" sayılmaz */
+function cxUnreadOk(m){ return !m.r && !clQuiet(m.m); }                                         /* düzeltme/geri alma kayıtları "yeni mesaj" sayılmaz */
 
 /* ----- görünüm parçaları ----- */
 function cxAv(th, name, show){
@@ -8466,7 +8590,7 @@ function cxTicks(ev, m, ppl){                                                  /
   return ' <span class="cr rd" role="img" aria-label="' + (g ? r.N + ' kişiden ' + r.n + ' kişi okudu' : 'Okundu') + '">' + IC.mchk + (g ? '<i>' + r.n + '/' + r.N + '</i>' : '') + '</span>';
 }
 function cxMsgs(ev, a){
-  var th = ev.th(), v = cxView(a), me = ev.me(), h = '', last = '', pn = '', pt = 0, i, m, own, d, dt, sn, tm, sm = cxStarMap(ev), pm = cxPinMap(th), ppl = th.cx === true ? cxRoomPeople(ev) : null;
+  var th = ev.th(), v = cxView(a), me = ev.me(), h = '', last = '', pn = '', pt = 0, i, m, own, d, dt, sn, tm, lg, sm = cxStarMap(ev), pm = cxPinMap(th), ppl = th.cx === true ? cxRoomPeople(ev) : null;
   for (i = 0; i < v.length; i++){
     m = v[i]; d = chDay(m.t); dt = new Date(m.t);
     if (d !== last){ h += '<div class="ch-day"><span>' + esc(d) + '</span></div>'; last = d; pn = ''; }
@@ -8475,6 +8599,7 @@ function cxMsgs(ev, a){
       h += '<div class="cm tomb' + (m.wait ? ' wait' : '') + '"><span>' + esc(m.mod ? (own ? 'Bir mesajı kaldırdın' : m.n + ' bir mesajı kaldırdı') : (own ? 'Bir mesajı geri aldın' : m.n + ' bir mesajı geri aldı')) + '</span></div>';
       pn = ''; continue;
     }
+    if (ev.pre === 'dm' && !m.a && (lg = clLogOf(m.m))){ h += clCardHTML(m, lg, own); pn = ''; continue; }
     sn = !own && (m.n !== pn || m.t - pt > 300000);
     h += '<div class="cm' + (m.n !== pn || m.t - pt > 300000 ? ' g1' : '') + (own ? ' own' : '') + (m.wait ? ' wait' : '') + (m.a ? ' att' : '') + '" data-mid="' + m.id + '">'
       + (own ? '' : cxAv(th, cxDispN(ev, m.n), sn))
@@ -8700,7 +8825,7 @@ function cxDmInfoHTML(ev){
             : '<span class="cxf-ring"><span class="in">' + dmPeerAv(p, th) + '</span></span>';
   return '<div class="cxf" id="cxfDm">' + cxfTop('Kişi bilgisi', 'close', 'Geri')
     + '<div class="cxf-hero">' + ring + '<h2 class="cxf-name">' + esc(p.n) + '</h2>' + (sub ? '<div class="cxf-sub">' + esc(sub) + '</div>' : '') + '</div>'
-    + '<div class="cxf-acts c2"><button type="button" class="cxf-act" data-cxs="pfmsg">' + IC.chat + '<span>Mesaj</span></button><button type="button" class="cxf-act" data-cxs="srch">' + IC.gsr + '<span>Ara</span></button></div>'
+    + '<div class="cxf-acts c4"><button type="button" class="cxf-act" data-cxs="pfmsg">' + IC.chat + '<span>Mesaj</span></button><button type="button" class="cxf-act clx" data-cxs="pfvid">' + IC.gvid + '<span>Görüntülü</span></button><button type="button" class="cxf-act clx" data-cxs="pfvoi">' + IC.clph + '<span>Sesli</span></button><button type="button" class="cxf-act" data-cxs="srch">' + IC.gsr + '<span>Ara</span></button></div>'
     + '<div class="cxf-list">' + cxfLi('gal', IC.gimg, 'Medya ve dosyalar', gl ? gl + (ev.th().more ? '+' : '') : 'Yok') + cxfLi('starl', IC.star, 'Yıldızlı mesajlar', ns ? String(ns) : 'Yok') + '</div>'
     + '<p class="cxf-n">Telefon numarası görünmez.</p><div class="cxf-end"></div></div>';
 }
@@ -9149,6 +9274,7 @@ function cxSheetAct(a){
   else if (a === 'srch') cxSrchOpen(ev);
   else if (a === 'starl') cxStarSheet(ev);
   else if (a === 'pfmsg'){ cxSheetClose(); try { m = $('#' + ev.pre + 'In'); if (m) m.focus(); } catch(e){} }
+  else if (a === 'pfvid' || a === 'pfvoi'){ cxSheetClose(); if (ev && ev.pk) clCall(ev.pk, a === 'pfvid'); }
   else if (a.indexOf('mt:') === 0) mtSheetAct(a.slice(3));
   else cxAct29(ev, id, a);
 }
@@ -12202,7 +12328,7 @@ function bgInitUi(){
     i = Math.max(0, Math.min(3, o.indexOf(BG.tab) + (k === 'ArrowRight' ? 1 : -1)));
     bgSetTab(o[i]); $('#tab' + ['BB', 'BG', 'BM', 'BY'][i]).focus();
   });
-  bmInit(); bcInit(); rcInit(); dmInit(); mdInit(); mtInit(); vrInit(); sqInit(); kzInit(); sgInit();
+  bmInit(); bcInit(); rcInit(); dmInit(); mdInit(); mtInit(); clInit(); vrInit(); sqInit(); kzInit(); sgInit();
   rb.hidden = false; rb.className = 'hbtn'; rb.setAttribute('aria-label', 'Yenile');
   rb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>';
   rb.addEventListener('click', function(){ BG.last = 0; bgRefresh(); });
@@ -16446,8 +16572,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 90;
-var FUN_VER = 12;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 91;
+var FUN_VER = 13;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -17252,7 +17378,8 @@ function dmPeerSub(p){ var d = dmFindPerson(p.n, p.s); return dmStoreName(p.s) +
 function dmHTML(){
   var f = cxFoot('dm');
   return '<div class="ch-wrap"><div class="ch-top"><button class="ch-back" type="button" data-dm="close" aria-label="Geri">' + IC.back + '</button><button type="button" class="ch-rav dmav" id="dmAv" data-cx="room" tabindex="-1" aria-hidden="true"></button>'
-    + '<button type="button" class="ch-ti ch-room" data-cx="room" aria-haspopup="dialog"><b id="dmTitle"></b><span id="dmSub"></span></button>' + cxStarBtn() + '</div>'
+    + '<button type="button" class="ch-ti ch-room" data-cx="room" aria-haspopup="dialog"><b id="dmTitle"></b><span id="dmSub"></span></button>'
+    + '<button type="button" class="ch-call" data-dm="call" aria-label="Görüntülü ara">' + IC.gvid + '</button>' + cxStarBtn() + '</div>'
     + '<div class="ch-list" id="dmList" role="region" aria-label="Mesajlar" tabindex="0"></div>'
     + '<div class="ch-msg" id="dmMsg" role="status" aria-live="polite"></div>'
     + '<div class="ch-foot"><div class="ch-as" id="dmAsW"><button type="button" class="ch-pf" id="dmPf" data-cx="prof" aria-label="Profil fotoğrafı" hidden></button><span class="ch-ast" id="dmAs"></span></div>'
@@ -17286,6 +17413,8 @@ function dmShell(){
     if (act === 'close') dmClose();
     else if (act === 'send') dmSend();
     else if (act === 'old') dmOlder();
+    else if (act === 'call') clCall(DM.cur, true);
+    else if (act === 'recall') clRecall(b);
   });
   $('#dmIn').addEventListener('input', dmGrow);
   cxBind(DME);
@@ -21170,7 +21299,7 @@ function mtEnter(ev){                                                           
   if (w.live && Date.now() - w.at < 6000){ mtLobbyOpen(r); return; }
   mtWatchGet(w, function(){ if (MT.st !== 'idle') return; if (w.live) mtLobbyOpen(r); else mtStartSheet(r); });
 }
-function mtNote(t){ try { showToast('', 'Toplantı', t, null, ''); } catch(e){} }
+function mtNote(t){ try { showToast('', MT.call ? 'Arama' : 'Toplantı', t, null, ''); } catch(e){} }
 function mtStartSheet(r){
   var ev = r.ev, nm = r.title.replace(/ toplantısı$/, '');
   cxSheetOpen(ev, 'mtstart', '<div class="mi-top"><b>Toplantı başlat</b><button type="button" class="cx-x" data-cxs="close" aria-label="Kapat">' + IC.mtx + '</button></div>'
@@ -21343,9 +21472,13 @@ function mtRos(){
 }
 function mtRosApply(rewrite){
   var al = mtAlive(), i, x, p, seen = {}, now = Date.now(), rk = 0, ch = false;
+  if (MT.call) clOrder(al);
   for (i = 0; i < al.length; i++) if (al[i].pid === MT.pid) rk = i;
   MT.rank = rk;
-  if (rk >= MT_MAX && now - MT.t0 > 3000){ mtLeave('Toplantı dolu (12 kişi). Biri ayrılınca tekrar katılabilirsin.', true); MT.full = true; mtUiFull(); return; }
+  if (rk >= MT_MAX && now - MT.t0 > 3000){
+    if (MT.call){ CL.fin = CL.fin || 'other'; mtLeave('Arama başka bir cihazda yanıtlandı.', false); return; }
+    mtLeave('Toplantı dolu (12 kişi). Biri ayrılınca tekrar katılabilirsin.', true); MT.full = true; mtUiFull(); return;
+  }
   for (i = 0; i < al.length; i++){
     x = al[i]; if (x.pid === MT.pid) continue;
     seen[x.pid] = 1; p = MT.peers[x.pid];
@@ -21357,7 +21490,7 @@ function mtRosApply(rewrite){
   for (x in MT.peers) if (MT.peers.hasOwnProperty(x) && !seen[x]){
     p = MT.peers[x];
     if (!p.gone) p.gone = now;
-    else if (now - p.gone > 9000){ mtPeerDrop(p, true); ch = true; }
+    else if (now - p.gone > (MT.call ? 3500 : 9000)){ mtPeerDrop(p, true); ch = true; }
   }
   if (rewrite) mtHb(true);
   if (mtOwner() === MT.pid && al.length !== MT.mkN && now - (MT.mkAt || 0) > 3000) mtLiveCheck(true);   /* sohbetteki «N kişi bağlı» yazısı güncel kalsın (önce işarete bakılır: bitti işareti ezilmez) */
@@ -21375,6 +21508,7 @@ function mtPeerNew(x){
     aTr:null, vTr:null, sTr:null, aEl:null, tw:'t', sw:'b', mc:'', ms:'', lv:0, sp:0, spT:0, gone:0, offAt:0, reqAt:0, off:MT.pid > x.pid, ok0:0 };
   MT.peers[x.pid] = p;
   if (p.off) mtOffer(p);
+  if (MT.call) clPeerIn(p);
   return p;
 }
 function mtPeerDrop(p, quiet){
@@ -21389,6 +21523,7 @@ function mtPeerDrop(p, quiet){
     MT.hostPid = mtHostCalc();
     mtUiPeers();
   }
+  if (MT.call) clPeerOut(p, quiet);
 }
 function mtPcKill(p){
   var pc = p.pc, dc = p.dc;
@@ -21486,7 +21621,7 @@ function mtOnConn(p){
   if (!pc) return;
   if (s === 'connected' || s === 'completed'){
     clearTimeout(p.dtm);
-    if (p.st !== 'ok'){ p.st = 'ok'; p.tries = 0; p.ok0 = Date.now(); mtApplyQ(p); mtSendState(p); mtSendWant(p, true); mtUiPeer(p); }
+    if (p.st !== 'ok'){ p.st = 'ok'; p.tries = 0; p.ok0 = Date.now(); mtApplyQ(p); mtSendState(p); mtSendWant(p, true); mtUiPeer(p); if (MT.call) clOk(p); }
   } else if (s === 'failed'){
     clearTimeout(p.dtm); p.st = 'conn'; mtRetry(p); mtUiPeer(p);
   } else if (s === 'disconnected'){
@@ -21685,12 +21820,14 @@ function mtSpeak(){
 function mtOwner(){ var a = mtAlive(), i, m = ''; for (i = 0; i < a.length; i++) if (!m || a[i].pid < m) m = a[i].pid; return m || MT.pid; }
 function mtMark(end){
   var al = mtAlive().length || 1;
+  if (MT.call) return;
   MT.mkAt = Date.now(); MT.mkN = end ? 0 : al;
   mtPut(MT.room, 'live', { m:MT.mid, h:MT.h0, hp:MT.hp0, n:end ? 0 : al, st:MT.startT, end:end ? 1 : 0 }, true);
 }
 function mtLiveCheck(force){
   var now = Date.now();
   MT.lvAt = now;
+  if (MT.call) return;
   if (MT.busy.lv) return;
   MT.busy.lv = 1;
   xhr('GET', mtU(MT.room, '/live.json'), null, function(st, j){
@@ -21710,7 +21847,7 @@ function mtGc(){                                                                
     if (st !== 200 || !j || typeof j !== 'object') return;
     for (k in j) if (j.hasOwnProperty(k)){
       if (k === 'live') continue;
-      if (k.indexOf('p-' + MT.mid + '-') === 0 || k.indexOf('s-' + MT.mid + '-') === 0) continue;
+      if (k.indexOf('p-' + MT.mid + '-') === 0 || k.indexOf('s-' + MT.mid + '-') === 0 || (MT.call && k === 'cl-' + CL.cid)) continue;
       if (n++ < 40) mtDel(MT.room, k);
     }
   }, 10000);
@@ -21732,6 +21869,7 @@ function mtStart(r, notify){                                                    
 function mtAbort(msg){
   mtStopLocal(); MT.st = 'idle'; MT.room = null; mtUiHide();
   if (msg) mtNote(msg);
+  if (MT.call) clAfterAbort();
 }
 function mtGo(w){                                                               /* w: katılınan toplantının işareti; null ise yeni toplantı */
   var r = MT.room, ev = r.ev;
@@ -21747,6 +21885,7 @@ function mtGo(w){                                                               
       MT.st = 'live'; MT.hbAt = Date.now(); MT.rosAt = 0; MT.inAt = 0; MT.lvAt = Date.now(); MT.stAt = Date.now();
       if (!w){ mtMark(); mtGc(); if (MT.notify) mtPost(ev, '📹 ' + mtFirst(MT.name) + ' toplantı başlattı. Katılmak için üstteki yeşil «Katıl» düğmesine dokun.'); }
       mtWake(true); mtUiLive();
+      if (MT.call) clEntered();
       clearTimeout(MT.tm); MT.tm = setTimeout(mtLoop, 200);
       mtRos();
     });
@@ -21756,7 +21895,10 @@ function mtGo(w){                                                               
     var k, n = 0, v, now = mtNow();
     if (MT.st !== 'joining' && MT.st !== 'lobby') return;
     if (st === 200 && j && typeof j === 'object') for (k in j) if (j.hasOwnProperty(k) && j[k] && typeof j[k].t === 'number' && now - j[k].t < MT_ALIVE) n++;
-    if (n >= MT_MAX){ MT.full = true; MT.st = 'lobby'; mtUiFull(); return; }
+    if (n >= MT_MAX){
+      if (MT.call){ mtAbort('Arama başka bir cihazda yanıtlandı.'); return; }
+      MT.full = true; MT.st = 'lobby'; mtUiFull(); return;
+    }
     enter();
   });
 }
@@ -21767,12 +21909,13 @@ function mtLoop(){
   try {
     mtSpeak();
     if (now - MT.hbAt >= MT_HB) mtHb();
-    if (now - MT.rosAt >= 4000) mtRos();
+    if (now - MT.rosAt >= (MT.call && CL.st === 'ring' ? 1500 : 4000)) mtRos();
     iv = mtPending() ? 900 : 2200;
     if (now - MT.inAt >= iv) mtInbox();
     if (now - MT.lvAt >= 5000) mtLiveCheck();
     if (now - MT.stAt >= 5000) mtStats();
     mtPeersTick(now);
+    if (MT.call) clLoop();
     mtClock();
   } catch(e){}
   MT.tm = setTimeout(mtLoop, 450);
@@ -21780,6 +21923,7 @@ function mtLoop(){
 function mtLeave(why, quiet){
   var id, p, r = MT.room, mid = MT.mid, pid = MT.pid, last, wasLive = MT.st === 'live', late = [];
   if (MT.st === 'idle') return;
+  if (MT.call) clOnLeave(why);
   clearTimeout(MT.tm); MT.tm = 0;
   last = wasLive && mtAlive().filter(function(x){ return x.pid !== pid; }).length === 0;
   if (wasLive){
@@ -21795,13 +21939,14 @@ function mtLeave(why, quiet){
   mtShareStop(true, true);
   mtStopLocal(); mtWake(false);
   MT.st = 'idle'; MT.lob = null;
-  if (wasLive && r){ mtDel(r, 'p-' + mid + '-' + pid); if (last) mtDel(r, 'live'); }
+  if (wasLive && r){ mtDel(r, 'p-' + mid + '-' + pid); if (last && !MT.call) mtDel(r, 'live'); }
   if (r){ var w = mtW(r); w.at = 0; if (wasLive && last){ w.m = ''; w.live = false; } }
   mtUiHide();
   if (why && !quiet) mtNote(why);
   else if (why && quiet && why.indexOf('dolu') >= 0) mtNote(why);
   MT.room = null;
   mtLiveRender();
+  if (MT.call) clAfterLeave();
 }
 function mtEndAll(){                                                            /* başlatan: herkes için bitir */
   var id, r = MT.room;
@@ -21995,8 +22140,10 @@ function mtUiShow(mode){
   if (!MT.ui.tiles.me) mtTileMk('me');
   mtTileUpd('me'); mtTileVid('me');
   r.hidden = false; document.documentElement.classList.add('mt-on');
+  r.classList.toggle('cl', !!MT.call);
   if (MT.st === 'live'){ L.hidden = true; V.hidden = false; mtLayout(true); return; }
   V.hidden = true; L.hidden = false;
+  if (MT.call){ L.hidden = true; return; }
   if (mode === 'joining'){ MT.lob = null; mtLobbyJoining(); } else mtLobbyRender();
 }
 function mtUiHide(){
@@ -22007,7 +22154,7 @@ function mtUiHide(){
   if (MT.lob){ clearInterval(MT.lob.tm); MT.lob = null; }
   clearTimeout(MT.toastT);
   if (!r) return;
-  r.hidden = true;
+  r.hidden = true; r.classList.remove('cl');
   $('#mtLive').hidden = true; $('#mtLobby').hidden = true; $('#mtPeople').hidden = true; $('#mtSheet').hidden = true;
   $('#mtLobby').innerHTML = ''; $('#mtGrid').innerHTML = ''; $('#mtGrid').removeAttribute('style'); $('#mtMain').innerHTML = ''; $('#mtMain').hidden = true;
   $('#mtPeople').innerHTML = ''; $('#mtSheet').innerHTML = ''; $('#mtAud').innerHTML = ''; $('#mtCtl').innerHTML = '';
@@ -22248,18 +22395,19 @@ function mtUiMeta(){
   else if (n === 1) s = 'Diğer katılımcılar bekleniyor';
   else if (u.mode === 'big' && u.big && u.big !== 'me' && MT.peers[u.big]) s = MT.pin === u.big ? mtFirst(MT.peers[u.big].n) + ' sabit' : mtFirst(MT.peers[u.big].n) + ' konuşuyor';
   else s = n + (n >= MT_MAX ? ' / ' + MT_MAX : '') + ' kişi · kalite otomatik';
+  if (MT.call && !o && MT.bad < 3) s = clSub();
   if (sb.textContent !== s) sb.textContent = s;
   mtClock();
 }
 function mtClock(){
-  var u = MT.ui, s, n, c1 = $('#mtClk'), c2 = $('#mtClk2');
+  var u = MT.ui, s, n, tt, c1 = $('#mtClk'), c2 = $('#mtClk2');
   if (!u || MT.st !== 'live' || !c1) return;
-  s = mtTime(mtNow() - MT.startT); n = Math.max(1, mtAlive().length);
-  s = s + '|' + n;
+  tt = MT.call ? clClk() : mtTime(mtNow() - MT.startT); n = Math.max(1, mtAlive().length);
+  s = tt + '|' + n;
   if (u.clk === s) return;
   u.clk = s;
-  c1.textContent = mtTime(mtNow() - MT.startT);
-  if (c2) c2.textContent = mtTime(mtNow() - MT.startT) + ' · ' + n + ' kişi';
+  c1.textContent = tt;
+  if (c2) c2.textContent = MT.call ? tt : tt + ' · ' + n + ' kişi';
 }
 function mtCtlBtn(id, act, ic, lb, cls){
   return '<div class="m2-cw" id="' + id + 'W"><button type="button" class="m2-c' + (cls ? ' ' + cls : '') + '" id="' + id + '" data-mt="' + act + '" aria-label="' + lb + '">' + ic + '</button><small>' + lb + '</small></div>';
@@ -22268,7 +22416,7 @@ function mtCtlBuild(){
   var c = $('#mtCtl');
   if (!c) return;
   c.innerHTML = mtCtlBtn('mtBMic', 'mic', IC.mtm, 'Mikrofon') + mtCtlBtn('mtBCam', 'cam', IC.mtv, 'Kamera') + mtCtlBtn('mtBFlip', 'flip', IC.mtfl, 'Çevir')
-    + mtCtlBtn('mtBSh', 'share', IC.mtsc, 'Paylaş') + mtCtlBtn('mtBPpl', 'people', IC.mtpp + '<u id="mtBadge">1</u>', 'Kişiler') + mtCtlBtn('mtBEnd', 'leave', IC.mtend, 'Ayrıl', 'end');
+    + mtCtlBtn('mtBSh', 'share', IC.mtsc, 'Paylaş') + (MT.call ? '' : mtCtlBtn('mtBPpl', 'people', IC.mtpp + '<u id="mtBadge">1</u>', 'Kişiler')) + mtCtlBtn('mtBEnd', 'leave', IC.mtend, 'Ayrıl', 'end');
   mtUiCtl();
 }
 function mtCtlSet(id, st, ic, cls, lb){
@@ -22280,6 +22428,7 @@ function mtCtlSet(id, st, ic, cls, lb){
 }
 function mtUiCtl(){
   var on, sh = !!MT.sc, g;
+  if (MT.call) clCtl();
   if (!MT.ui || !$('#mtBMic')) return;
   on = !!(MT.mic && MT.aTr); mtCtlSet('mtBMic', on ? 1 : 0, on ? IC.mtm : IC.mtmo, on ? '' : 'off');
   on = !!(MT.cam && MT.vTr); mtCtlSet('mtBCam', on ? 1 : 0, on ? IC.mtv : IC.mtvo, on ? '' : 'off');
@@ -22521,6 +22670,543 @@ function mtInit(){
   mtWatchTick();
 }
 
+/* ================= 13. sürüm (derleme 91): Birebir görüntülü / sesli arama =================
+   Toplantı motoru (MT) iki kişilik bir odada çalıştırılır: oda anahtarı iki kişinin özel yazışma anahtarından türer (clRoom), MT.call = CL, MT_MAX = 2.
+   Çalma: arayan, aranan kişinin gelen kutusuna rc/<dmIk(aranan)>/gs/ring-<arama> yazar (toplantı notuyla aynı Firebase kuralı: kural DEĞİŞMEZ).
+   Aranan kişinin uygulaması açıkken bu notlar 4 sn'de bir (arama gelince 1,4 sn'de bir) yoklanır, tam ekran arama ekranı çıkar;
+   uygulama kapalıyken yalnız bildirim gider (ntfy, özel yazışma konusu). Dokununca uygulama açılır, arama hâlâ çalıyorsa ekran gelir.
+   Aranan cevabı odadaki cl-<arama> notuna yazar: rg = ekranım çalıyor, dc = reddetti, bs = meşgulüm. Arayan 1,4 sn'de bir okur.
+   Kabul: aranan toplantı odasına katılır (oda işareti arayanın notundan); iki taraf bağlanınca ekran görüşme görünümüne geçer (mtOnConn → clOk).
+   Kayıt: arayan sohbete tek satır yazar («Görüntülü arama · 4 dk 12 sn» / «Cevapsız …»); yalnız ikisinin özel yazışmasında görünür.
+   Çalma süresi 45 sn, bağlanma 30 sn; görüşme süresi sınırsız. Aynı kişinin iki cihazı: ilk kabul eden kazanır, diğeri kapanır. */
+var CL_TTL = 45000, CL_POLL = 4000, CL_FAST = 1400, CL_JOIN = 30000;
+var CL = { st:'idle', role:'', cid:'', pk:'', peer:null, vid:true, tRing:0, tAns:0, tJoin:0, ack:false, joined:false, fin:'', gen:0, acc:null,
+  inc:null, seen:{}, dd:{}, wtm:0, wAt:0, wBusy:false, wBad:0, rAt:0, rBusy:false, tn:0, end:null, uk:'', inited:false, ringOk:false, ringGone:false };
+IC.clph = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+
+/* ----- küçük yardımcılar ----- */
+function clRid(n){ var s = '', c = '0123456789abcdefghijklmnopqrstuvwxyz', i; for (i = 0; i < n; i++) s += c.charAt(Math.floor(Math.random() * 36)); return s; }
+function clNote(t){ try { showToast('', 'Arama', t, null, ''); } catch(e){} }
+function clDurTxt(sec){ var m = Math.floor(sec / 60), s = sec % 60; return m ? m + ' dk ' + s + ' sn' : s + ' sn'; }
+function clClk(){ return mtTime(CL.tAns ? Date.now() - CL.tAns : 0); }
+function clRoom(pk, p){                                                         /* iki kişinin ortak arama odası (toplantı odası biçiminde) */
+  var id = 'dm:' + pk, r = MT.rooms[id];
+  if (!r) r = MT.rooms[id] = { id:id, key:dmH('gk-mt\n' + id), db:rcDb() };
+  r.pre = 'dm'; r.ev = dmEnv(pk); r.title = p && p.n ? p.n : 'Arama'; r.db = rcDb();
+  return r;
+}
+function clRoomOf(pk){ return { db:rcDb(), key:dmH('gk-mt\n' + 'dm:' + pk) }; }
+function clInboxRoom(id){ return { db:rcDb(), key:dmIk(id) }; }
+function clPeerEnsure(n, s){                                                    /* karşıdaki kişi özel yazışma listemde yoksa eklenir (dmStart ile aynı) */
+  var pk;
+  if (!dmOk()) return '';
+  dmLoad();                                                                     /* kimlik ilk kez yükleniyorsa liste sıfırlanır: ekleme ondan SONRA yapılmalı */
+  pk = dmPk(dmMyId(), dmIdOf(n, s));
+  if (!DM.peers[pk]){ DM.peers[pk] = { n:n, s:s, t:Date.now() }; DM.rd[pk] = Date.now(); dmSave(); }
+  return pk;
+}
+function clOrder(al){                                                           /* arayan hep başta: sıra dışı kalan üçüncü cihaz çıkar */
+  var i, x;
+  for (i = 0; i < al.length; i++) if (al[i].pid === MT.hp0){ x = al.splice(i, 1)[0]; al.unshift(x); break; }
+}
+function clSub(){                                                               /* görüşme ekranı başlığının alt satırı */
+  var p = null, id, s = CL.peer ? dmStoreName(CL.peer.s) : '';
+  for (id in MT.peers) if (MT.peers.hasOwnProperty(id)){ p = MT.peers[id]; break; }
+  return (s ? s + ' · ' : '') + (p && p.st === 'ok' ? 'bağlandı' : 'bağlanıyor…');
+}
+
+/* ----- sohbetteki arama kayıtları ----- */
+var CL_E1 = '📹', CL_E2 = '📞';
+function clLogText(k, vid, sec){
+  var e = vid ? CL_E1 : CL_E2, v = vid ? 'görüntülü' : 'sesli', V = vid ? 'Görüntülü' : 'Sesli';
+  if (k === 'ok') return e + ' ' + V + ' arama · ' + clDurTxt(sec);
+  if (k === 'miss') return e + ' Cevapsız ' + v + ' arama';
+  if (k === 'bs') return e + ' Cevapsız ' + v + ' arama (meşgul)';
+  if (k === 'dc') return e + ' Reddedilen ' + v + ' arama';
+  return e + ' Bağlanamayan ' + v + ' arama';
+}
+function clLogOf(t){
+  var m;
+  if (typeof t !== 'string' || t.length > 70) return null;
+  m = /^(?:📹|📞) (Görüntülü|Sesli) arama · (?:(\d{1,4}) dk )?(\d{1,2}) sn$/.exec(t);
+  if (m) return { k:'ok', v:m[1] === 'Görüntülü', sec:(+m[2] || 0) * 60 + (+m[3]) };
+  m = /^(?:📹|📞) (Cevapsız|Reddedilen|Bağlanamayan) (görüntülü|sesli) arama( \(meşgul\))?$/.exec(t);
+  if (m) return { k:m[1] === 'Cevapsız' ? (m[3] ? 'bs' : 'miss') : (m[1] === 'Reddedilen' ? 'dc' : 'fl'), v:m[2] === 'görüntülü', sec:0 };
+  return null;
+}
+function clQuiet(t){ var g = clLogOf(t); return !!g && (g.k === 'ok' || g.k === 'dc' || g.k === 'fl'); }   /* biten / reddedilen görüşme «yeni mesaj» sayılmaz; cevapsızlar sayılır */
+function clCardHTML(m, g, own){
+  var d = new Date(m.t), hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes()), ty = g.v ? 'Görüntülü' : 'Sesli', miss = !own && (g.k === 'miss' || g.k === 'bs' || g.k === 'fl'),
+    t, s, pill = '';
+  if (g.k === 'ok'){ t = ty + ' arama'; s = clDurTxt(g.sec) + ' · ' + hm; }
+  else {
+    t = g.k === 'fl' ? 'Bağlanamadı' : own ? (g.k === 'dc' ? 'Reddedildi' : g.k === 'bs' ? 'Meşgul' : 'Cevap vermedi') : (g.k === 'dc' ? 'Reddettin' : 'Cevapsız arama');
+    s = ty + ' · ' + hm;
+  }
+  if (own && g.k !== 'ok') pill = 'Tekrar ara';
+  else if (miss) pill = 'Geri ara';
+  return '<div class="cm g1' + (own ? ' own' : '') + ' clg' + (m.wait ? ' wait' : '') + '"><div class="cb"><div class="cl-card' + (miss ? ' miss' : '') + '"><span class="cl-ci">' + (g.v ? IC.gvid : IC.clph) + '</span>'
+    + '<div class="cl-ct"><b>' + esc(t) + '</b><span>' + esc(s) + '</span></div>'
+    + (pill ? '<button type="button" class="cl-pill" data-dm="recall" data-v="' + (g.v ? 1 : 0) + '">' + pill + '</button>' : '') + '</div></div></div>';
+}
+function clRecall(b){ var v = b && b.getAttribute ? b.getAttribute('data-v') : '1'; if (DM.cur) clCall(DM.cur, v !== '0'); }
+
+/* ----- arayan: başlat ----- */
+function clMedia(cb){                                                           /* sesli arama: yalnız mikrofon, kamera kapalı başlar (sonradan açılabilir) */
+  var md = navigator.mediaDevices;
+  if (!md || !md.getUserMedia){ cb('nomedia'); return; }
+  md.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } }).then(function(s){ mtSetLocal(s); cb(''); }, function(e){
+    cb(e && /NotAllowed|Permission|Security/i.test(String(e.name)) ? 'perm' : 'none');
+  });
+  try { md.enumerateDevices().then(function(l){ var n = 0, i; for (i = 0; i < l.length; i++) if (l[i].kind === 'videoinput') n++; MT.multi = n > 1; }, function(){}); } catch(e){}
+}
+function clBegin(room, g, w){                                                   /* arayan ve aranan için ortak: odayı kur, izin iste, toplantı motoruna gir */
+  MT.room = room; MT.st = 'joining'; MT.notify = false; MT.starter = !w; MT.call = CL; MT_MAX = 2; MT.view = 'speaker';
+  mtUiShow('joining');
+  clUi();
+  (CL.vid ? mtMedia : clMedia)(function(err){
+    if (g !== CL.gen || MT.st !== 'joining' || MT.call !== CL) return;
+    if (err){ clAbort(err === 'perm' ? 'Mikrofon (ve kamera) izni verilmedi. Tarayıcının adres çubuğundan izin verip tekrar dene.' : 'Mikrofon ya da kamera bulunamadı.'); return; }
+    clCtl(); clVid(); clUi();
+    mtGo(w || null);
+  });
+}
+function clCall(pk, vid){
+  var p, g;
+  if (!dmOk()) return;
+  dmLoad();
+  p = DM.peers[pk];
+  if (!p) return;
+  if (!window.RTCPeerConnection || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ clNote('Bu tarayıcı görüntülü aramayı desteklemiyor. Güncel Chrome, Safari ya da Edge kullan.'); return; }
+  if (CL.inc){ clNote('Gelen bir arama var.'); return; }
+  if (MT.st !== 'idle' || CL.st !== 'idle'){ clNote('Başka bir görüşme sürüyor. Önce onu bitir.'); return; }
+  CL.end = null; CL.uk = '';
+  g = ++CL.gen;
+  CL.role = 'out'; CL.st = 'prep'; CL.cid = clRid(6); CL.pk = pk; CL.peer = p; CL.vid = !!vid; CL.acc = null;
+  CL.tRing = 0; CL.tAns = 0; CL.tJoin = 0; CL.ack = false; CL.joined = false; CL.fin = ''; CL.ringOk = false; CL.ringGone = false; CL.rAt = 0; CL.rBusy = false;
+  clBegin(clRoom(pk, p), g, null);
+}
+function clAbort(msg){                                                          /* izin / kamera hatası: arama başlamadan biter */
+  if (CL.role === 'in' && CL.acc) clReply(CL.acc, 'dc');
+  mtAbort(msg);
+}
+function clEntered(){                                                           /* toplantı motoru odaya girdi (mtGo ▸ enter) */
+  MT.view = 'speaker';
+  clCtl();
+  if (CL.role === 'out'){ CL.st = 'ring'; CL.tRing = Date.now(); CL.rAt = Date.now(); clRingPut(); }
+  else { CL.st = 'conn'; CL.tJoin = Date.now(); }
+  clUi();
+}
+function clRingPut(){                                                           /* aranan kişinin gelen kutusuna «çalıyor» notu + bildirim */
+  var peer = CL.peer, cid = CL.cid, g = CL.gen, pid = dmIdOf(peer.n, peer.s), ib = clInboxRoom(pid), n = 0, o;
+  o = { c:cid, k:CL.pk, a:dmName(), s:rcSlug(), v:CL.vid ? 1 : 0, m:MT.mid, h:MT.name, hp:MT.pid, st:MT.startT };
+  (function go(){
+    mtPut(ib, 'ring-' + cid, o, false, function(st){
+      if (g !== CL.gen){ mtDel(ib, 'ring-' + cid); return; }
+      if (st >= 200 && st < 300){
+        CL.ringOk = true;
+        if (CL.st !== 'ring' && CL.st !== 'prep' && CL.st !== 'conn' && CL.st !== 'live') mtDel(ib, 'ring-' + cid);
+        else if (CL.st === 'conn' || CL.st === 'live') mtDel(ib, 'ring-' + cid);       /* karşı taraf bu arada katıldı */
+        return;
+      }
+      if (n++ < 1){ setTimeout(go, 1200); return; }
+      if (CL.st === 'ring') clEnd('fl');
+    });
+  })();
+  ntfySend(rcMe(), 'Seni ' + (CL.vid ? 'görüntülü' : 'sesli') + ' arıyor.', null, false, tpDm(pid));
+}
+function clRingDel(){
+  var peer = CL.peer;
+  if (CL.role !== 'out' || !peer || !CL.cid || CL.ringGone) return;
+  CL.ringGone = true;
+  mtDel(clInboxRoom(dmIdOf(peer.n, peer.s)), 'ring-' + CL.cid);
+}
+function clReplyGet(){                                                          /* arayan: aranan cevap yazdı mı? */
+  var cid = CL.cid, g = CL.gen;
+  if (CL.rBusy || !MT.room) return;
+  CL.rBusy = true; CL.rAt = Date.now();
+  xhr('GET', mtU(MT.room, '/cl-' + cid + '.json'), null, function(st, j){
+    var o;
+    CL.rBusy = false;
+    if (g !== CL.gen || CL.st !== 'ring' || st !== 200) return;
+    o = mtParse(j);
+    if (!o) return;
+    if (o.k === 'rg'){ if (!CL.ack){ CL.ack = true; clUi(); } }
+    else if (o.k === 'dc') clEnd('dc');
+    else if (o.k === 'bs') clEnd('bs');
+  }, 8000);
+}
+function clLoop(){                                                              /* mtLoop her 450 ms'de çağırır */
+  var now = Date.now();
+  if (CL.fin) return;
+  if (CL.st === 'ring'){
+    if (now - CL.tRing >= CL_TTL){ clEnd('timeout'); return; }
+    if (!CL.rBusy && now - CL.rAt >= CL_FAST) clReplyGet();
+  } else if (CL.st === 'conn' && CL.tJoin && now - CL.tJoin >= CL_JOIN) clEnd('fl');
+}
+function clEnd(k){                                                              /* arama biter (zaman aşımı, ret, meşgul, bağlanamadı) */
+  var g = CL.gen;
+  if (CL.fin) return;
+  CL.fin = k;
+  setTimeout(function(){
+    if (g !== CL.gen || MT.call !== CL) return;
+    if (MT.st === 'joining') mtAbort('');
+    else if (MT.st !== 'idle') mtLeave('', true);
+  }, 0);
+}
+function clCancel(){                                                            /* İptal / Ayrıl (hazırlık, çalma, bağlanma) */
+  if (MT.call !== CL || MT.st === 'idle'){ clUi(); return; }
+  CL.fin = CL.fin || 'cancel';
+  if (MT.st === 'joining'){ if (CL.role === 'in' && CL.acc) clReply(CL.acc, 'dc'); mtAbort(''); return; }
+  mtLeave('', true);
+}
+function clPeerIn(p){                                                           /* karşı taraf odaya girdi */
+  CL.joined = true;
+  if (CL.peer && CL.peer.n && (!p.n || p.n === 'Katılımcı')) p.n = CL.peer.n;     /* sinyalle gelen eş adsız doğar: görüşmede kim olduğu belli, etiket baştan doğru olsun */
+  if (CL.role === 'out' && CL.st === 'ring'){
+    CL.st = 'conn'; CL.tJoin = Date.now();
+    clRingDel();
+    clUi();
+  }
+}
+function clOk(p){                                                               /* medya bağlandı: görüşme ekranı */
+  if (CL.st === 'live') return;
+  CL.st = 'live'; CL.tAns = Date.now();
+  clRingDel();
+  clTone(false); clNotifClear();
+  clUi();
+  mtLayout(true); mtUiMeta(); mtClock();
+}
+function clPeerOut(p, quiet){                                                   /* karşı taraf ayrıldı ya da kayboldu */
+  var g = CL.gen;
+  if (CL.fin) return;
+  setTimeout(function(){
+    if (g !== CL.gen || MT.call !== CL || MT.st === 'idle' || CL.fin) return;
+    CL.fin = CL.tAns ? 'peer' : 'fl';
+    mtLeave('', true);
+  }, 0);
+}
+function clOnLeave(why){                                                        /* mtLeave başında: arayan kaydı yazar, notları siler */
+  var kind = '', dur = 0, text, pk = CL.pk, p = CL.peer, room = MT.room;
+  clTone(false);
+  if (CL.role === 'in'){ clNotifClear(); return; }
+  if (CL.tAns){ kind = 'ok'; dur = Math.max(1, Math.round((Date.now() - CL.tAns) / 1000)); }
+  else if (CL.fin === 'bs') kind = 'bs';
+  else if (CL.fin === 'dc') kind = 'dc';
+  else if (CL.ringOk) kind = (CL.joined || CL.fin === 'fl') ? 'fl' : 'miss';
+  clRingDel();
+  if (room && CL.cid) mtDel(room, 'cl-' + CL.cid);
+  if (!kind || !p || !pk) return;
+  text = clLogText(kind, CL.vid, dur);
+  DM.push[pk] = Date.now(); DM.ping[pk] = 0;                                    /* «sana yazdı» bildirimi gitmesin; gelen kutusu notu yine yazılsın */
+  mtPost(dmEnv(pk), text);
+  if (kind === 'miss' || kind === 'bs') ntfySend(rcMe(), 'Cevapsız ' + (CL.vid ? 'görüntülü' : 'sesli') + ' arama.', null, false, tpDm(dmIdOf(p.n, p.s)));
+}
+function clReset(){
+  MT.call = null; MT_MAX = 12;
+  CL.gen++;
+  CL.st = 'idle'; CL.role = ''; CL.cid = ''; CL.tRing = 0; CL.tAns = 0; CL.tJoin = 0; CL.ack = false; CL.joined = false; CL.fin = ''; CL.acc = null;
+  CL.ringOk = false; CL.ringGone = false; CL.rBusy = false;
+}
+function clAfterLeave(){                                                        /* mtLeave sonunda */
+  var fin = CL.fin, role = CL.role, live = !!CL.tAns, e = null;
+  if (!live && role === 'out' && (fin === 'timeout' || fin === 'dc' || fin === 'bs' || fin === 'fl')) e = { k:fin, pk:CL.pk, vid:CL.vid, peer:CL.peer, role:role };
+  else if (!live && role === 'in' && fin === 'fl') e = { k:'fl', pk:CL.pk, vid:CL.vid, peer:CL.peer, role:role };
+  clReset();
+  if (e){ CL.end = e; CL.uk = ''; clUi(); }
+  else { clScrHide(); if (live && fin === 'peer') clNote('Görüşme sona erdi.'); }
+}
+function clAfterAbort(){                                                        /* mtAbort sonunda (izin yok, bağlantı yok, vazgeçildi) */
+  clTone(false);
+  clReset();
+  clScrHide();
+}
+
+/* ----- aranan: gelen aramaları yokla ----- */
+function clInit(){
+  if (CL.inited) return;
+  CL.inited = true;
+  document.addEventListener('click', clClick, true);
+  window.addEventListener('pagehide', clBeacon, false);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) CL.wAt = 0; });
+  clWatch();
+}
+function clWatch(){
+  var now = Date.now();
+  clearTimeout(CL.wtm); CL.wtm = 0;
+  try { if (!document.hidden && dmOk() && !CL.wBusy && now - CL.wAt >= (CL.inc ? CL_FAST : CL_POLL)) clRingGet(); } catch(e){}
+  CL.wtm = setTimeout(clWatch, 700);
+}
+function clRingGet(){
+  var my = dmMyId(), ib;
+  if (!my) return;
+  ib = clInboxRoom(my);
+  CL.wBusy = true; CL.wAt = Date.now();
+  mtRange(ib, 'ring-', function(st, j){
+    CL.wBusy = false;
+    if (st !== 200){ CL.wBad = Math.min(CL.wBad + 1, 6); CL.wAt = Date.now() + CL.wBad * 8000; return; }      /* ağ yok / hata: aralıklar açılır */
+    CL.wBad = 0;
+    try { clRingScan(ib, j, my); } catch(e){}
+  });
+}
+function clRingScan(ib, j, my){
+  var ks = [], i, k, v, o, n, pid, pk, list = [], live = [], it, age, now, found, t0 = Date.now();
+  if (j && typeof j === 'object') ks = Object.keys(j).sort();
+  for (i = 0; i < ks.length; i++){
+    k = ks[i];
+    if (!/^ring-[a-z0-9]{6}$/.test(k)) continue;
+    v = j[k]; o = mtParse(v);
+    if (!o || typeof v.t !== 'number' || o.c !== k.slice(5) || typeof o.k !== 'string') continue;
+    n = bmNameOk(o.a);
+    if (!n || !dmSlugOk(o.s) || !/^[a-z0-9]{6}$/.test(String(o.m)) || !/^[a-z0-9]{6}$/.test(String(o.hp))) continue;
+    pid = dmIdOf(n, o.s);
+    if (pid === my) continue;
+    pk = dmPk(my, pid);
+    if (pk !== o.k) continue;                                                   /* sahte / yanlış not */
+    list.push({ cid:o.c, key:k, pk:pk, n:n, s:o.s, v:!!o.v, m:o.m, h:rcTrim(o.h, 40), hp:o.hp, st:+o.st || 0, t:v.t });
+  }
+  if (list.length && !MT.offOk && MT.pTry < 3){ mtProbe(ib); CL.wAt = 0; return; }     /* notun yaşı sunucu saatiyle ölçülür: önce saat farkı */
+  now = mtNow();
+  list.sort(function(a, b){ return a.t - b.t; });
+  for (i = 0; i < list.length; i++){
+    it = list[i]; age = now - it.t;
+    if (age > CL_TTL + 4000){ if (!CL.dd[it.cid]){ CL.dd[it.cid] = t0; CL.seen[it.cid] = CL.seen[it.cid] || t0; mtDel(ib, it.key); } continue; }       /* süresi dolmuş: arayan çoktan vazgeçti (not silinir) */
+    if (age < -20000) continue;                                                 /* saat tutarsızlığı: yoksay */
+    live.push(it);
+  }
+  if (CL.inc){
+    found = false;
+    for (i = 0; i < live.length; i++) if (live[i].cid === CL.inc.cid) found = true;
+    if (!found) clIncDone();                                                    /* arayan vazgeçti / başka cihazım yanıtladı / süre doldu */
+  }
+  for (i = 0; i < live.length; i++){
+    it = live[i];
+    if (CL.inc && CL.inc.cid === it.cid) continue;
+    if (CL.seen[it.cid]) continue;
+    CL.seen[it.cid] = t0;
+    if (CL.inc || CL.st !== 'idle' || MT.st !== 'idle'){ clReply(it, 'bs'); mtDel(ib, it.key); continue; }       /* başka görüşmedeyim: meşgul */
+    clIncoming(it, ib);
+  }
+  ks = Object.keys(CL.seen);
+  if (ks.length > 30) for (i = 0; i < ks.length; i++) if (t0 - CL.seen[ks[i]] > 120000){ delete CL.seen[ks[i]]; delete CL.dd[ks[i]]; }
+}
+function clReply(it, k){ mtPut(clRoomOf(it.pk), 'cl-' + it.cid, { k:k }, true); }
+function clIncoming(it, ib){
+  it.ib = ib; it.at = Date.now();
+  CL.inc = it; CL.end = null; CL.uk = '';
+  try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch(e){}
+  clReply(it, 'rg');                                                            /* arayan «Çalıyor» görsün */
+  clUi();
+  clTone(true);
+}
+function clIncDone(){
+  if (!CL.inc) return;
+  CL.inc = null;
+  clTone(false); clNotifClear();
+  clUi();
+}
+function clDecline(){
+  var inc = CL.inc;
+  if (!inc) return;
+  clReply(inc, 'dc');
+  mtDel(inc.ib, inc.key);
+  clIncDone();
+}
+function clAccept(){
+  var inc = CL.inc, pk, p, g;
+  if (!inc) return;
+  if (MT.st !== 'idle' || CL.st !== 'idle'){ clDecline(); return; }
+  if (!window.RTCPeerConnection || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    clNote('Bu tarayıcı aramayı desteklemiyor.'); clDecline(); return;
+  }
+  pk = clPeerEnsure(inc.n, inc.s); p = pk ? DM.peers[pk] : null;
+  if (!p){ clNote('Arama başlatılamadı.'); clDecline(); return; }
+  CL.inc = null; clTone(false); clNotifClear();
+  g = ++CL.gen;
+  CL.role = 'in'; CL.st = 'prep'; CL.cid = inc.cid; CL.pk = pk; CL.peer = p; CL.vid = inc.v; CL.acc = inc;
+  CL.tRing = 0; CL.tAns = 0; CL.tJoin = 0; CL.ack = true; CL.joined = false; CL.fin = ''; CL.ringOk = false; CL.ringGone = false;
+  mtDel(inc.ib, inc.key);                                                       /* yanıtlandı: diğer cihazlarımda ekran kapanır */
+  clBegin(clRoom(pk, p), g, { m:inc.m, h:inc.h, hp:inc.hp, st:inc.st });
+}
+function clTone(on){                                                            /* gelen arama zili (ses ve titreşim ayarlarına, sessiz saatlere uyar) */
+  clearInterval(CL.tn); CL.tn = 0;
+  try { if (navigator.vibrate) navigator.vibrate(0); } catch(e){}
+  if (!on) return;
+  function step(){
+    var a, t0, i, o, g, t, notes = [880, 1108.7, 880, 1108.7];
+    if (!CL.inc || funQuiet()) return;
+    if (PF.ses){
+      a = audioCtx();
+      if (a){
+        try {
+          if (a.state === 'suspended' && a.resume) a.resume();
+          t0 = a.currentTime + 0.02;
+          for (i = 0; i < notes.length; i++){
+            o = a.createOscillator(); g = a.createGain(); t = t0 + i * 0.22;
+            o.type = 'sine'; o.frequency.value = notes[i];
+            g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+            o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 0.22);
+          }
+        } catch(e){}
+      }
+    }
+    if (PF.tit){ try { if (navigator.vibrate) navigator.vibrate([350, 150, 350]); } catch(e){} }
+  }
+  step(); CL.tn = setInterval(step, 2600);
+}
+function clNotifClear(){                                                        /* «seni arıyor» bildirimi ekranda kalmasın (en iyi çaba) */
+  try {
+    if (!navigator.serviceWorker || !navigator.serviceWorker.getRegistration) return;
+    navigator.serviceWorker.getRegistration().then(function(r){
+      if (!r || !r.getNotifications) return;
+      return r.getNotifications().then(function(l){
+        var i;
+        for (i = 0; i < l.length; i++) if (/ ar[ıi]yor\.?$/.test(String(l[i].body || ''))){ try { l[i].close(); } catch(e){} }
+      });
+    }).catch(function(){});
+  } catch(e){}
+}
+function clBeacon(){                                                            /* sayfa kapanırken çalan arama notunu sil (en iyi çaba) */
+  var peer = CL.peer;
+  try {
+    if (CL.role === 'out' && CL.ringOk && !CL.ringGone && peer && window.fetch)
+      fetch(mtU(clInboxRoom(dmIdOf(peer.n, peer.s)), '/ring-' + CL.cid + '.json?print=silent'), { method:'DELETE', keepalive:true });
+  } catch(e){}
+}
+
+/* ----- ekran: hazırlık · çalıyor · gelen arama · bağlanıyor · bitti ----- */
+function clScrEl(){
+  var r = $('#clscr');
+  if (r) return r;
+  r = document.createElement('div'); r.id = 'clscr'; r.hidden = true;
+  r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); r.setAttribute('aria-label', 'Arama');
+  r.innerHTML = '<div class="cl-bg"><div class="cl-bgi" id="clBgi"></div></div><div class="cl-shade"></div>'
+    + '<div class="cl-top"><span class="cl-chip" id="clChip"></span></div>'
+    + '<div class="cl-self" id="clSelf" hidden><video id="clSV" playsinline muted autoplay></video><span class="cl-lbl">Sen</span></div>'
+    + '<div class="cl-mid" id="clMid"></div><div class="cl-bot" id="clBot"></div>';
+  document.body.appendChild(r);
+  return r;
+}
+function clUiKey(){
+  if (CL.end) return 'end:' + CL.end.k + ':' + CL.end.pk;
+  if (CL.inc) return 'in:' + CL.inc.cid;
+  if (CL.st === 'prep') return 'prep:' + CL.role;
+  if (CL.st === 'ring') return 'out:' + (CL.ack ? 1 : 0);
+  if (CL.st === 'conn') return 'conn';
+  return '';
+}
+function clPerson(){
+  var e = CL.end, inc = CL.inc;
+  if (e) return { n:e.peer.n, s:e.peer.s, pk:e.pk, vid:e.vid };
+  if (inc) return { n:inc.n, s:inc.s, pk:inc.pk, vid:inc.v };
+  return { n:CL.peer ? CL.peer.n : '', s:CL.peer ? CL.peer.s : '', pk:CL.pk, vid:CL.vid };
+}
+function clPhoto(o){
+  try { return o.pk ? dmPeerPhoto({ n:o.n, s:o.s }, cxTh(dmTh(o.pk))) : null; } catch(e){ return null; }
+}
+var CL_HUE = ['#C2307E', '#8F6200', '#0A74B8', '#0A8056', '#5B3FD0', '#B5500F', '#0E7A70', '#8E3BB0'];
+function clMidHTML(k, o, ph){
+  var lb = rcLabel(o.n, o.s === 'bolge' ? '' : dmStoreName(o.s)), end = k.indexOf('end:') === 0, st = '', fine = '', h, ek = end ? CL.end.k : '', rin = end && CL.end.role === 'in';
+  if (k.indexOf('prep:') === 0) st = k === 'prep:in' ? 'Bağlanıyor' : 'Hazırlanıyor';
+  else if (k === 'out:0') st = 'Aranıyor';
+  else if (k === 'out:1') st = 'Çalıyor';
+  else if (k === 'conn') st = 'Bağlanıyor';
+  else if (k.indexOf('in:') === 0) st = 'Seni arıyor';
+  if (k.indexOf('out:') === 0) fine = 'Cevap gelmezse 45 sn sonra kapanır';
+  if (end){
+    st = ek === 'timeout' ? 'Cevap vermedi' : ek === 'bs' ? 'Meşgul' : ek === 'dc' ? 'Reddetti' : 'Bağlanamadı';
+    fine = ek === 'bs' ? 'Şu an başka bir görüşmede.' : ek === 'fl' ? 'Bağlantı kurulamadı. Biraz sonra tekrar dene.' : '';
+  }
+  h = '<div class="cl-avw' + (end ? ' still dim' : '') + '"><i></i><i></i><i></i><div class="cl-av k' + chHue(lb) + '">' + (ph ? '<img src="' + esc(ph.d) + '" alt="">' : esc(iniOf(o.n))) + '</div></div>'
+    + '<h2>' + esc(String(o.n).replace(/ · .*$/, '')) + '</h2><div class="cl-sub">' + esc(dmStoreName(o.s)) + '</div>'
+    + '<div class="cl-st' + (end ? ' bad' : '') + '">' + esc(st) + (end ? '' : '<span class="cl-dots"><i></i><i></i><i></i></span>') + '</div>'
+    + (fine ? '<div class="cl-fine">' + esc(fine) + '</div>' : '');
+  if (end) h += '<div class="cl-big"><button type="button" class="cl-go" data-cl="again">' + (o.vid ? IC.gvid : IC.clph) + (rin ? 'Geri ara' : 'Tekrar ara') + '</button>'
+    + '<button type="button" class="cl-go alt" data-cl="msg">' + IC.chat + 'Mesaj yaz</button><button type="button" class="cl-lnk" data-cl="close">Kapat</button></div>';
+  return h;
+}
+function clBotHTML(k, o){
+  if (k.indexOf('in:') === 0)
+    return '<div class="cl-acc"><div class="cl-ab"><button type="button" class="cl-bt red" data-cl="dec" aria-label="Reddet">' + IC.mtend + '</button><small>Reddet</small></div>'
+      + '<div class="cl-ab"><button type="button" class="cl-bt grn" data-cl="acc" aria-label="Kabul et">' + (o.vid ? IC.mtv : IC.clph) + '</button><small>Kabul et</small></div></div>';
+  return '<div class="m2-ctl">' + mtCtlBtn('clBMic', 'mic', IC.mtm, 'Mikrofon') + mtCtlBtn('clBCam', 'cam', IC.mtv, 'Kamera') + mtCtlBtn('clBFlip', 'flip', IC.mtfl, 'Çevir')
+    + '<div class="m2-cw"><button type="button" class="m2-c end" data-cl="cancel" aria-label="' + (k === 'conn' ? 'Ayrıl' : 'İptal') + '">' + IC.mtend + '</button><small>' + (k === 'conn' ? 'Ayrıl' : 'İptal') + '</small></div></div>';
+}
+function clUi(){
+  var k = clUiKey(), r, o, ph, bg, chip;
+  if (!k){ r = $('#clscr'); if (r && !r.hidden) clScrHide(); return; }
+  r = clScrEl();
+  r.hidden = false; document.documentElement.classList.add('mt-on');
+  r.classList.toggle('cl-wide', window.innerWidth >= 820);
+  if (CL.uk !== k){
+    CL.uk = k;
+    o = clPerson(); ph = clPhoto(o);
+    chip = (k.indexOf('in:') === 0 ? 'Gelen ' : '') + (o.vid ? (k.indexOf('in:') === 0 ? 'görüntülü arama' : 'Görüntülü arama') : (k.indexOf('in:') === 0 ? 'sesli arama' : 'Sesli arama'));
+    $('#clChip').innerHTML = (o.vid ? IC.gvid : IC.clph) + esc(chip);
+    bg = $('#clBgi');
+    bg.style.backgroundImage = ph ? 'url(' + ph.d + ')' : 'radial-gradient(circle at 50% 32%, ' + CL_HUE[chHue(rcLabel(o.n, o.s === 'bolge' ? '' : dmStoreName(o.s)))] + ' 0%, rgba(5,7,15,0) 72%)';
+    $('#clMid').innerHTML = clMidHTML(k, o, ph);
+    $('#clBot').innerHTML = k.indexOf('end:') === 0 ? '' : clBotHTML(k, o);
+  }
+  clVid(); clCtl();
+}
+function clScrHide(){
+  var r = $('#clscr'), v = $('#clSV'), m = $('#mtroom');
+  CL.uk = '';
+  if (v){ try { v.pause(); v.srcObject = null; } catch(e){} }
+  if (r) r.hidden = true;
+  if (!m || m.hidden) document.documentElement.classList.remove('mt-on');
+}
+function clVid(){                                                               /* kendi görüntüm köşede */
+  var s = $('#clSelf'), v = $('#clSV'), on, cur;
+  if (!s || !v) return;
+  on = !!(MT.cam && MT.vTr) && !CL.inc && CL.st !== 'live';
+  s.hidden = !on;
+  s.classList.toggle('mir', MT.face === 'user');
+  cur = v.srcObject && v.srcObject.getVideoTracks ? v.srcObject.getVideoTracks()[0] : null;
+  if (on){ if (cur !== MT.vTr) v.srcObject = new MediaStream([MT.vTr]); mtPlay(v); }
+  else if (v.srcObject){ try { v.pause(); } catch(e){} v.srcObject = null; }
+}
+function clCtl(){                                                               /* ekrandaki mikrofon / kamera / çevir düğmeleri */
+  var on, g;
+  clVid();
+  if (!$('#clBMic')) return;
+  on = !!(MT.mic && MT.aTr); mtCtlSet('clBMic', on ? 1 : 0, on ? IC.mtm : IC.mtmo, on ? '' : 'off');
+  on = !!(MT.cam && MT.vTr); mtCtlSet('clBCam', on ? 1 : 0, on ? IC.mtv : IC.mtvo, on ? '' : 'off');
+  mtCtlSet('clBFlip', 1, IC.mtfl, '');
+  g = $('#clBFlipW'); if (g) g.hidden = !(MT.multi && MT.cam && MT.vTr);
+}
+function clClick(e){
+  var t = e.target, el = t && t.closest ? t.closest('[data-cl]') : null, a;
+  if (!el) return;
+  a = el.getAttribute('data-cl');
+  if (!a) return;
+  e.preventDefault();
+  if (a === 'cancel') clCancel();
+  else if (a === 'acc') clAccept();
+  else if (a === 'dec') clDecline();
+  else if (a === 'again') clAgain();
+  else if (a === 'msg') clMsg();
+  else if (a === 'close') clClose();
+}
+function clAgain(){
+  var e = CL.end, pk;
+  if (!e) return;
+  pk = clPeerEnsure(e.peer.n, e.peer.s);
+  CL.end = null; clScrHide();
+  if (pk) clCall(pk, e.vid);
+}
+function clClose(){ CL.end = null; clScrHide(); }
+function clMsg(){
+  var e = CL.end, pk;
+  CL.end = null; clScrHide();
+  if (!e) return;
+  pk = clPeerEnsure(e.peer.n, e.peer.s);
+  if (!pk) return;
+  dmOpen(pk);
+  try { $('#dmIn').focus(); } catch(x){}
+}
+
 /* ================= 14. sürüm: Kurdele söz · madalya efektleri · podyum · (i) bilgi penceresi =================
    Söz: her açılışta (yeni açılış = sayfa açılınca ya da uygulamadan 2 dk'dan uzun ayrılıp dönünce), her seferinde farklı söz; × yalnız o açılışta kapatır.
    Madalya efektleri (Ayarlar ▸ Eğlence ▸ «Madalya efektleri»): ilk 3 kartta madalya + parlak çerçeve (CSS, html.mfx ile açılır/kapanır);
@@ -22534,7 +23220,7 @@ var FX_BRON = ['#E59A5C', '#FFE0C2', '#B8672B', '#FFD24A'];
 var FX_GOLDS = ['#FFD24A', '#FFC93C', '#FFE9A8', '#F5B82E'];
 var FX_CROWN = '<svg class="fxcr" viewBox="0 0 40 30" aria-hidden="true" focusable="false"><path d="M3 26L6 8L14 17L20 3L26 17L34 8L37 26Z" fill="#FFC93C" stroke="#B8860B" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="7" r="2.5" fill="#FF6B8B"/><circle cx="20" cy="3" r="2.5" fill="#3CD7FF"/><circle cx="34" cy="7" r="2.5" fill="#FF6B8B"/></svg>';
 var FX_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="' + ptsStar(12, 12, 5, 10, 4.2) + '" fill="#FFD24A" stroke="#B8860B" stroke-width="1" stroke-linejoin="round"/></svg>';
-var FX_BUSY = ['#chat', '#bchat', '#rchat', '#mdchat', '#mtroom', '#hub', '#ksp', '#cxs', '#cxv', '#kssub', '#ident', '#lgdoor', '#sheetw'];
+var FX_BUSY = ['#chat', '#bchat', '#rchat', '#mdchat', '#mtroom', '#clscr', '#hub', '#ksp', '#cxs', '#cxv', '#kssub', '#ident', '#lgdoor', '#sheetw'];
 var FX = { q:'', sozHide:false, hiddenAt:0, seen:{}, parts:[], raf:0, last:0, tm:[], scanT:0, cv:null, ctx:null, w:0, h:0, from:null, info:false, pod:false, podT:0, podQ:0, t0:0, boot:false, inited:false };
 
 /* ----- günün sözü: her açılışta başka söz ----- */
@@ -25754,7 +26440,7 @@ function init(){
   lgInit();
   initEntry();
   chInit();
-  rcInit(); dmInit(); mdInit(); mtInit(); vrInit();
+  rcInit(); dmInit(); mdInit(); mtInit(); clInit(); vrInit();
   sqInit();
   kzInit();
   sgInit();
