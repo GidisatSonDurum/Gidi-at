@@ -4284,6 +4284,150 @@ html:not(.anim) #clscr .cl-dots i{opacity:.7}
   #clscr .cl-avw i,#clscr .cl-dots i{animation:none}
   #clscr .cl-dots i{opacity:.7}
 }
+
+/* ================= 14. sürüm (derleme 92): mesaj ekranı ================= */
+.ch-wrap{position:relative}
+/* biçimli yazı ve bağlantılar */
+.cm .cx b{font-weight:850}
+.cm .cx i{font-style:italic}
+.cm .cx s{text-decoration:line-through;opacity:.85}
+.cm .cx code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:.9em;padding:1px 5px;border-radius:5px;background:rgba(127,127,127,.26)}
+.cm .cx a.cxl{color:var(--cy);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.cm .cx .li{display:block;padding-left:1.15em;text-indent:-.95em}
+.cm .cx .bq{display:block;margin:2px 0;padding-left:8px;border-left:3px solid var(--cy);opacity:.94}
+/* konum kartı */
+.cloc{display:block;width:218px;max-width:100%;margin:0 0 4px;padding:0;border:0;border-radius:12px;overflow:hidden;background:rgba(127,127,127,.16);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.cloc svg{display:block;width:100%;height:auto}
+.cloc .lt{display:block;padding:7px 52px 9px 10px}
+.cloc .lt b{display:block;font-size:calc(14.5px*var(--fz,1));font-weight:800}
+.cloc .lt span{display:block;margin-top:1px;font-size:calc(12.5px*var(--fz,1));color:var(--cy);font-weight:700}
+.cloc.prev{cursor:default;margin:2px 0 12px;width:100%;max-width:300px}
+.cloc.prev .lt{padding-right:10px}
+.cloc.prev .lt span{color:var(--ink2);font-weight:600}
+/* fotoğraf albümü */
+.calb{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:206px;max-width:100%;margin:0 0 5px;border-radius:12px;overflow:hidden}
+.calb.nc{margin-bottom:17px}
+.calb .cim{position:relative;width:auto;height:100px;margin:0;border-radius:0}
+.calb.n2 .cim{height:122px}
+.calb.n3 .cim:first-child{grid-column:1 / -1;height:128px}
+.calb.all{grid-template-columns:repeat(3,1fr);width:228px}
+.calb.all .cim{height:72px}
+.calb .cim.more:after{content:attr(data-more);position:absolute;left:0;right:0;top:0;bottom:0;display:grid;place-items:center;background:rgba(5,8,20,.55);color:#fff;font:800 24px/1 var(--font)}
+/* okunmamış çizgisi ve «en alta in» düğmesi */
+.cz-unr{display:flex;align-items:center;gap:10px;margin:14px 0 6px;color:var(--cy);font-size:calc(12.5px*var(--fz,1));font-weight:850}
+.cz-unr:before,.cz-unr:after{content:"";flex:1;height:1px;background:rgba(var(--cyRgb),.45)}
+.cz-dn{position:absolute;right:14px;bottom:80px;z-index:7;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:var(--card);border:1px solid var(--line2);color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer}
+.cz-dn[hidden]{display:none}
+.cz-dn svg{width:22px;height:22px}
+.cz-dn em{position:absolute;top:-8px;right:-3px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--cy);color:var(--onacc);font:800 12.5px/22px var(--font);font-style:normal;text-align:center}
+.cz-dn em[hidden]{display:none}
+/* çoklu seçim */
+.csc{display:none;flex:none;align-self:center;width:24px;height:24px;margin:0 10px 0 0;border-radius:50%;border:2px solid var(--muted);place-items:center;color:#06101c}
+.csc svg{width:14px;height:14px;opacity:0}
+.ch-list.selmode .cm:not(.tomb) .csc{display:grid}
+.cm.own .csc{margin-right:auto}
+.cm.sel .csc{background:var(--cy);border-color:var(--cy)}
+.cm.sel .csc svg{opacity:1}
+.cm.sel{background:rgba(var(--cyRgb),.14);margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px}
+.ch-list.selmode .cm:not(.tomb){cursor:pointer}
+.cz-selbar{flex:none;display:flex;align-items:center;gap:2px;padding:calc(8px + env(safe-area-inset-top)) 8px 10px 6px;background:var(--card);border-bottom:1px solid var(--line)}
+.cz-selbar[hidden]{display:none}
+.cz-sn{flex:1;min-width:0;margin-left:6px;font-size:calc(19px*var(--fz,1));font-weight:850}
+.cz-sb{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.cz-sb svg{width:23px;height:23px}
+.ch-wrap.czsel > .ch-top{display:none}
+@media (pointer:coarse){ .ch-list .cm .cb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} }
+/* sürükle-bırak */
+.ch-wrap.czdrop:after{content:"Dosyayı buraya bırak";position:absolute;left:8px;right:8px;top:8px;bottom:8px;z-index:20;display:grid;place-items:center;border:2px dashed var(--cy);border-radius:18px;background:rgba(var(--bgRgb),.86);color:var(--cy);font-size:calc(18px*var(--fz,1));font-weight:850;pointer-events:none}
+/* sağa kaydır = yanıtla */
+.mi-sw.rp{left:auto;right:100%}
+/* yazma çubuğu */
+.cz-plus{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--fill);color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.cz-plus svg{width:22px;height:22px;transition:transform .18s}
+.cz-plus.on{background:var(--cy);color:var(--onacc)}
+.cz-plus.on svg{transform:rotate(45deg)}
+.ch-in .cx-tools{align-self:flex-end}
+.cz-ta{flex:1 1 0;min-width:0;display:flex;align-items:flex-end;border-radius:21px;background:var(--fill)}
+.ch-in .cz-ta textarea,html[data-theme="light"] .ch-in .cz-ta textarea,.ch-in .cz-ta textarea:focus,html[data-theme="light"] .ch-in .cz-ta textarea:focus{flex:1 1 0;min-width:0;min-height:40px;padding:9px 2px !important;border-radius:0 !important;background:transparent !important}
+.cz-em,.cz-cm{flex:none;display:grid;place-items:center;width:38px;height:40px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer}
+.cz-em svg,.cz-cm svg{width:23px;height:23px}
+.cz-em.on{color:var(--cy)}
+.cz-cm{display:none}
+.ch-foot.cz-ce .cz-cm{display:grid}
+.ch-foot.cz-nc .cz-cm{display:none}
+.cz-menu,.cz-qr,.cz-fb{position:absolute;z-index:8}
+.cz-menu[hidden],.cz-qr[hidden],.cz-fb[hidden],.cz-emo[hidden]{display:none}
+.cz-menu{left:8px;right:8px;bottom:calc(100% + 8px);display:grid;grid-template-columns:repeat(3,1fr);gap:14px 0;padding:16px 8px 12px;border-radius:22px;background:var(--card);border:1px solid var(--line2);box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.cz-mi{display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:calc(14px*var(--fz,1));font-weight:750;cursor:pointer}
+.cz-mic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;color:#fff}
+.cz-mic svg{width:27px;height:27px}
+.cz-qr{left:8px;right:8px;bottom:calc(100% + 8px);max-height:min(46vh,330px);overflow-y:auto;border-radius:18px;background:var(--card);border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cz-qh{padding:9px 14px 7px;font-size:calc(12px*var(--fz,1));font-weight:850;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:rgba(127,127,127,.08)}
+.cz-qi{display:flex;align-items:center;gap:11px;width:100%;min-height:48px;padding:8px 14px;border:0;border-top:1px solid var(--line2);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cz-qi:active{background:rgba(var(--cyRgb),.13)}
+.cz-qi b{flex:none;min-width:84px;font:800 calc(14px*var(--fz,1))/1.2 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;color:var(--cy)}
+.cz-qi span{flex:1;min-width:0;font-size:calc(15px*var(--fz,1));line-height:1.3}
+.cz-qi.add{color:var(--cy);font-weight:800}
+.cz-fb{left:52px;bottom:calc(100% + 10px);display:flex;align-items:center;gap:2px;padding:5px;border-radius:14px;background:var(--card);border:1px solid var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.cz-f{display:grid;place-items:center;width:42px;height:38px;padding:0;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+.cz-f.on{background:rgba(var(--cyRgb),.25);color:var(--cy)}
+.cz-f b{font-weight:900}
+.cz-f i{font-family:Georgia,serif}
+.cz-f s{text-decoration:line-through}
+.cz-f.cd{font:700 15px ui-monospace,Menlo,Consolas,monospace}
+/* emoji paneli */
+.cz-emo{margin:6px -8px calc(-7px - env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--line2)}
+.cz-et{display:flex;justify-content:space-around;padding:6px 6px 4px;border-bottom:1px solid var(--line)}
+.cz-etb{display:grid;place-items:center;width:40px;height:34px;padding:0;border:0;border-radius:10px;background:none;font-size:21px;cursor:pointer}
+.cz-etb.on{background:rgba(var(--cyRgb),.2)}
+.cz-el{padding:6px 14px 0;font-size:calc(12px*var(--fz,1));font-weight:850;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.cz-eg{display:grid;grid-template-columns:repeat(8,1fr);align-content:start;height:min(30vh,200px);overflow-y:auto;padding:4px 8px 10px}
+.cz-e{display:grid;place-items:center;height:42px;padding:0;border:0;border-radius:10px;background:none;font-size:26px;cursor:pointer}
+.cz-e:active{background:var(--fill)}
+@media (max-width:360px){ .cz-eg{grid-template-columns:repeat(7,1fr)} }
+/* sesli mesaj: dalga, hız, göndermeden dinle */
+.caw{display:flex;align-items:center;gap:8px;margin:2px 0 4px}
+.caw .cau{flex:1 1 auto;min-width:176px;margin:0}
+.cau-w.wv{display:flex;align-items:center;gap:2px;height:30px;background:none;overflow:visible}
+.cau-w.wv b{display:block;flex:1;min-width:2px;max-width:3px;border-radius:2px;background:currentColor;opacity:.32}
+.cau-w.wv b.on{background:var(--cy);opacity:1}
+.cau-sp{flex:none;padding:5px 9px;border:0;border-radius:12px;background:rgba(127,127,127,.28);color:var(--ink);font:inherit;font-size:calc(12px*var(--fz,1));font-weight:850;line-height:1.1;cursor:pointer}
+.ch-foot.czpv .ch-in{visibility:hidden}
+.cz-pv{position:absolute;left:8px;right:8px;bottom:calc(7px + env(safe-area-inset-bottom));min-height:44px;display:flex;align-items:center;gap:8px;padding:2px 4px 2px 8px;border-radius:26px;background:var(--fill);z-index:3}
+html.kbd .cz-pv{bottom:7px}
+.cz-pvx{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;color:#E8334F;cursor:pointer}
+.cz-pvx svg{width:21px;height:21px}
+.cz-pvp{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:var(--cy);color:#fff;cursor:pointer}
+.cz-pvp svg{width:15px;height:15px}
+.cz-pv .cau-w{flex:1;min-width:0}
+.cz-pv .cau-d{flex:none}
+.cz-pvs{display:grid !important;place-items:center;flex:none;width:40px;height:40px;margin:0}
+/* Grup bilgisi: 4 sekme, bağlantılar, duvar kâğıdı */
+.gi-tabs.c4{gap:4px;margin-left:10px;margin-right:10px}
+.gi-tabs.c4 .gi-tab{padding:9px 11px;font-size:calc(14px*var(--fz,1))}
+@media (max-width:360px){ .gi-tabs.c4 .gi-tab{padding:8px 7px;font-size:calc(13px*var(--fz,1))} }
+.cxg-lw{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.cxg-l{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--fill);color:var(--ink);text-decoration:none}
+.cxg-l .cfi svg{width:22px;height:22px}
+.cxg-l .cxg-ft i{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cxg-lw .cxs-sb{padding:0 10px;min-height:44px;font-size:calc(13px*var(--fz,1))}
+.cz-rl{margin-top:16px}
+.cz-wpg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;margin:0 0 14px}
+.cz-wp{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:calc(13px*var(--fz,1));font-weight:750;cursor:pointer}
+.cz-wpt{position:relative;display:grid;place-items:center;width:100%;height:88px;border-radius:14px;border:2px solid var(--line2);background-color:var(--bg);background-image:radial-gradient(rgba(var(--cyRgb),.10) 1.2px,transparent 1.4px);background-size:18px 18px;overflow:hidden}
+.cz-wp.on .cz-wpt{border-color:var(--cy)}
+.cz-wpt i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cy);color:var(--onacc)}
+.cz-wpt i svg{width:15px;height:15px}
+.ch-list[data-wp="1"],.cz-wpt[data-wp="1"]{background-image:radial-gradient(rgba(70,150,255,.20) 1.2px,transparent 1.4px),linear-gradient(180deg,rgba(40,120,230,.24),rgba(20,70,160,.12));background-size:18px 18px,100% 100%}
+.ch-list[data-wp="2"],.cz-wpt[data-wp="2"]{background-image:radial-gradient(rgba(60,190,120,.20) 1.2px,transparent 1.4px),linear-gradient(180deg,rgba(30,150,90,.24),rgba(20,100,70,.12));background-size:18px 18px,100% 100%}
+.ch-list[data-wp="3"],.cz-wpt[data-wp="3"]{background-image:radial-gradient(rgba(255,150,80,.20) 1.2px,transparent 1.4px),linear-gradient(180deg,rgba(255,120,60,.24),rgba(190,70,140,.14));background-size:18px 18px,100% 100%}
+.ch-list[data-wp="4"],.cz-wpt[data-wp="4"]{background-image:radial-gradient(rgba(240,110,160,.22) 1.2px,transparent 1.4px),linear-gradient(180deg,rgba(240,90,140,.24),rgba(255,160,190,.10));background-size:18px 18px,100% 100%}
+.ch-list[data-wp="5"],.cz-wpt[data-wp="5"]{background-image:radial-gradient(rgba(190,150,80,.24) 1.2px,transparent 1.4px),linear-gradient(180deg,rgba(200,160,90,.26),rgba(160,120,60,.10));background-size:18px 18px,100% 100%}
+/* hazır mesaj yönetimi */
+.cxs-q.czqt{min-height:88px;padding:10px 14px;resize:none;line-height:1.4}
+.cxs-e.er{color:#FF9DB0}
+html[data-theme="light"] .cxs-e.er{color:#CC2748}
+.cz-plus:focus-visible,.cz-em:focus-visible,.cz-cm:focus-visible,.cz-mi:focus-visible,.cz-qi:focus-visible,.cz-f:focus-visible,.cz-e:focus-visible,.cz-etb:focus-visible,.cz-sb:focus-visible,.cz-dn:focus-visible,.cau-sp:focus-visible,.cz-pv button:focus-visible,.cloc:focus-visible,.cxg-l:focus-visible,.cz-wp:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -8490,32 +8634,12 @@ function cxGiList(ev){                                                         /
   if (n) return '<div class="gi-card">' + h + '</div>';
   return '<p class="gi-e">' + (ppl.length ? 'Eşleşen kişi yok.' : 'Bu sohbette henüz kayıtlı kişi görünmüyor.') + '</p>';
 }
-function cxGiBody(ev){ return CXS.gtab === 'g' ? '<div class="gi-media">' + cxGalBody(ev) + '</div>' : cxGiList(ev); }
-function cxGiTabs(){
-  var m = CXS.gtab !== 'g';
-  return '<button type="button" class="gi-tab' + (m ? ' on' : '') + '" role="tab" aria-selected="' + (m ? 'true' : 'false') + '" data-cxs="gtab:m">Üyeler</button>'
-    + '<button type="button" class="gi-tab' + (m ? '' : ' on') + '" role="tab" aria-selected="' + (m ? 'false' : 'true') + '" data-cxs="gtab:g">Medya</button>';
-}
 function cxGiHead(){
   var q = CXS.gq || '';
-  if (CXS.gtab === 'g') return '';
+  if (CXS.gtab && CXS.gtab !== 'm') return '';
   return '<div class="gi-lh"><span id="giCnt">' + esc(cxGiCnt()) + '</span><button type="button" class="gi-s" data-cxs="gsr" aria-label="Kişi ara">' + IC.gsr + '</button></div>'
     + '<div class="gi-sq" id="giSq"' + (q ? '' : ' hidden') + '><input type="search" id="giQ" maxlength="40" placeholder="Kişi ara" autocomplete="off" autocapitalize="off" aria-label="Kişi ara" value="' + esc(q) + '">'
     + '<button type="button" class="gi-sx" data-cxs="gsx" aria-label="Aramayı kapat">' + IC.xx + '</button></div>';
-}
-function cxRoomHTML(ev){
-  var ppl = cxRoomPeople(ev);
-  CXS.rm = { ev:ev, ppl:ppl };                                                 /* ekrandaki sıra ile dokunma anındaki sıra aynı kalsın */
-  return '<div class="cxf" id="cxfRoom">' + cxfTop('', 'close', 'Geri')
-    + '<div class="cxf-hero"><span class="gi-gav' + (ev.pre === 'md' ? ' md' : '') + '" aria-hidden="true">' + (ev.pre === 'md' ? IC.mdg : IC.rcg) + '</span><h2 class="cxf-name">' + esc(cxRoomTitle(ev)) + '</h2>'
-    + '<div class="cxf-sub" id="giSub">' + esc(cxGiSub(ppl.length)) + '</div><div class="cxf-desc">' + esc(cxGrpDesc(ev)) + '</div></div>'
-    + '<div class="cxf-acts c' + (ev.pre === 'rc' ? 2 : 3) + '">'
-    + '<button type="button" class="cxf-act" data-cxs="srch">' + IC.gsr + '<span>Ara</span></button>'
-    + '<button type="button" class="cxf-act" data-cxs="starl">' + IC.star + '<span>Yıldızlı</span></button>'
-    + mtActHTML(ev) + '</div>'
-    + '<div class="gi-tabs" id="giTabs" role="tablist" aria-label="Bölümler">' + cxGiTabs() + '</div>'
-    + '<div id="giHead">' + cxGiHead() + '</div>'
-    + '<div id="giBody" role="tabpanel">' + cxGiBody(ev) + '</div><div class="cxf-end"></div></div>';
 }
 function cxRoomShow(ev, keep){                                                 /* keep: kişi sayfasından dönüş (sekme, süzgeç ve kaydırma yeri korunur) */
   var p = $('#cxsP'), st = keep && CXS.rs && CXS.rs.ev === ev ? CXS.rs : null;
@@ -8538,14 +8662,14 @@ function cxRoomFill(){                                                         /
   ev = CXS.sheet.ev;
   CXS.rm = { ev:ev, ppl:cxRoomPeople(ev) };
   sb = $('#giSub'); if (sb) sb.textContent = cxGiSub(CXS.rm.ppl.length);
-  if (CXS.gtab === 'g') return;
+  if (CXS.gtab && CXS.gtab !== 'm') return;
   c = $('#giCnt'); if (c) c.textContent = cxGiCnt();
   b.innerHTML = cxGiList(ev);
 }
 function cxGiTab(t){
   var sh = CXS.sheet, b = $('#giBody'), tb = $('#giTabs'), hd = $('#giHead');
   if (!sh || sh.id !== 'room' || !b || !tb || !hd) return;
-  CXS.gtab = t === 'g' ? 'g' : 'm';
+  CXS.gtab = /^[gdl]$/.test(t) ? t : 'm';
   tb.innerHTML = cxGiTabs(); hd.innerHTML = cxGiHead(); b.innerHTML = cxGiBody(sh.ev);
 }
 function cxGiSearch(on){
@@ -8556,7 +8680,7 @@ function cxGiSearch(on){
 }
 function cxGiFilter(v){
   var sh = CXS.sheet, b = $('#giBody'), c = $('#giCnt');
-  if (!sh || sh.id !== 'room' || !b || !CXS.rm || CXS.gtab === 'g') return;
+  if (!sh || sh.id !== 'room' || !b || !CXS.rm || (CXS.gtab && CXS.gtab !== 'm')) return;
   CXS.gq = String(v || '');
   b.innerHTML = cxGiList(sh.ev);
   if (c) c.textContent = cxGiCnt();
@@ -8588,29 +8712,6 @@ function cxTicks(ev, m, ppl){                                                  /
   if (!r.n) return ' <span class="cr" role="img" aria-label="Gönderildi">' + IC.mchk1 + '</span>';
   g = r.N > 1;
   return ' <span class="cr rd" role="img" aria-label="' + (g ? r.N + ' kişiden ' + r.n + ' kişi okudu' : 'Okundu') + '">' + IC.mchk + (g ? '<i>' + r.n + '/' + r.N + '</i>' : '') + '</span>';
-}
-function cxMsgs(ev, a){
-  var th = ev.th(), v = cxView(a), me = ev.me(), h = '', last = '', pn = '', pt = 0, i, m, own, d, dt, sn, tm, lg, sm = cxStarMap(ev), pm = cxPinMap(th), ppl = th.cx === true ? cxRoomPeople(ev) : null;
-  for (i = 0; i < v.length; i++){
-    m = v[i]; d = chDay(m.t); dt = new Date(m.t);
-    if (d !== last){ h += '<div class="ch-day"><span>' + esc(d) + '</span></div>'; last = d; pn = ''; }
-    own = !!me && m.n === me;
-    if (m.tomb){
-      h += '<div class="cm tomb' + (m.wait ? ' wait' : '') + '"><span>' + esc(m.mod ? (own ? 'Bir mesajı kaldırdın' : m.n + ' bir mesajı kaldırdı') : (own ? 'Bir mesajı geri aldın' : m.n + ' bir mesajı geri aldı')) + '</span></div>';
-      pn = ''; continue;
-    }
-    if (ev.pre === 'dm' && !m.a && (lg = clLogOf(m.m))){ h += clCardHTML(m, lg, own); pn = ''; continue; }
-    sn = !own && (m.n !== pn || m.t - pt > 300000);
-    h += '<div class="cm' + (m.n !== pn || m.t - pt > 300000 ? ' g1' : '') + (own ? ' own' : '') + (m.wait ? ' wait' : '') + (m.a ? ' att' : '') + '" data-mid="' + m.id + '">'
-      + (own ? '' : cxAv(th, cxDispN(ev, m.n), sn))
-      + '<div class="cb">' + (sn ? '<span class="cn k' + chHue(cxDispN(ev, m.n)) + '">' + esc(cxDispN(ev, m.n)) + '</span>' : '')
-      + cxQuoteHTML(m) + cxAttHTML(m) + (cxShowText(m) ? '<span class="cx">' + esc(m.m) + '</span>' : '');
-    tm = pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()) + (m.ed ? ' · düzenlendi' : '') + (pm[m.id] ? ' · sabit' : '') + (sm[m.id] ? ' ★' : '')
-      + (m.wait ? (m.fail ? ' · gitmedi, bağlanınca gider' : ' · gönderiliyor') : (own ? cxTicks(ev, m, ppl) : ''));
-    h += '<span class="ctg" aria-hidden="true">' + tm + '</span><span class="ct">' + tm + '</span></div></div>';
-    pn = m.n; pt = m.t;
-  }
-  return h;
 }
 
 /* ================= 78. sürüm: Mesaj bilgisi · yuvarlak profil · sola kaydır · okundu n/N =================
@@ -8774,7 +8875,7 @@ function cxPfRow(i){                                                          /*
 function cxPfRoom(ev, i){                                                     /* Üyeler satırı → kişi sayfası (kendi satırın: kendi profilin); dönüşte sekme, süzgeç ve kaydırma yeri korunur */
   var x = (CXS.rm && CXS.rm.ev === ev ? CXS.rm.ppl : cxRoomPeople(ev))[i], p = $('#cxsP');
   if (!x) return;
-  CXS.rs = { ev:ev, tab:CXS.gtab === 'g' ? 'g' : 'm', q:CXS.gq || '', top:p ? p.scrollTop : 0 };
+  CXS.rs = { ev:ev, tab:CXS.gtab && /^[gdl]$/.test(CXS.gtab) ? CXS.gtab : 'm', q:CXS.gq || '', top:p ? p.scrollTop : 0 };
   if (x.me) cxProfile(ev, 'room'); else cxPf(ev, { n:x.n, role:x.role, me:false, back:'room' });
 }
 function cxPfBack(ev){
@@ -8871,82 +8972,8 @@ function cxSwReset(anim){
   if (h){ if (anim) setTimeout(function(){ if (h.parentNode) h.parentNode.removeChild(h); }, 220); else if (h.parentNode) h.parentNode.removeChild(h); }
   SW.row = null; SW.hint = null; SW.tg = null; SW.lock = ''; SW.hit = false;
 }
-function cxSwHint(){
-  var h = document.createElement('span');
-  h.className = 'mi-sw'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = '<i>' + IC.minfo + '</i><b>Bilgi</b>';
-  SW.row.appendChild(h); SW.hint = h;
-  if (SW.hit) h.classList.add('on');
-}
-function cxSwAdopt(){                                                          /* satır yeniden çizildiyse yenisini bul ve oradan devam et */
-  var r = SW.row, id, L, c, i;
-  if (!r) return false;
-  if (document.documentElement.contains(r)) return true;
-  id = r.getAttribute('data-mid');
-  L = SW.ev ? $('#' + SW.ev.pre + 'List') : null;
-  c = L ? L.querySelectorAll('.cm') : [];
-  for (i = 0; i < c.length; i++) if (c[i].getAttribute('data-mid') === id) break;
-  if (i >= c.length){ cxSwReset(false); return false; }                        /* mesaj artık yok */
-  SW.row = c[i];
-  if (SW.lock === 'h'){ SW.row.classList.add('swp'); cxSwHint(); }
-  return true;
-}
-function cxSwStart(ev, e){
-  var t = e.touches, b = e.target, g = e.target;
-  cxSwReset(false);
-  if (!t || t.length !== 1 || ev.th().cx !== true || (CXS.sheet && !$('#cxs').hidden)) return;
-  while (b && !(b.classList && b.classList.contains('cm'))) b = b.parentNode;
-  if (!b || !b.getAttribute('data-mid') || b.classList.contains('tomb') || b.classList.contains('wait')) return;
-  SW.row = b; SW.ev = ev; SW.x0 = t[0].clientX; SW.y0 = t[0].clientY; SW.lock = ''; SW.hit = false;
-  SW.tg = g;
-  g.addEventListener('touchmove', cxSwOnMove, { passive:true });
-  g.addEventListener('touchend', cxSwOnEnd, { passive:true });
-  g.addEventListener('touchcancel', cxSwOnCancel, { passive:true });
-}
-function cxSwMove(e){
-  var t = e.touches && e.touches[0], dx, dy, tx, on;
-  if (!SW.row || !t) return;
-  if (!cxSwAdopt()) return;
-  dx = t.clientX - SW.x0; dy = t.clientY - SW.y0;
-  if (!SW.lock){
-    if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)){ cxSwReset(false); return; }              /* dikey kaydırma: yazışmayı kaydırıyor */
-    if (dx < -10 && -dx > Math.abs(dy) * 1.4){
-      SW.lock = 'h'; SW.row.classList.add('swp'); cxSwHint();
-    } else return;
-  }
-  tx = dx > 0 ? 0 : (dx < -SW_MAX ? -SW_MAX + (dx + SW_MAX) * 0.25 : dx);
-  SW.row.style.transform = 'translateX(' + Math.round(tx) + 'px)';
-  if (SW.hint) SW.hint.style.opacity = String(Math.min(1, -dx / 44));
-  on = dx <= -SW_GO;
-  if (on !== SW.hit){
-    SW.hit = on;
-    if (SW.hint) SW.hint.classList.toggle('on', on);
-    if (on){ try { if (navigator.vibrate) navigator.vibrate(8); } catch(x){} }
-  }
-}
-function cxSwEnd(ok){
-  var go, id = '', ev = SW.ev;
-  if (SW.row) cxSwAdopt();
-  go = ok && SW.lock === 'h' && SW.hit && SW.row;
-  if (go) id = SW.row.getAttribute('data-mid');
-  cxSwReset(true);
-  if (go && id) cxMsgInfo(ev, id);
-}
 
 /* ----- alt çubuk: ek düğmeleri, hazırlık şeridi ----- */
-function cxFoot(pre){
-  return {
-    rep: '<div class="cx-stg cx-rep" id="' + pre + 'Rep" hidden></div>',
-    stg: '<div class="cx-stg" id="' + pre + 'Stg" hidden></div>',
-    tools: '<span class="cx-tools" id="' + pre + 'Tools" hidden><button type="button" class="cx-b" data-cx="img" aria-label="Fotoğraf çek veya galeriden seç">' + IC.cam + '</button>'
-      + '<button type="button" class="cx-b" data-cx="file" aria-label="Dosya ekle">' + IC.clip + '</button></span>'
-      + '<input type="file" id="' + pre + 'Img" accept="image/*,video/*" hidden tabindex="-1" aria-hidden="true">'
-      + '<input type="file" id="' + pre + 'Fil" hidden tabindex="-1" aria-hidden="true">'
-  };
-}
-function cxToolsShow(ev){
-  var t = $('#' + ev.pre + 'Tools');
-  if (t) t.hidden = ev.th().cx !== true;
-}
 function cxNote(ev, t, ok){
   var th = ev.th(), m = $('#' + ev.pre + 'Msg');
   th.note = t ? { t:t, ok:!!ok, until:Date.now() + 7000 } : null;
@@ -9103,7 +9130,7 @@ function cxPick(ev, file, photoBtn, asMail){
 }
 
 /* ----- gönderim hazırlığı (chSend / bcSend ortak): {id, o} ya da null ----- */
-function cxPrep(ev, ta){
+function cxPrep1(ev, ta){
   var th = cxTh(ev.th()), txt = cxClean(ta.value), s = th.stg, id, o, orig, ed = th.edit;
   if (ed){
     orig = th.map[ed];
@@ -9238,6 +9265,7 @@ function cxMsgSheet(ev, id){
     rd = cxRcpt(ev, m);
     h += cxSB('info', IC.minfo, 'Mesaj bilgisi' + (rd.N ? ' · ' + rd.n + '/' + rd.N + ' okudu' : ''));          /* kim okudu / okumadı: ayrı sayfa (sola kaydırınca da açılır) */
   }
+  h += cxSB('czhid', IC.trash, 'Benden sil');                                    /* yalnız bu telefondan gizler */
   h += cxSB('close', '', 'Kapat', 'g');
   cxSheetOpen(ev, id, h);
 }
@@ -9553,16 +9581,19 @@ function cxOpen(ev){
   cxAvPoll(ev, true);
   cxRepRender(ev); cxPinRender(ev); cxPinPoll(ev, true);
   if (th.cx === true){ cxRdPoll(ev); cxSweep(ev); }
+  czOpened(ev);
 }
 function cxTick(ev){                                                           /* konuşma açıkken her yoklamadan sonra */
   var th = cxTh(ev.th());
   cxAvPoll(ev, false); cxPinPoll(ev, false);
   if (th.cx === true){ cxRdPoll(ev); cxRdMark(ev); }
+  czDnSync(ev);
 }
 
 /* ----- tıklamalar (iki sohbet ekranının ortak dağıtıcısı): işlendiyse true ----- */
 function cxClick(ev, e){
   var b = e.target, a = '', m, id, th = cxTh(ev.th()), root = $('#' + ev.root), w, i;
+  if (czClick(ev, e)) return true;                                              /* 92. sürüm: «+» menüsü, emoji, seçim modu, bağlantılar, albüm, konum */
   while (b && b !== root && !(b.getAttribute && b.getAttribute('data-cx'))) b = b.parentNode;
   a = b && b !== root ? b.getAttribute('data-cx') : '';
   if (a === 'img'){ try { $('#' + ev.pre + 'Img').click(); } catch(x){} return true; }
@@ -9603,6 +9634,7 @@ function cxPendOpen(m, p){                                                     /
 /* dosya alanlarını bağla (ekran kurulurken bir kez) */
 function cxBind(ev){
   var i = $('#' + ev.pre + 'Img'), f = $('#' + ev.pre + 'Fil'), m;
+  czBind(ev);                                                                   /* 92. sürüm: yazma çubuğu, taslak, basılı tutma, sürükle-bırak (toplu mesaj düzenleyicisi «hb»de etkisiz) */
   if (i) i.addEventListener('change', function(){ var x = this.files && this.files[0], e = ev.cur(); this.value = ''; if (x && e) cxPick(e, x, true); });
   if (f) f.addEventListener('change', function(){ var x = this.files && this.files[0], e = ev.cur(); this.value = ''; if (x && e) cxPick(e, x, false); });
   m = $('#' + ev.pre + 'Mail');
@@ -9820,7 +9852,7 @@ function chAfter(fresh){
   chRender(false);
   if (CH.open) chMarkRead(); else chBadge();
   if (c && !CH.open && !document.hidden && PF.bil){
-    m = f.m.length > 60 ? f.m.slice(0, 57) + '…' : f.m;
+    m = czPrev(f.m); m = m.length > 60 ? m.slice(0, 57) + '…' : m;
     showToast(iniOf(f.n), c > 1 ? c + ' yeni sohbet mesajı' : f.n + ' sohbete yazdı', c > 1 ? 'Son: ' + f.n : m, chOpen, c > 1 ? '' : phFind(phTh(''), f.n));
     haber();
   }
@@ -9975,6 +10007,7 @@ function chOpen(){
     });
     $('#chList').addEventListener('scroll', function(){ if (this.scrollTop < 50 && CH.more && !CH.old) chOlder(); });
   }
+  czPreOpen(CHE, !CH.open);
   CH.from = document.activeElement; CH.open = true;
   if (E.ttTap === chOpen) hideToast();                                        /* "sohbete yazdı" uyarısı: sohbet açılınca gizlenir */
   c.hidden = false; document.documentElement.classList.add('chopen');
@@ -12958,7 +12991,7 @@ function bcSnip(r){
     return th && (th.err || th.bad > 2) ? 'Okunamadı' : 'Yükleniyor…';
   }
   if (l.tomb) return (l.n === BM.name ? 'Sen' : l.n) + ' bir mesajı geri aldı';
-  one = String(l.m).replace(/\s+/g, ' ');
+  one = czPrev(l.m).replace(/\s+/g, ' ');
   return (l.n === BM.name ? 'Sen: ' : l.n + ': ') + one;
 }
 function bcRenderList(){
@@ -13095,6 +13128,7 @@ function bcOpen(slug){
   if (!it || !it.k) return;
   if (!BM.loaded) bmLoad();
   c = bcShellThread();
+  czPreOpen(bcEnv(slug), BC.cur !== slug);
   BC.from = document.activeElement; BC.cur = slug;
   $('#bcTitle').textContent = bgName(slug);
   $('#bcSub').textContent = 'Bu şubedeki herkes görür';
@@ -16572,8 +16606,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 91;
-var FUN_VER = 13;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 92;
+var FUN_VER = 14;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -17264,7 +17298,7 @@ function dmAfter(pk, fresh){
   if (DM.open && DM.cur === pk){ dmRender(false); dmMark(); }
   dmBadges(); dmListRefresh();
   if (c && !(DM.open && DM.cur === pk) && !document.hidden && PF.bil){
-    m = f.m.length > 60 ? f.m.slice(0, 57) + '…' : f.m;
+    m = czPrev(f.m); m = m.length > 60 ? m.slice(0, 57) + '…' : m;
     showToast(iniOf(p ? p.n : f.n), (p ? p.n : f.n) + ' sana yazdı', c > 1 ? c + ' yeni mesaj' : m, function(){ dmOpen(pk); }, '');
     haber();
   }
@@ -17485,6 +17519,7 @@ function dmOpen(pk){
   var c, p = DM.peers[pk];
   if (!p || !dmOk()) return;
   c = dmShell();
+  czPreOpen(dmEnv(pk), !DM.open || DM.cur !== pk);
   if (!DM.open) DM.from = document.activeElement;
   DM.cur = pk; DM.open = true;
   if (E.ttTap && E.ttTap.dmPk === pk) hideToast();
@@ -17589,7 +17624,7 @@ function dmLast(a, me){ var i; for (i = a.length - 1; i >= 0; i--) if (!a[i].r) 
 function dmSnip(m, me){
   var t;
   if (!m) return '';
-  t = m.a ? (m.at === 'i' ? '📷 Fotoğraf' : vrIsAud(m.an) ? '🎤 Sesli mesaj (' + vrClock(vrDur(m.an)) + ')' : '📎 ' + (m.an || 'Dosya')) + (m.m && cxShowText(m) ? ' · ' + m.m : '') : String(m.m || '');
+  t = m.a ? (m.at === 'i' ? '📷 Fotoğraf' : vrIsAud(m.an) ? '🎤 Sesli mesaj (' + vrClock(vrDur(m.an)) + ')' : '📎 ' + (m.an || 'Dosya')) + (m.m && cxShowText(m) ? ' · ' + czPrev(m.m) : '') : czPrev(m.m || '');
   t = t.replace(/\s+/g, ' ');
   return (m.n === me ? 'Sen: ' : '') + (t.length > 70 ? t.slice(0, 67) + '…' : t);
 }
@@ -17923,12 +17958,10 @@ function vrDone(){
   try { blob = new Blob(ch, { type:y }); } catch(e){ return; }
   if (blob.size > 1000000){ cxNote(ev, 'Kayıt çok büyük oldu, daha kısa dene.', false); return; }
   fr = new FileReader();
-  fr.onload = function(){
-    var s = String(fr.result), i = s.indexOf(','), th = cxTh(ev.th()), fn = vrSendFn(w);
+  fr.onload = function(){                                                       /* 92. sürüm: önce dinle, sonra gönder */
+    var s = String(fr.result), i = s.indexOf(',');
     if (i < 0) return;
-    th.stg = { kind:'f', d:s.slice(i + 1), y:y, name:'sesli-mesaj-' + Math.min(dur, VR_MAX) + 'sn.' + vrExt(y), size:blob.size, th:'' };
-    if (fn) fn();
-    vrSync();
+    czPvOpen(ev, w, { d:s.slice(i + 1), y:y, dur:Math.min(dur, VR_MAX), size:blob.size, blob:blob });
   };
   fr.readAsDataURL(blob);
 }
@@ -17940,6 +17973,7 @@ function vrEnd(){
 }
 function vrBar(mode){
   var f = vrFoot(VR.w), b;
+  if (mode === 'wait') czPopsOpenClose();
   if (!f) return;
   b = $('.vrbar', f);
   if (mode === 'end'){ if (b) b.parentNode.removeChild(b); f.classList.remove('vrec'); return; }
@@ -17947,39 +17981,25 @@ function vrBar(mode){
     b = el('div', 'vrbar'); b.setAttribute('role', 'status');
     b.innerHTML = '<button type="button" class="vr-x" data-vr="cancel" aria-label="Kaydı iptal et">' + IC.trash + '</button>'
       + '<span class="vr-r"><i class="vr-dot"></i><b id="vrT">0:00</b><span id="vrS">Hazırlanıyor…</span></span>'
-      + '<button type="button" class="ch-send vr-s" data-vr="send" aria-label="Sesli mesajı gönder">' + IC.send + '</button>';
+      + '<button type="button" class="ch-send vr-s" data-vr="send" aria-label="Kaydı bitir ve dinle">' + IC.czstop + '</button>';
     f.appendChild(b);
   }
   f.classList.add('vrec');
   $('#vrS').textContent = mode === 'rec' ? 'Kaydediliyor · en çok 1 dk' : 'Mikrofon açılıyor…';
 }
 function vrSync(){                                                             /* yazı yokken 🎤, yazı ya da ek varken ➤ */
-  var ws = ['ch', 'rc', 'md', 'dm', 'bc'], i, t, f, ev, th, emp;
+  var ws = ['ch', 'rc', 'md', 'dm', 'bc'], i, t, f, ev, th, emp, ce;
   for (i = 0; i < ws.length; i++){
     t = $('#' + ws[i] + 'In'); if (!t) continue;
     f = t.closest('.ch-foot'); if (!f) continue;
     ev = vrEnv(ws[i]); th = ev ? ev.th() : null;
-    emp = !cxClean(t.value) && !(th && (th.stg || th.edit)) && vrOk();
+    ce = !cxClean(t.value) && !(th && (th.stg || th.edit));
+    emp = ce && vrOk();
     if (emp !== f.classList.contains('emp')) f.classList.toggle('emp', emp);
+    if (ce !== f.classList.contains('cz-ce')) f.classList.toggle('cz-ce', ce);
   }
 }
 /* ----- dinleme ----- */
-function vrAttHTML(m){
-  var d = vrDur(m.an), on = VR.aid === m.a && VR.au && !VR.au.paused;
-  return '<button type="button" class="cau' + (on ? ' pl' : '') + '" data-cx="att" data-a="' + esc(m.a) + '" aria-label="' + esc('Sesli mesaj, ' + vrClock(d) + (on ? ', duraklat' : ', dinle')) + '">'
-    + '<span class="cau-p">' + (on ? IC.pause : IC.play) + '</span><span class="cau-w"><i style="width:' + (on && VR.au.duration ? Math.round(VR.au.currentTime / VR.au.duration * 100) : 0) + '%"></i></span><span class="cau-d">' + vrClock(d) + '</span></button>';
-}
-function vrPlayUi(){
-  var bs = document.querySelectorAll('.cau'), i, b, on, p, a = VR.au;
-  for (i = 0; i < bs.length; i++){
-    b = bs[i]; on = b.getAttribute('data-a') === VR.aid && a && !a.paused;
-    b.className = 'cau' + (on ? ' pl' : '') + (b.getAttribute('data-a') === VR.aid && VR.ld ? ' ld' : '');
-    $('.cau-p', b).innerHTML = on ? IC.pause : IC.play;
-    p = b.getAttribute('data-a') === VR.aid && a && a.duration ? a.currentTime / a.duration : 0;
-    $('.cau-w i', b).style.width = Math.round(Math.min(1, p) * 100) + '%';
-    if (b.getAttribute('data-a') === VR.aid && a && a.duration && !a.paused) $('.cau-d', b).textContent = vrClock(a.currentTime);
-  }
-}
 function vrPlay(ev, m){
   var U = window.URL || window.webkitURL;
   if (VR.aid === m.a && VR.au){ if (VR.au.paused) { try { VR.au.play(); } catch(e){} } else VR.au.pause(); vrPlayUi(); return; }
@@ -17992,6 +18012,7 @@ function vrPlay(ev, m){
     if (!j){ VR.aid = ''; vrPlayUi(); cxNote(ev, st === 404 ? 'Bu sesli mesaj artık yok.' : 'Sesli mesaj açılamadı. İnternet bağlantını kontrol et.', false); return; }
     try { blob = cxB64Blob(j.d, /^audio\//.test(j.y) ? j.y : 'audio/mp4'); a = new Audio(U.createObjectURL(blob)); } catch(e){ VR.aid = ''; vrPlayUi(); return; }
     VR.au = a;
+    try { a.playbackRate = CZ.rate; } catch(e){}
     a.addEventListener('timeupdate', vrPlayUi);
     a.addEventListener('pause', vrPlayUi);
     a.addEventListener('ended', function(){ try { a.currentTime = 0; } catch(e){} vrPlayUi(); });
@@ -20442,7 +20463,7 @@ function rcAfter(fresh){
   if (RC.open){ rcRender(false); rcMark(); rcState(); } else rcBadge();
   rcRowRefresh();
   if (c && !RC.open && !BG.on && !document.hidden && PF.bil && PF.rcb !== false){
-    m = f.m.length > 60 ? f.m.slice(0, 57) + '…' : f.m;
+    m = czPrev(f.m); m = m.length > 60 ? m.slice(0, 57) + '…' : m;
     showToast(iniOf(f.n), c > 1 ? c + ' yeni Bölge sohbeti mesajı' : f.n + ' Bölge sohbetine yazdı', c > 1 ? 'Son: ' + f.n : m, rcOpen, c > 1 ? '' : phFind(cxTh(rcTh()), f.n));
     haber();
   }
@@ -20559,7 +20580,7 @@ function rcSnip(){
   if (!l) return 'Henüz mesaj yok · ilk mesajı sen yaz';
   me = rcMe();
   if (l.tomb) return l.mod ? l.n + ' bir mesajı kaldırdı' : (l.n === me ? 'Sen' : l.n) + ' bir mesajı geri aldı';
-  one = String(l.m).replace(/\s+/g, ' ');
+  one = czPrev(l.m).replace(/\s+/g, ' ');
   return (l.n === me ? 'Sen: ' : l.n + ': ') + one;
 }
 function rcLastRow(){ return RC.rk && RC.th && RC.th.ready ? cxLastView(rcAll()) : null; }
@@ -20654,6 +20675,7 @@ function rcOpen(){
   if (!RC.rk) return;
   setTimeout(vrSync, 0);
   c = rcShell();
+  czPreOpen(RCE, !RC.open);
   RC.from = document.activeElement; RC.open = true;
   if (E.ttTap === rcOpen) hideToast();                                          /* "Bölge sohbetine yazdı" uyarısı: oda açılınca gizlenir */
   c.hidden = false; document.documentElement.classList.add('chopen');
@@ -20847,7 +20869,7 @@ function mdAfter(fresh){
   if (MD.open){ mdRender(false); mdMark(); mdState(); } else mdBadge();
   mdRowRefresh();
   if (c && !MD.open && !BG.on && !document.hidden && PF.bil && PF.mdb !== false){
-    m = f.m.length > 60 ? f.m.slice(0, 57) + '…' : f.m;
+    m = czPrev(f.m); m = m.length > 60 ? m.slice(0, 57) + '…' : m;
     showToast(iniOf(f.n), c > 1 ? c + ' yeni Müdürler mesajı' : f.n + ' Müdürler odasına yazdı', c > 1 ? 'Son: ' + f.n : m, mdOpen, c > 1 ? '' : phFind(cxTh(mdTh()), f.n));
     haber();
   }
@@ -20985,7 +21007,7 @@ function mdSnip(){
   if (!l) return 'Henüz mesaj yok · ilk mesajı sen yaz';
   me = rcMe();
   if (l.tomb) return l.mod ? l.n + ' bir mesajı kaldırdı' : (l.n === me ? 'Sen' : l.n) + ' bir mesajı geri aldı';
-  one = String(l.m).replace(/\s+/g, ' ');
+  one = czPrev(l.m).replace(/\s+/g, ' ');
   return (l.n === me ? 'Sen: ' : l.n + ': ') + one;
 }
 function mdLastRow(){ return MD.on && MD.k && MD.th && MD.th.ready ? cxLastView(mdAll()) : null; }
@@ -21083,6 +21105,7 @@ function mdOpen(){
   if (!MD.on || !MD.k) return;
   setTimeout(vrSync, 0);
   c = mdShell();
+  czPreOpen(MDE, !MD.open);
   MD.from = document.activeElement; MD.open = true;
   if (E.ttTap === mdOpen) hideToast();
   c.hidden = false; document.documentElement.classList.add('chopen');
@@ -23206,6 +23229,1271 @@ function clMsg(){
   dmOpen(pk);
   try { $('#dmIn').focus(); } catch(x){}
 }
+
+/* ================= 14. sürüm (derleme 92) — mesaj ekranı =================
+   Biçimli yazı (*kalın* _eğik_ ~üstü çizili~ `kod`, «- » liste, «> » alıntı), dokunulur web adresi / telefon / e-posta, konum kartı, fotoğraf albümü,
+   «+» menüsü (Galeri · Kamera · Belge · Konum · Hazır mesaj), emoji paneli, «/» hazır mesajlar, taslak, Benden sil, çoklu seçim, sağa kaydır = yanıtla,
+   okunmamış çizgisi + aşağı in düğmesi, sesli mesajda dalga + hız + göndermeden dinle, Grup bilgisinde Medya · Belgeler · Bağlantılar, dışa aktar, duvar kâğıdı.
+   YENİ FIREBASE KURALI GEREKMEZ: her şey mevcut mesaj alanlarıyla çalışır. Konum, düz yazı olarak gider (eski sürümler adresi yazı olarak görür).
+   Taslak, hazır mesaj, Benden sil, duvar kâğıdı ve emoji geçmişi yalnız bu telefonda saklanır. */
+var CZ = { sel:null, pr:null, lpAt:0, lpHold:false, lpEnd:0, tAt:0, alb:{}, loc:null, rate:1, pv:null, menu:false, qr:false, emo:false, emoT:0, fb:false, dnAt:0, dnTm:0 };
+var CZ_HID = 'gk_hid', CZ_DR = 'gk_dr', CZ_QR = 'gk_qr', CZ_WP = 'gk_wp', CZ_EMO = 'gk_emo', CZ_RATE = 'gk_rate';
+var CZ_W = 'A-Za-z0-9_\\u00c0-\\u024f';
+var CZ_RB = new RegExp('(^|[^' + CZ_W + '*])\\*(?=[^\\s*])([^*\\n]*?[^\\s*])\\*(?![' + CZ_W + '*])', 'g');
+var CZ_RI = new RegExp('(^|[^' + CZ_W + '])_(?=[^\\s_])([^_\\n]*?[^\\s_])_(?![' + CZ_W + '])', 'g');
+var CZ_RS = new RegExp('(^|[^' + CZ_W + '~])~(?=[^\\s~])([^~\\n]*?[^\\s~])~(?![' + CZ_W + '~])', 'g');
+var CZ_TLD = '(?:com|net|org|tr|io|co|app|me|info|biz|dev|edu|gov|ly|link)';
+var CZ_RU = new RegExp('(^|[^' + CZ_W + '@/.:\\-])((?:https?://|www\\.)[^\\s<>"\'`]+|[A-Za-z0-9][A-Za-z0-9\\-]*(?:\\.[A-Za-z0-9][A-Za-z0-9\\-]*)*\\.' + CZ_TLD + '(?![A-Za-z0-9])(?::\\d{2,5})?(?:/[^\\s<>"\'`]*)?)', 'gi');
+var CZ_RM = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}/g;
+var CZ_RP = /(^|[^\d+])((?:(?:\+|00)?90[\s.\-]?|0[\s.\-]?)\(?[1-9]\d{2}\)?[\s.\-]?\d{3}[\s.\-]?\d{2}[\s.\-]?\d{2})(?!\d)/g;
+var CZ_LOC = /^📍 Konum: (-?\d{1,2}\.\d{3,7}), (-?\d{1,3}\.\d{3,7})\nhttps:\/\/www\.google\.com\/maps\?q=(-?\d{1,2}\.\d{3,7}),(-?\d{1,3}\.\d{3,7})$/;
+var CZ_WPN = ['Varsayılan', 'Okyanus', 'Orman', 'Gün batımı', 'Gül', 'Kum'];
+var CZ_EMOJI = [
+  ['😀', 'Yüzler', '😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😋 😛 😜 🤪 🤨 🧐 🤓 😎 🥳 😏 😒 😞 😔 😟 😕 🙁 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🙄 😬 😴 😪 🤐 🤢 🤮 🤧 😷 🤒 🤕'],
+  ['👍', 'El ve kişiler', '👍 👎 👌 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✋ 🤚 🖐️ 🖖 👋 🤝 🙏 💪 👏 🙌 👐 🤲 ✊ 👊 🤛 🤜 🙋 🤷 🤦 💁 🙆 🙅 🙇 👨‍💼 👩‍💼 👀 👤'],
+  ['🍔', 'Yiyecek ve içecek', '🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍒 🍑 🍍 🥥 🥝 🍅 🥑 🥦 🥕 🌽 🥔 🍞 🧀 🥚 🍳 🥓 🥩 🍗 🍔 🍟 🍕 🌭 🥪 🌮 🌯 🍝 🍜 🍣 🍰 🍪 🍩 🍫 🍿 ☕ 🍵 🥤 🍺 🍷'],
+  ['⚽', 'Etkinlik ve spor', '⚽ 🏀 🏈 ⚾ 🎾 🏐 🏉 🎱 🏓 🏸 ⛳ 🎯 🎮 🎲 🎳 🎤 🎧 🎸 🎹 🥁 🎬 🎨 🎁 🎉 🎊 🏆 🥇 🥈 🥉 🏅 🎂 🎈'],
+  ['🚗', 'Yer ve ulaşım', '🚗 🚕 🚙 🚌 🚎 🚓 🚑 🚒 🚚 🚛 🚜 🏍️ 🚲 ✈️ 🚀 🚁 ⛵ 🚢 🚉 🏠 🏢 🏬 🏪 🏦 🏥 ⛽ 🚦 🗺️ 📍 🌍 🌧️ ☀️ ⛅ ❄️ 🌙'],
+  ['💡', 'Nesneler', '💡 📱 💻 🖥️ 🖨️ 📷 📹 📞 ☎️ 🔋 🔌 💰 💳 💎 ⚙️ 🔧 🔨 🧰 🔑 🔒 🔓 📦 📬 📝 📎 📌 ✂️ 📅 📊 📈 📉 🗂️ 📁 🧾 🏷️ 🛍️ 👗 👟'],
+  ['🏷️', 'Simgeler', '❤️ 🧡 💛 💚 💙 💜 🖤 💔 💯 💢 💥 💫 💦 🔥 ⭐ 🌟 ✨ ⚡ ✅ ❌ ⚠️ ❗ ❓ ➕ ➖ ➗ ✔️ ☑️ 🔴 🟠 🟡 🟢 🔵 ⚪ ⚫ 🔔 🔕 🚫']
+];
+var CZ_EMO_DEF = '👍 ❤️ 😂 🙏 ✅ 👏 🔥 🎉 😊 😍 😎 🤝 💪 😅 👌 ⭐ 😢 😮 🤔 😡 ☕ 📦 💯 ⚠️'.split(' ');
+var CZ_QR_DEF = [['tamam', 'Tamamdır, teşekkürler.'], ['sayim', 'Sayım tamamlandı, sonucu paylaşıyorum.'], ['geliyorum', 'Geliyorum, 10 dakikaya oradayım.'], ['musait', 'Müsait misiniz? Sizi arıyorum.']];
+var CZ_MAP = '<svg viewBox="0 0 218 106" aria-hidden="true"><rect width="218" height="106" fill="#E4EDE0"/><path d="M-5 74C50 62 92 94 223 52" stroke="#A9CCE9" stroke-width="16" fill="none"/><path d="M-10 24L230 44" stroke="#fff" stroke-width="8"/><path d="M72 -10l38 128" stroke="#fff" stroke-width="8"/><path d="M152 -10l22 128" stroke="#fff" stroke-width="5"/><rect x="14" y="34" width="40" height="24" rx="4" fill="#D2E3CA"/><rect x="170" y="8" width="38" height="26" rx="4" fill="#D2E3CA"/><rect x="118" y="62" width="30" height="20" rx="4" fill="#D8E2D2"/><g transform="translate(110 30)"><path d="M0 36C-17 18-17 0 0 0S17 18 0 36z" fill="#E5484D"/><circle cx="0" cy="13" r="6" fill="#fff"/></g></svg>';
+IC.czplus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+IC.czsmile = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M8.3 14.3a4.4 4.4 0 0 0 7.4 0"/><circle cx="9.2" cy="9.9" r=".95" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.9" r=".95" fill="currentColor" stroke="none"/></svg>';
+IC.czdoc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4.5"/></svg>';
+IC.czloc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2s7-6 7-11.6a7 7 0 0 0-14 0c0 5.6 7 11.6 7 11.6z"/><circle cx="12" cy="9.6" r="2.6"/></svg>';
+IC.czbolt = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg>';
+IC.czdown = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+IC.czchk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>';
+IC.czstop = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>';
+IC.czbs = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M16 9.5l-5 5M11 9.5l5 5"/></svg>';
+IC.czexp = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
+IC.czwp = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>';
+IC.czlnk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.2 4.2 0 0 0 6 0l3.2-3.2a4.2 4.2 0 0 0-6-6L12 6"/><path d="M14 10a4.2 4.2 0 0 0-6 0L4.8 13.2a4.2 4.2 0 0 0 6 6L12 18"/></svg>';
+
+/* ----- bu telefonda saklananlar ----- */
+function czLsObj(k){ var o = jget(k, {}); return o && typeof o === 'object' && !(o instanceof Array) ? o : {}; }
+function czHidList(ev){ var a = czLsObj(CZ_HID)[cxScope(ev)]; return a instanceof Array ? a : []; }
+function czHidMap(ev){ var a = czHidList(ev), o = {}, i; for (i = 0; i < a.length; i++) if (typeof a[i] === 'string') o[a[i]] = 1; return o; }
+function czHide(ev, ids){                                                     /* «Benden sil»: yalnız bu telefonda gizlenir */
+  var all = czLsObj(CZ_HID), sc = cxScope(ev), a = czHidList(ev).slice(), i;
+  for (i = 0; i < ids.length; i++) if (CX_ID.test(ids[i]) && a.indexOf(ids[i]) < 0) a.push(ids[i]);
+  if (a.length > 400) a = a.slice(a.length - 400);
+  all[sc] = a; jset(CZ_HID, all);
+}
+function czVis(ev, v){
+  var hm = czHidMap(ev), o = [], i, any = false, k;
+  for (k in hm) if (hm.hasOwnProperty(k)){ any = true; break; }
+  if (!any) return v;
+  for (i = 0; i < v.length; i++) if (!hm[v[i].id]) o.push(v[i]);
+  return o;
+}
+function czDraftGet(ev){ var o = czLsObj(CZ_DR)[cxScope(ev)]; return o && typeof o.m === 'string' ? o.m : ''; }
+function czDraftSet(ev, t){
+  var all = czLsObj(CZ_DR), sc = cxScope(ev), k, ks = [], x;
+  t = String(t == null ? '' : t);
+  if (cxClean(t)) all[sc] = { m:t.slice(0, 600), t:Date.now() }; else delete all[sc];
+  for (k in all) if (all.hasOwnProperty(k)) ks.push(k);
+  if (ks.length > 40){ ks.sort(function(p, q){ return (all[p].t || 0) - (all[q].t || 0); }); for (x = 0; x < ks.length - 40; x++) delete all[ks[x]]; }
+  jset(CZ_DR, all);
+}
+function czDraftClear(ev){ try { czDraftSet(ev, ''); } catch(e){} }
+function czQrList(){
+  var a = jget(CZ_QR, null), o = [], i, x;
+  if (!(a instanceof Array)) return CZ_QR_DEF.map(function(p){ return { k:p[0], t:p[1] }; });
+  for (i = 0; i < a.length && o.length < 30; i++){ x = a[i]; if (x && typeof x.k === 'string' && typeof x.t === 'string' && x.k && x.t) o.push({ k:x.k.slice(0, 14), t:x.t.slice(0, 300) }); }
+  return o;
+}
+function czQrSave(a){ jset(CZ_QR, a.slice(0, 30)); }
+function czWpGet(ev){ var v = czLsObj(CZ_WP)[cxScope(ev)]; return typeof v === 'number' && v >= 0 && v < CZ_WPN.length ? v : 0; }
+function czWpApply(ev){ var L = $('#' + ev.pre + 'List'); if (L) L.setAttribute('data-wp', String(czWpGet(ev))); }
+function czWpSet(ev, i){ var all = czLsObj(CZ_WP); all[cxScope(ev)] = i; jset(CZ_WP, all); czWpApply(ev); }
+function czEmoRecent(){ var a = jget(CZ_EMO, null), o = [], i; if (a instanceof Array) for (i = 0; i < a.length && o.length < 24; i++) if (typeof a[i] === 'string' && a[i].length <= 12) o.push(a[i]); return o.length ? o : CZ_EMO_DEF.slice(); }
+function czEmoUse(e){ var a = czEmoRecent().filter(function(x){ return x !== e; }); a.unshift(e); jset(CZ_EMO, a.slice(0, 24)); }
+function czRate(){ var r = parseFloat(LS.get(CZ_RATE)); return r === 1.5 || r === 2 ? r : 1; }
+function czRateTxt(r){ return r === 1.5 ? '1,5×' : (r === 2 ? '2×' : '1×'); }
+
+/* ----- biçimli yazı: *kalın* _eğik_ ~üstü çizili~ `kod`; satır başında «- » liste, «> » alıntı; adres, e-posta, telefon bağlantı olur ----- */
+function czTel(p){
+  var d = String(p).replace(/\D/g, '');
+  if (d.indexOf('0090') === 0) return '+' + d.slice(2);
+  if (d.indexOf('90') === 0 && d.length === 12) return '+' + d;
+  if (d.charAt(0) === '0' && d.length === 11) return '+90' + d.slice(1);
+  return d;
+}
+function czFmt(raw){
+  var s = String(raw == null ? '' : raw).replace(/[\u0001\u0002]/g, ''), T = [], lines, out = '', i, prev = '', ln;
+  function ph(h){ T.push(h); return '\u0001' + (T.length - 1) + '\u0002'; }
+  s = s.replace(/`([^`\n]+)`/g, function(m, c){ return ph('<code>' + esc(c) + '</code>'); });
+  s = s.replace(CZ_RM, function(m){ return ph('<a class="cxl" data-cxl="m" href="mailto:' + esc(m) + '">' + esc(m) + '</a>'); });
+  s = s.replace(CZ_RU, function(m, pre, u){
+    var u2 = u, tail = '', mm;
+    while ((mm = /[.,;:!?)\]}'"»”’]$/.exec(u2))){
+      if (mm[0] === ')' && u2.split('(').length >= u2.split(')').length) break;
+      tail = mm[0] + tail; u2 = u2.slice(0, -1);
+    }
+    if (u2.length < 4) return m;
+    return pre + ph('<a class="cxl" data-cxl="u" href="' + esc(/^https?:\/\//i.test(u2) ? u2 : 'https://' + u2) + '" target="_blank" rel="noopener noreferrer">' + esc(u2) + '</a>') + tail;
+  });
+  s = s.replace(CZ_RP, function(m, pre, p){ return pre + ph('<a class="cxl" data-cxl="p" data-v="' + esc(p) + '" href="tel:' + esc(czTel(p)) + '">' + esc(p) + '</a>'); });
+  s = esc(s);
+  s = s.replace(CZ_RB, '$1<b>$2</b>').replace(CZ_RI, '$1<i>$2</i>').replace(CZ_RS, '$1<s>$2</s>');
+  lines = s.split('\n');
+  for (i = 0; i < lines.length; i++){
+    ln = lines[i];
+    if (ln.indexOf('- ') === 0){ out += '<span class="li">• ' + ln.slice(2) + '</span>'; prev = 'b'; }
+    else if (ln.indexOf('&gt; ') === 0){ out += '<span class="bq">' + ln.slice(5) + '</span>'; prev = 'b'; }
+    else { out += (i && prev === 'p' ? '\n' : '') + ln; prev = 'p'; }
+  }
+  return out.replace(/\u0001(\d+)\u0002/g, function(m, n){ return T[+n] || ''; });
+}
+function czPlain(t){                                                          /* liste önizlemesi için işaretsiz kısa yazı */
+  return String(t == null ? '' : t).replace(CZ_RB, '$1$2').replace(CZ_RI, '$1$2').replace(CZ_RS, '$1$2').replace(/`([^`\n]+)`/g, '$1');
+}
+/* adresler (Bağlantılar sekmesi): metindeki web adreslerini sırayla verir */
+function czLinksOf(t){
+  var s = String(t == null ? '' : t).replace(/`[^`\n]*`/g, ' '), out = [], m;
+  CZ_RU.lastIndex = 0;
+  while ((m = CZ_RU.exec(s))){
+    var u = m[2], mm;
+    while ((mm = /[.,;:!?)\]}'"»”’]$/.exec(u))){ if (mm[0] === ')' && u.split('(').length >= u.split(')').length) break; u = u.slice(0, -1); }
+    if (u.length >= 4) out.push(u);
+  }
+  CZ_RU.lastIndex = 0;
+  return out;
+}
+
+/* ----- konum kartı ----- */
+function czLocOf(t){
+  var m = CZ_LOC.exec(String(t || '')), la, lo;
+  if (!m || m[1] !== m[3] || m[2] !== m[4]) return null;
+  la = +m[1]; lo = +m[2];
+  if (!(la >= -90 && la <= 90 && lo >= -180 && lo <= 180)) return null;
+  return { la:la, lo:lo, s:m[1] + ',' + m[2] };
+}
+function czLocText(la, lo){ var a = la.toFixed(5), b = lo.toFixed(5); return '📍 Konum: ' + a + ', ' + b + '\nhttps://www.google.com/maps?q=' + a + ',' + b; }
+function czMapUrl(s){
+  var ios = /iP(hone|ad|od)/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  return ios ? 'https://maps.apple.com/?ll=' + s + '&q=Konum' : 'https://www.google.com/maps?q=' + s;
+}
+function czLocHTML(l){
+  return '<button type="button" class="cloc" data-cx="loc" data-ll="' + esc(l.s) + '" aria-label="Konumu haritada aç">' + CZ_MAP + '<span class="lt"><b>Konum</b><span>Haritada aç ›</span></span></button>';
+}
+
+/* ----- fotoğraf albümü: art arda gelen fotoğraflar tek balonda ----- */
+function czPh(m){ return !!(m && !m.tomb && m.a && m.at === 'i' && !m.q); }
+function czAlbum(v, i){
+  var g = [v[i]], j, p, m;
+  if (!czPh(v[i])) return null;
+  for (j = i + 1; j < v.length && g.length < 24; j++){
+    p = g[g.length - 1]; m = v[j];
+    if (!czPh(m) || m.n !== p.n || m.t - p.t > 90000 || cxShowText(p)) break;
+    g.push(m);
+  }
+  return g.length >= 2 ? g : null;
+}
+function czIds(g){ var o = [], i; for (i = 0; i < g.length; i++) o.push(g[i].id); return o; }
+function czAlbumHTML(ev, g){
+  var n = g.length, last = g[n - 1], open = !!CZ.alb[last.id], show = open ? n : Math.min(n, 4), more = n - show, i, m, h, img;
+  h = '<span class="calb n' + Math.min(show, 4) + (open ? ' all' : '') + (cxShowText(last) ? '' : ' nc') + '">';
+  for (i = 0; i < show; i++){
+    m = g[i];
+    img = m.th ? '<img src="' + esc(m.th) + '" alt="Fotoğraf">' : '<span class="cph">' + IC.cam + '</span>';
+    if (i === show - 1 && more > 0) h += '<button type="button" class="cim cal more" data-cx="albx" data-mid="' + last.id + '" data-more="+' + more + '" aria-label="' + (more + 1) + ' fotoğrafın hepsini göster">' + img + '</button>';
+    else h += '<button type="button" class="cim cal" data-cx="att" data-mid="' + m.id + '" aria-label="Fotoğrafı aç">' + img + '</button>';
+  }
+  h += '</span>';
+  if (cxShowText(last)) h += '<span class="cx">' + czFmt(last.m) + '</span>';
+  return h;
+}
+
+/* ----- okunmamış çizgisi ----- */
+function czReadT(ev){
+  var p = ev.pre, r;
+  if (p === 'ch') return CH.readT;
+  if (p === 'rc') return RC.readT;
+  if (p === 'md') return MD.readT;
+  if (p === 'bc') return BC.rd ? BC.rd[ev.slug] : null;
+  if (p === 'dm'){ r = DM.rd ? DM.rd[ev.pk] : null; if (r == null) return null; return Math.max(r, dmClrT(ev.pk) || 0); }
+  return null;
+}
+function czCalc(ev, th, t, v){                                                /* t: bu sohbette en son okunan mesajın saati (yoksa null); v: görünen mesajlar */
+  var me = ev.me(), i, n = 0, m, newest = 0;
+  th.czU = t; th.czOn = false; th.czN = 0;
+  for (i = 0; i < v.length; i++){ m = v[i]; if (!m.tomb && !m.wait && m.t > newest) newest = m.t; }
+  th.czBase = t != null ? t : newest;                                          /* «↓» düğmesindeki sayaç: bu saatten sonra gelen başkası mesajları */
+  if (t == null) return;
+  for (i = 0; i < v.length; i++){ m = v[i]; if (!m.tomb && !m.wait && m.t > t && m.n !== me && cxUnreadOk(m)) n++; }
+  th.czOn = n > 0; th.czN = n;
+}
+function czPre(ev){                                                           /* sohbet açılırken, ilk çizimden ve «okundu» yazılmadan önce */
+  var th = cxTh(ev.th()), v;
+  th.czBase = 0; th.czOn = false; th.czN = 0; th.czU = null; th.czScr = false;
+  th.czT0 = czReadT(ev);                                                       /* açılıştaki okundu saati */
+  th.czWin = Date.now() + 3500;                                                /* açıldıktan sonraki ilk saniyelerde gelen mesajlar da çizgiye katılır (ilk yükleme / uykudan dönüş) */
+  try { v = czVis(ev, cxView(ev.all())); } catch(e){ return; }
+  czCalc(ev, th, th.czT0, v);
+}
+function czWinRun(ev, th, v){
+  var was = th.czOn, b0 = th.czBase || 0;
+  if (!th.czWin) return 0;
+  if (Date.now() > th.czWin){ th.czWin = 0; return 0; }
+  if (!th.ready) return 0;
+  czCalc(ev, th, th.czT0, v);
+  if (b0 > th.czBase) th.czBase = b0;                                          /* kullanıcı en alta indiyse sayaç sıfırda kalır */
+  if (th.czOn && !was) th.czScr = true;
+  return 1;
+}
+function czUnr(th, me, v){                                                    /* ilk okunmamış mesaj (yerinde kalır); sayı açılış anındaki sayıdır */
+  var i, m, id = '';
+  if (!th.czOn || th.czU == null) return null;
+  for (i = 0; i < v.length; i++){ m = v[i]; if (!m.tomb && !m.wait && m.t > th.czU && m.n !== me && cxUnreadOk(m)){ id = m.id; break; } }
+  return id ? { id:id, n:th.czN || 1 } : null;
+}
+function czHas(g, id){ var i; for (i = 0; i < g.length; i++) if (g[i].id === id) return true; return false; }
+
+/* ----- seçim modu ----- */
+function czSelOf(ev){ return CZ.sel && CZ.sel.pre === ev.pre ? CZ.sel : null; }
+function czSelCount(){ var k, n = 0; if (!CZ.sel) return 0; for (k in CZ.sel.ids) if (CZ.sel.ids.hasOwnProperty(k)) n++; return n; }
+function czSelList(ev){                                                       /* seçili mesajlar, sohbet sırasıyla */
+  var v = czVis(ev, cxView(ev.all())), o = [], i;
+  if (!CZ.sel) return o;
+  for (i = 0; i < v.length; i++) if (!v[i].tomb && CZ.sel.ids[v[i].id]) o.push(v[i]);
+  return o;
+}
+
+/* ----- seçim modu: dokunma / sheet eylemleri ----- */
+function czAllSel(sel, ids){ var i; if (!ids.length) return false; for (i = 0; i < ids.length; i++) if (!sel.ids[ids[i]]) return false; return true; }
+function czRowIds(ev, id){                                                    /* albüm satırı birden çok mesajdır */
+  var L = $('#' + ev.pre + 'List'), r = L && CX_ID.test(String(id)) ? L.querySelector('.cm[data-mid="' + id + '"]') : null, s = r ? r.getAttribute('data-mids') : '', a;
+  if (!s) return [id];
+  a = s.split(',');
+  return a.length ? a : [id];
+}
+function czSelPaint(ev){
+  var L = $('#' + ev.pre + 'List'), w = L ? L.closest('.ch-wrap') : null, rows, i, r, on, ids, n = czSelCount(), b = w ? $('.cz-selbar', w) : null, c;
+  if (!L) return;
+  L.classList.toggle('selmode', !!CZ.sel);
+  if (w) w.classList.toggle('czsel', !!CZ.sel);
+  rows = L.querySelectorAll('.cm[data-mid]');
+  for (i = 0; i < rows.length; i++){
+    r = rows[i];
+    ids = r.getAttribute('data-mids'); ids = ids ? ids.split(',') : [r.getAttribute('data-mid')];
+    on = !!CZ.sel && czAllSel(CZ.sel, ids);
+    if (on !== r.classList.contains('sel')) r.classList.toggle('sel', on);
+    if (CZ.sel) r.setAttribute('aria-checked', on ? 'true' : 'false'); else r.removeAttribute('aria-checked');
+  }
+  if (b){
+    b.hidden = !CZ.sel;
+    c = $('.cz-sn', b); if (c) c.textContent = n + ' seçildi';
+  }
+}
+function czSelToggle(ev, ids){
+  var i, all;
+  if (!CZ.sel || CZ.sel.pre !== ev.pre){ if (CZ.sel) czSelExit(CZ.sel.ev); CZ.sel = { pre:ev.pre, ev:ev, ids:{} }; }
+  all = czAllSel(CZ.sel, ids);
+  for (i = 0; i < ids.length; i++){ if (all) delete CZ.sel.ids[ids[i]]; else CZ.sel.ids[ids[i]] = 1; }
+  if (!czSelCount()){ czSelExit(ev); return; }
+  czSelPaint(ev);
+}
+function czSelExit(ev){
+  var e = ev || (CZ.sel ? CZ.sel.ev : null);
+  CZ.sel = null;
+  if (e) czSelPaint(e);
+}
+function czRowToggle(ev, row){
+  var ids = row.getAttribute('data-mids');
+  ids = ids ? ids.split(',') : [row.getAttribute('data-mid')];
+  czSelToggle(ev, ids);
+}
+function czMsgText(ev, m){                                                    /* kopyalama / dışa aktarma için tek mesajın yazısı */
+  var t = cxShowText(m) ? String(m.m) : '', k = '';
+  if (m.a){
+    if (m.at === 'i') k = '[Fotoğraf]';
+    else if (vrIsAud(m.an)) k = '[Sesli mesaj ' + vrClock(vrDur(m.an)) + ']';
+    else k = '[Dosya: ' + m.an + ']';
+    t = t ? k + ' ' + t : k;
+  }
+  return t;
+}
+function czStamp(t){ var d = new Date(t); return pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function czSelCopy(ev){
+  var a = czSelList(ev), t = [], i;
+  if (!a.length) return;
+  if (a.length === 1){ t = czMsgText(ev, a[0]); }
+  else { for (i = 0; i < a.length; i++) t.push('[' + czStamp(a[i].t) + '] ' + cxDispN(ev, a[i].n) + ': ' + czMsgText(ev, a[i])); t = t.join('\n'); }
+  czSelExit(ev);
+  copyText(t, function(ok){ cxNote(ev, ok ? (a.length > 1 ? a.length + ' mesaj kopyalandı.' : 'Metin kopyalandı.') : 'Kopyalanamadı.', ok); });
+}
+function czSelStar(ev){
+  var a = czSelList(ev), all = true, i, n = 0;
+  if (!a.length) return;
+  for (i = 0; i < a.length; i++) if (!cxStarred(ev, a[i].id)) all = false;
+  for (i = 0; i < a.length; i++){
+    if (all){ if (cxStarred(ev, a[i].id)){ cxStarToggle(ev, a[i].id); n++; } }
+    else if (!cxStarred(ev, a[i].id)){ if (cxStarToggle(ev, a[i].id)) n++; }
+  }
+  czSelExit(ev); ev.render(false);
+  cxNote(ev, all ? n + ' mesajın yıldızı kaldırıldı.' : n + ' mesaj yıldızlandı. Yıldızlılar üstteki ★ düğmesinde.', true);
+}
+function czHideAsk(ev, id){                                                   /* «Benden sil» onayı: id bir mesaj kimliği ya da 'sel' (seçilenler) */
+  var n = id === 'sel' ? czSelList(ev).length : czRowIds(ev, id).length;
+  if (!n) return;
+  cxSheetOpen(ev, id, '<div class="cxs-h">' + (n > 1 ? n + ' mesaj' : 'Bu mesaj') + ' yalnız bu telefonda gizlenir. Diğer kişiler görmeye devam eder.</div>'
+    + cxSB('czhid2', IC.trash, 'Evet, benden sil', 'er') + cxSB('close', '', 'Vazgeç', 'g'));
+}
+function czHideDo(ev, id){
+  var ids = [], a, i;
+  if (id === 'sel'){ a = czSelList(ev); for (i = 0; i < a.length; i++) ids.push(a[i].id); }
+  else ids = czRowIds(ev, id);
+  if (!ids.length) return;
+  czHide(ev, ids);
+  czSelExit(ev);
+  ev.render(false);
+  cxNote(ev, ids.length > 1 ? ids.length + ' mesaj bu telefondan kaldırıldı.' : 'Mesaj bu telefondan kaldırıldı.', true);
+}
+
+/* ----- mesaj çizimi (eski cxMsgs yerine): biçimli yazı, bağlantılar, konum, albüm, okunmamış çizgisi, seçim, «Benden sil» ----- */
+function czTm(ev, m, sm, pm, ppl, own){
+  var dt = new Date(m.t);
+  return pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()) + (m.ed ? ' · düzenlendi' : '') + (pm[m.id] ? ' · sabit' : '') + (sm[m.id] ? ' ★' : '')
+    + (m.wait ? (m.fail ? ' · gitmedi, bağlanınca gider' : ' · gönderiliyor') : (own ? cxTicks(ev, m, ppl) : ''));
+}
+function czCk(){ return '<span class="csc" aria-hidden="true">' + IC.czchk + '</span>'; }
+function cxMsgs(ev, a){
+  var th = ev.th(), v = czVis(ev, cxView(a)), me = ev.me(), h = '', last = '', pn = '', pt = 0, i, m, own, d, sn, tm, lg, sm = cxStarMap(ev), pm = cxPinMap(th), lt = czWinRun(ev, th, v),
+    ppl = th.cx === true ? cxRoomPeople(ev) : null, un = czUnr(th, me, v), sel = czSelOf(ev), g, lm, loc, ids, on, gr, aw, k;
+  for (i = 0; i < v.length; i++){
+    m = v[i]; d = chDay(m.t);
+    if (d !== last){ h += '<div class="ch-day"><span>' + esc(d) + '</span></div>'; last = d; pn = ''; }
+    own = !!me && m.n === me;
+    g = czAlbum(v, i);
+    if (un && !un.done && (g ? czHas(g, un.id) : m.id === un.id)){
+      h += '<div class="cz-unr" id="czUnr" role="separator"><span>' + un.n + ' okunmamış mesaj</span></div>'; un.done = true; pn = '';
+    }
+    if (m.tomb){
+      h += '<div class="cm tomb' + (m.wait ? ' wait' : '') + '"><span>' + esc(m.mod ? (own ? 'Bir mesajı kaldırdın' : m.n + ' bir mesajı kaldırdı') : (own ? 'Bir mesajı geri aldın' : m.n + ' bir mesajı geri aldı')) + '</span></div>';
+      pn = ''; continue;
+    }
+    if (ev.pre === 'dm' && !m.a && (lg = clLogOf(m.m))){ h += clCardHTML(m, lg, own); pn = ''; continue; }
+    gr = m.n !== pn || m.t - pt > 300000;
+    sn = !own && gr;
+    if (g){
+      lm = g[g.length - 1]; ids = czIds(g); on = !!sel && czAllSel(sel, ids); aw = false;
+      for (k = 0; k < g.length; k++) if (g[k].wait) aw = true;
+      tm = czTm(ev, lm, sm, pm, ppl, own);
+      h += '<div class="cm' + (gr ? ' g1' : '') + (own ? ' own' : '') + (aw ? ' wait' : '') + ' att alb' + (on ? ' sel' : '') + '" data-mid="' + lm.id + '" data-mids="' + ids.join(',') + '">' + czCk()
+        + (own ? '' : cxAv(th, cxDispN(ev, m.n), sn))
+        + '<div class="cb">' + (sn ? '<span class="cn k' + chHue(cxDispN(ev, m.n)) + '">' + esc(cxDispN(ev, m.n)) + '</span>' : '')
+        + czAlbumHTML(ev, g)
+        + '<span class="ctg" aria-hidden="true">' + tm + '</span><span class="ct">' + tm + '</span></div></div>';
+      i += g.length - 1; pn = m.n; pt = lm.t;
+      continue;
+    }
+    loc = !m.a ? czLocOf(m.m) : null;
+    on = !!sel && !!sel.ids[m.id];
+    tm = czTm(ev, m, sm, pm, ppl, own);
+    h += '<div class="cm' + (gr ? ' g1' : '') + (own ? ' own' : '') + (m.wait ? ' wait' : '') + (m.a ? ' att' : '') + (loc ? ' loc' : '') + (on ? ' sel' : '') + '" data-mid="' + m.id + '">' + czCk()
+      + (own ? '' : cxAv(th, cxDispN(ev, m.n), sn))
+      + '<div class="cb">' + (sn ? '<span class="cn k' + chHue(cxDispN(ev, m.n)) + '">' + esc(cxDispN(ev, m.n)) + '</span>' : '')
+      + cxQuoteHTML(m) + cxAttHTML(m) + (loc ? czLocHTML(loc) : (cxShowText(m) ? '<span class="cx">' + czFmt(m.m) + '</span>' : ''));
+    h += '<span class="ctg" aria-hidden="true">' + tm + '</span><span class="ct">' + tm + '</span></div></div>';
+    pn = m.n; pt = m.t;
+  }
+  return h;
+}
+
+/* ----- liste önizlemesi (Sohbetler / Yazışmalar satırları): işaretler ve konum sade yazı olur ----- */
+function czPrev(t){ t = String(t == null ? '' : t); return czLocOf(t) ? '📍 Konum' : czPlain(t); }
+
+/* ----- tıklamalar (cxClick'in başında): işlendiyse true ----- */
+function czPopsOpen(){ return CZ.menu || CZ.emo || CZ.qr || CZ.fb; }
+function czPopsClose(ev, keepEmo){
+  var f = ev ? vrFoot(ev.pre) : null, x;
+  if (!f) { CZ.menu = CZ.qr = CZ.fb = false; if (!keepEmo) CZ.emo = false; return; }
+  x = $('.cz-menu', f); if (x) x.hidden = true;
+  x = $('.cz-qr', f); if (x) x.hidden = true;
+  x = $('.cz-fb', f); if (x) x.hidden = true;
+  if (!keepEmo){ x = $('.cz-emo', f); if (x) x.hidden = true; }
+  CZ.menu = false; CZ.qr = false; CZ.fb = false; if (!keepEmo) CZ.emo = false;
+  x = $('.cz-plus', f); if (x){ x.classList.remove('on'); x.setAttribute('aria-expanded', 'false'); }
+  x = $('.cz-em', f); if (x && !keepEmo){ x.classList.remove('on'); x.setAttribute('aria-expanded', 'false'); }
+}
+function czMenuToggle(ev){
+  var f = vrFoot(ev.pre), m = f ? $('.cz-menu', f) : null, on = !CZ.menu, b;
+  if (!m) return;
+  czPopsClose(ev);
+  if (!on) return;
+  m.innerHTML = czMenuHTML(ev); m.hidden = false; CZ.menu = true;
+  b = $('.cz-plus', f); if (b){ b.classList.add('on'); b.setAttribute('aria-expanded', 'true'); }
+}
+function czMenuHTML(ev){
+  var th = cxTh(ev.th()), at = th.cx === true, h = '';
+  function it(a, ic, t, col){ return '<button type="button" class="cz-mi" role="menuitem" data-cx="' + a + '"><span class="cz-mic" style="background:' + col + '">' + ic + '</span><span>' + t + '</span></button>'; }
+  if (at) h += it('pgal', IC.gimg, 'Galeri', '#7C5CFF') + it('pcam', IC.cam, 'Kamera', '#E8467C') + it('pdoc', IC.czdoc, 'Belge', '#2F7CF6');
+  h += it('ploc', IC.czloc, 'Konum', '#1FA463') + it('pqr', IC.czbolt, 'Hazır mesaj', '#12949F');
+  return h;
+}
+function czTelSheet(ev, v, href){
+  var d = String(v || '').replace(/\s+/g, ' ');
+  cxSheetOpen(ev, '', '<div class="cxs-h">' + esc(d) + '</div>'
+    + '<a class="cxs-b" href="' + esc(href) + '" data-cxs="close"><span class="cxs-i">' + IC.clph + '</span><span>Ara</span></a>'
+    + cxSB('czpc:' + String(href).replace(/^tel:/, ''), IC.copy, 'Numarayı kopyala')
+    + cxSB('close', '', 'Kapat', 'g'));
+}
+function czClick(ev, e){
+  var t = e.target, root, th, lk, b, a, row, L, pop, ta, i, ll, id;
+  if (!t || ev.pre === 'hb') return false;
+  root = $('#' + ev.root); if (!root) return false;
+  th = cxTh(ev.th());
+  if ((CZ.lpHold && Date.now() - CZ.lpAt < 4000) || Date.now() - CZ.lpEnd < 400) return true;       /* basılı tutma seçimi açtı: parmak kalkınca gelen tıklama yutulur (ardından yapılan dokunuşlar çalışır) */
+  lk = t.closest ? t.closest('a.cxl') : null;
+  if (lk && root.contains(lk)){
+    if (czSelOf(ev)){ e.preventDefault(); row = lk.closest('.cm[data-mid]'); if (row) czRowToggle(ev, row); return true; }
+    if (lk.getAttribute('data-cxl') === 'p'){ e.preventDefault(); czTelSheet(ev, lk.getAttribute('data-v') || lk.textContent, lk.getAttribute('href')); return true; }
+    return true;                                                               /* adres ya da e-posta: tarayıcı açar; mesaj işlem sayfası açılmaz */
+  }
+  b = t; while (b && b !== root && !(b.getAttribute && b.getAttribute('data-cx'))) b = b.parentNode;
+  a = b && b !== root ? b.getAttribute('data-cx') : '';
+  L = $('#' + ev.pre + 'List');
+  if (czPopsOpen()){
+    pop = t.closest ? t.closest('.cz-menu,.cz-emo,.cz-qr,.cz-fb') : null;
+    if (!pop && a !== 'plus' && a !== 'emo' && a !== 'qcam'){
+      czPopsClose(ev);
+      if (L && L.contains(t)) return true;                                     /* dışarı dokunuş yalnız menüyü kapatır */
+    }
+  }
+  if (czSelOf(ev)){
+    if (a === 'selx'){ czSelExit(ev); return true; }
+    if (a === 'selc'){ czSelCopy(ev); return true; }
+    if (a === 'sels'){ czSelStar(ev); return true; }
+    if (a === 'seld'){ czHideAsk(ev, 'sel'); return true; }
+    row = t.closest ? t.closest('.cm[data-mid]') : null;
+    if (row && L && L.contains(row)){ if (!row.classList.contains('tomb') && !row.classList.contains('wait')) czRowToggle(ev, row); return true; }
+    if (L && L.contains(t)) return true;
+  }
+  if (!a) return false;
+  ta = $('#' + ev.pre + 'In');
+  if (a === 'plus'){ czMenuToggle(ev); return true; }
+  if (a === 'pgal'){ czPopsClose(ev); try { $('#' + ev.pre + 'Img').click(); } catch(x){} return true; }
+  if (a === 'pcam' || a === 'qcam'){ czPopsClose(ev); try { $('#' + ev.pre + 'Cam').click(); } catch(x){} return true; }
+  if (a === 'pdoc'){ czPopsClose(ev); try { $('#' + ev.pre + 'Fil').click(); } catch(x){} return true; }
+  if (a === 'ploc'){ czPopsClose(ev); czLocStart(ev); return true; }
+  if (a === 'pqr'){ czPopsClose(ev); czQrShow(ev, null); return true; }
+  if (a === 'emo'){ czEmoToggle(ev); return true; }
+  if (a === 'emot'){ czEmoTab(ev, parseInt(b.getAttribute('data-i'), 10) || 0); return true; }
+  if (a === 'emoc'){ if (ta){ czInsert(ta, b.getAttribute('data-e') || ''); czEmoUse(b.getAttribute('data-e') || ''); } return true; }
+  if (a === 'qrs'){ czQrPick(ev, parseInt(b.getAttribute('data-i'), 10)); return true; }
+  if (a === 'qrn'){ czPopsClose(ev); czQrSheet(ev); return true; }
+  if (a === 'fb'){ czFbApply(ev, b.getAttribute('data-k')); return true; }
+  if (a === 'dn'){ if (L){ try { L.scrollTo({ top:L.scrollHeight, behavior:'smooth' }); } catch(x){ L.scrollTop = L.scrollHeight; } } return true; }
+  if (a === 'spd'){ czRateNext(); return true; }
+  if (a === 'loc'){ ll = b.getAttribute('data-ll') || ''; if (/^-?\d{1,2}\.\d+,-?\d{1,3}\.\d+$/.test(ll)){ try { window.open(czMapUrl(ll), '_blank', 'noopener'); } catch(x){} } return true; }
+  if (a === 'albx'){ id = b.getAttribute('data-mid'); if (id){ CZ.alb[id] = 1; ev.render(false); } return true; }
+  if (a === 'pvdel'){ czPvDiscard(); return true; }
+  if (a === 'pvplay'){ czPvPlay(); return true; }
+  if (a === 'pvspd'){ czRateNext(); return true; }
+  if (a === 'pvsend'){ czPvSend(); return true; }
+  return false;
+}
+
+/* ----- sheet eylemleri (cxSheetAct → cxAct29 başında): işlendiyse true ----- */
+function czAct(ev, id, a){
+  var i = a.indexOf(':'), k = i > 0 ? a.slice(0, i) : a, p = i > 0 ? a.slice(i + 1) : '', q, n, d;
+  if (k === 'czhid'){ czHideAsk(ev, id); return true; }
+  if (k === 'czhid2'){ cxSheetClose(); czHideDo(ev, id); return true; }
+  if (k === 'czpc'){ cxSheetClose(); copyText(p, function(ok){ cxNote(ev, ok ? 'Numara kopyalandı.' : 'Kopyalanamadı.', ok); }); return true; }
+  if (k === 'czlocok'){ cxSheetClose(); czLocSend(ev); return true; }
+  if (k === 'czqd'){ q = czQrList(); n = parseInt(p, 10); if (n >= 0 && n < q.length){ q.splice(n, 1); czQrSave(q); } czQrSheet(ev); return true; }
+  if (k === 'czqadd'){ czQrAdd(ev); return true; }
+  if (k === 'czwp'){ n = parseInt(p, 10); if (n >= 0 && n < CZ_WPN.length){ czWpSet(ev, n); czWpSheet(ev); } return true; }
+  if (k === 'czwpo'){ czWpSheet(ev); return true; }
+  if (k === 'czexp'){ czExport(ev); return true; }
+  if (k === 'czexpo'){ czExportAsk(ev); return true; }
+  if (k === 'czwpx'){ cxRoomSheet(ev); return true; }
+  return false;
+}
+
+/* ----- basılı tutma (seçim) · sağ tık (menü) · sürükle-bırak · yapıştır ----- */
+function czLpCancel(){ if (CZ.lpT){ clearTimeout(CZ.lpT); CZ.lpT = 0; } }
+function czLpEnd(){ czLpCancel(); if (CZ.lpHold){ CZ.lpHold = false; CZ.lpEnd = Date.now(); } }
+function czLpFire(ev, id){
+  var L = $('#' + ev.pre + 'List'), row = L ? L.querySelector('.cm[data-mid="' + id + '"]') : null, s;
+  CZ.lpT = 0;
+  if (!row || row.classList.contains('tomb') || row.classList.contains('wait')) return;
+  CZ.lpAt = Date.now(); CZ.lpHold = true;
+  try { s = window.getSelection ? window.getSelection() : null; if (s && s.removeAllRanges) s.removeAllRanges(); } catch(e){}
+  czPopsClose(ev);
+  czRowToggle(ev, row);
+  try { if (navigator.vibrate) navigator.vibrate(12); } catch(e){}
+}
+function czPress(ev, e, touch){
+  var env = ev.cur(), t = e.target, row, pt;
+  czLpCancel();
+  if (!env || !t || !t.closest) return;
+  if (cxSheetOpenNow()) return;
+  row = t.closest('.cm[data-mid]');
+  if (!row || row.classList.contains('tomb') || row.classList.contains('wait')) return;
+  pt = touch ? (e.touches && e.touches[0]) : e;
+  if (!pt) return;
+  CZ.lpX = pt.clientX; CZ.lpY = pt.clientY;
+  CZ.lpT = setTimeout(function(){ czLpFire(env, row.getAttribute('data-mid')); }, 480);
+}
+function cxSheetOpenNow(){ var s = $('#cxs'); return !!(s && !s.hidden); }
+function czLpMove(e, touch){
+  var pt = touch ? (e.touches && e.touches[0]) : e;
+  if (!CZ.lpT || !pt) return;
+  if (Math.abs(pt.clientX - CZ.lpX) > 10 || Math.abs(pt.clientY - CZ.lpY) > 10) czLpCancel();
+}
+function czHasFiles(e){
+  var dt = e.dataTransfer, i, ty;
+  if (!dt) return false;
+  ty = dt.types; if (!ty) return false;
+  for (i = 0; i < ty.length; i++) if (ty[i] === 'Files') return true;
+  return false;
+}
+function czFiles(ev, files, how){
+  var th = cxTh(ev.th()), a = [], im = [], i;
+  if (!files || !files.length) return;
+  if (th.cx !== true){ cxNote(ev, 'Bu sohbette ek gönderilemiyor (ortak kayıt kuralı eksik).', false); return; }
+  for (i = 0; i < files.length; i++) a.push(files[i]);
+  for (i = 0; i < a.length; i++) if (cxIsPhoto(a[i])) im.push(a[i]);
+  if (im.length > 1){
+    if (th.stg || th.stgBusy || th.edit){ cxNote(ev, 'Önce hazırlanan eki gönder ya da kaldır.', false); return; }
+    czAlbumRun(ev, im.slice(0, CZ_ALB_MAX));
+    if (a.length > im.length) cxNote(ev, 'Albümde yalnız fotoğraflar gider; video ve dosyaları tek tek gönder.', false);
+    else if (im.length > CZ_ALB_MAX) cxNote(ev, 'Bir seferde en çok ' + CZ_ALB_MAX + ' fotoğraf gider.', false);
+    return;
+  }
+  cxPick(ev, a[0], how === 'photo' ? true : (how === 'file' ? false : cxIsPhoto(a[0])));
+}
+var CZ_ALB_MAX = 10;
+function czNewKey(o, before){ var k; for (k in o) if (o.hasOwnProperty(k) && !before.hasOwnProperty(k)) return k; return ''; }
+function czKeys(o){ var r = {}, k; for (k in o) if (o.hasOwnProperty(k)) r[k] = 1; return r; }
+function czAlbumRun(ev, files){                                               /* birden çok fotoğraf: sırayla hazırla, sırayla gönder (sunucu saati sırası bozulmasın) */
+  var th = cxTh(ev.th()), ta = $('#' + ev.pre + 'In'), fn = vrSendFn(ev.pre), cap = ta ? ta.value : '', i = 0, n = files.length, prev = '', fails = 0;
+  if (!ta || !fn || !n) return;
+  function fin(){ th.stgBusy = false; cxStgRender(ev); if (fails) cxNote(ev, fails + ' fotoğraf hazırlanamadı.', false); }
+  function waitPrev(cb, t0){
+    var p = prev ? th.pend[prev] : null;
+    if (!p || p.sent || p.fail || Date.now() - t0 > 60000){ cb(); return; }
+    setTimeout(function(){ waitPrev(cb, t0); }, 250);
+  }
+  function next(){
+    var f;
+    if (i >= n){ fin(); return; }
+    f = files[i]; i++;
+    th.stgBusy = true; cxStgRender(ev);
+    cxLoadImg(f, function(err, im){
+      var p = err ? null : cxPhoto(im, ev.plim, ev.pedges), last = i >= n, before;
+      if (!p){ fails++; next(); return; }
+      waitPrev(function(){
+        th.stgBusy = false;
+        th.stg = { kind:'i', d:p.d, y:'image/jpeg', name:cxFname(f.name, 'foto.jpg'), size:Math.floor(p.d.length * 3 / 4), th:p.th };
+        ta.value = last ? cap : '';
+        before = czKeys(th.pend);
+        fn();
+        prev = czNewKey(th.pend, before);
+        if (th.stg){ fin(); return; }                                          /* gönderim reddedildi (ad seçilmemiş vb.): hazır foto yerinde kalır */
+        next();
+      }, Date.now());
+    });
+  }
+  next();
+}
+function czBind(ev){
+  var pre = ev.pre, ta, L, f, w, inn, wrap, eb, cb, mk, bar, dn, menu, qr, fb, emo, i, x;
+  if (pre === 'hb') return;
+  ta = $('#' + pre + 'In'); L = $('#' + pre + 'List'); f = ta ? ta.closest('.ch-foot') : null; w = ta ? ta.closest('.ch-wrap') : null;
+  if (!ta || !L || !f || !w || ta.getAttribute('data-cz')) return;
+  ta.setAttribute('data-cz', '1');
+  inn = ta.parentNode;
+  wrap = el('div', 'cz-ta'); inn.insertBefore(wrap, ta);
+  eb = el('button', 'cz-em'); eb.type = 'button'; eb.setAttribute('data-cx', 'emo'); eb.setAttribute('aria-label', 'Emoji'); eb.setAttribute('aria-expanded', 'false'); eb.innerHTML = IC.czsmile;
+  cb = el('button', 'cz-cm'); cb.type = 'button'; cb.setAttribute('data-cx', 'qcam'); cb.setAttribute('aria-label', 'Fotoğraf çek'); cb.innerHTML = IC.cam;
+  wrap.appendChild(eb); wrap.appendChild(ta); wrap.appendChild(cb);
+  menu = el('div', 'cz-menu'); menu.hidden = true; menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', 'Ekle');
+  qr = el('div', 'cz-qr'); qr.hidden = true; qr.setAttribute('role', 'listbox'); qr.setAttribute('aria-label', 'Hazır mesajlar');
+  fb = el('div', 'cz-fb'); fb.hidden = true; fb.setAttribute('role', 'toolbar'); fb.setAttribute('aria-label', 'Yazı biçimi');
+  fb.innerHTML = '<button type="button" class="cz-f" data-cx="fb" data-k="b" aria-label="Kalın"><b>B</b></button><button type="button" class="cz-f" data-cx="fb" data-k="i" aria-label="Eğik"><i>I</i></button>'
+    + '<button type="button" class="cz-f" data-cx="fb" data-k="s" aria-label="Üstü çizili"><s>S</s></button><button type="button" class="cz-f cd" data-cx="fb" data-k="c" aria-label="Kod">&lt;/&gt;</button>';
+  emo = el('div', 'cz-emo'); emo.hidden = true;
+  f.appendChild(menu); f.appendChild(qr); f.appendChild(fb); f.appendChild(emo);
+  bar = el('div', 'cz-selbar'); bar.hidden = true; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Seçili mesajlar');
+  bar.innerHTML = '<button type="button" class="cz-sb" data-cx="selx" aria-label="Seçimi bırak">' + IC.xx + '</button><b class="cz-sn" aria-live="polite">0 seçildi</b>'
+    + '<button type="button" class="cz-sb" data-cx="selc" aria-label="Kopyala">' + IC.copy + '</button><button type="button" class="cz-sb" data-cx="sels" aria-label="Yıldızla">' + IC.star + '</button>'
+    + '<button type="button" class="cz-sb" data-cx="seld" aria-label="Benden sil">' + IC.trash + '</button>';
+  w.insertBefore(bar, w.firstChild);
+  dn = el('button', 'cz-dn'); dn.type = 'button'; dn.id = pre + 'Dn'; dn.hidden = true; dn.setAttribute('data-cx', 'dn'); dn.setAttribute('aria-label', 'En alta in');
+  dn.innerHTML = IC.czdown + '<em hidden></em>';
+  w.appendChild(dn);
+  /* dosya alanları: çoklu seçim + kamera (eski dinleyiciden önce kayıtlı; onu devre dışı bırakır) */
+  x = $('#' + pre + 'Img');
+  if (x) x.addEventListener('change', function(e){ var env = ev.cur(), fl = this.files ? [].slice.call(this.files) : []; e.stopImmediatePropagation(); this.value = ''; if (env && fl.length) czFiles(env, fl, 'photo'); });
+  x = $('#' + pre + 'Cam');
+  if (x) x.addEventListener('change', function(e){ var env = ev.cur(), fl = this.files ? [].slice.call(this.files) : []; e.stopImmediatePropagation(); this.value = ''; if (env && fl.length) cxPick(env, fl[0], true); });
+  x = $('#' + pre + 'Fil');
+  if (x) x.addEventListener('change', function(e){ var env = ev.cur(), fl = this.files ? [].slice.call(this.files) : []; e.stopImmediatePropagation(); this.value = ''; if (env && fl.length) czFiles(env, fl.slice(0, 1), 'file'); });
+  /* yazı alanı: taslak, «/» hazır mesajlar, biçim çubuğu, yapıştır */
+  ta.addEventListener('input', function(){
+    var env = ev.cur(), val = ta.value;
+    if (!env) return;
+    clearTimeout(CZ.drT);
+    CZ.drT = setTimeout(function(){ if (ta.value !== val) return; try { if (!cxTh(env.th()).edit) czDraftSet(env, val); } catch(e){} }, 500);
+    czQrCheck(env);
+    czFbSync(env);
+  });
+  ta.addEventListener('keydown', function(e){
+    var env = ev.cur(), q;
+    if (!env || !(e.key === 'Enter' || e.keyCode === 13) || e.shiftKey || e.isComposing) return;
+    if (CZ.qr){ q = czQrMatches(ta.value); if (q.length){ e.preventDefault(); e.stopImmediatePropagation(); czQrPick(env, q[0].i); } }
+  });
+  ta.addEventListener('focus', function(){ var env = ev.cur(); if (CZ.emo && env && !CZ.emoKeep) czPopsClose(env); });
+  ta.addEventListener('blur', function(){ var env = ev.cur(); if (!env) return; setTimeout(function(){ czFbSync(env); }, 260); });
+  ta.addEventListener('paste', function(e){
+    var env = ev.cur(), cd = e.clipboardData, fl = [], k, it;
+    if (!env || !cd) return;
+    try { if (cd.getData && cd.getData('text/plain')) return; } catch(x2){}
+    if (cd.files && cd.files.length){ for (k = 0; k < cd.files.length; k++) if (/^image\//.test(cd.files[k].type)) fl.push(cd.files[k]); }
+    else if (cd.items){ for (k = 0; k < cd.items.length; k++){ it = cd.items[k]; if (it.kind === 'file' && /^image\//.test(it.type)){ x = it.getAsFile(); if (x) fl.push(x); } } }
+    if (!fl.length) return;
+    e.preventDefault();
+    czFiles(env, fl.slice(0, CZ_ALB_MAX), 'photo');
+  });
+  ['select', 'keyup', 'mouseup', 'touchend'].forEach(function(nm){ ta.addEventListener(nm, function(){ var env = ev.cur(); if (env) setTimeout(function(){ czFbSync(env); }, 30); }); });
+  f.addEventListener('mousedown', function(e){                                  /* biçim çubuğu ve emoji düğmesi yazı alanındaki seçimi / odağı bozmasın */
+    var t = e.target;
+    if (t && t.closest && t.closest('.cz-fb,.cz-emo,.cz-em')) e.preventDefault();
+  });
+  /* liste: basılı tutma, sağ tık, kaydırma */
+  L.addEventListener('touchstart', function(e){ CZ.tAt = Date.now(); if (e.touches && e.touches.length === 1) czPress(ev, e, true); else czLpCancel(); }, { passive:true });
+  L.addEventListener('touchmove', function(e){ czLpMove(e, true); }, { passive:true });
+  L.addEventListener('touchend', czLpEnd, { passive:true });
+  L.addEventListener('touchcancel', czLpEnd, { passive:true });
+  L.addEventListener('mousedown', function(e){ if (e.button !== 0 || Date.now() - CZ.tAt < 900) return; czPress(ev, e, false); });
+  L.addEventListener('mousemove', function(e){ czLpMove(e, false); });
+  L.addEventListener('mouseup', czLpEnd);
+  L.addEventListener('mouseleave', czLpEnd);
+  L.addEventListener('scroll', function(){ var env = ev.cur(); czLpCancel(); if (env) czDnSync(env); });
+  L.addEventListener('contextmenu', function(e){
+    var env = ev.cur(), row, id;
+    if (!env || !e.target || !e.target.closest) return;
+    row = e.target.closest('.cm[data-mid]');
+    if (!row) return;
+    if (Date.now() - CZ.tAt < 1500){ e.preventDefault(); return; }
+    if (e.target.closest('a.cxl')) return;
+    e.preventDefault();
+    if (CZ.sel) return;
+    id = row.getAttribute('data-mid');
+    if (env.th().map[id] && !row.classList.contains('tomb')) cxMsgSheet(env, id);
+  });
+  /* sürükle-bırak */
+  w.addEventListener('dragenter', function(e){ if (czHasFiles(e)){ e.preventDefault(); w.classList.add('czdrop'); } });
+  w.addEventListener('dragover', function(e){ if (czHasFiles(e)){ e.preventDefault(); try { e.dataTransfer.dropEffect = 'copy'; } catch(x2){} w.classList.add('czdrop'); } });
+  w.addEventListener('dragleave', function(e){ if (!e.relatedTarget || !w.contains(e.relatedTarget)) w.classList.remove('czdrop'); });
+  w.addEventListener('drop', function(e){
+    var env = ev.cur();
+    w.classList.remove('czdrop');
+    if (!czHasFiles(e)) return;
+    e.preventDefault();
+    if (env && e.dataTransfer.files && e.dataTransfer.files.length) czFiles(env, [].slice.call(e.dataTransfer.files), 'auto');
+  });
+  if (!CZ.inited){
+    CZ.inited = true;
+    document.addEventListener('keydown', function(e){
+      var s = $('#cxs'), env, cur;
+      if (!(e.key === 'Escape' || e.keyCode === 27)) return;
+      if (s && !s.hidden) return;
+      cur = CZ.sel ? CZ.sel.ev : null;
+      if (CZ.pv){ czPvDiscard(); e.stopPropagation(); return; }
+      if (cur){ czSelExit(cur); e.stopPropagation(); return; }
+      if (czPopsOpen()){ env = czAnyEnv(); if (env) czPopsClose(env); e.stopPropagation(); }
+    }, true);
+    document.addEventListener('selectionchange', function(){ var env = czAnyEnv(); if (env) czFbSync(env); });
+  }
+}
+function czAnyEnv(){                                                          /* şu an açık sohbetin ortamı */
+  if (CH.open) return CHE;
+  if (RC.open) return RCE;
+  if (MD.open) return MDE;
+  if (DM.open && DM.cur) return dmEnv(DM.cur);
+  if (BC.cur) return bcEnv(BC.cur);
+  return null;
+}
+
+/* ----- yazı alanı yardımcıları ----- */
+function czFire(ta){ var e; try { e = new Event('input', { bubbles:true }); } catch(x){ e = document.createEvent('Event'); e.initEvent('input', true, true); } ta.dispatchEvent(e); }
+function czInsert(ta, s){
+  var a = ta.selectionStart, b = ta.selectionEnd, v = ta.value, mx = ta.maxLength;
+  if (typeof a !== 'number'){ a = v.length; b = a; }
+  if (mx > 0 && v.length - (b - a) + s.length > mx) return false;
+  ta.value = v.slice(0, a) + s + v.slice(b);
+  try { ta.selectionStart = ta.selectionEnd = a + s.length; } catch(e){}
+  czFire(ta);
+  return true;
+}
+function czFbWrapped(ta, mk){
+  var a = ta.selectionStart, b = ta.selectionEnd, v = ta.value, s;
+  if (typeof a !== 'number' || a === b) return 0;
+  s = v.slice(a, b);
+  if (a > 0 && v.charAt(a - 1) === mk && v.charAt(b) === mk) return 1;
+  if (s.length > 2 && s.charAt(0) === mk && s.charAt(s.length - 1) === mk) return 2;
+  return 0;
+}
+function czFbSync(ev){
+  var f = vrFoot(ev.pre), bar = f ? $('.cz-fb', f) : null, ta = $('#' + ev.pre + 'In'), on, bs, i, k, mks = { b:'*', i:'_', s:'~', c:'`' };
+  if (!bar || !ta) return;
+  on = document.activeElement === ta && typeof ta.selectionStart === 'number' && ta.selectionStart !== ta.selectionEnd && !(CZ.menu || CZ.qr || CZ.emo);
+  if (!on && bar.hidden) return;
+  bar.hidden = !on; CZ.fb = on;
+  if (on){
+    bs = bar.querySelectorAll('.cz-f');
+    for (i = 0; i < bs.length; i++){ k = bs[i].getAttribute('data-k'); bs[i].classList.toggle('on', !!czFbWrapped(ta, mks[k])); }
+  }
+}
+function czFbApply(ev, k){
+  var ta = $('#' + ev.pre + 'In'), mk = k === 'b' ? '*' : (k === 'i' ? '_' : (k === 's' ? '~' : '`')), a, b, v, s, lead, trail, w, a2, b2, nv;
+  if (!ta) return;
+  a = ta.selectionStart; b = ta.selectionEnd; v = ta.value;
+  if (typeof a !== 'number' || a === b) return;
+  s = v.slice(a, b); w = czFbWrapped(ta, mk);
+  if (w === 1){ nv = v.slice(0, a - 1) + s + v.slice(b + 1); a2 = a - 1; b2 = b - 1; }
+  else if (w === 2){ nv = v.slice(0, a) + s.slice(1, -1) + v.slice(b); a2 = a; b2 = b - 2; }
+  else {
+    lead = /^\s*/.exec(s)[0].length; trail = /\s*$/.exec(s)[0].length;
+    if (lead + trail >= s.length) return;
+    nv = v.slice(0, a + lead) + mk + s.slice(lead, s.length - trail) + mk + v.slice(b - trail);
+    a2 = a + lead + 1; b2 = b - trail + 1;
+  }
+  if (ta.maxLength > 0 && nv.length > ta.maxLength){ cxNote(ev, 'Yazı çok uzun, işaret eklenemedi.', false); return; }
+  ta.value = nv;
+  try { ta.focus(); ta.setSelectionRange(a2, b2); } catch(e){}
+  czFire(ta); czFbSync(ev);
+}
+
+/* ----- hazır mesajlar: «/» ya da «+» ▸ Hazır mesaj ----- */
+function czQrMatches(v){
+  var q = czQrList(), o = [], i, key, t = cxTrl(String(v || '')), m = /^\/(\S*)$/.exec(t);
+  if (!m) return o;
+  for (i = 0; i < q.length; i++){ key = cxTrl(q[i].k); if (key.indexOf(m[1]) === 0) o.push({ i:i, k:q[i].k, t:q[i].t }); }
+  return o;
+}
+function czQrShow(ev, filter){
+  var f = vrFoot(ev.pre), box = f ? $('.cz-qr', f) : null, q = czQrList(), a = [], i, h = '';
+  if (!box) return;
+  if (filter == null){ for (i = 0; i < q.length; i++) a.push({ i:i, k:q[i].k, t:q[i].t }); } else a = czQrMatches(filter);
+  if (!a.length && filter != null){ box.hidden = true; CZ.qr = false; return; }
+  h = '<div class="cz-qh">Hazır mesajlar</div>';
+  for (i = 0; i < a.length; i++) h += '<button type="button" class="cz-qi" role="option" data-cx="qrs" data-i="' + a[i].i + '"><b>/' + esc(a[i].k) + '</b><span>' + esc(a[i].t) + '</span></button>';
+  h += '<button type="button" class="cz-qi add" data-cx="qrn"><span>+ Yeni hazır mesaj ekle</span></button>';
+  czPopsClose(ev, false);
+  box.innerHTML = h; box.hidden = false; CZ.qr = true;
+}
+function czQrCheck(ev){
+  var ta = $('#' + ev.pre + 'In'), v = ta ? ta.value : '';
+  if (/^\/\S*$/.test(v) && czQrMatches(v).length) czQrShow(ev, v);
+  else if (CZ.qr){ var f = vrFoot(ev.pre), b = f ? $('.cz-qr', f) : null; if (b) b.hidden = true; CZ.qr = false; }
+}
+function czQrPick(ev, i){
+  var q = czQrList(), ta = $('#' + ev.pre + 'In'), it = q[i], v;
+  if (!ta || !it) return;
+  v = ta.value;
+  czPopsClose(ev);
+  if (/^\/\S*$/.test(v)) ta.value = '';
+  czInsert(ta, it.t);
+  try { ta.focus(); } catch(e){}
+  ev.grow();
+}
+function czQrSheet(ev, note){
+  var q = czQrList(), h = '<div class="cxs-h">Hazır mesajlar</div><p class="cxs-n">Yazı alanına «/» yazınca listede çıkar. Yalnız bu telefonda saklanır.</p>', i;
+  for (i = 0; i < q.length; i++){
+    h += '<div class="cxs-star"><div class="cxs-sm"><b>/' + esc(q[i].k) + '</b><i></i></div><p>' + esc(q[i].t) + '</p><div class="cxs-sa"><button type="button" class="cxs-sb" data-cxs="czqd:' + i + '">Sil</button></div></div>';
+  }
+  if (!q.length) h += '<p class="cxs-e">Henüz hazır mesaj yok.</p>';
+  h += '<p class="cxs-n">Yeni ekle' + (q.length >= 30 ? ' (en çok 30)' : '') + '</p>'
+    + '<input type="text" id="czQk" class="cxs-q" maxlength="14" placeholder="Kısa ad (örn. sayim)" autocomplete="off" autocapitalize="off" aria-label="Kısa ad">'
+    + '<textarea id="czQt" class="cxs-q czqt" rows="3" maxlength="300" placeholder="Mesajın yazısı" aria-label="Hazır mesaj"></textarea>'
+    + (note ? '<p class="cxs-e er">' + esc(note) + '</p>' : '')
+    + cxSB('czqadd', IC.czplus, 'Ekle') + cxSB('close', '', 'Kapat', 'g');
+  cxSheetOpen(ev, '', h);
+}
+function czQrAdd(ev){
+  var k = $('#czQk'), t = $('#czQt'), q = czQrList(), key, txt, i;
+  if (!k || !t) return;
+  key = cxTrl(k.value).replace(/[^a-z0-9ğüşıöç_\-]/g, '').slice(0, 14);
+  txt = cxClean(t.value).slice(0, 300);
+  if (!key){ czQrSheet(ev, 'Kısa ad yaz (harf ya da rakam).'); return; }
+  if (!txt){ czQrSheet(ev, 'Mesajın yazısını yaz.'); return; }
+  for (i = 0; i < q.length; i++) if (q[i].k === key){ q.splice(i, 1); break; }
+  if (q.length >= 30){ czQrSheet(ev, 'En çok 30 hazır mesaj olur. Birini silip tekrar dene.'); return; }
+  q.push({ k:key, t:txt }); czQrSave(q);
+  czQrSheet(ev);
+}
+
+/* ----- emoji paneli ----- */
+function czEmoHTML(ev){
+  var t = CZ.emoT, cats = CZ_EMOJI, h = '<div class="cz-et" role="tablist" aria-label="Emoji türü">', list, i, lab;
+  h += '<button type="button" class="cz-etb' + (t === 0 ? ' on' : '') + '" role="tab" aria-selected="' + (t === 0 ? 'true' : 'false') + '" data-cx="emot" data-i="0" aria-label="Sık kullanılanlar">🕘</button>';
+  for (i = 0; i < cats.length; i++) h += '<button type="button" class="cz-etb' + (t === i + 1 ? ' on' : '') + '" role="tab" aria-selected="' + (t === i + 1 ? 'true' : 'false') + '" data-cx="emot" data-i="' + (i + 1) + '" aria-label="' + esc(cats[i][1]) + '">' + cats[i][0] + '</button>';
+  h += '</div>';
+  if (t === 0){ list = czEmoRecent(); lab = 'Sık kullanılanlar'; }
+  else { list = cats[t - 1][2].split(' '); lab = cats[t - 1][1]; }
+  h += '<div class="cz-el">' + esc(lab) + '</div><div class="cz-eg">';
+  for (i = 0; i < list.length; i++) if (list[i]) h += '<button type="button" class="cz-e" data-cx="emoc" data-e="' + esc(list[i]) + '" aria-label="' + esc(list[i]) + '">' + esc(list[i]) + '</button>';
+  return h + '</div>';
+}
+function czEmoToggle(ev){
+  var f = vrFoot(ev.pre), box = f ? $('.cz-emo', f) : null, ta = $('#' + ev.pre + 'In'), on = !CZ.emo, b;
+  if (!box) return;
+  czPopsClose(ev);
+  if (!on){ CZ.emoKeep = true; try { if (ta) ta.focus(); } catch(e){} CZ.emoKeep = false; return; }
+  CZ.emoT = 0;
+  box.innerHTML = czEmoHTML(ev); box.hidden = false; CZ.emo = true;
+  b = $('.cz-em', f); if (b){ b.classList.add('on'); b.setAttribute('aria-expanded', 'true'); }
+  if (outTouch()){ try { if (ta && document.activeElement === ta) ta.blur(); } catch(e){} }
+  var L = $('#' + ev.pre + 'List'); if (L) L.scrollTop = L.scrollHeight;
+}
+function czEmoTab(ev, i){
+  var f = vrFoot(ev.pre), box = f ? $('.cz-emo', f) : null;
+  if (!box) return;
+  CZ.emoT = Math.max(0, Math.min(CZ_EMOJI.length, i));
+  box.innerHTML = czEmoHTML(ev);
+}
+
+/* ----- konum gönder ----- */
+function czLocStart(ev){
+  var th = cxTh(ev.th()), g = navigator.geolocation;
+  if (th.stg || th.stgBusy || th.edit){ cxNote(ev, 'Önce hazırlanan eki ya da düzeltmeyi bitir; sonra konum gönder.', false); return; }
+  if (!ev.me()){ cxNote(ev, 'Önce adını seç.', false); return; }
+  if (!g){ cxNote(ev, 'Bu cihaz konum veremiyor.', false); return; }
+  cxNote(ev, 'Konum alınıyor…', true);
+  try {
+    g.getCurrentPosition(function(p){
+      var la, lo, acc;
+      if (!p || !p.coords) { cxNote(ev, 'Konum alınamadı.', false); return; }
+      la = p.coords.latitude; lo = p.coords.longitude; acc = p.coords.accuracy;
+      if (!(isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180)){ cxNote(ev, 'Konum alınamadı.', false); return; }
+      cxNote(ev, '', true);
+      CZ.loc = { ev:ev, la:la, lo:lo };
+      cxSheetOpen(ev, '', '<div class="cxs-h">Şu anki konumun gönderilsin mi?</div><div class="cloc prev" aria-hidden="true">' + CZ_MAP + '<span class="lt"><b>Konum</b><span>' + la.toFixed(5) + ', ' + lo.toFixed(5) + (acc && isFinite(acc) ? ' · ±' + Math.round(acc) + ' m' : '') + '</span></span></div>'
+        + cxSB('czlocok', IC.send, 'Konumu gönder') + cxSB('close', '', 'Vazgeç', 'g'));
+    }, function(er){
+      var c = er && er.code;
+      cxNote(ev, c === 1 ? 'Konum izni verilmedi. Telefonun ya da tarayıcının ayarlarından bu uygulamaya konum izni ver.' : 'Konum alınamadı. Açık bir yerde tekrar dene.', false);
+    }, { enableHighAccuracy:true, timeout:15000, maximumAge:30000 });
+  } catch(e){ cxNote(ev, 'Konum alınamadı.', false); }
+}
+function czLocSend(ev){
+  var th = cxTh(ev.th()), ta = $('#' + ev.pre + 'In'), fn = vrSendFn(ev.pre), l = CZ.loc, d, txt;
+  CZ.loc = null;
+  if (!l || !ta || !fn) return;
+  if (th.stg || th.stgBusy || th.edit){ cxNote(ev, 'Önce hazırlanan eki ya da düzeltmeyi bitir; sonra konum gönder.', false); return; }
+  d = ta.value; txt = czLocText(l.la, l.lo);
+  ta.value = txt;
+  fn();
+  if (ta.value === txt) ta.value = d; else if (!ta.value && d) ta.value = d;
+  ev.grow();
+  if (ta.value) czDraftSet(ev, ta.value);
+  vrSync();
+}
+
+/* ----- okunmamış çizgisinin altındaki «↓» düğmesi ----- */
+function czDnSync(ev){
+  var L = $('#' + ev.pre + 'List'), b = $('#' + ev.pre + 'Dn'), th, far, a, i, m, me, n = 0, base, em;
+  if (!L || !b) return;
+  th = cxTh(ev.th());
+  far = L.scrollHeight - L.scrollTop - L.clientHeight;
+  if (th.czScr){ th.czScr = false; if (far < 160 || th.czF){ czScrollUnr(ev); far = L.scrollHeight - L.scrollTop - L.clientHeight; } }
+  try { a = czVis(ev, cxView(ev.all())); } catch(e){ return; }
+  me = ev.me();
+  if (far < 70){ for (i = 0; i < a.length; i++) if (a[i].t > (th.czBase || 0)) th.czBase = a[i].t; }
+  base = th.czBase || 0;
+  for (i = 0; i < a.length; i++){ m = a[i]; if (!m.tomb && !m.wait && m.t > base && m.n !== me) n++; }
+  b.hidden = far < 220;
+  em = $('em', b);
+  if (em){ em.hidden = !n; em.textContent = n > 99 ? '99+' : String(n); }
+  b.style.bottom = Math.max(10, L.parentNode.clientHeight - (L.offsetTop + L.offsetHeight) + 12) + 'px';
+}
+
+/* ----- sesli mesaj: dalga çizgisi, hız (1× · 1,5× · 2×), göndermeden önce dinle ----- */
+var CZ_WAVE_N = 28;
+function czWaveHTML(key, n, on){                                              /* mesajın kendisinde dalga verisi yok: ek kimliğinden üretilen sabit görünüm */
+  var s = 0, i, h = '', v, k = String(key || 'x');
+  for (i = 0; i < k.length; i++) s = (s * 31 + k.charCodeAt(i)) % 2147483647;
+  if (!s) s = 7;
+  for (i = 0; i < n; i++){
+    s = (s * 48271) % 2147483647;
+    v = 26 + Math.round((s % 1000) / 1000 * 68);
+    h += '<b' + (i < on ? ' class="on"' : '') + ' style="height:' + v + '%"></b>';
+  }
+  return h;
+}
+function czProg(a, dd){                                                        /* 0–1: tarayıcı süreyi bilmiyorsa (kayıt .weba ise «sonsuz» döner) dosya adındaki süre kullanılır */
+  var d = a && a.duration && isFinite(a.duration) ? a.duration : dd;
+  return a && d > 0 ? Math.min(1, a.currentTime / d) : 0;
+}
+function vrAttHTML(m){
+  var d = vrDur(m.an), mine = VR.aid === m.a, on = mine && VR.au && !VR.au.paused, p = mine && VR.au ? czProg(VR.au, d) : 0, rt = czRateTxt(CZ.rate);
+  return '<span class="caw"><button type="button" class="cau' + (on ? ' pl' : '') + '" data-cx="att" data-a="' + esc(m.a) + '" data-d="' + d + '" aria-label="' + esc('Sesli mesaj, ' + vrClock(d) + (on ? ', duraklat' : ', dinle')) + '">'
+    + '<span class="cau-p">' + (on ? IC.pause : IC.play) + '</span><span class="cau-w wv" aria-hidden="true">' + czWaveHTML(m.a, CZ_WAVE_N, Math.round(p * CZ_WAVE_N)) + '</span><span class="cau-d">' + vrClock(d) + '</span></button>'
+    + '<button type="button" class="cau-sp" data-cx="spd" aria-label="' + esc('Oynatma hızı ' + rt + '. Değiştirmek için dokun.') + '">' + rt + '</button></span>';
+}
+function vrPlayUi(){
+  var bs = document.querySelectorAll('.cau'), i, j, b, on, mine, p, a = VR.au, w, bars, k, d, pp, want;
+  for (i = 0; i < bs.length; i++){
+    b = bs[i]; mine = b.getAttribute('data-a') === VR.aid; on = !!(mine && a && !a.paused);
+    b.className = 'cau' + (on ? ' pl' : '') + (mine && VR.ld ? ' ld' : '');
+    pp = $('.cau-p', b); if (pp) pp.innerHTML = on ? IC.pause : IC.play;
+    p = mine && a ? czProg(a, parseInt(b.getAttribute('data-d'), 10) || 0) : 0;
+    w = $('.cau-w', b);
+    if (w){
+      bars = w.children; k = Math.round(p * bars.length);
+      for (j = 0; j < bars.length; j++){ want = j < k; if (bars[j].classList.contains('on') !== want) bars[j].classList.toggle('on', want); }
+    }
+    d = $('.cau-d', b);
+    if (d){
+      if (mine && a && a.duration && (on || a.currentTime > 0.3)) d.textContent = vrClock(a.currentTime);
+      else d.textContent = vrClock(parseInt(b.getAttribute('data-d'), 10) || 0);
+    }
+  }
+}
+function czRateSync(){
+  var bs = document.querySelectorAll('.cau-sp'), i, t = czRateTxt(CZ.rate);
+  for (i = 0; i < bs.length; i++){ bs[i].textContent = t; bs[i].setAttribute('aria-label', 'Oynatma hızı ' + t + '. Değiştirmek için dokun.'); }
+}
+function czRateNext(){
+  var r = CZ.rate === 1 ? 1.5 : (CZ.rate === 1.5 ? 2 : 1), pv = CZ.pv;
+  CZ.rate = r; LS.set(CZ_RATE, String(r));
+  try { if (VR.au) VR.au.playbackRate = r; } catch(e){}
+  try { if (pv && pv.au) pv.au.playbackRate = r; } catch(e){}
+  czRateSync();
+}
+/* kayıttan sonra gönderilmeden önce dinle: [sil] [▶] [dalga] [süre] [hız] [gönder] */
+function czPvOpen(ev, w, o){
+  czPvClose();
+  CZ.pv = { ev:ev, w:w, d:o.d, y:o.y, dur:o.dur, size:o.size, blob:o.blob, au:null, url:'', seed:String(Date.now()) };
+  czPvShow();
+}
+function czPvShow(){
+  var pv = CZ.pv, f = pv ? vrFoot(pv.w) : null, b;
+  if (!f) return;
+  b = $('.cz-pv', f); if (b) b.parentNode.removeChild(b);
+  b = el('div', 'cz-pv'); b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'Sesli mesaj, göndermeden önce dinle');
+  b.innerHTML = '<button type="button" class="cz-pvx" data-cx="pvdel" aria-label="Sesli mesajı sil">' + IC.trash + '</button>'
+    + '<button type="button" class="cz-pvp" data-cx="pvplay" aria-label="Dinle">' + IC.play + '</button>'
+    + '<span class="cau-w wv" aria-hidden="true">' + czWaveHTML(pv.seed, CZ_WAVE_N + 2, 0) + '</span><span class="cau-d" id="czPvT">' + vrClock(pv.dur) + '</span>'
+    + '<button type="button" class="cau-sp" data-cx="pvspd" aria-label="' + esc('Oynatma hızı ' + czRateTxt(CZ.rate) + '. Değiştirmek için dokun.') + '">' + czRateTxt(CZ.rate) + '</button>'
+    + '<button type="button" class="ch-send cz-pvs" data-cx="pvsend" aria-label="Sesli mesajı gönder">' + IC.send + '</button>';
+  f.appendChild(b); f.classList.add('czpv');
+  czPopsClose(pv.ev);
+}
+function czPvUi(){
+  var pv = CZ.pv, f = pv ? vrFoot(pv.w) : null, b, a, on, p, bars, k, j, want, t, pp;
+  if (!f) return;
+  b = $('.cz-pv', f); if (!b) return;
+  a = pv.au; on = !!(a && !a.paused);
+  pp = $('.cz-pvp', b); if (pp){ pp.innerHTML = on ? IC.pause : IC.play; pp.setAttribute('aria-label', on ? 'Duraklat' : 'Dinle'); }
+  p = a && pv.dur ? Math.min(1, a.currentTime / pv.dur) : 0;
+  bars = $('.cau-w', b).children; k = Math.round(p * bars.length);
+  for (j = 0; j < bars.length; j++){ want = j < k; if (bars[j].classList.contains('on') !== want) bars[j].classList.toggle('on', want); }
+  t = $('#czPvT'); if (t) t.textContent = vrClock(a && (on || a.currentTime > 0.3) ? a.currentTime : pv.dur);
+}
+function czPvPlay(){
+  var pv = CZ.pv, a, U = window.URL || window.webkitURL;
+  if (!pv) return;
+  if (pv.au){
+    if (pv.au.paused){ try { pv.au.playbackRate = CZ.rate; pv.au.play(); } catch(e){} } else { try { pv.au.pause(); } catch(e){} }
+    czPvUi(); return;
+  }
+  try { if (VR.au) VR.au.pause(); } catch(e){}
+  try { pv.url = U.createObjectURL(pv.blob); a = new Audio(pv.url); } catch(e){ cxNote(pv.ev, 'Bu cihaz sesi çalamıyor.', false); return; }
+  pv.au = a;
+  try { a.playbackRate = CZ.rate; } catch(e){}
+  a.addEventListener('timeupdate', czPvUi);
+  a.addEventListener('pause', czPvUi);
+  a.addEventListener('ended', function(){ try { a.currentTime = 0; } catch(e){} czPvUi(); });
+  a.addEventListener('error', function(){ cxNote(pv.ev, 'Bu cihaz bu sesi çalamıyor.', false); });
+  try { var pr = a.play(); if (pr && pr.then) pr.then(czPvUi, function(){ czPvUi(); }); } catch(e){}
+  czPvUi();
+}
+function czPvClose(){                                                         /* sesi durdur, şeridi kaldır */
+  var pv = CZ.pv, f, b, U = window.URL || window.webkitURL;
+  CZ.pv = null;
+  if (!pv) return;
+  try { if (pv.au) pv.au.pause(); } catch(e){}
+  try { if (pv.url && U) U.revokeObjectURL(pv.url); } catch(e){}
+  f = vrFoot(pv.w);
+  if (f){ b = $('.cz-pv', f); if (b && b.parentNode) b.parentNode.removeChild(b); f.classList.remove('czpv'); }
+}
+function czPvDiscard(){ czPvClose(); vrSync(); }
+function czPvSend(){
+  var pv = CZ.pv, ev, th, fn;
+  if (!pv) return;
+  ev = pv.ev; th = cxTh(ev.th()); fn = vrSendFn(pv.w);
+  if (!fn) return;
+  if (th.edit || th.stgBusy){ cxNote(ev, 'Önce düzeltmeyi ya da hazırlanan eki bitir.', false); return; }
+  th.stg = { kind:'f', d:pv.d, y:pv.y, name:'sesli-mesaj-' + pv.dur + 'sn.' + vrExt(pv.y), size:pv.size, th:'' };
+  czPvClose();
+  fn();
+  vrSync();
+}
+function czPopsOpenClose(){ var e = VR.w ? vrEnv(VR.w) : null; if (e && czPopsOpen()) czPopsClose(e); }
+
+/* ----- yazma çubuğu: tek «+» düğmesi (Galeri · Kamera · Belge · Konum · Hazır mesaj); hızlı kamera ve emoji düğmeleri yazı alanının içinde ----- */
+function cxFoot(pre){
+  return {
+    rep: '<div class="cx-stg cx-rep" id="' + pre + 'Rep" hidden></div>',
+    stg: '<div class="cx-stg" id="' + pre + 'Stg" hidden></div>',
+    tools: '<span class="cx-tools" id="' + pre + 'Tools"><button type="button" class="cz-plus" data-cx="plus" aria-label="Ekle" aria-haspopup="menu" aria-expanded="false">' + IC.czplus + '</button></span>'
+      + '<input type="file" id="' + pre + 'Img" accept="image/*,video/*" multiple hidden tabindex="-1" aria-hidden="true">'
+      + '<input type="file" id="' + pre + 'Fil" hidden tabindex="-1" aria-hidden="true">'
+      + '<input type="file" id="' + pre + 'Cam" accept="image/*" capture="environment" hidden tabindex="-1" aria-hidden="true">'
+  };
+}
+function czToolsSync(ev){
+  var f = vrFoot(ev.pre), on = false;
+  try { on = cxTh(ev.th()).cx === true; } catch(e){}
+  if (f && f.classList.contains('cz-nc') === on) f.classList.toggle('cz-nc', !on);
+}
+function cxToolsShow(ev){
+  var t = $('#' + ev.pre + 'Tools');
+  if (t) t.hidden = false;                                                    /* «+» her zaman açık: Konum ve Hazır mesaj ek kuralı gerektirmez */
+  czToolsSync(ev);
+}
+
+/* ----- sohbet açılınca / değişince (ilk çizimden ve «okundu» yazılmadan ÖNCE) ve açıldıktan sonra ----- */
+function czPreOpen(ev, fresh){
+  var th;
+  if (!fresh) return;
+  try { th = cxTh(ev.th()); } catch(e){ return; }
+  czPvClose();                                                                 /* göndermeden bırakılan ses kaydı sohbetle birlikte gider */
+  if (CZ.sel){ var s = CZ.sel.ev; CZ.sel = null; try { czSelPaint(s); } catch(e){} }
+  czPopsClose(ev);
+  CZ.loc = null;
+  czPre(ev);
+  th.czF = true;
+}
+function czScrollUnr(ev){
+  var L = $('#' + ev.pre + 'List'), u = L ? L.querySelector('#czUnr') : null;
+  if (u) L.scrollTop = Math.max(0, L.scrollTop + u.getBoundingClientRect().top - L.getBoundingClientRect().top - 70);
+}
+function czOpened(ev){
+  var th = cxTh(ev.th()), L = $('#' + ev.pre + 'List'), ta = $('#' + ev.pre + 'In'), d, shared = ev.pre === 'dm' || ev.pre === 'bc';
+  if (!L) return;
+  czToolsSync(ev);
+  czWpApply(ev);
+  if (th.czF){
+    th.czF = false;
+    if (ta && !th.edit){
+      d = czDraftGet(ev);
+      if (shared || !ta.value){ if (ta.value !== d){ ta.value = d; try { ev.grow(); } catch(e){} } }
+    }
+    if (th.czOn) czScrollUnr(ev);
+    try { vrSync(); } catch(e){}
+  }
+  czDnSync(ev);
+}
+
+/* ----- mesajı sağa kaydır = yanıtla; sola kaydır = Mesaj bilgisi ----- */
+function cxSwHint(){
+  var h = document.createElement('span'), r = SW.lock === 'r';
+  h.className = 'mi-sw' + (r ? ' rp' : ''); h.setAttribute('aria-hidden', 'true'); h.innerHTML = '<i>' + (r ? IC.reply : IC.minfo) + '</i><b>' + (r ? 'Yanıtla' : 'Bilgi') + '</b>';
+  SW.row.appendChild(h); SW.hint = h;
+  if (SW.hit) h.classList.add('on');
+}
+function cxSwAdopt(){                                                          /* satır yeniden çizildiyse yenisini bul ve oradan devam et */
+  var r = SW.row, id, L, c, i;
+  if (!r) return false;
+  if (document.documentElement.contains(r)) return true;
+  id = r.getAttribute('data-mid');
+  L = SW.ev ? $('#' + SW.ev.pre + 'List') : null;
+  c = L ? L.querySelectorAll('.cm') : [];
+  for (i = 0; i < c.length; i++) if (c[i].getAttribute('data-mid') === id) break;
+  if (i >= c.length){ cxSwReset(false); return false; }                        /* mesaj artık yok */
+  SW.row = c[i];
+  if (SW.lock === 'h' || SW.lock === 'r'){ SW.row.classList.add('swp'); cxSwHint(); }
+  return true;
+}
+function cxSwStart(ev0, e){
+  var t = e.touches, b = e.target, g = e.target, ev = ev0 && ev0.cur ? ev0.cur() : ev0, th;
+  cxSwReset(false);
+  if (!ev || !ev.th || !t || t.length !== 1 || (CXS.sheet && !$('#cxs').hidden) || CZ.sel) return;
+  th = ev.th();
+  SW.canL = th.cx === true; SW.canR = th.cp === true;                          /* sola: Mesaj bilgisi (ek kuralı) · sağa: Yanıtla (yanıt kuralı) */
+  if (!SW.canL && !SW.canR) return;
+  while (b && !(b.classList && b.classList.contains('cm'))) b = b.parentNode;
+  if (!b || !b.getAttribute('data-mid') || b.classList.contains('tomb') || b.classList.contains('wait')) return;
+  SW.row = b; SW.ev = ev; SW.x0 = t[0].clientX; SW.y0 = t[0].clientY; SW.lock = ''; SW.hit = false;
+  SW.tg = g;
+  g.addEventListener('touchmove', cxSwOnMove, { passive:true });
+  g.addEventListener('touchend', cxSwOnEnd, { passive:true });
+  g.addEventListener('touchcancel', cxSwOnCancel, { passive:true });
+}
+function cxSwMove(e){
+  var t = e.touches && e.touches[0], dx, dy, tx, on, r;
+  if (!SW.row || !t) return;
+  if (!cxSwAdopt()) return;
+  dx = t.clientX - SW.x0; dy = t.clientY - SW.y0;
+  if (!SW.lock){
+    if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)){ cxSwReset(false); return; }              /* dikey kaydırma: yazışmayı kaydırıyor */
+    if (dx < -10 && -dx > Math.abs(dy) * 1.4 && SW.canL){ SW.lock = 'h'; SW.row.classList.add('swp'); cxSwHint(); }
+    else if (dx > 10 && dx > Math.abs(dy) * 1.4 && SW.canR){ SW.lock = 'r'; SW.row.classList.add('swp'); cxSwHint(); }
+    else return;
+  }
+  r = SW.lock === 'r';
+  if (r) tx = dx < 0 ? 0 : (dx > SW_MAX ? SW_MAX + (dx - SW_MAX) * 0.25 : dx);
+  else tx = dx > 0 ? 0 : (dx < -SW_MAX ? -SW_MAX + (dx + SW_MAX) * 0.25 : dx);
+  SW.row.style.transform = 'translateX(' + Math.round(tx) + 'px)';
+  if (SW.hint) SW.hint.style.opacity = String(Math.min(1, (r ? dx : -dx) / 44));
+  on = r ? dx >= SW_GO : dx <= -SW_GO;
+  if (on !== SW.hit){
+    SW.hit = on;
+    if (SW.hint) SW.hint.classList.toggle('on', on);
+    if (on){ try { if (navigator.vibrate) navigator.vibrate(8); } catch(x){} }
+  }
+}
+function cxSwEnd(ok){
+  var go, id = '', ev = SW.ev, lock;
+  if (SW.row) cxSwAdopt();
+  lock = SW.lock;
+  go = ok && (lock === 'h' || lock === 'r') && SW.hit && SW.row;
+  if (go) id = SW.row.getAttribute('data-mid');
+  cxSwReset(true);
+  if (go && id){ if (lock === 'r') cxRepStart(ev, id); else cxMsgInfo(ev, id); }
+}
+
+/* ----- Grup bilgisi: Üyeler · Medya · Belgeler · Bağlantılar ----- */
+var CZ_TABS = [['m', 'Üyeler'], ['g', 'Medya'], ['d', 'Belgeler'], ['l', 'Bağlantılar']];
+function czGalSplit(ev){
+  var a = cxGalList(ev), o = { im:[], vd:[], fl:[] }, i, m;
+  for (i = 0; i < a.length; i++){
+    m = a[i];
+    if (m.at === 'i') o.im.push(m);
+    else if (vrIsAud(m.an)) continue;
+    else if (cxIsVidName(m.an)) o.vd.push(m);
+    else o.fl.push(m);
+  }
+  return o;
+}
+function czFileRow(ev, m, icon){
+  return '<button type="button" class="cxg-f" data-cxs="gat:' + m.id + '"><span class="cfi">' + icon + '</span><span class="cxg-ft"><b>' + esc(m.an) + '</b><i>' + esc(cxSize(m.as) + ' · ' + cxDispN(ev, m.n) + ' · ' + cxWhen(m.t)) + '</i></span></button>';
+}
+function czOlderBtn(ev){ return ev.th().more ? cxSB('gold', '', 'Eski mesajları da yükle', 'g') : ''; }
+function czMediaBody(ev){
+  var s = czGalSplit(ev), h = '', i, m;
+  if (!s.im.length && !s.vd.length) h += '<p class="cxs-e">Bu sohbette yüklü mesajlarda fotoğraf ya da video yok.</p>';
+  if (s.im.length){
+    h += '<p class="cxs-n">Fotoğraflar (' + s.im.length + ')</p><div class="cxg-g">';
+    for (i = 0; i < s.im.length; i++){
+      m = s.im[i];
+      h += '<button type="button" class="cxg-i" data-cxs="gat:' + m.id + '" aria-label="' + esc('Fotoğraf · ' + cxDispN(ev, m.n) + ' · ' + cxWhen(m.t)) + '">' + (m.th ? '<img src="' + esc(m.th) + '" alt="">' : '<span>' + IC.cam + '</span>') + '</button>';
+    }
+    h += '</div>';
+  }
+  if (s.vd.length){ h += '<p class="cxs-n">Videolar (' + s.vd.length + ')</p>'; for (i = 0; i < s.vd.length; i++) h += czFileRow(ev, s.vd[i], '🎬'); }
+  return h + czOlderBtn(ev);
+}
+function czDocsBody(ev){
+  var s = czGalSplit(ev), h = '', i;
+  if (!s.fl.length) h += '<p class="cxs-e">Bu sohbette yüklü mesajlarda belge ya da dosya yok.</p>';
+  else { h += '<p class="cxs-n">Belgeler (' + s.fl.length + ')</p>'; for (i = 0; i < s.fl.length; i++) h += czFileRow(ev, s.fl[i], IC.clip); }
+  return h + czOlderBtn(ev);
+}
+function czLinkList(ev){
+  var v, out = [], i, j, m, ls;
+  try { v = czVis(ev, cxView(ev.all())); } catch(e){ return out; }
+  for (i = v.length - 1; i >= 0 && out.length < 60; i--){
+    m = v[i];
+    if (m.tomb || m.wait || !cxShowText(m) || czLocOf(m.m)) continue;
+    ls = czLinksOf(m.m);
+    for (j = 0; j < ls.length && out.length < 60; j++) out.push({ m:m, u:ls[j] });
+  }
+  return out;
+}
+function czHost(u){ var s = String(u).replace(/^https?:\/\//i, '').replace(/^www\./i, ''), i = s.search(/[\/?#:]/); return i > 0 ? s.slice(0, i) : s; }
+function czLinksBody(ev){
+  var a = czLinkList(ev), h = '', i, x, href;
+  if (!a.length) h += '<p class="cxs-e">Bu sohbette bağlantı yok. Mesajlarda yazılan web adresleri burada toplanır.</p>';
+  else h += '<p class="cxs-n">Bağlantılar (' + a.length + ')</p>';
+  for (i = 0; i < a.length; i++){
+    x = a[i]; href = /^https?:\/\//i.test(x.u) ? x.u : 'https://' + x.u;
+    h += '<div class="cxg-lw"><a class="cxg-l" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"><span class="cfi">' + IC.czlnk + '</span><span class="cxg-ft"><b>' + esc(czHost(x.u)) + '</b><i>' + esc(x.u) + '</i><i>' + esc(cxDispN(ev, x.m.n) + ' · ' + cxWhen(x.m.t)) + '</i></span></a>'
+      + '<button type="button" class="cxs-sb" data-cxs="sgo:' + x.m.id + '">Mesaja git</button></div>';
+  }
+  return h + czOlderBtn(ev);
+}
+function cxGiBody(ev){
+  var t = CXS.gtab;
+  if (t === 'g') return '<div class="gi-media">' + czMediaBody(ev) + '</div>';
+  if (t === 'd') return '<div class="gi-media">' + czDocsBody(ev) + '</div>';
+  if (t === 'l') return '<div class="gi-media">' + czLinksBody(ev) + '</div>';
+  return cxGiList(ev);
+}
+function cxGiTabs(){
+  var t = CXS.gtab && /^[gdl]$/.test(CXS.gtab) ? CXS.gtab : 'm', h = '', i, on;
+  for (i = 0; i < CZ_TABS.length; i++){
+    on = CZ_TABS[i][0] === t;
+    h += '<button type="button" class="gi-tab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-cxs="gtab:' + CZ_TABS[i][0] + '">' + CZ_TABS[i][1] + '</button>';
+  }
+  return h;
+}
+function cxRoomHTML(ev){
+  var ppl = cxRoomPeople(ev), rc = ev.pre === 'rc';
+  CXS.rm = { ev:ev, ppl:ppl };                                                 /* ekrandaki sıra ile dokunma anındaki sıra aynı kalsın */
+  return '<div class="cxf" id="cxfRoom">' + cxfTop('', 'close', 'Geri')
+    + '<div class="cxf-hero"><span class="gi-gav' + (ev.pre === 'md' ? ' md' : '') + '" aria-hidden="true">' + (ev.pre === 'md' ? IC.mdg : IC.rcg) + '</span><h2 class="cxf-name">' + esc(cxRoomTitle(ev)) + '</h2>'
+    + '<div class="cxf-sub" id="giSub">' + esc(cxGiSub(ppl.length)) + '</div><div class="cxf-desc">' + esc(cxGrpDesc(ev)) + '</div></div>'
+    + '<div class="cxf-acts c' + (rc ? 3 : 4) + '">'
+    + '<button type="button" class="cxf-act" data-cxs="srch">' + IC.gsr + '<span>Ara</span></button>'
+    + '<button type="button" class="cxf-act" data-cxs="starl">' + IC.star + '<span>Yıldızlı</span></button>'
+    + mtActHTML(ev)
+    + '<button type="button" class="cxf-act" data-cxs="czexpo">' + IC.czexp + '<span>Aktar</span></button></div>'
+    + '<div class="cxf-list cz-rl">' + cxfLi('czwpo', IC.czwp, 'Duvar kâğıdı', CZ_WPN[czWpGet(ev)]) + '</div>'
+    + '<div class="gi-tabs c4" id="giTabs" role="tablist" aria-label="Bölümler">' + cxGiTabs() + '</div>'
+    + '<div id="giHead">' + cxGiHead() + '</div>'
+    + '<div id="giBody" role="tabpanel">' + cxGiBody(ev) + '</div><div class="cxf-end"></div></div>';
+}
+
+/* ----- sohbeti dışa aktar (.txt) ----- */
+function czExportAsk(ev){
+  var v = czVis(ev, cxView(ev.all())), n = 0, i, th = ev.th();
+  for (i = 0; i < v.length; i++) if (!v[i].tomb && !v[i].wait) n++;
+  cxSheetOpen(ev, 'exp', '<div class="cxs-h">Sohbeti dışa aktar</div><p class="cxs-n">Bu telefonda yüklü ' + n + ' mesaj, tarih ve saatiyle bir metin dosyasına (.txt) yazılır. Fotoğraf ve dosyaların kendisi girmez; yerlerinde türü ya da adı yazar.'
+    + (th.more ? ' Daha eski mesajlar için önce Medya sekmesindeki «Eski mesajları da yükle»yi kullan.' : '') + '</p>'
+    + (n ? cxSB('czexp', IC.czexp, 'Metin dosyası olarak kaydet') : '') + cxSB('czwpx', '', 'Grup bilgisine dön', 'g') + cxSB('close', '', 'Kapat', 'g'));
+}
+function czExport(ev){
+  var v = czVis(ev, cxView(ev.all())), out = [], i, m, d = new Date(), ti = cxRoomTitle(ev), nm, blob;
+  for (i = 0; i < v.length; i++){
+    m = v[i];
+    if (m.tomb || m.wait) continue;
+    out.push('[' + czStamp(m.t) + '] ' + cxDispN(ev, m.n) + ': ' + czMsgText(ev, m));
+  }
+  if (!out.length){ cxSheetClose(); cxNote(ev, 'Dışa aktarılacak mesaj yok.', false); return; }
+  nm = ('Sohbet ' + ti + ' ' + d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate())).replace(/[^A-Za-z0-9À-ɏ ._-]+/g, ' ').replace(/\s+/g, ' ').replace(/^ | $/g, '') + '.txt';
+  try { blob = new Blob(['﻿' + ti + '\nDışa aktarma: ' + czStamp(d.getTime()) + '\n\n' + out.join('\n')], { type:'text/plain;charset=utf-8' }); } catch(e){ cxSheetClose(); cxNote(ev, 'Dosya hazırlanamadı.', false); return; }
+  cxSheetClose();
+  cxSave(blob, nm);
+  cxNote(ev, 'Sohbet dosyaya kaydedildi (' + out.length + ' mesaj).', true);
+}
+
+/* ----- duvar kâğıdı (bu sohbet için, bu telefonda) ----- */
+function czWpSheet(ev){
+  var cur = czWpGet(ev), h = '<div class="cxs-h">Duvar kâğıdı</div><p class="cxs-n">Yalnız bu sohbet için ve yalnız bu telefonda geçerli.</p><div class="cz-wpg" role="group" aria-label="Duvar kâğıdı seçenekleri">', i;
+  for (i = 0; i < CZ_WPN.length; i++){
+    h += '<button type="button" class="cz-wp' + (i === cur ? ' on' : '') + '" data-cxs="czwp:' + i + '" aria-pressed="' + (i === cur ? 'true' : 'false') + '"><span class="cz-wpt" data-wp="' + i + '">' + (i === cur ? '<i>' + IC.czchk + '</i>' : '') + '</span><span>' + esc(CZ_WPN[i]) + '</span></button>';
+  }
+  h += '</div>' + cxSB('czwpx', '', 'Grup bilgisine dön', 'g') + cxSB('close', '', 'Kapat', 'g');
+  cxSheetOpen(ev, 'wp', h);
+}
+
+/* ----- gönderim hazırlığı: gönderilen mesajın taslağı silinir (eski cxPrep → cxPrep1) ----- */
+function cxPrep(ev, ta){ var r = cxPrep1(ev, ta); if (r) czDraftClear(ev); return r; }
+
+/* ----- bir kez kurulum ----- */
+CZ.rate = czRate();
 
 /* ================= 14. sürüm: Kurdele söz · madalya efektleri · podyum · (i) bilgi penceresi =================
    Söz: her açılışta (yeni açılış = sayfa açılınca ya da uygulamadan 2 dk'dan uzun ayrılıp dönünce), her seferinde farklı söz; × yalnız o açılışta kapatır.
@@ -25947,7 +27235,7 @@ IC.star = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 IC.starf = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.3l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.7l6-.9z"/></svg>';
 
 function cxSnip(m, n){                                                         /* mesajın kısa metni; yalnız eki olan mesajda ek yazısı */
-  var t = cxShowText(m) ? String(m.m) : cxPh(m);
+  var t = cxShowText(m) ? czPrev(m.m) : cxPh(m);
   t = t.replace(/\s+/g, ' ').replace(/^ | $/g, '');
   return t.length > n ? t.slice(0, n - 1) + '…' : t;
 }
@@ -25955,7 +27243,7 @@ function cxSelecting(){ try { var s = window.getSelection ? window.getSelection(
 /* ----- sohbet medya galerisi (45. sürüm) ----- */
 function cxGalList(ev){
   var v, out = [], i;
-  try { v = cxView(ev.all()); } catch(e){ return out; }
+  try { v = czVis(ev, cxView(ev.all())); } catch(e){ return out; }
   for (i = v.length - 1; i >= 0; i--) if (v[i] && !v[i].tomb && !v[i].wait && v[i].a) out.push(v[i]);
   return out;
 }
@@ -25980,13 +27268,13 @@ function cxGalOlder(ev){
   setTimeout(function(){
     if (!CXS.sheet || CXS.sheet.ev !== ev) return;
     if (CXS.sheet.id === 'gal') $('#cxsP').innerHTML = cxGalHTML(ev);
-    else if (CXS.sheet.id === 'room' && CXS.gtab === 'g' && $('#giBody')) $('#giBody').innerHTML = cxGiBody(ev);
+    else if (CXS.sheet.id === 'room' && CXS.gtab && CXS.gtab !== 'm' && $('#giBody')) $('#giBody').innerHTML = cxGiBody(ev);
   }, 1500);
 }
 /* ----- sohbet içinde arama (#35) ----- */
 function cxTrl(t){ return String(t == null ? '' : t).replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase(); }
 function cxSrchFind(ev, q){
-  var v = cxView(ev.all()), out = [], i, m, hay;
+  var v = czVis(ev, cxView(ev.all())), out = [], i, m, hay;
   q = cxTrl(q).replace(/^\s+|\s+$/g, '');
   if (q.length < 2) return null;
   for (i = v.length - 1; i >= 0; i--){
@@ -26181,6 +27469,7 @@ function cxPinDel(ev, id){
 /* ----- işlem sayfasındaki yeni eylemler (cxSheetAct bilinmeyen eylemi buraya verir) ----- */
 function cxAct29(ev, id, a){
   var i = a.indexOf(':'), k = i > 0 ? a.slice(0, i) : a, p = i > 0 ? a.slice(i + 1) : '', r, x, l, j;
+  if (czAct(ev, id, a)) return;                                                  /* 92. sürüm: Benden sil, konum, hazır mesaj, duvar kâğıdı, dışa aktar */
   if (k === 'rep'){ cxSheetClose(); cxRepStart(ev, id); }
   else if (k === 'star'){ r = cxStarToggle(ev, id); cxSheetClose(); if (r !== null){ ev.render(false); cxNote(ev, r ? 'Yıldızlandı. Yıldızlılar üstteki ★ düğmesinde.' : 'Yıldız kaldırıldı.', true); } }
   else if (k === 'pin'){ cxSheetClose(); cxPinToggle(ev, id); }
