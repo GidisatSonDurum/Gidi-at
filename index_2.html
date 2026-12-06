@@ -3194,6 +3194,17 @@ body.kpm .sqc.kx .sqtg.go{display:block}
 .hb-tx b{font-size:calc(16px*var(--fz,1))}
 .hb-tx i{margin-top:1px;font-size:calc(13px*var(--fz,1))}
 .hb-em{margin:30px 18px;text-align:center;font-size:calc(15px*var(--fz,1));line-height:1.5;color:var(--ink2)}
+/* 90. sürüm: Hızlı erişim ana listesi — iki sütun kutular (en uzun sözcük «Kampanyaları» sığmıyorsa tek sütun, geniş ekranda 3 sütun); kutudaki küçük yazılar yalnız ekran okuyucuya */
+.hb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(66px + 96px*var(--fz,1)),1fr));gap:9px}
+@media (min-width:600px){.hb-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hb-grid .hb-tile{min-height:54px;margin:0;padding:8px 8px 8px 9px;border-radius:15px}
+.hb-grid .hb-ti{width:38px;height:38px;margin-right:8px;border-radius:12px}
+.hb-grid .hb-ti svg{width:21px;height:21px}
+.hb-grid .hb-tx b{font-size:calc(14.5px*var(--fz,1));line-height:1.2;letter-spacing:-.015em;overflow-wrap:anywhere}
+.hb-grid .hb-tx i,.hb-grid .sglk{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hb-grid .hb-go{display:none}
+.hb-grid .kzlk{font-size:0;gap:0;margin-left:5px;padding:3px;vertical-align:-2px}
+.hb-grid .hb-nw{position:absolute;top:-7px;right:9px;margin:0;padding:1px 8px;font-size:calc(12px*var(--fz,1));line-height:1.4;box-shadow:0 0 0 2px var(--bg)}
 /* ================= 34. sürüm: görünüm paketi (39, 40, 42, 49, 52, 53) ================= */
 /* --- 40: şube kartı HEP AÇIK (⌄ düğmesi ve tek satırlık özet yok); telefon düzeninde kompakt kutular --- */
 .kpc,.kpx,.kprow{display:none!important}
@@ -14414,24 +14425,24 @@ function ozGo(){
 }
 function ozTile(){ return '<button type="button" class="hb-tile" data-hb="oz"><span class="hb-ti">📊</span><span class="hb-tx"><b>Yayın özeti</b><i>Şube şube son yayınlar ve kimin okuduğu</i></span><span class="hb-go">' + IC.hchev + '</span></button>'; }
 function hubHome(ts){
-  var h = '', i, k, any, j;
+  var h = '', g = '', i, k, any, j;
   if (!ts.length) return '<p class="hb-em">' + (BG.on ? 'Önce bir şubenin bağlantısını ekle.' : 'Önce mağazaya bağlan (Ayarlar).') + '</p>';
   if (hubXlOn()) h += '<div class="hb-xl"><b class="hb-xlt">Son Durum Yükle</b><div id="xlSlotH"></div></div>';
-  if (hubRowOn('sq', ts)) h += sqHubTile();
-  if (hubRowOn('kz', ts)) h += kzHubTile();
-  if (hubRowOn('sg', ts)) h += sgHubTile();
-  if (hubRowOn('cs', ts)) h += csHubTile();
-  if (hubRowOn('fb', ts)) h += fbHubTile();
-  if (BG.on && FEAT_GV) h += ozTile();
+  if (hubRowOn('sq', ts)) g += sqHubTile();
+  if (hubRowOn('kz', ts)) g += kzHubTile();
+  if (hubRowOn('sg', ts)) g += sgHubTile();
+  if (hubRowOn('cs', ts)) g += csHubTile();
+  if (hubRowOn('fb', ts)) g += fbHubTile();
+  if (BG.on && FEAT_GV) g += ozTile();
   for (i = 0; i < HB_SEC.length; i++){
     k = HB_SEC[i].k; any = false;
     if (!hubRowOn(k, ts)) continue;
     for (j = 0; j < ts.length; j++) if (hubIsNew(ts[j].id, k)){ any = true; break; }
-    h += '<button type="button" class="hb-tile" data-hb="sec" data-k="' + k + '"><span class="hb-ti">' + HB_IC[k] + '</span><span class="hb-tx"><b>' + esc(HB_SEC[i].n) + '</b><i>' + esc(hubTileSub(k, ts)) + '</i></span>'
+    g += '<button type="button" class="hb-tile" data-hb="sec" data-k="' + k + '"><span class="hb-ti">' + HB_IC[k] + '</span><span class="hb-tx"><b>' + esc(HB_SEC[i].n) + '</b><i>' + esc(hubTileSub(k, ts)) + '</i></span>'
       + (any ? '<span class="hb-nw">Yeni</span>' : '') + '<span class="hb-go">' + IC.hchev + '</span></button>';
   }
-  if (!h) h = '<p class="hb-em">' + (hubLoaded(ts) ? 'Şimdilik gösterilecek bir şey yok.' : 'Yükleniyor…') + '</p>';
-  return h;
+  if (!h && !g) h = '<p class="hb-em">' + (hubLoaded(ts) ? 'Şimdilik gösterilecek bir şey yok.' : 'Yükleniyor…') + '</p>';
+  return h + (g ? '<div class="hb-grid">' + g + '</div>' : '');                    /* 90. sürüm: kutular iki sütun (hb-grid) */
 }
 function hubXlOn(){ return !BG.on && !!E.xlHost && lgCanXl(); }                     /* 32. sürüm: «Son Durum Yükle» Hızlı erişim'de (müdür, müdür yardımcısı) */
 function hubXlStash(){ if (typeof stashXl === 'function') stashXl(); }
@@ -16435,8 +16446,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 89;
-var FUN_VER = 11;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 90;
+var FUN_VER = 12;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
