@@ -49,10 +49,46 @@ function tagOf(m){
   return m.id ? 'gk-' + clean(m.id, 40) : '';
 }
 
+/* Sessiz sohbet: gönderen cihaz sohbet haberlerine «gk-c-…» etiketi koyar (şube grubu: gk-c-ch, Bölge: gk-c-rc, Müdürler: gk-c-md, kişiye özel: gk-c-<12 karakter>).
+   Sayfa, bu telefonda sessize alınan sohbetleri { etiket: bitiş (ms) | -1 (her zaman) } olarak 'app-mute' notuna yazar. Etiket orada varsa bildirim ses ve titreşimsiz,
+   en sade hâliyle açılır ve birkaç saniye sonra kendiliğinden kapanır: iPhone, her haber için bir bildirim gösterilmesini ister; göstermeyen aboneliği iptal eder. */
+function chatTag(m){
+  var t = m && m.tags, i;
+  if (Array.isArray(t)) for (i = 0; i < t.length; i++)
+    if (typeof t[i] === 'string' && /^gk-c-[0-9a-z]{2,12}$/.test(t[i])) return t[i];
+  return '';
+}
+function mutedChat(note, tag){
+  var o;
+  if (!tag || !note) return false;
+  try { o = JSON.parse(note); } catch(e){ return false; }
+  if (!o || typeof o !== 'object' || !Object.prototype.hasOwnProperty.call(o, tag)) return false;
+  return o[tag] === -1 || (typeof o[tag] === 'number' && o[tag] > Date.now());
+}
+function showMuted(){
+  var tag = 'gk-sessiz';
+  return saved('app-icon').then(function(ic){
+    var o = { body: 'Sessiz sohbette yeni mesaj', lang: 'tr', silent: true, tag: tag };
+    if (ic && ic.indexOf(self.registration.scope) === 0) o.icon = ic;
+    return self.registration.showNotification('Gidişat', o);
+  }).then(function(){
+    return new Promise(function(res){ setTimeout(res, 2500); });
+  }).then(function(){
+    return self.registration.getNotifications({ tag: tag }).then(function(l){
+      var i;
+      for (i = 0; i < l.length; i++){ try { l[i].close(); } catch(e){} }
+    });
+  });
+}
+function showMsg(m){ return show(clean(m.title, 80) || 'Gidişat', clean(m.message, 900), tagOf(m)); }
+
 function notice(data){
-  var m = data && data.message;
-  if (data && data.event === 'message' && m && (m.event === 'message' || m.event == null))
-    return show(clean(m.title, 80) || 'Gidişat', clean(m.message, 900), tagOf(m));
+  var m = data && data.message, ct;
+  if (data && data.event === 'message' && m && (m.event === 'message' || m.event == null)){
+    ct = chatTag(m);
+    if (!ct) return showMsg(m);
+    return saved('app-mute').then(function(q){ return mutedChat(q, ct) ? showMuted() : showMsg(m); });
+  }
   if (data && data.event === 'subscription_expiring')
     return show('Bildirim süresi doluyor', 'Uygulamayı bir kez açman yeter.', 'gk-sure');
   return show('Yeni bildirim', 'Uygulamayı açıp bak.', 'gk-yeni');

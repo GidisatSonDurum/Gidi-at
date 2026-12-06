@@ -4428,6 +4428,93 @@ html.kbd .cz-pv{bottom:7px}
 .cxs-e.er{color:#FF9DB0}
 html[data-theme="light"] .cxs-e.er{color:#CC2748}
 .cz-plus:focus-visible,.cz-em:focus-visible,.cz-cm:focus-visible,.cz-mi:focus-visible,.cz-qi:focus-visible,.cz-f:focus-visible,.cz-e:focus-visible,.cz-etb:focus-visible,.cz-sb:focus-visible,.cz-dn:focus-visible,.cau-sp:focus-visible,.cz-pv button:focus-visible,.cloc:focus-visible,.cxg-l:focus-visible,.cz-wp:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+
+/* ===== 15. sürüm (derleme 93): Sohbetler listesi ===== */
+.dl-sb{display:flex;align-items:center;gap:2px;padding:calc(8px + env(safe-area-inset-top)) 8px 4px;background:var(--card)}
+.dl-sb[hidden]{display:none}
+.dl-sb b{font-size:calc(19px*var(--fz,1));font-weight:800;margin-left:4px}
+.dl-sp{flex:1}
+.dl-sx,.dl-sa{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.dl-sx svg,.dl-sa svg{width:22px;height:22px}
+.dl-sa[hidden]{display:none}
+.dl-sa.on{color:var(--cy)}
+.dl-sx:active,.dl-sa:active{background:var(--fill)}
+#dml.dl-sel .dml-top{display:none}
+#dml.dl-sel .dmr-x{display:none}
+#dml.dl-ar .dml-f{display:none}
+.dml-f{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dml-f::-webkit-scrollbar{display:none}
+.dml-f button.dlx{display:inline-flex;align-items:center}
+.dlx-d{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#F5A623}
+.dml-f button.dlx em{font-style:normal;font-size:.86em;font-weight:800;margin-left:6px;opacity:.85}
+.dml-f button.dlp{padding:6px 11px;color:var(--cy)}
+.dml-f button.dlp svg{width:16px;height:16px;display:block}
+.dml-f button.dlp:active{background:var(--line)}
+
+/* satır: üstte iki açık kaydırma eylemi, altında yüzey */
+.dmrw{overflow:hidden;position:relative;display:block}
+.dmrs{position:relative;display:flex;align-items:stretch;background:var(--card);touch-action:pan-y;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.dmrw.sw .dmrs{will-change:transform}
+.dmrw .dmu{visibility:hidden}
+.dmrw.sw .dmu{visibility:visible}
+.dmrs.dg{transition:none}
+.dmrw.sel .dmrs{background:linear-gradient(rgba(var(--cyRgb),.16),rgba(var(--cyRgb),.16)),var(--card)}
+.dmu{position:absolute;top:0;bottom:0;display:flex;width:128px}
+.dmu.l{left:0}
+.dmu.r{right:0}
+.dmu-b{flex:1;min-width:0;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font:inherit;font-size:calc(12px*var(--fz,1));font-weight:700;cursor:pointer}
+.dmu-b svg{width:22px;height:22px}
+.dmu-b.u{background:#2F6BFF}
+.dmu-b.p{background:#0E9AA7}
+.dmu-b.m{background:#F08A00}
+.dmu-b.a{background:#5B6B8C}
+.dmu-b:active{filter:brightness(.92)}
+.dmr-a{position:relative}
+.dmr-ck{display:none;position:absolute;right:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;background:var(--cy);color:#fff;border:2px solid var(--card);place-items:center}
+.dmr-ck svg{width:11px;height:11px}
+.dmrw.sel .dmr-ck{display:grid}
+.dmr-1 small{display:inline-flex;align-items:center;gap:0}
+.dmr-1 small svg{width:13px;height:13px;margin-right:4px;opacity:.8;flex:none}
+.dmr-2 > span:first-child{flex:1;min-width:0}
+.dmr-2 .dmr-rt{flex:none;display:flex;align-items:center;gap:6px;overflow:visible;margin-left:auto}
+.dmr-2 i.mu{background:var(--muted);color:var(--card)}
+.dmr-2 i.dt{min-width:12px;width:12px;height:12px;padding:0;border-radius:50%;line-height:12px}
+.dmr-pn{display:inline-flex;font-style:normal;color:var(--muted)}
+.dmr-pn svg{width:15px;height:15px;transform:rotate(35deg)}
+.dmr-rt s.at{text-decoration:none;display:inline-grid;place-items:center;min-width:21px;height:21px;border-radius:50%;background:var(--cy);color:#fff;font-size:calc(12px*var(--fz,1));font-weight:800;line-height:21px}
+.dmr-2 .dr-l{color:var(--muted)}
+.dmr-2 .dr-l .dr{color:#1FA971;font-style:normal;font-weight:700}
+.dmarc .dmr-a .cav.dmg.ar{background:var(--fill) !important;color:var(--cy) !important}
+.dmarc .dmr-a .cav svg{width:22px;height:22px}
+.dmarc .dmr-m{justify-content:center}
+.dmarc .dmr-1 small{color:var(--cy);font-weight:800;font-size:calc(14px*var(--fz,1))}
+.dmarc .dmr-1 b{font-weight:700}
+.dml-l{position:relative}
+.dl-note{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));width:max-content;max-width:88%;padding:10px 16px;border-radius:14px;background:rgba(20,26,44,.94);color:#fff;font-size:calc(14px*var(--fz,1));font-weight:650;line-height:1.35;text-align:center;box-shadow:0 6px 22px rgba(0,0,0,.32);z-index:3;pointer-events:none}
+.dl-note[hidden]{display:none}
+
+/* kartlar */
+.dmc-n{margin:12px 2px 0;font-size:calc(13px*var(--fz,1));line-height:1.4;color:var(--muted)}
+.dmc-i.dlc svg{color:var(--muted)}
+.dmc-i.dlc.on svg{color:#1FA971}
+.dmc-i.dlc.on{font-weight:800}
+.dl-nw{margin-top:10px}
+.dl-in{width:100%;margin-top:12px;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--fill);color:var(--ink);font:inherit;font-size:16px;box-sizing:border-box}
+.dl-in:focus{outline:2px solid var(--cy);outline-offset:1px}
+.dl-sg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dl-sg button{border:0;border-radius:999px;padding:7px 13px;background:var(--fill);color:var(--ink2);font:inherit;font-size:calc(13.5px*var(--fz,1));font-weight:700;cursor:pointer}
+.dmc-b .shb.dl-bad{background:#D8213E;color:#fff}
+#dmcw.dl-top .dmc-p{top:calc(14px + env(safe-area-inset-top));bottom:auto;border-radius:22px;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+
+/* sohbet bilgisi: Sessiz düğmesi */
+.cxf-acts.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-left:10px;padding-right:10px}
+.cxf-acts.c5 .cxf-act{padding-left:1px;padding-right:1px}
+.cxf-acts.c5 .cxf-act span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(12.5px*var(--fz,1))}
+.cxf-acts.c5 .cxf-act svg{width:23px;height:23px}
+@media (max-width:340px){ .cxf-acts.c5{gap:4px;padding-left:6px;padding-right:6px} .cxf-acts.c5 .cxf-act span{font-size:calc(11.5px*var(--fz,1))} }
+.cxf-act.dlmub.on{border-color:#F08A00;box-shadow:0 0 0 1.5px rgba(240,138,0,.35) inset}
+.cxf-act.dlmub.on svg{color:#F08A00}
+@media (prefers-reduced-motion:reduce){ .dmrs{transition:none} }
 </style>
 </head>
 <body>
@@ -8141,11 +8228,11 @@ function sha256hex(msg){
 }
 function ntfyTopic(){ return E.cfg ? 'gk-' + sha256hex('gk-ntfy:' + E.cfg.k).slice(0, 24) : ''; }
 function ntfyName(){ var ik = ikonOf(); return ik ? ik.ad : (subeAdi() || 'Gidişat'); }
-function ntfySend(title, msg, cb, beacon, topic){
+function ntfySend(title, msg, cb, beacon, topic, ctag){
   var tp = topic || ntfyTopic(), url, x, done = false;
   function fin(ok){ if (!done){ done = true; if (cb) cb(ok); } }
   if (!tp){ fin(false); return; }
-  url = NTFY + '/' + tp + '?title=' + encodeURIComponent(title) + '&tags=' + encodeURIComponent('bar_chart');
+  url = NTFY + '/' + tp + '?title=' + encodeURIComponent(title) + '&tags=' + encodeURIComponent(ctag ? 'bar_chart,' + ctag : 'bar_chart');
   if (beacon && navigator.sendBeacon){
     try { fin(!!navigator.sendBeacon(url, new Blob([msg], { type:'text/plain;charset=UTF-8' }))); return; } catch(e){}
   }
@@ -8927,7 +9014,7 @@ function cxDmInfoHTML(ev){
   return '<div class="cxf" id="cxfDm">' + cxfTop('Kişi bilgisi', 'close', 'Geri')
     + '<div class="cxf-hero">' + ring + '<h2 class="cxf-name">' + esc(p.n) + '</h2>' + (sub ? '<div class="cxf-sub">' + esc(sub) + '</div>' : '') + '</div>'
     + '<div class="cxf-acts c4"><button type="button" class="cxf-act" data-cxs="pfmsg">' + IC.chat + '<span>Mesaj</span></button><button type="button" class="cxf-act clx" data-cxs="pfvid">' + IC.gvid + '<span>Görüntülü</span></button><button type="button" class="cxf-act clx" data-cxs="pfvoi">' + IC.clph + '<span>Sesli</span></button><button type="button" class="cxf-act" data-cxs="srch">' + IC.gsr + '<span>Ara</span></button></div>'
-    + '<div class="cxf-list">' + cxfLi('gal', IC.gimg, 'Medya ve dosyalar', gl ? gl + (ev.th().more ? '+' : '') : 'Yok') + cxfLi('starl', IC.star, 'Yıldızlı mesajlar', ns ? String(ns) : 'Yok') + '</div>'
+    + '<div class="cxf-list">' + cxfLi('gal', IC.gimg, 'Medya ve dosyalar', gl ? gl + (ev.th().more ? '+' : '') : 'Yok') + cxfLi('starl', IC.star, 'Yıldızlı mesajlar', ns ? String(ns) : 'Yok') + dlDmRow(ev) + '</div>'
     + '<p class="cxf-n">Telefon numarası görünmez.</p><div class="cxf-end"></div></div>';
 }
 function cxDmInfoShow(ev, keep){
@@ -9753,7 +9840,7 @@ function kswBadge(btn, v){
 }
 function kswSync(n, m){
   var both = !!(E.cfg && RC.rk), bars = document.querySelectorAll('.ksw'), i, bt, j, w;
-  if (n == null){ n = E.cfg ? chUnread() : 0; m = both ? rcUnread() : 0; }
+  if (n == null){ n = E.cfg && !dlMuted('ch') ? chUnread() : 0; m = both && !dlMuted('rc') ? rcUnread() : 0; }
   for (i = 0; i < bars.length; i++){
     bars[i].hidden = !both;
     w = bars[i].getAttribute('data-w');
@@ -9773,9 +9860,9 @@ function chBadge(){
   var b = $('#chatBadge'), btn = $('#btnChat'), n, m, t;
   if (!btn) return;
   btn.hidden = !E.cfg;
-  n = E.cfg ? chUnread() : 0;
-  m = E.cfg && RC.rk ? rcUnread() : 0;
-  t = n + m + dmUnreadAll() + mdUnread();                                                    /* tek düğmede Şube + Bölge + kişiye özel toplamı */
+  n = E.cfg && !dlMuted('ch') ? chUnread() : 0;
+  m = E.cfg && RC.rk && !dlMuted('rc') ? rcUnread() : 0;
+  t = n + m + dmUnreadAll() + (dlMuted('md') ? 0 : mdUnread());                                                    /* tek düğmede Şube + Bölge + kişiye özel toplamı */
   if (b){ b.hidden = !t; b.textContent = t > 99 ? '99+' : String(t); }
   btn.setAttribute('aria-label', (RC.rk ? 'Sohbet' : 'Şube sohbeti') + (t ? ', ' + t + ' yeni mesaj' : ''));
   kswSync(n, m);
@@ -9851,7 +9938,7 @@ function chAfter(fresh){
   for (i = 0; i < fresh.length; i++) if (fresh[i].n !== me && cxUnreadOk(fresh[i])){ c++; if (!f || fresh[i].t > f.t) f = fresh[i]; }
   chRender(false);
   if (CH.open) chMarkRead(); else chBadge();
-  if (c && !CH.open && !document.hidden && PF.bil){
+  if (c && !CH.open && !document.hidden && PF.bil && !dlMuted('ch')){
     m = czPrev(f.m); m = m.length > 60 ? m.slice(0, 57) + '…' : m;
     showToast(iniOf(f.n), c > 1 ? c + ' yeni sohbet mesajı' : f.n + ' sohbete yazdı', c > 1 ? 'Son: ' + f.n : m, chOpen, c > 1 ? '' : phFind(phTh(''), f.n));
     haber();
@@ -9898,8 +9985,8 @@ function chPutPend(id){
    böylece yazan kendi mesajının bildirimini almaz. Şube büyükse eski yol: şubenin genel konusu. */
 function chPush(who){
   var t = ntfyName(), m = who + ' sohbete mesaj yazdı';
-  if (tpNamed() && who) ntfySend(t, m, null, false, tpFrom(E.cfg.k, who));
-  else ntfySend(t, m, null, false, tpDown(E.cfg.k));                         /* Bölge bu konuyu dinlemez: şube grubu bildirimi Bölge'ye düşmez */
+  if (tpNamed() && who) ntfySend(t, m, null, false, tpFrom(E.cfg.k, who), 'gk-c-ch');
+  else ntfySend(t, m, null, false, tpDown(E.cfg.k), 'gk-c-ch');                         /* Bölge bu konuyu dinlemez: şube grubu bildirimi Bölge'ye düşmez */
 }
 function chFlushPend(){ var id; for (id in CH.pend) if (CH.pend.hasOwnProperty(id)) chPutPend(id); }
 function chSend(){
@@ -12631,13 +12718,13 @@ function bmProbe(force){
 /* Bildirim: şubenin "aşağı" ntfy konusuna kısa bir yazı. Mesaj metni YOLLANMAZ. Etiket (gk-bm-<gönderim kimliği>) aynı gönderimin bildirimlerini
    bir telefonda tek bildirimde birleştirir; sw.js bunu tanır. */
 var BM_PUSH = 'Şube sohbetinde yeni mesaj var.';
-function bmNtfy(topic, title, id, cb){
+function bmNtfy(topic, title, id, cb, ctag){
   var x, done = false;
   function fin(ok){ if (!done){ done = true; cb(ok); } }
   if (!topic){ fin(false); return; }
   try {
     x = new XMLHttpRequest();
-    x.open('POST', NTFY + '/' + topic + '?title=' + encodeURIComponent(title) + '&tags=' + encodeURIComponent('gk-bm-' + id), true);
+    x.open('POST', NTFY + '/' + topic + '?title=' + encodeURIComponent(title) + '&tags=' + encodeURIComponent('gk-bm-' + id + (ctag ? ',' + ctag : '')), true);
     x.timeout = 15000; x.setRequestHeader('Content-Type', 'text/plain;charset=UTF-8');
     x.onreadystatechange = function(){ if (x.readyState === 4) fin(x.status >= 200 && x.status < 300); };
     x.ontimeout = function(){ fin(false); }; x.onerror = function(){ fin(false); };
@@ -12646,7 +12733,7 @@ function bmNtfy(topic, title, id, cb){
 }
 function bmPush(res, row, it){
   row.ps = 'wait';
-  bmNtfy(tpDown(it.k), res.n, res.id, function(ok){ row.ps = ok ? 'ok' : 'fail'; bmDone(res); });
+  bmNtfy(tpDown(it.k), res.n, res.id, function(ok){ row.ps = ok ? 'ok' : 'fail'; bmDone(res); }, 'gk-c-ch');
 }
 function bmPut(res, row){
   var it = bmFind(row.s);
@@ -12908,7 +12995,7 @@ function bcUnread(slug){
   for (id in th.map) if (th.map.hasOwnProperty(id) && th.map[id].t > rt && th.map[id].n !== BM.name && cxUnreadOk(th.map[id])) n++;
   return n;
 }
-function bcUnreadAll(){ var n = 0; if (BC_SUBE) bmConn().forEach(function(x){ n += bcUnread(x.s); }); return n + rcUnread() + dmUnreadAll() + mdUnread(); }
+function bcUnreadAll(){ var n = 0; if (BC_SUBE) bmConn().forEach(function(x){ n += bcUnread(x.s); }); return n + (dlMuted('rc') ? 0 : rcUnread()) + dmUnreadAll() + (dlMuted('md') ? 0 : mdUnread()); }
 function bcMark(slug){
   var th = BC.th[slug];
   if (th && th.ready && (BC.rd[slug] == null || BC.rd[slug] < th.lastT)){ BC.rd[slug] = th.lastT; bcSaveRead(); }
@@ -12926,7 +13013,7 @@ function bcBadge(){
 function bcPushDown(slug, it, id, who){                                      /* mesajın metni YOK; 20 sn içinde art arda yazılanlar tek bildirim */
   if (Date.now() - (BC.lastPush[slug] || 0) < 20000) return;
   BC.lastPush[slug] = Date.now();
-  bmNtfy(tpDown(it.k), who, id, function(){});
+  bmNtfy(tpDown(it.k), who, id, function(){}, 'gk-c-ch');
 }
 function bcPut(slug, id){
   var it = bmFind(slug), th = bcTh(slug), p = th.pend[id], gen = th.gen;
@@ -16606,8 +16693,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 92;
-var FUN_VER = 14;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 93;
+var FUN_VER = 15;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -17297,7 +17384,7 @@ function dmAfter(pk, fresh){
   for (i = 0; i < fresh.length; i++) if (fresh[i].n !== me && cxUnreadOk(fresh[i])){ c++; if (!f || fresh[i].t > f.t) f = fresh[i]; }
   if (DM.open && DM.cur === pk){ dmRender(false); dmMark(); }
   dmBadges(); dmListRefresh();
-  if (c && !(DM.open && DM.cur === pk) && !document.hidden && PF.bil){
+  if (c && !(DM.open && DM.cur === pk) && !document.hidden && PF.bil && !dlMuted('d' + pk)){
     m = czPrev(f.m); m = m.length > 60 ? m.slice(0, 57) + '…' : m;
     showToast(iniOf(p ? p.n : f.n), (p ? p.n : f.n) + ' sana yazdı', c > 1 ? c + ' yeni mesaj' : m, function(){ dmOpen(pk); }, '');
     haber();
@@ -17311,7 +17398,7 @@ function dmUnread(pk){
   for (id in th.map) if (th.map.hasOwnProperty(id)){ m = th.map[id]; if (m.t > r && m.n !== me && cxUnreadOk(m)) n++; }
   return n;
 }
-function dmUnreadAll(){ var n = 0, pk; if (!dmOk()) return 0; for (pk in DM.peers) if (DM.peers.hasOwnProperty(pk)) n += dmUnread(pk); return n; }
+function dmUnreadAll(){ var n = 0, pk; if (!dmOk()) return 0; for (pk in DM.peers) if (DM.peers.hasOwnProperty(pk) && !dlMuted('d' + pk)) n += dmUnread(pk); return n; }
 function dmMark(){
   var pk = DM.cur, th = pk ? DM.th[pk] : null;
   if (DM.open && th && th.ready && (DM.rd[pk] == null || DM.rd[pk] < th.lastT)){ DM.rd[pk] = th.lastT; dmSave(); }
@@ -17357,7 +17444,7 @@ function dmPing(pk){                                                            
   body = function(o){ return '{"t":{".sv":"timestamp"},"n":' + JSON.stringify(rcMe()) + ',"m":' + JSON.stringify(JSON.stringify(o)) + '}'; };
   xhr('PUT', dmUrl(dmIk(pid), '/c/' + chId() + '.json?print=silent'), body({ k:pk, s:rcSlug(), a:dmName() }), function(){});
   xhr('PUT', dmUrl(dmIk(my), '/c/' + chId() + '.json?print=silent'), body({ k:pk, s:p.s, a:p.n }), function(){});
-  if (now - (DM.push[pk] || 0) > 60000){ DM.push[pk] = now; ntfySend(rcMe(), 'Sana özel mesaj yazdı.', null, false, tpDm(pid)); }
+  if (now - (DM.push[pk] || 0) > 60000){ DM.push[pk] = now; ntfySend(rcMe(), 'Sana özel mesaj yazdı.', null, false, tpDm(pid), 'gk-c-' + pk.slice(0, 12)); }
 }
 
 /* ----- rehber (Yeni sohbet listesi) ----- */
@@ -17570,56 +17657,16 @@ function dmPut(pk, id){
 }
 
 /* ----- Sohbetler listesi ----- */
-function dmlHTML(){
-  return '<div class="ch-wrap"><div class="dml-top"><button class="ch-back" type="button" data-dl="close" aria-label="Geri">' + IC.back + '</button><b id="dmlTitle">Sohbetler</b>'
-    + '<button type="button" class="dml-pen" data-dl="new" aria-label="Yeni sohbet">' + IC.pen + '</button></div>'
-    + '<div class="dml-sr">' + IC.srch + '<input id="dmlQ" type="search" placeholder="Kişi veya sohbet ara" aria-label="Sohbetlerde ara" autocomplete="off"></div>'
-    + '<div class="dml-f" role="tablist" aria-label="Süzgeç"><button type="button" data-dl="f" data-v="all" class="on">Tümü</button><button type="button" data-dl="f" data-v="un">Okunmamış</button><button type="button" data-dl="f" data-v="grp">Gruplar</button><button type="button" data-dl="f" data-v="dm">Kişiler</button></div>'
-    + '<div class="dml-l" id="dmlBox" role="list"></div>'
-    + '</div>';
-}
-function dmlShell(){
-  var c = $('#dml');
-  if (c) return c;
-  c = el('div'); c.id = 'dml'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-labelledby', 'dmlTitle'); c.hidden = true;
-  c.innerHTML = dmlHTML(); document.body.appendChild(c);
-  c.addEventListener('click', function(e){
-    var b = e.target, act;
-    while (b && b !== c && !(b.getAttribute && b.getAttribute('data-dl'))) b = b.parentNode;
-    act = b && b !== c ? b.getAttribute('data-dl') : '';
-    if (act === 'close') dmlClose();
-    else if (act === 'new') dmNewOpen();
-    else if (act === 'f'){ DM.lf = b.getAttribute('data-v'); $$('#dml .dml-f button').forEach(function(x){ x.className = x === b ? 'on' : ''; }); dmListRefresh(true); }
-    else if (act === 'ch'){ if (DM.pressed){ DM.pressed = false; return; } chOpen(); }
-    else if (act === 'rc'){ if (DM.pressed){ DM.pressed = false; return; } rcOpen(); }
-    else if (act === 'md'){ if (DM.pressed){ DM.pressed = false; return; } mdOpen(); }
-    else if (act === 'bm'){ dmlClose(); bgSetTab('msg'); try { bcSetSub('all'); } catch(x){} }
-    else if (act === 'dm'){ if (DM.pressed){ DM.pressed = false; return; } dmOpen(b.getAttribute('data-k')); }
-    else if (act === 'more'){ e.stopPropagation(); dmRowMenu(b.getAttribute('data-k'), b.getAttribute('data-w')); return; }
-  });
-  $('#dmlQ').addEventListener('input', function(){ DM.lq = this.value; dmListRefresh(true); });
-  dmPressBind($('#dmlBox'));
-  $('#dmlQ').addEventListener('focus', function(){ setTimeout(function(){ try { window.scrollTo(0, 0); } catch(e){} dmlFit(); }, 250); });
-  return c;
-}
 function dmlOpen(){
   var c = dmlShell();
   dmLoad();
   c.hidden = false; document.documentElement.classList.add('chopen');
-  dmlFit(); dmListRefresh(true);
+  dlOpenInit(); dmlFit(); dmListRefresh(true);
   dmIbPoll();
   (function(){ var k; for (k in DM.peers) if (DM.peers.hasOwnProperty(k) && !dmTh(k).ready && !dmTh(k).busy) dmPoll(k); })();
   try { $('.ch-back', c).focus(); } catch(e){}
 }
 function dmlClose(){ var c = $('#dml'); if (c) c.hidden = true; if (!DM.open && (!RC.open) && !CH.open && !MD.open) document.documentElement.classList.remove('chopen'); }
-function dmRowHTML(o){
-  return '<div class="dmrw">' + dmRowBtn(o) + (o.act !== 'bm' && (o.k || o.un) ? '<button type="button" class="dmr-x" data-dl="more" data-w="' + o.act + '"' + (o.k ? ' data-k="' + esc(o.k) + '"' : '') + ' aria-label="' + esc(o.n + ': seçenekler') + '">' + IC.dots + '</button>' : '') + '</div>';
-}
-function dmRowBtn(o){
-  return '<button type="button" class="dmr" role="listitem" data-dl="' + o.act + '"' + (o.k ? ' data-k="' + esc(o.k) + '"' : '') + ' aria-label="' + esc(o.n + '. ' + o.sn + (o.un ? '. ' + o.un + ' okunmamış' : '')) + '">'
-    + '<span class="dmr-a">' + o.av + '</span><span class="dmr-m"><span class="dmr-1"><b>' + esc(o.n) + '</b><small class="' + (o.un ? 'un' : '') + '">' + (o.t ? esc(bcWhen(o.t)) : '') + '</small></span>'
-    + '<span class="dmr-2"><span class="' + (o.un ? 'un' : '') + '">' + esc(o.sn) + '</span>' + (o.un ? '<i>' + (o.un > 99 ? '99+' : o.un) + '</i>' : '') + '</span></span></button>';
-}
 function dmLast(a, me){ var i; for (i = a.length - 1; i >= 0; i--) if (!a[i].r) return a[i]; return null; }
 function dmSnip(m, me){
   var t;
@@ -17628,90 +17675,7 @@ function dmSnip(m, me){
   t = t.replace(/\s+/g, ' ');
   return (m.n === me ? 'Sen: ' : '') + (t.length > 70 ? t.slice(0, 67) + '…' : t);
 }
-function dmListRows(){
-  var rows = [], me = rcMe(), a, l, pk, p, th, un, q = cxTrl(DM.lq || '').replace(/^\s+|\s+$/g, ''), out = [], i, r;
-  if (!BG.on && E.cfg){
-    a = chAll(); l = dmLast(a);
-    rows.push({ act:'ch', g:1, n:'Şube grubu', av:'<span class="cav dmg">' + IC.rcg + '</span>', sn:l ? (l.n === chMe() ? 'Sen: ' : l.n.split(' ')[0] + ': ') + dmSnip(l, '').replace(/^Sen: /, '') : 'Şubendeki herkes', t:l ? l.t : 0, un:chUnread() });
-  }
-  if (RC.rk){
-    a = rcAll(); l = dmLast(a);
-    rows.push({ act:'rc', g:1, n:'Bölge sohbeti', av:'<span class="cav dmg rc">' + IC.rcg + '</span>', sn:l ? (l.n === me ? 'Sen: ' : l.n + ': ') + dmSnip(l, '').replace(/^Sen: /, '') : 'Tüm şubeler ve Bölge', t:l ? l.t : 0, un:rcUnread() });
-  }
-  if (mdOn()){
-    a = mdAll(); l = dmLast(a);
-    rows.push({ act:'md', g:1, n:'Müdürler', av:'<span class="cav dmg md">' + IC.mdg + '</span>', sn:l ? (l.n === me ? 'Sen: ' : l.n + ': ') + dmSnip(l, '').replace(/^Sen: /, '') : 'Yalnız müdürler ve Bölge', t:l ? l.t : 0, un:mdUnread() });
-  }
-  if (BG.on) rows.push({ act:'bm', g:1, n:'Toplu mesaj', av:'<span class="cav dmg tm">' + IC.mega + '</span>', sn:'Seçtiğin şubelerin grubuna yaz', t:0, un:0 });
-  if (dmOk()) for (pk in DM.peers) if (DM.peers.hasOwnProperty(pk)){
-    p = DM.peers[pk]; th = DM.th[pk]; a = th ? dmAll(pk) : []; l = dmLast(a); un = dmUnread(pk);
-    if (DM.hid[pk] && !(l && l.t > DM.hid[pk]) && !un) continue;
-    rows.push({ act:'dm', k:pk, g:0, n:p.n, av:dmPeerAv(p, th ? cxTh(th) : null), sn:l ? dmSnip(l, me) : (th && th.ready ? dmPeerSub(p) + ' · henüz mesaj yok' : dmPeerSub(p)), t:l ? l.t : (p.t || 0), un:un });
-  }
-  for (i = 0; i < rows.length; i++){
-    r = rows[i];
-    if (DM.lf === 'un' && !r.un) continue;
-    if (DM.lf === 'grp' && !r.g) continue;
-    if (DM.lf === 'dm' && r.g) continue;
-    if (q && cxTrl(r.n + ' ' + r.sn).indexOf(q) < 0) continue;
-    out.push(r);
-  }
-  out.sort(function(x, y){ return (y.t || 0) - (x.t || 0) || x.n.localeCompare(y.n, 'tr'); });
-  return out;
-}
-function dmListRefresh(force){
-  var box = $('#dmlBox'), rows, h = '', sg, i;
-  if (!box || $('#dml').hidden) return;
-  rows = dmListRows();
-  for (i = 0; i < rows.length; i++) h += dmRowHTML(rows[i]);
-  if (!rows.length) h = '<p class="dml-e">' + (DM.lq ? 'Aramana uyan sohbet yok.' : 'Burada sohbet yok.') + '</p>';
-  if (!dmOk()) h += '<p class="dml-n">Kişiye özel yazışma için ' + (BG.on ? 'Ayarlar\'dan adını kaydet.' : 'önce adını seç (Giriş sekmesi) ya da giriş yap.') + '</p>';
-
-  sg = h;
-  if (!force && box.getAttribute('data-sg') === String(sg.length) + ':' + fnv(sg)) return;
-  box.setAttribute('data-sg', String(sg.length) + ':' + fnv(sg));
-  box.innerHTML = h;
-}
 function dmListBadge(){}
-function dmPressBind(box){                                                      /* sohbet satırına basılı tut (telefon) ya da sağ tık (bilgisayar) */
-  var tm = 0, row = null, x0 = 0, y0 = 0;
-  function cancel(){ clearTimeout(tm); tm = 0; row = null; }
-  box.addEventListener('touchstart', function(e){
-    var b = e.target; while (b && b !== box && !(b.classList && b.classList.contains('dmr'))) b = b.parentNode;
-    if (!b || b === box) return;
-    row = b; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
-    clearTimeout(tm); tm = setTimeout(function(){ if (row){ DM.pressed = true; dmRowMenu(row.getAttribute('data-k') || '', row.getAttribute('data-dl')); try { navigator.vibrate && navigator.vibrate(12); } catch(x){} } }, 520);
-  }, { passive:true });
-  box.addEventListener('touchmove', function(e){ if (row && (Math.abs(e.touches[0].clientX - x0) > 10 || Math.abs(e.touches[0].clientY - y0) > 10)) cancel(); }, { passive:true });
-  box.addEventListener('touchend', function(){ clearTimeout(tm); tm = 0; setTimeout(function(){ DM.pressed = false; }, 400); });
-  box.addEventListener('contextmenu', function(e){
-    var b = e.target; while (b && b !== box && !(b.classList && b.classList.contains('dmr'))) b = b.parentNode;
-    if (!b || b === box) return;
-    e.preventDefault(); dmRowMenu(b.getAttribute('data-k') || '', b.getAttribute('data-dl'));
-  });
-}
-function dmRowMenu(pk, w){
-  var p = pk ? DM.peers[pk] : null, nm = p ? p.n : (w === 'ch' ? 'Şube grubu' : w === 'rc' ? 'Bölge sohbeti' : w === 'md' ? 'Müdürler' : 'Toplu mesaj'), h, un;
-  if (w === 'bm') return;
-  un = p ? dmUnread(pk) : (w === 'ch' ? chUnread() : w === 'md' ? mdUnread() : rcUnread());
-  h = '<div class="dmc dmc-m"><b>' + esc(nm) + '</b>' + (p ? '<span>' + esc(dmPeerSub(p)) + '</span>' : '') + '<div class="dmc-l">'
-    + (un ? '<button type="button" class="dmc-i" data-dc="read">' + IC.check2 + '<span>Okundu say</span></button>' : '')
-    + (p ? '<button type="button" class="dmc-i" data-dc="clr">' + IC.broom + '<span>Sohbeti temizle<small>Mesajlar yalnız senin ekranından silinir</small></span></button>'
-         + '<button type="button" class="dmc-i r" data-dc="del">' + IC.trash + '<span>Sohbeti sil<small>Listenden kalkar; yeni mesaj gelirse geri gelir</small></span></button>' : '')
-    + '</div><div class="dmc-b"><button type="button" class="shb g" data-dc="close">Vazgeç</button></div></div>';
-  if (!un && !p){ return; }
-  dmCardShow(h, function(act){
-    var th;
-    if (act === 'read'){
-      if (p){ th = dmTh(pk); DM.rd[pk] = Math.max(th.lastT, DM.rd[pk] || 0); dmSave(); }
-      else if (w === 'ch'){ try { CH.readT = CH.lastT || Date.now(); chSaveRead(); } catch(e){} }
-      else if (w === 'md'){ try { MD.readT = MD.th ? MD.th.lastT : Date.now(); mdSaveRead(); } catch(e){} }
-      else { try { RC.readT = RC.th ? RC.th.lastT : Date.now(); rcSaveRead(); } catch(e){} }
-    } else if (act === 'clr' && p){ th = dmTh(pk); DM.clr[pk] = Math.max(th.lastT, Date.now() - 1); DM.rd[pk] = Math.max(DM.rd[pk] || 0, DM.clr[pk]); dmSave(); if (DM.open && DM.cur === pk) dmRender(true); }
-    else if (act === 'del' && p){ th = dmTh(pk); DM.hid[pk] = Math.max(th.lastT, Date.now() - 1); DM.clr[pk] = DM.hid[pk]; DM.rd[pk] = Math.max(DM.rd[pk] || 0, DM.hid[pk]); dmSave(); }
-    dmCardHide(); dmBadges(); dmListRefresh(true);
-  });
-}
 
 /* ----- Yeni sohbet: bölgedeki kişiler ----- */
 function dmNewHTML(){
@@ -17789,16 +17753,6 @@ function dmCard(n, s){
     + '<div class="dmc-b">' + (can ? '<button type="button" class="shb" data-dc="msg">' + IC.chat + ' Mesaj</button>' : '') + '<button type="button" class="shb g" data-dc="close">Kapat</button></div></div>';
   dmCardShow(h, function(act){ if (act === 'msg' && can){ dmCardHide(); dmlShell(); dmLoad(); dmStart(n, s); } else dmCardHide(); });
 }
-function dmCardShow(h, fn){
-  var c = $('#dmcw');
-  if (!c){
-    c = el('div'); c.id = 'dmcw'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.innerHTML = '<div class="dmc-bg" data-dc="close"></div><div class="dmc-p" id="dmcP"></div>';
-    document.body.appendChild(c);
-    c.addEventListener('click', function(e){ var b = e.target; while (b && b !== c && !(b.getAttribute && b.getAttribute('data-dc'))) b = b.parentNode; if (b && b !== c && c.fn) c.fn(b.getAttribute('data-dc')); });
-  }
-  c.fn = fn; $('#dmcP').innerHTML = h; c.hidden = false;
-}
-function dmCardHide(){ var c = $('#dmcw'); if (c) c.hidden = true; }
 function dmParse(ev, label){                                                  /* sohbetteki ad → { ad, şube } */
   var s = String(label || ''), i = s.indexOf(' · '), n = i > 0 ? s.slice(0, i) : s, sn = i > 0 ? s.slice(i + 3) : '', sl = '', k;
   if (ev && ev.pre === 'ch') return { n:s, s:rcSlug() };
@@ -17883,7 +17837,7 @@ function dmInit(){
     if ($('#dmcw') && !$('#dmcw').hidden){ dmCardHide(); return; }
     if (DM.open){ dmClose(); return; }
     if ($('#dmn') && !$('#dmn').hidden){ dmNewClose(); return; }
-    if ($('#dml') && !$('#dml').hidden && !RC.open && !CH.open && !MD.open) dmlClose();
+    if ($('#dml') && !$('#dml').hidden && !RC.open && !CH.open && !MD.open){ if (!dlEsc()) dmlClose(); }
   });
   setTimeout(dmTick, 2500);
 }
@@ -18158,6 +18112,7 @@ function funInit(){
   funApply();
   fxInit();
   funQuietStash();
+  try { dlStash(); } catch(e){}
   try { $('#sheet').addEventListener('change', funChange); } catch(e){}
   document.addEventListener('visibilitychange', function(){ if (!document.hidden){ funUpdCheck(false); funDecoRefresh(); } });
   setTimeout(function(){ funUpdCheck(true); }, 3000);
@@ -20462,7 +20417,7 @@ function rcAfter(fresh){
   for (i = 0; i < fresh.length; i++) if (fresh[i].n !== me && cxUnreadOk(fresh[i])){ c++; if (!f || fresh[i].t > f.t) f = fresh[i]; }
   if (RC.open){ rcRender(false); rcMark(); rcState(); } else rcBadge();
   rcRowRefresh();
-  if (c && !RC.open && !BG.on && !document.hidden && PF.bil && PF.rcb !== false){
+  if (c && !RC.open && !BG.on && !document.hidden && PF.bil && PF.rcb !== false && !dlMuted('rc')){
     m = czPrev(f.m); m = m.length > 60 ? m.slice(0, 57) + '…' : m;
     showToast(iniOf(f.n), c > 1 ? c + ' yeni Bölge sohbeti mesajı' : f.n + ' Bölge sohbetine yazdı', c > 1 ? 'Son: ' + f.n : m, rcOpen, c > 1 ? '' : phFind(cxTh(rcTh()), f.n));
     haber();
@@ -20500,7 +20455,7 @@ function rcMark(){
   if (RC.open && th) cxRdMark(RCE);                                             /* gördüğüm son mesajı ortak kayda yaz (okundu bilgisi) */
 }
 function rcBadge(){
-  var b = $('#rcBadge'), btn = $('#btnRc'), n = rcUnread();
+  var b = $('#rcBadge'), btn = $('#btnRc'), n = dlMuted('rc') ? 0 : rcUnread();
   if (BG.on){ if ($('#bcBox')) bcBadge(); return; }
   if (btn){
     btn.hidden = !(E.cfg && RC.rk);
@@ -20524,7 +20479,7 @@ function rcPush(){                                                              
     if (tpNamed() && me) t.push(tpFrom(E.cfg.k, me));                           /* kendi şubesindeki arkadaşları (yazan hariç) */
     else if (s0) t.push(tpRc(RC.rk, s0));                                       /* şube büyükse yazana göre ayırmak mümkün değil: şubenin Bölge sohbeti konusu (yazan da duyar) */
   }
-  t.forEach(function(tp){ ntfySend('Bölge sohbeti', who + ' yazdı', null, false, tp); });
+  t.forEach(function(tp){ ntfySend('Bölge sohbeti', who + ' yazdı', null, false, tp, 'gk-c-rc'); });
 }
 function rcPut(id){
   var th = rcTh(), p = th.pend[id], gen = th.gen;
@@ -20868,7 +20823,7 @@ function mdAfter(fresh){
   for (i = 0; i < fresh.length; i++) if (fresh[i].n !== me && cxUnreadOk(fresh[i])){ c++; if (!f || fresh[i].t > f.t) f = fresh[i]; }
   if (MD.open){ mdRender(false); mdMark(); mdState(); } else mdBadge();
   mdRowRefresh();
-  if (c && !MD.open && !BG.on && !document.hidden && PF.bil && PF.mdb !== false){
+  if (c && !MD.open && !BG.on && !document.hidden && PF.bil && PF.mdb !== false && !dlMuted('md')){
     m = czPrev(f.m); m = m.length > 60 ? m.slice(0, 57) + '…' : m;
     showToast(iniOf(f.n), c > 1 ? c + ' yeni Müdürler mesajı' : f.n + ' Müdürler odasına yazdı', c > 1 ? 'Son: ' + f.n : m, mdOpen, c > 1 ? '' : phFind(cxTh(mdTh()), f.n));
     haber();
@@ -20952,7 +20907,7 @@ function mdPush(){                                                              
   MD.lastPush = now;
   rcSlugs().forEach(function(x){ if (x !== s0) t.push(tpMd(mk, x)); });         /* kendi şubesi hariç her şube */
   if (!BG.on) t.push(tpMd(mk, 'bolge'));
-  t.forEach(function(tp){ ntfySend('Müdürler', who + ' yazdı', null, false, tp); });
+  t.forEach(function(tp){ ntfySend('Müdürler', who + ' yazdı', null, false, tp, 'gk-c-md'); });
 }
 function mdPut(id){
   var th = mdTh(), p = th.pend[id], gen = th.gen;
@@ -24267,6 +24222,7 @@ function cxToolsShow(ev){
 function czPreOpen(ev, fresh){
   var th;
   if (!fresh) return;
+  try { dlSeen(dlEnvKey(ev)); } catch(e){}
   try { th = cxTh(ev.th()); } catch(e){ return; }
   czPvClose();                                                                 /* göndermeden bırakılan ses kaydı sohbetle birlikte gider */
   if (CZ.sel){ var s = CZ.sel.ev; CZ.sel = null; try { czSelPaint(s); } catch(e){} }
@@ -24445,10 +24401,10 @@ function cxRoomHTML(ev){
   return '<div class="cxf" id="cxfRoom">' + cxfTop('', 'close', 'Geri')
     + '<div class="cxf-hero"><span class="gi-gav' + (ev.pre === 'md' ? ' md' : '') + '" aria-hidden="true">' + (ev.pre === 'md' ? IC.mdg : IC.rcg) + '</span><h2 class="cxf-name">' + esc(cxRoomTitle(ev)) + '</h2>'
     + '<div class="cxf-sub" id="giSub">' + esc(cxGiSub(ppl.length)) + '</div><div class="cxf-desc">' + esc(cxGrpDesc(ev)) + '</div></div>'
-    + '<div class="cxf-acts c' + (rc ? 3 : 4) + '">'
+    + '<div class="cxf-acts c' + ((rc ? 3 : 4) + (dlEnvKey(ev) ? 1 : 0)) + '">'
     + '<button type="button" class="cxf-act" data-cxs="srch">' + IC.gsr + '<span>Ara</span></button>'
     + '<button type="button" class="cxf-act" data-cxs="starl">' + IC.star + '<span>Yıldızlı</span></button>'
-    + mtActHTML(ev)
+    + mtActHTML(ev) + dlRoomBtn(ev)
     + '<button type="button" class="cxf-act" data-cxs="czexpo">' + IC.czexp + '<span>Aktar</span></button></div>'
     + '<div class="cxf-list cz-rl">' + cxfLi('czwpo', IC.czwp, 'Duvar kâğıdı', CZ_WPN[czWpGet(ev)]) + '</div>'
     + '<div class="gi-tabs c4" id="giTabs" role="tablist" aria-label="Bölümler">' + cxGiTabs() + '</div>'
@@ -24494,6 +24450,720 @@ function cxPrep(ev, ta){ var r = cxPrep1(ev, ta); if (r) czDraftClear(ev); retur
 
 /* ----- bir kez kurulum ----- */
 CZ.rate = czRate();
+
+/* ================= 15. sürüm (derleme 93): Sohbetler listesi =================
+   Sabitle (en çok 3) · Sessiz (8 saat / 1 hafta / her zaman) · Arşiv · Okunmadı işaretle · Kendi listelerin (süzgeç düğmeleri) · Taslak satırı ·
+   satırı kaydır (sağa: Okunmadı, Sabitle · sola: Sessiz, Arşivle) · basılı tut: çoklu seçim · sohbet bilgisinde «Sessiz».
+   Hepsi bu telefonda saklanır (gk_dls); Firebase'e ve kurala dokunmaz. «Sessiz» bildirimi sw.js'ye giden küçük bir not (app-mute) ile keser:
+   gönderen cihaz her sohbet haberine bir etiket (gk-c-…) koyar, sw.js etiketi bu nottaki sessiz sohbetlerle karşılaştırır. */
+var DL_KEY = 'gk_dls', DL_PIN = 3, DL_LBL = 6, DL_NAME = 16, DL_H8 = 28800000, DL_WK = 604800000;
+var DL = { ld:false, p:[], m:{}, a:{}, u:{}, l:[], x:{}, sel:null, cnt:{}, arN:0, arU:0, tAt:0, pressed:false, pAt:0, swAt:0, nt:0 };
+var DLS = { row:null, srf:null, x0:0, y0:0, base:0, tx:0, lock:'', open:null, lp:0, lpRow:null, lpX:0, lpY:0, down:false };
+IC.dlmu = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-9.3-5"/><path d="M6.3 6.3A6 6 0 0 0 6 8c0 7-3 9-3 9h13"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><path d="M3 3l18 18"/></svg>';
+IC.dlarc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8"/><rect x="2" y="3" width="20" height="5" rx="1.5"/><path d="M10 12.5h4"/></svg>';
+IC.dlplus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+IC.dltag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2.5 12.5V2.5h10l8.1 8.1a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></svg>';
+IC.dlchk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+IC.dlun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h7"/><path d="M3.5 7.5l7.5 5.5 3-2.2"/><circle cx="19" cy="6" r="2.6" fill="currentColor" stroke="none"/></svg>';
+
+/* ----- saklama ----- */
+function dlKeyOk(k){ return typeof k === 'string' && /^(ch|rc|md|d[0-9a-f]{40})$/.test(k); }
+function dlLoad(){
+  var o, i, k, v, a, ok = {}, now = Date.now();
+  if (DL.ld) return;
+  DL.ld = true;
+  o = jget(DL_KEY, null);
+  if (!o || typeof o !== 'object') return;
+  if (o.l instanceof Array) for (i = 0; i < o.l.length && DL.l.length < DL_LBL; i++){
+    v = o.l[i];
+    if (v && typeof v.i === 'string' && /^l[0-9a-z]{1,8}$/.test(v.i) && typeof v.n === 'string' && cxClean(v.n) && !ok[v.i]){ ok[v.i] = 1; DL.l.push({ i:v.i, n:cxClean(v.n).slice(0, DL_NAME) }); }
+  }
+  if (o.p instanceof Array) for (i = 0; i < o.p.length && DL.p.length < DL_PIN; i++) if (dlKeyOk(o.p[i]) && DL.p.indexOf(o.p[i]) < 0) DL.p.push(o.p[i]);
+  if (o.m && typeof o.m === 'object') for (k in o.m) if (o.m.hasOwnProperty(k) && dlKeyOk(k) && typeof o.m[k] === 'number' && (o.m[k] === -1 || o.m[k] > now)) DL.m[k] = o.m[k];
+  if (o.a && typeof o.a === 'object') for (k in o.a) if (o.a.hasOwnProperty(k) && dlKeyOk(k) && o.a[k]) DL.a[k] = 1;
+  if (o.u && typeof o.u === 'object') for (k in o.u) if (o.u.hasOwnProperty(k) && dlKeyOk(k) && o.u[k]) DL.u[k] = 1;
+  if (o.x && typeof o.x === 'object') for (k in o.x) if (o.x.hasOwnProperty(k) && dlKeyOk(k) && o.x[k] instanceof Array){
+    a = [];
+    for (i = 0; i < o.x[k].length; i++) if (ok[o.x[k][i]] && a.indexOf(o.x[k][i]) < 0) a.push(o.x[k][i]);
+    if (a.length) DL.x[k] = a;
+  }
+}
+function dlSave(){ jset(DL_KEY, { p:DL.p, m:DL.m, a:DL.a, u:DL.u, l:DL.l, x:DL.x }); dlStash(); }
+function dlChanged(){ try { dmBadges(); } catch(e){} try { dmListRefresh(true); } catch(e){} }
+
+/* ----- anahtarlar ----- */
+function dlRowKey(r){ return r && r.act === 'dm' && r.k ? 'd' + r.k : (r && (r.act === 'ch' || r.act === 'rc' || r.act === 'md') ? r.act : ''); }
+function dlEnvKey(ev){ return ev && ev.pre === 'dm' && ev.pk ? 'd' + ev.pk : (ev && (ev.pre === 'ch' || ev.pre === 'rc' || ev.pre === 'md') ? ev.pre : ''); }
+function dlEnv(key){ return key === 'ch' ? CHE : key === 'rc' ? RCE : key === 'md' ? MDE : (key.charAt(0) === 'd' ? dmEnv(key.slice(1)) : null); }
+function dlTag(key){ return 'gk-c-' + (key.charAt(0) === 'd' ? key.slice(1, 13) : key); }              /* bildirim etiketi: gönderen ve sw.js aynı biçimi kullanır */
+function dlName(key){
+  var p;
+  if (key === 'ch') return 'Şube grubu';
+  if (key === 'rc') return 'Bölge sohbeti';
+  if (key === 'md') return 'Müdürler';
+  p = DM.peers[key.slice(1)];
+  return p ? p.n : 'Sohbet';
+}
+
+/* ----- sessiz ----- */
+function dlMuted(key){ var u; dlLoad(); u = DL.m[key]; return u === -1 || (typeof u === 'number' && u > Date.now()); }
+function dlMuteSet(keys, ms){
+  var i, u = ms < 0 ? -1 : Date.now() + ms;
+  dlLoad();
+  for (i = 0; i < keys.length; i++) DL.m[keys[i]] = u;
+  dlSave(); dlChanged();
+}
+function dlMuteOff(keys){
+  var i;
+  dlLoad();
+  for (i = 0; i < keys.length; i++) delete DL.m[keys[i]];
+  dlSave(); dlChanged();
+}
+function dlMuteTxt(key){
+  var u = DL.m[key], d, now = Date.now();
+  if (!dlMuted(key)) return '';
+  if (u === -1) return 'Her zaman';
+  d = new Date(u);
+  return (u - now < 86400000 ? 'Bugün ' : (pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + ' ')) + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ' kadar';
+}
+function dlStash(){                                                           /* sw.js sessiz sohbetleri buradan okur: { etiket: bitiş (ms) | -1 } */
+  var o = {}, k;
+  try {
+    if (!window.caches || !window.Response || !/^https?:$/.test(window.location.protocol) || typeof pushRoot !== 'function') return;
+    dlLoad();
+    for (k in DL.m) if (DL.m.hasOwnProperty(k) && dlMuted(k)) o[dlTag(k)] = DL.m[k];
+    window.caches.open(PUSH_CACHE).then(function(c){ return c.put(pushRoot() + 'app-mute', new Response(JSON.stringify(o))); }).then(null, function(){});
+  } catch(e){}
+}
+
+/* ----- sabitle ----- */
+function dlPinPos(key){ dlLoad(); return DL.p.indexOf(key); }
+function dlPinSet(keys, on){                                                   /* false: üç sınırı aşılırdı */
+  var i, a = [];
+  dlLoad();
+  if (on){
+    for (i = 0; i < keys.length; i++) if (DL.p.indexOf(keys[i]) < 0 && !DL.a[keys[i]]) a.push(keys[i]);
+    if (DL.p.length + a.length > DL_PIN) return false;
+    DL.p = a.concat(DL.p);                                                    /* en son sabitlenen en üstte */
+  } else DL.p = DL.p.filter(function(k){ return keys.indexOf(k) < 0; });
+  dlSave(); dlChanged();
+  return true;
+}
+
+/* ----- arşiv ----- */
+function dlArcSet(keys, on){
+  var i;
+  dlLoad();
+  for (i = 0; i < keys.length; i++){
+    if (on){ DL.a[keys[i]] = 1; }
+    else delete DL.a[keys[i]];
+  }
+  if (on) DL.p = DL.p.filter(function(k){ return keys.indexOf(k) < 0; });     /* arşivlenen sohbetin sabiti kalkar */
+  dlSave(); dlChanged();
+}
+
+/* ----- okunmadı ----- */
+function dlUnrSet(keys, on){
+  var i;
+  dlLoad();
+  for (i = 0; i < keys.length; i++){ if (on) DL.u[keys[i]] = 1; else delete DL.u[keys[i]]; }
+  dlSave(); dlChanged();
+}
+function dlSeen(key){ if (!key) return; dlLoad(); if (DL.u[key]){ delete DL.u[key]; dlSave(); } }   /* sohbet açılınca «okunmadı» işareti kalkar */
+function dlReadNow(keys){                                                      /* gerçek okundu: sayaç sıfırlanır */
+  var i, k, pk, th;
+  dlLoad();
+  for (i = 0; i < keys.length; i++){
+    k = keys[i]; delete DL.u[k];
+    if (k.charAt(0) === 'd'){ pk = k.slice(1); if (DM.peers[pk]){ th = dmTh(pk); DM.rd[pk] = Math.max(th.lastT, DM.rd[pk] || 0); } }
+    else if (k === 'ch'){ try { CH.readT = CH.lastT || Date.now(); chSaveRead(); } catch(e){} }
+    else if (k === 'md'){ try { MD.readT = MD.th ? MD.th.lastT : Date.now(); mdSaveRead(); } catch(e){} }
+    else if (k === 'rc'){ try { RC.readT = RC.th ? RC.th.lastT : Date.now(); rcSaveRead(); } catch(e){} }
+  }
+  dmSave(); dlSave(); dlChanged();
+}
+
+/* ----- kendi listelerin ----- */
+function dlLblName(id){ var i; for (i = 0; i < DL.l.length; i++) if (DL.l[i].i === id) return DL.l[i].n; return ''; }
+function dlHasLbl(key, id){ var a = DL.x[key]; return !!a && a.indexOf(id) >= 0; }
+function dlLblAdd(name){
+  var n = cxClean(name || '').slice(0, DL_NAME), i, id;
+  dlLoad();
+  if (!n || DL.l.length >= DL_LBL) return '';
+  for (i = 0; i < DL.l.length; i++) if (cxTrl(DL.l[i].n) === cxTrl(n)) return DL.l[i].i;
+  id = 'l' + (Date.now() % 1679616).toString(36) + DL.l.length;
+  DL.l.push({ i:id, n:n });
+  dlSave();
+  return id;
+}
+function dlLblRen(id, name){
+  var n = cxClean(name || '').slice(0, DL_NAME), i;
+  dlLoad();
+  if (!n) return false;
+  for (i = 0; i < DL.l.length; i++) if (DL.l[i].i === id){ DL.l[i].n = n; dlSave(); return true; }
+  return false;
+}
+function dlLblDel(id){
+  var k, a;
+  dlLoad();
+  DL.l = DL.l.filter(function(x){ return x.i !== id; });
+  for (k in DL.x) if (DL.x.hasOwnProperty(k)){ a = DL.x[k].filter(function(x){ return x !== id; }); if (a.length) DL.x[k] = a; else delete DL.x[k]; }
+  if (DM.lf === 'l:' + id) DM.lf = 'all';
+  dlSave();
+}
+function dlLblSet(keys, id, on){
+  var i, a;
+  dlLoad();
+  for (i = 0; i < keys.length; i++){
+    a = (DL.x[keys[i]] || []).filter(function(x){ return x !== id; });
+    if (on) a.push(id);
+    if (a.length) DL.x[keys[i]] = a; else delete DL.x[keys[i]];
+  }
+  dlSave();
+}
+function dlLblAll(keys, id){ var i; if (!keys.length) return false; for (i = 0; i < keys.length; i++) if (!dlHasLbl(keys[i], id)) return false; return true; }
+
+/* ----- satırdaki taslak ----- */
+function dlDraft(key){ var ev, t = ''; try { ev = dlEnv(key); if (ev) t = czDraftGet(ev); } catch(e){} return cxClean(t) ? t : ''; }
+
+/* ----- küçük uyarı (listenin altında) ----- */
+function dlNote(t){
+  var n = $('#dlNote');
+  if (!n) return;
+  n.textContent = t; n.hidden = false;
+  clearTimeout(DL.nt); DL.nt = setTimeout(function(){ n.hidden = true; }, 2600);
+}
+
+/* ----- liste: kabuk, süzgeç düğmeleri, satırlar ----- */
+var DL_SW = 128;
+function dmlHTML(){
+  return '<div class="ch-wrap"><div class="dml-top"><button class="ch-back" type="button" data-dl="close" aria-label="Geri">' + IC.back + '</button><b id="dmlTitle">Sohbetler</b>'
+    + '<button type="button" class="dml-pen" data-dl="new" aria-label="Yeni sohbet">' + IC.pen + '</button></div>'
+    + '<div class="dl-sb" id="dlSb" role="toolbar" aria-label="Seçili sohbetler" hidden><button type="button" class="dl-sx" data-dl="selx" aria-label="Seçimi bırak">' + IC.xx + '</button><b id="dlSn" aria-live="polite">0 seçildi</b><span class="dl-sp"></span>'
+    + '<button type="button" class="dl-sa" id="dlSp" data-dl="sela" data-a="pin" aria-label="Sabitle">' + IC.pin + '</button>'
+    + '<button type="button" class="dl-sa" id="dlSm" data-dl="sela" data-a="mute" aria-label="Sessize al">' + IC.dlmu + '</button>'
+    + '<button type="button" class="dl-sa" id="dlSa" data-dl="sela" data-a="arc" aria-label="Arşivle">' + IC.dlarc + '</button>'
+    + '<button type="button" class="dl-sa" id="dlSd" data-dl="sela" data-a="del" aria-label="Sohbeti sil">' + IC.trash + '</button></div>'
+    + '<div class="dml-sr">' + IC.srch + '<input id="dmlQ" type="search" placeholder="Kişi veya sohbet ara" aria-label="Sohbetlerde ara" autocomplete="off"></div>'
+    + '<div class="dml-f" id="dmlF" role="tablist" aria-label="Süzgeç"></div>'
+    + '<div class="dml-l" id="dmlBox" role="list"></div>'
+    + '<div class="dl-note" id="dlNote" role="status" aria-live="polite" hidden></div>'
+    + '</div>';
+}
+function dmlShell(){
+  var c = $('#dml');
+  if (c) return c;
+  c = el('div'); c.id = 'dml'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-labelledby', 'dmlTitle'); c.hidden = true;
+  c.innerHTML = dmlHTML(); document.body.appendChild(c);
+  c.addEventListener('click', dlClick);
+  $('#dmlQ').addEventListener('input', function(){ DM.lq = this.value; dmListRefresh(true); });
+  dlBind($('#dmlBox'));
+  dlChipBind($('#dmlF'));
+  $('#dmlQ').addEventListener('focus', function(){ setTimeout(function(){ try { window.scrollTo(0, 0); } catch(e){} dmlFit(); }, 250); });
+  return c;
+}
+function dlOpenInit(){ DL.sel = null; DL.pressed = false; DL.pAt = 0; DLS.down = false; dlSwClose(); dlSelSync(); }
+function dlChips(){
+  var f = $('#dmlF'), h = '', lf = DM.lf || 'all', base = [['all', 'Tümü'], ['un', 'Okunmamış'], ['grp', 'Gruplar'], ['dm', 'Kişiler']], i, x, on, sg;
+  if (!f) return;
+  for (i = 0; i < base.length; i++){
+    on = lf === base[i][0];
+    h += '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-dl="f" data-v="' + base[i][0] + '"' + (on ? ' class="on"' : '') + '>' + base[i][1] + '</button>';
+  }
+  for (i = 0; i < DL.l.length; i++){
+    x = DL.l[i]; on = lf === 'l:' + x.i;
+    h += '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-dl="f" data-v="l:' + x.i + '" class="dlx' + (on ? ' on' : '') + '"><i class="dlx-d"></i>' + esc(x.n) + (DL.cnt[x.i] ? '<em>' + DL.cnt[x.i] + '</em>' : '') + '</button>';
+  }
+  if (DL.l.length < DL_LBL) h += '<button type="button" class="dlp" data-dl="lnew" aria-label="Yeni liste ekle">' + IC.dlplus + '</button>';
+  sg = String(h.length) + ':' + fnv(h);
+  if (f.getAttribute('data-sg') === sg) return;
+  f.setAttribute('data-sg', sg); f.innerHTML = h;
+}
+function dlUnreadOf(key){
+  if (key === 'ch') return chUnread();
+  if (key === 'rc') return rcUnread();
+  if (key === 'md') return mdUnread();
+  return key.charAt(0) === 'd' ? dmUnread(key.slice(1)) : 0;
+}
+function dlDraftSnip(t){ t = czPrev(String(t)).replace(/\s+/g, ' '); return t.length > 60 ? t.slice(0, 57) + '…' : t; }
+function dlRowInfo(key){ return { un:dlUnreadOf(key), mu:!!DL.u[key], pin:dlPinPos(key), mute:dlMuted(key), arc:!!DL.a[key] }; }
+function dlUnder(o){
+  var k = esc(o.key), un = !!(o.un || o.mu), l = '', r = '';
+  l += '<button type="button" class="dmu-b u" tabindex="-1" data-dl="ra" data-a="unr" data-key="' + k + '">' + (un ? IC.check2 : IC.dlun) + '<span>' + (un ? 'Okundu' : 'Okunmadı') + '</span></button>';
+  if (!o.arc) l += '<button type="button" class="dmu-b p" tabindex="-1" data-dl="ra" data-a="pin" data-key="' + k + '">' + IC.pin + '<span>' + (o.pin >= 0 ? 'Bırak' : 'Sabitle') + '</span></button>';
+  r += '<button type="button" class="dmu-b m" tabindex="-1" data-dl="ra" data-a="mute" data-key="' + k + '">' + IC.dlmu + '<span>' + (o.mute ? 'Sesi aç' : 'Sessiz') + '</span></button>';
+  r += '<button type="button" class="dmu-b a" tabindex="-1" data-dl="ra" data-a="arc" data-key="' + k + '">' + IC.dlarc + '<span>' + (o.arc ? 'Çıkar' : 'Arşivle') + '</span></button>';
+  return '<div class="dmu l" aria-hidden="true">' + l + '</div><div class="dmu r" aria-hidden="true">' + r + '</div>';
+}
+function dmRowHTML(o){
+  var k = o.key || '', mk = o.act !== 'bm' && (o.k || o.un || k);
+  return '<div class="dmrw' + (o.sel ? ' sel' : '') + (o.pin >= 0 ? ' pn' : '') + '"' + (k ? ' data-key="' + esc(k) + '"' : '') + '>' + (k ? dlUnder(o) : '')
+    + '<div class="dmrs">' + dmRowBtn(o)
+    + (mk ? '<button type="button" class="dmr-x" data-dl="more" data-w="' + o.act + '"' + (o.k ? ' data-k="' + esc(o.k) + '"' : '') + ' aria-label="' + esc(o.n + ': seçenekler') + '">' + IC.dots + '</button>' : '')
+    + '</div></div>';
+}
+function dmRowBtn(o){
+  var bd = o.un ? '<i class="' + (o.mute ? 'mu' : '') + '">' + (o.un > 99 ? '99+' : o.un) + '</i>' : (o.mu ? '<i class="dt' + (o.mute ? ' mu' : '') + '" aria-hidden="true"></i>' : ''),
+      sn = o.dr ? '<span class="dr-l"><em class="dr">Taslak:</em> ' + esc(dlDraftSnip(o.dr)) + '</span>' : '<span class="' + (o.un ? 'un' : '') + '">' + esc(o.sn) + '</span>',
+      lab = o.n + '. ' + (o.dr ? 'Taslak: ' + dlDraftSnip(o.dr) : o.sn) + (o.un ? '. ' + o.un + ' okunmamış' : (o.mu ? '. Okunmadı olarak işaretli' : '')) + (o.mute ? '. Sessiz' : '') + (o.pin >= 0 ? '. Sabitlenmiş' : '');
+  return '<button type="button" class="dmr" role="listitem" data-dl="' + o.act + '"' + (o.k ? ' data-k="' + esc(o.k) + '"' : '') + ' aria-label="' + esc(lab) + '">'
+    + '<span class="dmr-a">' + o.av + '<i class="dmr-ck" aria-hidden="true">' + IC.dlchk + '</i></span><span class="dmr-m"><span class="dmr-1"><b>' + esc(o.n) + '</b><small class="' + (o.un && !o.mute ? 'un' : '') + '">' + (o.mute ? IC.dlmu : '') + (o.t ? esc(bcWhen(o.t)) : '') + '</small></span>'
+    + '<span class="dmr-2">' + sn + '<span class="dmr-rt">' + (o.at ? '<s class="at">@</s>' : '') + bd + (o.pin >= 0 ? '<em class="dmr-pn">' + IC.pin + '</em>' : '') + '</span></span></span></button>';
+}
+function dlArcRowHTML(){
+  var u = DL.arU, lab = 'Arşivlenenler, ' + DL.arN + ' sohbet' + (u ? ', ' + u + ' tanesinde okunmamış mesaj var' : '');
+  return '<div class="dmrw dmarc"><div class="dmrs"><button type="button" class="dmr" role="listitem" data-dl="ar" aria-label="' + esc(lab) + '"><span class="dmr-a"><span class="cav dmg ar">' + IC.dlarc + '</span></span>'
+    + '<span class="dmr-m"><span class="dmr-1"><b>Arşivlenenler</b><small class="' + (u ? 'un' : '') + '">' + (u || DL.arN) + '</small></span></span></button></div></div>';
+}
+function dmListRows(){
+  var rows = [], me = rcMe(), a, l, pk, p, th, un, q = cxTrl(DM.lq || '').replace(/^\s+|\s+$/g, ''), out = [], i, j, r, lf = DM.lf || 'all', k;
+  dlLoad();
+  if (!BG.on && E.cfg){
+    a = chAll(); l = dmLast(a);
+    rows.push({ act:'ch', g:1, n:'Şube grubu', av:'<span class="cav dmg">' + IC.rcg + '</span>', sn:l ? (l.n === chMe() ? 'Sen: ' : l.n.split(' ')[0] + ': ') + dmSnip(l, '').replace(/^Sen: /, '') : 'Şubendeki herkes', t:l ? l.t : 0, un:chUnread() });
+  }
+  if (RC.rk){
+    a = rcAll(); l = dmLast(a);
+    rows.push({ act:'rc', g:1, n:'Bölge sohbeti', av:'<span class="cav dmg rc">' + IC.rcg + '</span>', sn:l ? (l.n === me ? 'Sen: ' : l.n + ': ') + dmSnip(l, '').replace(/^Sen: /, '') : 'Tüm şubeler ve Bölge', t:l ? l.t : 0, un:rcUnread() });
+  }
+  if (mdOn()){
+    a = mdAll(); l = dmLast(a);
+    rows.push({ act:'md', g:1, n:'Müdürler', av:'<span class="cav dmg md">' + IC.mdg + '</span>', sn:l ? (l.n === me ? 'Sen: ' : l.n + ': ') + dmSnip(l, '').replace(/^Sen: /, '') : 'Yalnız müdürler ve Bölge', t:l ? l.t : 0, un:mdUnread() });
+  }
+  if (BG.on) rows.push({ act:'bm', g:1, n:'Toplu mesaj', av:'<span class="cav dmg tm">' + IC.mega + '</span>', sn:'Seçtiğin şubelerin grubuna yaz', t:0, un:0 });
+  if (dmOk()) for (pk in DM.peers) if (DM.peers.hasOwnProperty(pk)){
+    p = DM.peers[pk]; th = DM.th[pk]; a = th ? dmAll(pk) : []; l = dmLast(a); un = dmUnread(pk);
+    if (DM.hid[pk] && !(l && l.t > DM.hid[pk]) && !un) continue;
+    rows.push({ act:'dm', k:pk, g:0, n:p.n, av:dmPeerAv(p, th ? cxTh(th) : null), sn:l ? dmSnip(l, me) : (th && th.ready ? dmPeerSub(p) + ' · henüz mesaj yok' : dmPeerSub(p)), t:l ? l.t : (p.t || 0), un:un });
+  }
+  DL.cnt = {}; DL.arN = 0; DL.arU = 0;
+  for (i = 0; i < rows.length; i++){
+    r = rows[i]; k = dlRowKey(r); r.key = k;
+    r.arc = !!(k && DL.a[k]); r.pin = k ? DL.p.indexOf(k) : -1; r.mute = !!(k && dlMuted(k)); r.mu = !!(k && DL.u[k]);
+    r.lb = k && DL.x[k] ? DL.x[k] : []; r.dr = k ? dlDraft(k) : '';
+    r.sel = !!(DL.sel && k && DL.sel.keys.indexOf(k) >= 0);
+    if (r.arc){ DL.arN++; if ((r.un || r.mu) && !r.mute) DL.arU++; }
+    else for (j = 0; j < r.lb.length; j++) DL.cnt[r.lb[j]] = (DL.cnt[r.lb[j]] || 0) + 1;
+  }
+  for (i = 0; i < rows.length; i++){
+    r = rows[i];
+    if (q && cxTrl(r.n + ' ' + r.sn).indexOf(q) < 0) continue;
+    if (lf === 'ar'){ if (!r.arc) continue; }
+    else if (r.arc && !q) continue;
+    if (lf === 'un' && !(r.un || r.mu)) continue;
+    if (lf === 'grp' && !r.g) continue;
+    if (lf === 'dm' && r.g) continue;
+    if (lf.indexOf('l:') === 0 && !dlHasLbl(r.key, lf.slice(2))) continue;
+    out.push(r);
+  }
+  out.sort(function(x, y){
+    if ((x.pin >= 0) !== (y.pin >= 0)) return x.pin >= 0 ? -1 : 1;
+    if (x.pin >= 0 && x.pin !== y.pin) return x.pin - y.pin;
+    return (y.t || 0) - (x.t || 0) || x.n.localeCompare(y.n, 'tr');
+  });
+  return out;
+}
+function dmListRefresh(force){
+  var c = $('#dml'), box = $('#dmlBox'), rows, h = '', sg, i, lf, ar, t;
+  if (!box || !c || c.hidden) return;
+  dlLoad();
+  rows = dmListRows();
+  lf = DM.lf || 'all'; ar = lf === 'ar';
+  if (lf.indexOf('l:') === 0 && !dlLblName(lf.slice(2))){ DM.lf = lf = 'all'; rows = dmListRows(); }
+  if (!force && (DLS.open || DLS.lock === 'h' || (DLS.down && Date.now() - DL.tAt < 10000))){ DL.dirty = true; return; }       /* satır kaydırılmışken ya da parmak listedeyken yeniden çizilmez (dokunulan öğe silinirse parmak kalkma olayı kaybolur); bitince çizilir */
+  c.classList.toggle('dl-ar', ar);
+  t = $('#dmlTitle'); if (t && t.textContent !== (ar ? 'Arşivlenenler' : 'Sohbetler')) t.textContent = ar ? 'Arşivlenenler' : 'Sohbetler';
+  dlChips();
+  if (lf === 'all' && !DM.lq && DL.arN) h += dlArcRowHTML();
+  for (i = 0; i < rows.length; i++) h += dmRowHTML(rows[i]);
+  if (!rows.length && !h) h = '<p class="dml-e">' + (DM.lq ? 'Aramana uyan sohbet yok.' : (ar ? 'Arşivde sohbet yok.' : (lf === 'un' ? 'Okunmamış sohbet yok.' : 'Burada sohbet yok.'))) + '</p>';
+  if (!dmOk()) h += '<p class="dml-n">Kişiye özel yazışma için ' + (BG.on ? 'Ayarlar\'dan adını kaydet.' : 'önce adını seç (Giriş sekmesi) ya da giriş yap.') + '</p>';
+  sg = String(h.length) + ':' + fnv(h);
+  if (!force && box.getAttribute('data-sg') === sg) return;
+  box.setAttribute('data-sg', sg);
+  DL.dirty = false;
+  if (DLS.open) dlSwClose(true);
+  box.innerHTML = h;
+}
+
+/* ----- tıklama ----- */
+function dlRowOf(t){ var b = t; while (b && b.classList && !b.classList.contains('dmrw')){ if (b.id === 'dmlBox') return null; b = b.parentNode; } return b && b.classList && b.classList.contains('dmrw') ? b : null; }
+function dlClick(e){
+  var c = $('#dml'), b = e.target, act, rw, key, a;
+  while (b && b !== c && !(b.getAttribute && b.getAttribute('data-dl'))) b = b.parentNode;
+  act = b && b !== c ? b.getAttribute('data-dl') : '';
+  if (!act) return;
+  if (/^(dm|ch|rc|md|bm|ar|more)$/.test(act) && (DL.pressed || Date.now() - DL.swAt < 450)) return;       /* basılı tutma / kaydırma sonrası gelen tıklama */
+  if (DLS.open && act !== 'ra'){ dlSwClose(); if (/^(dm|ch|rc|md|bm|ar|more)$/.test(act)) return; }
+  if (DL.sel){                                                                  /* seçim açıkken: satıra dokunmak seçer / bırakır, üstteki araçlar çalışır, kalanı yok sayılır */
+    if (/^(dm|ch|rc|md)$/.test(act)){ rw = dlRowOf(b); dlSelToggle(rw ? rw.getAttribute('data-key') : ''); return; }
+    if (!/^(close|selx|sela)$/.test(act)) return;
+  }
+  if (act === 'close'){ if (DL.sel) dlSelClear(); else if (DM.lf === 'ar'){ DM.lf = 'all'; dmListRefresh(true); } else dmlClose(); }
+  else if (act === 'new'){ if (DL.sel) return; dmNewOpen(); }
+  else if (act === 'f'){ DM.lf = b.getAttribute('data-v'); dmListRefresh(true); }
+  else if (act === 'lnew') dlLblNewCard(null, '');
+  else if (act === 'ch') chOpen();
+  else if (act === 'rc') rcOpen();
+  else if (act === 'md') mdOpen();
+  else if (act === 'bm'){ dmlClose(); bgSetTab('msg'); try { bcSetSub('all'); } catch(x){} }
+  else if (act === 'dm') dmOpen(b.getAttribute('data-k'));
+  else if (act === 'ar'){ DM.lf = 'ar'; dmListRefresh(true); try { $('#dmlBox').scrollTop = 0; } catch(x){} }
+  else if (act === 'more'){ e.stopPropagation(); dmRowMenu(b.getAttribute('data-k'), b.getAttribute('data-w')); }
+  else if (act === 'ra') dlRowAct(b.getAttribute('data-a'), b.getAttribute('data-key'));
+  else if (act === 'selx') dlSelClear();
+  else if (act === 'sela') dlSelAct(b.getAttribute('data-a'));
+}
+function dlRowAct(a, key){
+  var on;
+  dlSwClose();
+  if (!dlKeyOk(key)) return;
+  if (a === 'pin'){ if (dlPinPos(key) >= 0) dlPinSet([key], false); else if (!dlPinSet([key], true)) dlNote('En çok ' + DL_PIN + ' sohbet sabitlenebilir.'); }
+  else if (a === 'mute'){ if (dlMuted(key)){ dlMuteOff([key]); dlNote(dlName(key) + ': sessiz kapandı.'); } else dlMuteCard([key]); }
+  else if (a === 'arc'){ on = !DL.a[key]; dlArcSet([key], on); dlNote(on ? 'Arşivlendi.' : 'Arşivden çıkarıldı.'); }
+  else if (a === 'unr'){ if (dlUnreadOf(key) || DL.u[key]) dlReadNow([key]); else dlUnrSet([key], true); }
+}
+
+/* ----- çoklu seçim ----- */
+function dlSelToggle(key){
+  var i, rw;
+  if (!dlKeyOk(key)) return;
+  if (!DL.sel) DL.sel = { keys:[] };
+  i = DL.sel.keys.indexOf(key);
+  if (i >= 0) DL.sel.keys.splice(i, 1); else DL.sel.keys.push(key);
+  if (!DL.sel.keys.length) DL.sel = null;
+  rw = $('#dmlBox .dmrw[data-key="' + key + '"]');
+  if (rw) rw.classList.toggle('sel', !!(DL.sel && DL.sel.keys.indexOf(key) >= 0));       /* parmak basılıyken liste yeniden çizilmez */
+  dlSelSync();
+}
+function dlSelClear(){
+  var i, rs = $$('#dmlBox .dmrw.sel');
+  DL.sel = null;
+  for (i = 0; i < rs.length; i++) rs[i].classList.remove('sel');
+  dlSelSync();
+}
+function dlSelDone(){ DL.sel = null; dlSelSync(); dmListRefresh(true); }
+function dlSelSync(){
+  var c = $('#dml'), ks, i, ap = true, am = true, ar = DM.lf === 'ar', b, dm = 0;
+  if (!c) return;
+  c.classList.toggle('dl-sel', !!DL.sel);
+  b = $('#dlSb'); if (b) b.hidden = !DL.sel;
+  if (!DL.sel) return;
+  ks = DL.sel.keys;
+  for (i = 0; i < ks.length; i++){ if (dlPinPos(ks[i]) < 0) ap = false; if (!dlMuted(ks[i])) am = false; if (ks[i].charAt(0) === 'd') dm++; }
+  $('#dlSn').textContent = ks.length + ' seçildi';
+  b = $('#dlSp'); b.hidden = ar; b.setAttribute('aria-label', ap ? 'Sabitlemeyi kaldır' : 'Sabitle'); b.classList.toggle('on', ap);
+  b = $('#dlSm'); b.setAttribute('aria-label', am ? 'Sesi aç' : 'Sessize al'); b.classList.toggle('on', am);
+  b = $('#dlSa'); b.setAttribute('aria-label', ar ? 'Arşivden çıkar' : 'Arşivle');
+  b = $('#dlSd'); b.hidden = !dm;
+}
+function dlSelAct(a){
+  var ks = DL.sel ? DL.sel.keys.slice() : [], dms, i, ap = true, am = true, on;
+  if (!ks.length) return;
+  for (i = 0; i < ks.length; i++){ if (dlPinPos(ks[i]) < 0) ap = false; if (!dlMuted(ks[i])) am = false; }
+  if (a === 'pin'){
+    if (ap) dlPinSet(ks, false);
+    else if (!dlPinSet(ks, true)){ dlNote('En çok ' + DL_PIN + ' sohbet sabitlenebilir.'); return; }
+    dlSelDone();
+  } else if (a === 'mute'){
+    if (am){ dlMuteOff(ks); dlSelDone(); } else dlMuteCard(ks);
+  } else if (a === 'arc'){
+    on = DM.lf !== 'ar'; dlArcSet(ks, on); dlSelDone(); dlNote(on ? ks.length + ' sohbet arşivlendi.' : ks.length + ' sohbet arşivden çıkarıldı.');
+  } else if (a === 'del'){
+    dms = ks.filter(function(k){ return k.charAt(0) === 'd'; }).map(function(k){ return k.slice(1); });                /* kişi anahtarı: 'd' önekisiz */
+    if (!dms.length){ dlNote('Gruplar silinemez; arşivleyebilirsin.'); return; }
+    dlDelCard(dms, ks.length - dms.length);
+  }
+}
+function dlEsc(){
+  if (DL.sel){ dlSelClear(); return true; }
+  if (DM.lf === 'ar'){ DM.lf = 'all'; dmListRefresh(true); return true; }
+  return false;
+}
+
+/* ----- kaydırma (sağa: Okunmadı · Sabitle, sola: Sessiz · Arşivle) ve basılı tutma ----- */
+function dlSwOff(rw){                                                           /* alttaki renkli düğmeler yalnız kaydırma sırasında görünür (satır ayracında renk sızmasın) */
+  if (rw) setTimeout(function(){ if (DLS.open !== rw && !(DLS.row === rw && DLS.lock === 'h')) rw.classList.remove('sw'); }, 300);
+}
+function dlSwClose(quiet){
+  var s, was = !!DLS.open, rw = DLS.open;
+  if (DLS.open){ s = DLS.open.querySelector('.dmrs'); if (s){ s.style.transform = ''; s.classList.remove('dg'); } }
+  DLS.open = null; DLS.tx = 0;
+  dlSwOff(rw);
+  if (was && DL.dirty && !quiet) setTimeout(function(){ if (DL.dirty && !DLS.open && DLS.lock !== 'h') dmListRefresh(false); }, 280);   /* kapanırken biriken güncelleme */
+}
+function dlSwOpen(rw, tx){
+  if (DLS.open && DLS.open !== rw) dlSwClose();
+  DLS.open = rw; DLS.tx = tx; rw.classList.add('sw');
+  rw.querySelector('.dmrs').style.transform = 'translateX(' + tx + 'px)';
+}
+function dlPress(){                                                             /* basılı tutma: parmak kalkana kadar (ve 450 ms sonrasına kadar) satır tıklamaları yok sayılır */
+  var t0 = Date.now();
+  DL.pressed = true; DL.pAt = t0;
+  setTimeout(function(){ if (DL.pAt === t0){ DL.pressed = false; DL.pAt = 0; } }, 6000);      /* parmak kalkma olayı hiç gelmezse takılı kalmasın */
+}
+function dlRelease(){
+  var t0 = DL.pAt;
+  setTimeout(function(){ if (DL.pAt === t0){ DL.pressed = false; DL.pAt = 0; } }, 450);
+}
+function dlTs(e){
+  var t = e.touches, rw, tg = e.target;
+  DL.tAt = Date.now();
+  clearTimeout(DLS.lp); DLS.lp = 0; DLS.lock = ''; DLS.row = null;              /* önceki dokunuştan kalan durum varsa sıfırla */
+  DLS.down = !!t && t.length > 0;
+  if (tg && tg.addEventListener){                                                /* parmak kalkma olayı dokunulan öğeye gider; öğe silinse bile ona bağlı dinleyici çalışır */
+    tg.addEventListener('touchend', endOnce, { passive:true });
+    tg.addEventListener('touchcancel', endOnce, { passive:true });
+  }
+  function endOnce(){ tg.removeEventListener('touchend', endOnce); tg.removeEventListener('touchcancel', endOnce); dlTe(); }
+  if (!t || t.length !== 1) return;
+  rw = dlRowOf(e.target);
+  if (DLS.open && DLS.open !== rw) dlSwClose();
+  if (!rw) return;
+  DLS.row = rw; DLS.srf = rw.querySelector('.dmrs'); DLS.x0 = t[0].clientX; DLS.y0 = t[0].clientY; DLS.lock = ''; DLS.base = DLS.open === rw ? DLS.tx : 0;
+  clearTimeout(DLS.lp); DLS.lp = 0;
+  if (rw.getAttribute('data-key') && !DLS.open){
+    DLS.lpX = t[0].clientX; DLS.lpY = t[0].clientY;
+    DLS.lp = setTimeout(function(){
+      DLS.lp = 0;
+      if (DLS.row !== rw || DLS.lock) return;
+      dlPress();
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch(x){}
+      dlSelToggle(rw.getAttribute('data-key'));
+    }, 520);
+  }
+}
+function dlTm(e){
+  var t = e.touches && e.touches[0], dx, dy, tx;
+  if (!t || !DLS.row) return;
+  dx = t.clientX - DLS.x0; dy = t.clientY - DLS.y0;
+  if (DLS.lp && (Math.abs(t.clientX - DLS.lpX) > 10 || Math.abs(t.clientY - DLS.lpY) > 10)){ clearTimeout(DLS.lp); DLS.lp = 0; }
+  if (!DLS.lock){
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)){ DLS.row = null; return; }                 /* dikey: liste kayıyor */
+    if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.4 && !DL.sel && DLS.row.getAttribute('data-key')){ DLS.lock = 'h'; DLS.row.classList.add('sw'); DLS.srf.classList.add('dg'); }
+    else return;
+  }
+  tx = Math.max(-DL_SW * 1.15, Math.min(DL_SW * 1.15, DLS.base + dx));
+  DLS.tx = tx; DLS.srf.style.transform = 'translateX(' + Math.round(tx) + 'px)';
+}
+function dlTe(){
+  var rw = DLS.row, tx;
+  if (DLS.lp){ clearTimeout(DLS.lp); DLS.lp = 0; }
+  if (rw && DLS.lock === 'h'){
+    tx = DLS.tx; DLS.srf.classList.remove('dg'); DL.swAt = Date.now();
+    if (tx > 56) dlSwOpen(rw, DL_SW);
+    else if (tx < -56) dlSwOpen(rw, -DL_SW);
+    else { dlSwClose(); rw.querySelector('.dmrs').style.transform = ''; dlSwOff(rw); }
+  }
+  DLS.row = null; DLS.lock = ''; DLS.down = false;
+  if (DL.pressed) dlRelease();
+  if (DL.dirty) setTimeout(function(){ if (DL.dirty && !DLS.open && !DLS.down && DLS.lock !== 'h') dmListRefresh(false); }, 350);   /* parmak listedeyken biriken güncelleme */
+}
+function dlBind(box){
+  box.addEventListener('touchstart', dlTs, { passive:true });
+  box.addEventListener('touchmove', dlTm, { passive:true });
+  box.addEventListener('contextmenu', function(e){
+    var rw = dlRowOf(e.target), key;
+    if (!rw) return;
+    e.preventDefault();
+    if (Date.now() - DL.tAt < 1500) return;                                     /* parmakla basılı tutma: seçim açıldı, menü değil (sağ tık: menü) */
+    key = rw.getAttribute('data-key');
+    if (key) dmRowMenu(key.charAt(0) === 'd' ? key.slice(1) : '', key.charAt(0) === 'd' ? 'dm' : key);
+  });
+}
+function dlChipBind(f){                                                         /* liste düğmesine basılı tut ya da sağ tık: adını değiştir / sil */
+  var tm = 0, id = '', held = false;
+  function stop(){ clearTimeout(tm); tm = 0; }
+  function lift(){                                                              /* parmak kalkınca gelen tıklama kartın arka planına düşmesin */
+    stop();
+    if (held){ held = false; dlRelease(); }
+  }
+  function idOf(t){ var b = t; while (b && b !== f){ if (b.getAttribute && /^l:/.test(b.getAttribute('data-v') || '')) return b.getAttribute('data-v').slice(2); b = b.parentNode; } return ''; }
+  f.addEventListener('touchstart', function(e){
+    var tg = e.target;
+    id = idOf(tg); stop();
+    if (id) tm = setTimeout(function(){ tm = 0; held = true; dlPress(); dlChipMenu(id); }, 560);
+    if (id && tg && tg.addEventListener){ tg.addEventListener('touchend', endOnce, { passive:true }); tg.addEventListener('touchcancel', endOnce, { passive:true }); }
+    function endOnce(){ tg.removeEventListener('touchend', endOnce); tg.removeEventListener('touchcancel', endOnce); lift(); }
+  }, { passive:true });
+  f.addEventListener('touchmove', stop, { passive:true });
+  f.addEventListener('touchend', lift, { passive:true });
+  f.addEventListener('touchcancel', lift, { passive:true });
+  f.addEventListener('click', function(e){ if (DL.pressed){ e.stopPropagation(); e.preventDefault(); } }, true);
+  f.addEventListener('contextmenu', function(e){ var x = idOf(e.target); if (x){ e.preventDefault(); if (Date.now() - DL.tAt > 1500) dlChipMenu(x); } });
+}
+
+/* ----- sohbet satırı menüsü (⋮ ya da sağ tık) ----- */
+function dmRowMenu(pk, w){
+  var key = w === 'dm' ? 'd' + pk : w, p = pk ? DM.peers[pk] : null, h, un, isUn, pinned, muted, arc;
+  if (w === 'bm' || !dlKeyOk(key)) return;
+  dlLoad();
+  un = dlUnreadOf(key); isUn = un > 0 || !!DL.u[key];
+  pinned = dlPinPos(key) >= 0; muted = dlMuted(key); arc = !!DL.a[key];
+  function it(a, ic, t, sub, cls){ return '<button type="button" class="dmc-i' + (cls ? ' ' + cls : '') + '" data-dc="' + a + '">' + ic + '<span>' + t + (sub ? '<small>' + sub + '</small>' : '') + '</span></button>'; }
+  h = '<div class="dmc dmc-m"><b>' + esc(dlName(key)) + '</b>' + (p ? '<span>' + esc(dmPeerSub(p)) + '</span>' : '') + '<div class="dmc-l">'
+    + it('unr', isUn ? IC.check2 : IC.dlun, isUn ? 'Okundu say' : 'Okunmadı işaretle')
+    + (arc ? '' : it('pin', IC.pin, pinned ? 'Sabitlemeyi kaldır' : 'Sabitle'))
+    + it('mute', IC.dlmu, muted ? 'Sesi aç' : 'Sessize al', muted ? esc(dlMuteTxt(key)) : '')
+    + it('arc', IC.dlarc, arc ? 'Arşivden çıkar' : 'Arşivle')
+    + it('lbl', IC.dltag, 'Listeye ekle', (DL.x[key] || []).map(dlLblName).filter(function(x){ return x; }).map(esc).join(', '))
+    + (p ? it('clr', IC.broom, 'Sohbeti temizle', 'Mesajlar yalnız senin ekranından silinir') + it('del', IC.trash, 'Sohbeti sil', 'Listenden kalkar; yeni mesaj gelirse geri gelir', 'r') : '')
+    + '</div><div class="dmc-b"><button type="button" class="shb g" data-dc="close">Vazgeç</button></div></div>';
+  dmCardShow(h, function(act){
+    var th;
+    if (act === 'unr'){ if (isUn) dlReadNow([key]); else dlUnrSet([key], true); }
+    else if (act === 'pin'){ if (pinned) dlPinSet([key], false); else if (!dlPinSet([key], true)){ dmCardHide(); dlNote('En çok ' + DL_PIN + ' sohbet sabitlenebilir.'); return; } }
+    else if (act === 'mute'){ if (muted) dlMuteOff([key]); else { dlMuteCard([key]); return; } }
+    else if (act === 'arc') dlArcSet([key], !arc);
+    else if (act === 'lbl'){ dlLblCard([key]); return; }
+    else if (act === 'clr' && p){ th = dmTh(pk); DM.clr[pk] = Math.max(th.lastT, Date.now() - 1); DM.rd[pk] = Math.max(DM.rd[pk] || 0, DM.clr[pk]); dmSave(); if (DM.open && DM.cur === pk) dmRender(true); }
+    else if (act === 'del' && p) dlDelDo([pk]);
+    dmCardHide(); dmBadges(); dmListRefresh(true);
+  });
+}
+function dlDelDo(pks){
+  var i, th, pk, key;
+  for (i = 0; i < pks.length; i++){
+    pk = pks[i]; key = 'd' + pk; th = dmTh(pk);
+    DM.hid[pk] = Math.max(th.lastT, Date.now() - 1); DM.clr[pk] = DM.hid[pk]; DM.rd[pk] = Math.max(DM.rd[pk] || 0, DM.hid[pk]);
+    delete DL.a[key]; delete DL.u[key]; DL.p = DL.p.filter(function(x){ return x !== key; });
+  }
+  dmSave(); dlSave();
+}
+function dlMuteCard(keys){
+  var nm = keys.length > 1 ? keys.length + ' sohbet' : dlName(keys[0]);
+  dmCardShow('<div class="dmc dmc-m"><b>' + esc(nm) + '</b><span>Bildirimler ne kadar sessize alınsın?</span><div class="dmc-l">'
+    + '<button type="button" class="dmc-i" data-dc="m8">' + IC.dlmu + '<span>8 saat</span></button>'
+    + '<button type="button" class="dmc-i" data-dc="mw">' + IC.dlmu + '<span>1 hafta</span></button>'
+    + '<button type="button" class="dmc-i" data-dc="ma">' + IC.dlmu + '<span>Her zaman</span></button></div>'
+    + '<p class="dmc-n">Sessizken bildirim ve ses gelmez; mesajlar yine gelir ve sayaçta görünür. İstediğin an açabilirsin.</p>'
+    + '<div class="dmc-b"><button type="button" class="shb g" data-dc="close">Vazgeç</button></div></div>', function(a){
+    if (a === 'm8') dlMuteSet(keys, DL_H8); else if (a === 'mw') dlMuteSet(keys, DL_WK); else if (a === 'ma') dlMuteSet(keys, -1);
+    else { dmCardHide(); return; }
+    dmCardHide(); dlSelDone();
+    dlNote((keys.length > 1 ? keys.length + ' sohbet' : dlName(keys[0])) + ' sessize alındı.');
+  });
+}
+function dlDelCard(dms, skipped){
+  var nm = dms.length > 1 ? dms.length + ' sohbet' : dlName('d' + dms[0]);
+  dmCardShow('<div class="dmc dmc-m"><b>' + esc(nm) + ' silinsin mi?</b><span>Listenden kalkar; yeni mesaj gelirse geri gelir. Karşı taraftaki mesajlar durur.' + (skipped ? ' Gruplar silinmez.' : '') + '</span>'
+    + '<div class="dmc-b"><button type="button" class="shb g" data-dc="close">Vazgeç</button><button type="button" class="shb dl-bad" data-dc="ok">Sil</button></div></div>', function(a){
+    if (a !== 'ok'){ dmCardHide(); return; }                                    /* Vazgeç: seçim yerinde kalır */
+    dlDelDo(dms);
+    dmCardHide(); dlSelDone(); dmBadges();
+  });
+}
+function dlLblCard(keys){
+  var h = '<div class="dmc dmc-m"><b>Listeye ekle</b><span>' + esc(keys.length > 1 ? keys.length + ' sohbet' : dlName(keys[0])) + '</span>', i, x, on;
+  dlLoad();
+  if (DL.l.length){
+    h += '<div class="dmc-l">';
+    for (i = 0; i < DL.l.length; i++){
+      x = DL.l[i]; on = dlLblAll(keys, x.i);
+      h += '<button type="button" class="dmc-i dlc' + (on ? ' on' : '') + '" data-dc="t:' + x.i + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' + (on ? IC.dlchk : IC.dltag) + '<span>' + esc(x.n) + '</span></button>';
+    }
+    h += '</div>';
+  } else h += '<p class="dmc-n">Henüz listen yok. «Önemli» gibi bir liste ekle; üstteki süzgeç düğmelerinde görünür.</p>';
+  if (DL.l.length < DL_LBL) h += '<div class="dmc-l dl-nw"><button type="button" class="dmc-i" data-dc="new">' + IC.dlplus + '<span>Yeni liste</span></button></div>';
+  h += '<div class="dmc-b"><button type="button" class="shb" data-dc="close">Bitti</button></div></div>';
+  dmCardShow(h, function(a){
+    var id;
+    if (a.indexOf('t:') === 0){ id = a.slice(2); dlLblSet(keys, id, !dlLblAll(keys, id)); dlLblCard(keys); dmListRefresh(true); }
+    else if (a === 'new') dlLblNewCard(keys, '');
+    else { dmCardHide(); dlSelDone(); }
+  });
+}
+function dlLblNewCard(keys, rid){                                               /* rid doluysa yeniden adlandırma */
+  var sug = ['Önemli', 'Takip', 'Müdürler'], h, i;
+  h = '<div class="dmc dmc-m"><b>' + (rid ? 'Listenin adı' : 'Yeni liste') + '</b><span>En çok ' + DL_NAME + ' harf. Üstteki süzgeç düğmeleri arasında görünür.</span>'
+    + '<input id="dlLn" class="dl-in" type="text" maxlength="' + DL_NAME + '" placeholder="Liste adı" value="' + esc(rid ? dlLblName(rid) : '') + '" autocomplete="off" aria-label="Liste adı">';
+  if (!rid){ h += '<div class="dl-sg">'; for (i = 0; i < sug.length; i++) h += '<button type="button" data-dc="s:' + sug[i] + '">' + sug[i] + '</button>'; h += '</div>'; }
+  h += '<div class="dmc-b"><button type="button" class="shb g" data-dc="close">Vazgeç</button><button type="button" class="shb" data-dc="ok">' + (rid ? 'Kaydet' : 'Oluştur') + '</button></div></div>';
+  dmCardShow(h, function(a){
+    var inp = $('#dlLn'), v = inp ? inp.value : '', id;
+    if (a.indexOf('s:') === 0){ if (inp){ inp.value = a.slice(2); try { inp.focus(); } catch(e){} } return; }
+    if (a === 'ok'){
+      if (!cxClean(v)){ if (inp) try { inp.focus(); } catch(e){} return; }
+      if (rid) dlLblRen(rid, v);
+      else {
+        id = dlLblAdd(v);
+        if (id){
+          if (keys && keys.length) dlLblSet(keys, id, true);
+          else dlNote('«' + dlLblName(id) + '» listesi hazır. Sohbetin ⋮ menüsünden «Listeye ekle» ile sohbet ekle.');
+        }
+      }
+      dmCardHide(); dlSelDone(); dmListRefresh(true);
+      return;
+    }
+    dmCardHide(); if (keys && keys.length) dlLblCard(keys);
+  });
+  setTimeout(function(){
+    var i2 = $('#dlLn'), c = $('#dmcw');
+    if (!i2) return;
+    if (c) c.classList.add('dl-top');
+    try { i2.focus(); i2.select(); } catch(e){}
+    i2.addEventListener('keydown', function(e){ if ((e.key === 'Enter' || e.keyCode === 13) && c && c.fn){ e.preventDefault(); c.fn('ok'); } });
+  }, 80);
+}
+function dlChipMenu(id){
+  var nm = dlLblName(id);
+  if (!nm) return;
+  dmCardShow('<div class="dmc dmc-m"><b>' + esc(nm) + '</b><span>Liste</span><div class="dmc-l">'
+    + '<button type="button" class="dmc-i" data-dc="ren">' + IC.pen + '<span>Adını değiştir</span></button>'
+    + '<button type="button" class="dmc-i r" data-dc="del">' + IC.trash + '<span>Listeyi sil<small>Sohbetler silinmez; yalnız liste kalkar</small></span></button></div>'
+    + '<div class="dmc-b"><button type="button" class="shb g" data-dc="close">Vazgeç</button></div></div>', function(a){
+    if (a === 'ren'){ dlLblNewCard(null, id); return; }
+    if (a === 'del'){ dlLblDel(id); dmCardHide(); dmListRefresh(true); return; }
+    dmCardHide();
+  });
+}
+
+/* ----- sohbet bilgisinde «Sessiz» (grup sayfası: düğme · kişi sayfası: satır) ----- */
+function dlRoomBtn(ev){
+  var k = dlEnvKey(ev), on;
+  if (!k) return '';
+  on = dlMuted(k);
+  return '<button type="button" class="cxf-act dlmub' + (on ? ' on' : '') + '" data-cxs="dlmu" aria-pressed="' + (on ? 'true' : 'false') + '">' + IC.dlmu + '<span>' + (on ? 'Sesi aç' : 'Sessiz') + '</span></button>';
+}
+function dlDmRow(ev){
+  var k = dlEnvKey(ev);
+  return k ? cxfLi('dlmu', IC.dlmu, 'Bildirimleri sessize al', dlMuted(k) ? dlMuteTxt(k) : 'Kapalı') : '';
+}
+function dlRoomSync(){                                                          /* açık sohbet bilgisi sayfasında düğme / satır yerinde güncellenir */
+  var sh = CXS.sheet, k = sh && sh.ev ? dlEnvKey(sh.ev) : '', b = $('#cxsP .dlmub'), v = $('#cxsP .cxf-li[data-cxs="dlmu"] .lv'), on;
+  if (!k) return;
+  on = dlMuted(k);
+  if (b){ b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.lastChild.textContent = on ? 'Sesi aç' : 'Sessiz'; }
+  if (v) v.textContent = on ? dlMuteTxt(k) : 'Kapalı';
+}
+function dlAct(ev, id, a){                                                      /* cxAct29 başında: işlendiyse true */
+  var i = a.indexOf(':'), k = i > 0 ? a.slice(0, i) : a, p = i > 0 ? a.slice(i + 1) : '', key = dlEnvKey(ev);
+  if (k !== 'dlmu' && k !== 'dlmuset') return false;
+  if (!key) return true;
+  if (k === 'dlmu'){
+    if (dlMuted(key)){ dlMuteOff([key]); dlRoomSync(); return true; }
+    cxSheetOpen(ev, 'dlm', '<div class="cxs-h">Bildirimler ne kadar sessize alınsın?</div>'
+      + cxSB('dlmuset:8', IC.dlmu, '8 saat') + cxSB('dlmuset:w', IC.dlmu, '1 hafta') + cxSB('dlmuset:a', IC.dlmu, 'Her zaman')
+      + '<p class="cxs-n">Sessizken bildirim ve ses gelmez; mesajlar yine gelir ve sayaçta görünür. İstediğin an açabilirsin.</p>'
+      + cxSB('czwpx', '', 'Vazgeç', 'g'));
+    return true;
+  }
+  dlMuteSet([key], p === '8' ? DL_H8 : (p === 'w' ? DL_WK : -1));
+  cxRoomSheet(ev);                                                              /* grup bilgisi / kişi bilgisi sayfasına dön */
+  return true;
+}
+
+/* ----- küçük kart: yazı kutulu kartlar ekranın üstünde açılır (ekran klavyesi altta kalmasın) ----- */
+function dmCardShow(h, fn){
+  var c = $('#dmcw');
+  if (!c){
+    c = el('div'); c.id = 'dmcw'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.innerHTML = '<div class="dmc-bg" data-dc="close"></div><div class="dmc-p" id="dmcP"></div>';
+    document.body.appendChild(c);
+    c.addEventListener('click', function(e){ var b = e.target; if (DL.pressed) return; while (b && b !== c && !(b.getAttribute && b.getAttribute('data-dc'))) b = b.parentNode; if (b && b !== c && c.fn) c.fn(b.getAttribute('data-dc')); });   /* basılı tutmadan kalkan parmağın tıklaması kartı kapatmasın */
+  }
+  c.classList.remove('dl-top'); c.fn = fn; $('#dmcP').innerHTML = h; c.hidden = false;
+}
+function dmCardHide(){ var c = $('#dmcw'); if (c){ c.hidden = true; c.classList.remove('dl-top'); } }
 
 /* ================= 14. sürüm: Kurdele söz · madalya efektleri · podyum · (i) bilgi penceresi =================
    Söz: her açılışta (yeni açılış = sayfa açılınca ya da uygulamadan 2 dk'dan uzun ayrılıp dönünce), her seferinde farklı söz; × yalnız o açılışta kapatır.
@@ -27469,7 +28139,7 @@ function cxPinDel(ev, id){
 /* ----- işlem sayfasındaki yeni eylemler (cxSheetAct bilinmeyen eylemi buraya verir) ----- */
 function cxAct29(ev, id, a){
   var i = a.indexOf(':'), k = i > 0 ? a.slice(0, i) : a, p = i > 0 ? a.slice(i + 1) : '', r, x, l, j;
-  if (czAct(ev, id, a)) return;                                                  /* 92. sürüm: Benden sil, konum, hazır mesaj, duvar kâğıdı, dışa aktar */
+  if (czAct(ev, id, a) || dlAct(ev, id, a)) return;                                                  /* 92. sürüm: Benden sil, konum, hazır mesaj, duvar kâğıdı, dışa aktar */
   if (k === 'rep'){ cxSheetClose(); cxRepStart(ev, id); }
   else if (k === 'star'){ r = cxStarToggle(ev, id); cxSheetClose(); if (r !== null){ ev.render(false); cxNote(ev, r ? 'Yıldızlandı. Yıldızlılar üstteki ★ düğmesinde.' : 'Yıldız kaldırıldı.', true); } }
   else if (k === 'pin'){ cxSheetClose(); cxPinToggle(ev, id); }
