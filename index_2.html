@@ -8080,7 +8080,7 @@ function onXlAct(e){
   if (!a || !p) return;
   E.xlPend = null;
   if (a === 'yes') installData(p.veri, 'excel', (p.uyari || []).slice());
-  else xlShow('Vazgeçildi. Hiçbir şey değişmedi.', true);
+  else { E.xgvPend = null; xlShow('Vazgeçildi. Hiçbir şey değişmedi.', true); }
 }
 function onXlFile(e){
   var f = e.target.files && e.target.files[0]; if (!f) return;
@@ -8097,6 +8097,7 @@ function onXlFile(e){
       catch(err){ xlShow(err && err.message ? err.message : 'Excel okunamadı.', false, err && err.list ? err.list : []); return; }
       var bad = checkV(r.veri); if (bad){ xlShow('Excel verisi beklenen biçimde değil: ' + bad + '.', false); return; }
       kzParsed(r);
+      if (seq === E.xlSeq) E.xgvPend = { veri:r.veri, buf:fr.result, nm:f.name };       /* 99. sürüm: yükleme kabul edilirse Excel görünümü de bu dosyadan tazelenir */
       xlGate(r, seq);
     }, 40);
   };
@@ -8112,7 +8113,8 @@ function loadSnap(){
   V = v;
 }
 function installData(veri, src, warns){
-  var old = V, wl = (warns || []).slice();
+  var old = V, wl = (warns || []).slice(), xp = null;
+  if (src === 'excel'){ xp = E.xgvPend; E.xgvPend = null; }                         /* 99. sürüm */
   if (old && old.meta && old.meta.src !== 'ornek') rosterNotes(old, veri).reverse().forEach(function(t){ wl.unshift(t); });
   veri.meta.src = src; if (!veri.meta.stamp) veri.meta.stamp = Date.now();
   yrCarry(old, veri);
@@ -8125,6 +8127,7 @@ function installData(veri, src, warns){
   kzInstalled(veri, src);
   csAfter();
   yrAnnounce(old, veri);
+  if (xp && xp.veri === veri) xgvAfter(xp);                                  /* 99. sürüm: Excel görünümü de bu dosyadan tazelenir (yalnız bu telefonda) */
   var msg = NP + ' kişi, ' + M.gun + '. gün verisi alındı.';
   if (src === 'excel'){
     E.own = veri.meta.stamp; LS.set('gk_own', String(E.own));
@@ -12575,6 +12578,28 @@ function xgvFile(e){
   fr.readAsArrayBuffer(f);
 }
 
+/* ---------- 99. sürüm: uygulamadan yüklenen günlük Excel'den Excel görünümü de kendiliğinden tazelenir ----------
+   Müdür / yardımcı «Excel yükle» ile dosyayı yükleyip kabul edilince aynı dosya bu telefonda ayrıca GİDİŞAT modeline çevrilir (xgvBuild)
+   ve gk_xgv güncellenir. Yalnız yükleyen telefonda, yerelde olur; ağa hiçbir şey gitmez. Okunamazsa sessizce atlanır:
+   yükleme akışı ve eski görünüm etkilenmez. Öteki telefonlar dosyayı eskisi gibi bir kez kendisi seçer. */
+function xgvAuto(buf, nm){
+  var m;
+  try {
+    if (!buf || !window.XL || !window.XV || XGV.busy || buf.byteLength > XGV_MAX) return false;
+    m = xgvBuild(buf);
+  } catch(e){ return false; }
+  try {
+    XGV.m = m; XGV.nm = String(nm || '').slice(0, 80); XGV.t = Date.now(); XGV.ask = false;
+    LS.set('gk_xgv', JSON.stringify({ v:1, nm:XGV.nm, t:XGV.t, m:m }));
+    XGV.pd = false; XGV.sx = 0; XGV.sy = -1; XGV.msg = ''; XGV.s = 0; XGV.fitm = true;      /* yeni dosya: yine tamamı görünür */
+    xgvApplyG();                                                              /* Excel görünümü açıksa yeniden çizilir; kapalıysa ilk açılışta çizilir */
+  } catch(e2){ return false; }
+  return true;
+}
+function xgvAfter(p){                                                         /* yükleme bittikten sonra, ana akıştan ayrı (donma olmasın) */
+  window.setTimeout(function(){ xgvAuto(p.buf, p.nm); p.buf = null; }, 80);
+}
+
 /* ---------- ölçek: en küçük = Tümü (genişliğe sığar) · Okunur (isim + 3 sütun) · Büyük · en büyük (isim sütunu ekranın yarısını geçmesin) ---------- */
 function xgvLim(w){
   var m = XGV.m, a = XGV.api, t = a ? a.total.w : 1, c0 = m.cw[0] || 100, c1 = m.cw[1] || 95, mn, rd, mx, bg;
@@ -12803,7 +12828,7 @@ function xgvPaint(){
   if (!m){
     c.innerHTML = '<div class="xgv-e"><b>Excel görünümü</b>'
       + '<span>SON_DURUM Excel dosyasını bir kez seç. GİDİŞAT sayfası Excel\'deki gibi (renkler, başlıklar, çizgiler, yeşil-sarı-kırmızı) burada görünür.</span>'
-      + '<span>Dosya yalnız bu telefonda okunur; hiçbir yere gönderilmez.</span>'
+      + '<span>Dosya yalnız bu telefonda okunur; hiçbir yere gönderilmez.' + (!BG.on && lgCanXl() ? ' Günlük Excel\'i uygulamadan yüklediğinde burası kendiliğinden yenilenir.' : '') + '</span>'
       + '<button type="button" class="shb" data-xg="pick">Excel dosyasını seç</button><p class="shmsg" id="xgvMsg" role="status" aria-live="polite"></p></div>';
     xgvMsg(XGV.msg, XGV.ok);
     return;
@@ -17884,8 +17909,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 98;
-var FUN_VER = 20;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 99;
+var FUN_VER = 21;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
