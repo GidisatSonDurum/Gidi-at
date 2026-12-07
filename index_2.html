@@ -4571,7 +4571,7 @@ html[data-theme="light"]{--cqchip:#FFFFFF}
 .cz-qi.cq-mi .cq-mn small{font-size:calc(12.5px*var(--fz,1));color:var(--muted);line-height:1.25}
 .cq-mh{padding:7px 14px 9px;border-top:1px solid var(--line2);font-size:calc(12px*var(--fz,1));color:var(--muted)}
 /* ----- Gidişat «Excel» görünümü (deneme, yalnız Bölge) ----- */
-.xgv{display:none;padding:2px 0 22px}
+.xgv{display:none;padding:2px 0 84px;touch-action:pan-x pan-y;overflow-anchor:none}
 #viewBG.xgvon>.xgv{display:block}
 #viewBG.xgvon>:not(.bgctl):not(.xgv){display:none!important}
 .xgv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:2px 2px 10px}
@@ -4580,7 +4580,18 @@ html[data-theme="light"]{--cqchip:#FFFFFF}
 .xgv-t span{display:block;margin-top:1px;font-size:calc(11.5px*var(--fz,1));line-height:1.3;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg.xgv-z{flex:none;display:inline-flex;margin-left:auto}
 .xgv-z button{min-height:34px;padding:0 9px;justify-content:center}
-.xgv-w{margin:0 var(--xgb,0px);overflow:hidden;background:#fff;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);box-shadow:0 10px 34px rgba(0,0,0,.35)}
+.xgv-w{margin:0 var(--xgb,0px);overflow:hidden;background:#fff;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);box-shadow:0 10px 34px rgba(0,0,0,.35);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.xgv-w .xvzw{touch-action:pan-x pan-y}
+.xgv-w .xvzw:focus{outline:none}
+.xgv-w .xvzw:focus-visible{outline:2px solid var(--cy,#3CD7FF);outline-offset:-2px}
+.xgv-w .xvzw.xvpz td.xvzk{position:static}
+.xgv-w .xvzw.xvsc td.xvzk{box-shadow:3px 0 6px -3px rgba(0,0,0,.5)}
+.xgv-zp{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:28;display:flex;align-items:stretch;height:46px;border-radius:23px;overflow:hidden;background:rgba(var(--bgRgb),.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line2);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.xgv-zp button{display:grid;place-items:center;min-width:48px;padding:0 4px;margin:0;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;font-size:calc(24px*var(--fz,1));font-weight:600;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xgv-zp button:active{background:var(--fill)}
+.xgv-zp button:disabled{opacity:.32;cursor:default}
+.xgv-zp .xgv-zv{min-width:58px;font-size:calc(12.5px*var(--fz,1));font-weight:800;color:var(--ink2);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+html.mbot body.kpm .xgv-zp{bottom:calc(var(--bh,0px) + 14px)}
 .xgv-n{margin:10px 2px 0;font-size:calc(12px*var(--fz,1));line-height:1.4;color:var(--muted)}
 .xgv-a{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:4px 2px 0}
 .xgv-a .lnk{display:inline-flex;align-items:center;min-height:40px;padding:0 2px}
@@ -12504,7 +12515,7 @@ function bgBuildG(ref){
   seg = el('div', 'bgctl', '<div class="seg" role="tablist" aria-label="Görünüm">' + bgSegHTML() + '</div><button class="lnk" id="bgAll" type="button">Tümünü aç</button>');
   bts = seg.getElementsByTagName('button');
   bts[0].setAttribute('data-v', 'kart'); bts[1].setAttribute('data-v', 'tablo');
-  xgvSeg(seg);                                              /* 95. derleme: Kartlar | Tablo | Excel (deneme) */
+  xgvSeg(seg);                                              /* 95. derleme: Kartlar | Tablo | Excel (deneme); 96: yakınlaştırmalı */
   ch = el('div', 'bgchips'); ch.setAttribute('role', 'tablist'); ch.setAttribute('aria-label', 'Şube seçimi');
   ch.innerHTML = '<button type="button" role="tab" class="bgchip" data-f="*">Tümü</button>'
     + BG.list.map(function(it){ return '<button type="button" role="tab" class="bgchip" data-f="' + esc(it.s) + '">' + esc(bgName(it.s)) + '</button>'; }).join('');
@@ -12580,24 +12591,27 @@ function bgBuildP(ref){
 
 /* ================= app23: Gidişat «Excel» görünümü — DENEME (yalnız Bölge uygulaması, yalnız bu telefon) =================
    SON_DURUM.XLSM'deki GİDİŞAT sayfası Excel'deki gibi çizilir: renkler, birleşik başlıklar, kenarlıklar, yeşil/sarı/kırmızı kural.
+   96. derleme: sayfa açılınca TAMAMI tek resim gibi ekrana sığar. İki parmakla, + / − düğmesiyle, çift dokunmayla büyütülüp küçültülür;
+   yakınlaşınca yana kaydırılır ve isimler solda sabit kalır (uygulamanın kendi sayfa yakınlaştırması kapalı olduğundan hareketi bu görünüm kendisi işler).
    Dosya bu telefonda bir kez seçilir; sayfanın küçük bir modeli (JSON) yalnız bu cihazın yerel kaydında (gk_xgv) durur.
    Ağa, Firebase'e, ortak kayda HİÇBİR ŞEY yazılmaz; şube uygulamasında bu bölüm hiç çağrılmaz (girişler BG.on kodunun içindedir).
    Çizim motoru ayrı <script> bloğunda (window.XV). Kaldırmak: «Bu telefondan sil» modeli siler; kodun kendisi sonraki derlemede çıkarılır. */
-var XGV = { root:null, c:null, inp:null, api:null, z:'read', m:null, nm:'', t:0, pd:false, busy:false, msg:'', ok:true, sx:0, fit:'', ask:false, ro:null, raf:0 };
+var XGV = { root:null, c:null, inp:null, api:null, m:null, nm:'', t:0, pd:false, busy:false, msg:'', ok:true, sx:0, sy:-1, fit:'', fitm:true, s:0, pz:null, tp:null, lt:0, lx:0, ly:0, tt:0, wt:0, sc:false, ask:false, ro:null, raf:0 };
 var XGV_IC = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.8"/><path d="M2 6.2h12M5.9 6.2v7.3M2 9.8h12"/></svg>';
 var XGV_MAX = 40 * 1048576;
+var XGV_STEP = 1.3;
 
 function xgvView(v){ return v === 'kart' ? 'kart' : (v === 'excel' && XGV.m ? 'excel' : 'tablo'); }
 function xgvOk(m){
   return !!(m && m.v === 1 && typeof m.nr === 'number' && typeof m.nc === 'number' && m.nr > 0 && m.nr <= 400 && m.nc > 0 && m.nc <= 60
     && m.cw instanceof Array && m.cw.length === m.nc && m.rh instanceof Array && m.rh.length === m.nr && m.mg instanceof Array && m.st instanceof Array && m.cl instanceof Array);
 }
-function xgvLoad(){                                                           /* yerel kayıttan model + son boyut seçimi (hata olursa uygulama etkilenmez) */
-  var s, o = null, z;
-  XGV.m = null; XGV.nm = ''; XGV.t = 0; XGV.z = 'read';
+function xgvLoad(){                                                           /* yerel kayıttan model (hata olursa uygulama etkilenmez) */
+  var s, o = null;
+  XGV.m = null; XGV.nm = ''; XGV.t = 0;
   try {
-    s = LS.get('gk_xgv'); z = LS.get('gk_xgz');
-    XGV.z = z === 'all' || z === 'big' ? z : 'read';
+    LS.del('gk_xgz');                                                         /* 95. derlemedeki boyut seçimi artık saklanmaz: sayfa hep tamamı görünerek açılır */
+    s = LS.get('gk_xgv');
     if (!s) return;
     try { o = JSON.parse(s); } catch(e){ o = null; }
     if (o && o.v === 1 && xgvOk(o.m)){ XGV.m = o.m; XGV.nm = String(o.nm || ''); XGV.t = +o.t || 0; }
@@ -12647,41 +12661,227 @@ function xgvFile(e){
       catch(err){ XGV.busy = false; xgvMsg(err && err.message ? err.message : 'Excel okunamadı.', false); return; }
       XGV.busy = false; XGV.m = m; XGV.nm = String(f.name || '').slice(0, 80); XGV.t = Date.now(); XGV.ask = false;
       LS.set('gk_xgv', JSON.stringify({ v:1, nm:XGV.nm, t:XGV.t, m:m }));
-      XGV.pd = false; XGV.sx = 0; XGV.msg = '';
+      XGV.pd = false; XGV.sx = 0; XGV.sy = -1; XGV.msg = ''; XGV.s = 0; XGV.fitm = true;      /* yeni dosya: yine tamamı görünür */
       if (BG.view === 'excel') xgvShow();
     }, 40);
   };
   fr.readAsArrayBuffer(f);
 }
-function xgvScale(w, z){                                                      /* Tümü: sayfanın tamamı ekrana sığar · Okunur: isim + 3 sütun · Büyük: bir kademe iri */
-  var m = XGV.m, t = XGV.api.total.w, rd = m.cw[0] + (m.cw[1] || 95) * 3, s = Math.min(1, w / rd);
-  if (z === 'all') return Math.min(1, w / t);
-  return z === 'big' ? Math.min(1.6, Math.max(s * 1.28, 1.1)) : s;
+
+/* ---------- ölçek: en küçük = Tümü (genişliğe sığar) · Okunur (isim + 3 sütun) · Büyük · en büyük (isim sütunu ekranın yarısını geçmesin) ---------- */
+function xgvLim(w){
+  var m = XGV.m, a = XGV.api, t = a ? a.total.w : 1, c0 = m.cw[0] || 100, c1 = m.cw[1] || 95, mn, rd, mx, bg;
+  mn = w >= t ? 1 : (w / t) * 0.999;
+  rd = Math.max(mn, Math.min(1, w / (c0 + c1 * 3)));
+  mx = Math.max(mn, Math.min(2, Math.max(rd * 1.3, 0.55 * w / c0)));
+  bg = Math.min(mx, Math.max(rd * 1.28, 1.1));
+  return { mn:mn, rd:rd, bg:bg, mx:mx };
 }
 function xgvBleed(){                                                          /* dar ekranda sayfa kenardan kenara açılır */
   var r = XGV.root.getBoundingClientRect();
   XGV.root.style.setProperty('--xgb', (window.innerWidth < 700 ? -Math.round(r.left) : 0) + 'px');
 }
+function xgvTop(){                                                            /* ekranın üstünde yapışık çubukların yaklaşık alt kenarı (px) */
+  var hh = 0;
+  try { hh = parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 0; } catch(e){}
+  return hh + 8;
+}
+function xgvCenter(){                                                         /* sayfanın ekranda görünen kısmının ortası */
+  var w = XGV.api.el, r = w.getBoundingClientRect(), bh = 0, y0, y1;
+  try { bh = parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue('--bh')) || 0; } catch(e){}
+  y0 = Math.max(r.top, xgvTop()); y1 = Math.min(r.bottom, window.innerHeight - bh);
+  if (y1 < y0){ y0 = r.top; y1 = r.top; }
+  return { x:r.left + w.clientWidth / 2, y:(y0 + y1) / 2 };
+}
+function xgvAt(cx, cy){                                                       /* ekrandaki noktanın sayfadaki yeri (ölçekten bağımsız px) */
+  var a = XGV.api, w = a.el, r = w.getBoundingClientRect(), s = a.scale || XGV.s || 1, x = Math.max(r.left, Math.min(r.right, cx)), y = Math.max(r.top, Math.min(r.bottom, cy));
+  return { ux:(w.scrollLeft + x - r.left) / s, uy:(y - r.top) / s, x:x, y:y };
+}
+function xgvPlace(s, ux, uy, tx, ty){                                         /* ölçeği s yap; sayfadaki (ux, uy) noktası ekranda (tx, ty)'de kalsın */
+  var a = XGV.api, w, lim, r, dy;
+  if (!a || !XGV.m) return;
+  w = a.el; lim = xgvLim(a.width());
+  s = Math.max(lim.mn, Math.min(lim.mx, s));
+  if (Math.abs(s - a.scale) > 0.0004) a.set(s);
+  s = a.scale; XGV.s = s; XGV.fitm = s <= lim.mn * 1.004;
+  XGV.fit = Math.round(a.width()) + '|' + Math.round(s * 10000);
+  r = w.getBoundingClientRect();
+  w.scrollLeft = Math.max(0, ux * s - (tx - r.left));
+  r = w.getBoundingClientRect();
+  dy = r.top + uy * s - ty;
+  if (dy > 0.5 || dy < -0.5){ try { window.scrollBy(0, dy); } catch(e){} }
+  xgvReveal();
+  xgvUI();
+}
+function xgvReveal(){                                                         /* Tümü: sayfa başına dön · sayfa ekrana sığabiliyorsa tamamı görünsün (üstteki yapışık çubuğun altında kalmasın) */
+  var a = XGV.api, r, bh = 0, top, bot, dy = 0;
+  if (!a) return;
+  try {
+    if (XGV.fitm){ window.scrollTo(0, 0); return; }
+    r = a.el.getBoundingClientRect();
+    try { bh = parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue('--bh')) || 0; } catch(e){}
+    top = xgvTop(); bot = window.innerHeight - bh;
+    if (r.height > bot - top) return;
+    if (r.top < top) dy = r.top - top; else if (r.bottom > bot) dy = r.bottom - bot;
+    if (dy > 0.5 || dy < -0.5) window.scrollBy(0, dy);
+  } catch(e2){}
+}
 function xgvFit(){
-  var a = XGV.api, r = XGV.root, w, s, k;
+  var a = XGV.api, r = XGV.root, w, lim, s, k;
   if (!a || !r || !r.offsetWidth || !XGV.m) return;
   xgvBleed();
   w = a.width(); if (!w) return;
-  s = xgvScale(w, XGV.z);
-  k = XGV.z + '|' + Math.round(w) + '|' + Math.round(s * 1000);
-  if (k !== XGV.fit){ XGV.fit = k; a.set(s); }
+  lim = xgvLim(w);
+  s = XGV.fitm || !XGV.s ? lim.mn : Math.max(lim.mn, Math.min(lim.mx, XGV.s));
+  k = Math.round(w) + '|' + Math.round(s * 10000);
+  if (k !== XGV.fit){ XGV.fit = k; XGV.s = s; a.set(s); }
   if (XGV.sx){ a.el.scrollLeft = XGV.sx; XGV.sx = 0; }
+  xgvUI();
 }
-function xgvZBtn(){
-  var bs = XGV.c ? XGV.c.querySelectorAll('.xgv-z button') : [], i, on, n = XGV.c ? $('#xgvNote', XGV.c) : null;
-  for (i = 0; i < bs.length; i++){ on = bs[i].getAttribute('data-z') === XGV.z; bs[i].className = on ? 'on' : ''; bs[i].setAttribute('aria-pressed', on ? 'true' : 'false'); }
-  if (n) n.textContent = XGV.z === 'all' ? 'Deneme görünümü. Sayfanın tamamı ekrana sığdırıldı; okumak için «Okunur» ya da «Büyük».' : 'Deneme görünümü. İsimler solda sabit kalır; yana kaydırarak öteki sütunları gör.';
+function xgvUI(){                                                             /* boyut düğmeleri + yüzde göstergesi */
+  var a = XGV.api, c = XGV.c, bs, i, z, t, on, lim, v, b;
+  if (!a || !c || !XGV.m || !a.scale) return;
+  lim = xgvLim(a.width());
+  bs = c.querySelectorAll('.xgv-z button');
+  for (i = 0; i < bs.length; i++){
+    z = bs[i].getAttribute('data-z'); t = z === 'all' ? lim.mn : (z === 'big' ? lim.bg : lim.rd);
+    on = Math.abs(a.scale - t) <= t * 0.03;
+    bs[i].className = on ? 'on' : ''; bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  v = $('#xgvPct', c); if (v) v.textContent = Math.round(a.scale * 100) + '%';
+  b = $('[data-xg="zo"]', c); if (b) b.disabled = a.scale <= lim.mn * 1.004;
+  b = $('[data-xg="zi"]', c); if (b) b.disabled = a.scale >= lim.mx * 0.996;
 }
-function xgvZoom(z){
-  if (z !== 'all' && z !== 'big') z = 'read';
-  XGV.z = z; LS.set('gk_xgz', z);
-  xgvZBtn(); xgvFit();
+function xgvStep(f){                                                          /* + / − : görünen kısmın ortasına doğru */
+  var a = XGV.api, c, p;
+  if (!a || !XGV.m || !a.scale) return;
+  c = xgvCenter(); p = xgvAt(c.x, c.y);
+  xgvPlace(a.scale * f, p.ux, p.uy, p.x, p.y);
 }
+function xgvPreset(z){                                                        /* Tümü · Okunur · Büyük: görünen kısmın sol üst köşesi yerinde kalır (isimler + ilk sütunlar) */
+  var a = XGV.api, lim, s, r, y, p;
+  if (!a || !XGV.m || !a.scale) return;
+  lim = xgvLim(a.width());
+  s = z === 'all' ? lim.mn : (z === 'big' ? lim.bg : lim.rd);
+  r = a.el.getBoundingClientRect();
+  y = Math.min(r.bottom, Math.max(r.top, xgvTop()));
+  p = xgvAt(r.left, y);
+  xgvPlace(s, p.ux, p.uy, p.x, p.y);
+}
+
+/* ---------- iki parmak / tekerlek: canlı önizleme (hızlı) + bırakınca gerçek yeniden çizim ---------- */
+function xgvInUi(n){                                                          /* düğme ya da bağlantı üstündeki dokunuş yakınlaştırma başlatmaz */
+  while (n && n !== XGV.root){ if (n.tagName === 'BUTTON' || n.tagName === 'A' || n.tagName === 'INPUT') return true; n = n.parentNode; }
+  return false;
+}
+function xgvInSheet(n){ return !!(XGV.api && n && XGV.api.el.contains(n)); }
+function xgvDist(t){ var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; return Math.sqrt(dx * dx + dy * dy); }
+function xgvMid(t){ return { x:(t[0].clientX + t[1].clientX) / 2, y:(t[0].clientY + t[1].clientY) / 2 }; }
+function xgvPzStart(cx, cy, d){
+  var a = XGV.api, r, p;
+  if (!a || !XGV.m || XGV.pz || !a.scale) return;
+  r = a.el.getBoundingClientRect();
+  p = xgvAt(cx, cy);
+  XGV.pz = { d0:d > 8 ? d : 8, s0:a.scale, k:1, kw:1, ux:p.ux, uy:p.uy, mx:p.x, my:p.y, x0:r.left - a.el.scrollLeft, y0:r.top, rl:r.left, rr:r.right, rt:r.top, rb:r.bottom, pv:(XGV.c ? $('#xgvPct', XGV.c) : null) };
+  a.el.classList.add('xvpz');
+  a.view.style.transformOrigin = '0 0'; a.view.style.willChange = 'transform';
+}
+function xgvPzMove(k, cx, cy){
+  var p = XGV.pz, a = XGV.api, lim, s1;
+  if (!p || !a) return;
+  lim = xgvLim(a.width());
+  s1 = Math.max(lim.mn, Math.min(lim.mx, p.s0 * k));
+  p.k = s1 / p.s0;
+  if (p.pv) p.pv.textContent = Math.round(s1 * 100) + '%';
+  p.mx = Math.max(p.rl, Math.min(p.rr, cx)); p.my = Math.max(p.rt, Math.min(p.rb, cy));
+  a.view.style.transform = 'translate(' + (p.mx - p.x0 - p.ux * s1) + 'px,' + (p.my - p.y0 - p.uy * s1) + 'px) scale(' + p.k + ')';
+}
+function xgvPzEnd(){
+  var p = XGV.pz, a = XGV.api;
+  if (!p) return;
+  XGV.pz = null;
+  if (!a) return;
+  a.view.style.transform = ''; a.view.style.transformOrigin = ''; a.view.style.willChange = '';
+  a.el.classList.remove('xvpz');
+  if (Math.abs(p.k - 1) > 0.003) xgvPlace(p.s0 * p.k, p.ux, p.uy, p.mx, p.my); else xgvUI();
+}
+function xgvDbl(x, y){                                                        /* çift dokunma: uzaktaysa okunur boyuta yaklaş (dokunulan yer ortaya), yakındaysa tümünü sığdır */
+  var a = XGV.api, lim, p, c;
+  if (!a || !XGV.m || !a.scale) return;
+  lim = xgvLim(a.width());
+  if (a.scale < lim.rd * 0.97){
+    p = xgvAt(x, y); c = xgvCenter();
+    xgvPlace(lim.rd, p.ux, p.uy, c.x, c.y);
+  } else xgvPreset('all');
+}
+function xgvTs(e){
+  var t = e.touches, m;
+  try {
+    if (!XGV.api || !t) return;
+    if (t.length === 2 && !xgvInUi(t[0].target) && !xgvInUi(t[1].target)){
+      if (e.cancelable) e.preventDefault();
+      xgvPzEnd();
+      m = xgvMid(t); xgvPzStart(m.x, m.y, xgvDist(t));
+      XGV.tp = null;
+    } else if (t.length === 1) XGV.tp = { x:t[0].clientX, y:t[0].clientY, t:Date.now(), ui:!xgvInSheet(e.target), mv:false };
+    else XGV.tp = null;
+  } catch(x){}
+}
+function xgvTm(e){
+  var t = e.touches, m, p = XGV.pz;
+  try {
+    if (p && t.length >= 2){
+      if (e.cancelable) e.preventDefault();
+      m = xgvMid(t); xgvPzMove(xgvDist(t) / p.d0, m.x, m.y);
+    } else if (XGV.tp && t.length === 1 && Math.abs(t[0].clientX - XGV.tp.x) + Math.abs(t[0].clientY - XGV.tp.y) > 14) XGV.tp.mv = true;
+  } catch(x){}
+}
+function xgvTe(e){
+  var t = e.touches, c = e.changedTouches, p = XGV.tp, now = Date.now();
+  try {
+    XGV.tt = now;
+    if (XGV.pz && t.length < 2){ xgvPzEnd(); XGV.tp = null; XGV.lt = 0; return; }
+    if (t.length === 0 && c && c.length === 1 && p && !p.mv && !p.ui && now - p.t < 320){
+      if (XGV.lt && now - XGV.lt < 340 && Math.abs(c[0].clientX - XGV.lx) + Math.abs(c[0].clientY - XGV.ly) < 44){ XGV.lt = 0; xgvDbl(c[0].clientX, c[0].clientY); }
+      else { XGV.lt = now; XGV.lx = c[0].clientX; XGV.ly = c[0].clientY; }
+    }
+    XGV.tp = null;
+  } catch(x){}
+}
+function xgvTc(){ try { xgvPzEnd(); } catch(x){} XGV.tp = null; XGV.lt = 0; }
+function xgvDbk(e){                                                           /* fare ile çift tıklama (dokunmatikte yukarıdaki yol çalışır) */
+  try { if (Date.now() - XGV.tt < 700 || !xgvInSheet(e.target)) return; xgvDbl(e.clientX, e.clientY); } catch(x){}
+}
+function xgvWheel(e){                                                         /* Ctrl + tekerlek / izleme yüzeyinde iki parmak açma */
+  var f;
+  try {
+    if (!XGV.api || !XGV.m || !(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault();
+    if (!XGV.pz) xgvPzStart(e.clientX, e.clientY, 100);
+    if (!XGV.pz) return;
+    f = Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0025));
+    XGV.pz.kw = Math.max(0.05, Math.min(40, XGV.pz.kw * f));
+    xgvPzMove(XGV.pz.kw, e.clientX, e.clientY);
+    window.clearTimeout(XGV.wt);
+    XGV.wt = window.setTimeout(function(){ try { xgvPzEnd(); } catch(x){} }, 170);
+  } catch(x){}
+}
+function xgvKey(e){                                                           /* klavye: + büyüt · − küçült · 0 tümünü sığdır */
+  var k = e.key;
+  try {
+    if (e.ctrlKey || e.metaKey || e.altKey || !xgvInSheet(e.target)) return;
+    if (k === '+' || k === '='){ e.preventDefault(); xgvStep(XGV_STEP); }
+    else if (k === '-' || k === '_' || k === '−'){ e.preventDefault(); xgvStep(1 / XGV_STEP); }
+    else if (k === '0'){ e.preventDefault(); xgvPreset('all'); }
+  } catch(x){}
+}
+function xgvScr(){                                                            /* yana kaydırılınca isim sütununun sağında ince gölge */
+  var w = XGV.api ? XGV.api.el : null, on;
+  if (!w) return;
+  on = w.scrollLeft > 1;
+  if (on !== XGV.sc){ XGV.sc = on; if (on) w.classList.add('xvsc'); else w.classList.remove('xvsc'); }
+}
+
 function xgvActs(){
   var x = XGV.c ? $('.xgv-a', XGV.c) : null;
   if (!x) return;
@@ -12692,7 +12892,7 @@ function xgvActs(){
 function xgvPaint(){
   var c = XGV.c, m = XGV.m, host;
   if (!c) return;
-  XGV.pd = true; XGV.api = null; XGV.fit = '';
+  XGV.pd = true; XGV.api = null; XGV.fit = ''; XGV.pz = null; XGV.sc = false;
   if (!m){
     c.innerHTML = '<div class="xgv-e"><b>Excel görünümü <em>deneme</em></b>'
       + '<span>SON_DURUM Excel dosyasını bir kez seç. GİDİŞAT sayfası Excel\'deki gibi (renkler, başlıklar, çizgiler, yeşil-sarı-kırmızı) burada görünür.</span>'
@@ -12704,12 +12904,17 @@ function xgvPaint(){
   c.innerHTML = '<div class="xgv-bar"><div class="xgv-t"><b>GİDİŞAT sayfası</b><span>Yüklendi: ' + esc(fmtStamp(XGV.t || Date.now())) + '</span></div>'
     + '<div class="seg xgv-z" role="group" aria-label="Boyut"><button type="button" data-xg="z" data-z="all">Tümü</button><button type="button" data-xg="z" data-z="read">Okunur</button><button type="button" data-xg="z" data-z="big">Büyük</button></div></div>'
     + '<div class="xgv-w" id="xgvHost"></div>'
-    + '<p class="xgv-n" id="xgvNote"></p>'
+    + '<div class="xgv-zp" role="group" aria-label="Büyüt ya da küçült"><button type="button" data-xg="zo" aria-label="Küçült">−</button><button type="button" class="xgv-zv" id="xgvPct" data-xg="zf" aria-label="Tümünü sığdır">100%</button><button type="button" data-xg="zi" aria-label="Büyüt">+</button></div>'
+    + '<p class="xgv-n" id="xgvNote">Deneme görünümü. İki parmakla ya da + / − ile büyüt, küçült; yana kaydırınca isimler solda sabit kalır.</p>'
     + '<div class="xgv-a"></div><p class="shmsg" id="xgvMsg" role="status" aria-live="polite"></p>';
   host = $('#xgvHost', c);
-  try { XGV.api = window.XV.mount(host, m, { label:'Excel GİDİŞAT sayfası' }); }
+  try {
+    XGV.api = window.XV.mount(host, m, { label:'Excel GİDİŞAT sayfası' });
+    XGV.api.el.tabIndex = 0; XGV.api.el.setAttribute('role', 'group'); XGV.api.el.setAttribute('aria-label', 'GİDİŞAT sayfası. + ve − tuşlarıyla büyüt, küçült; 0 ile tümünü sığdır.');
+    XGV.api.el.addEventListener('scroll', xgvScr, { passive:true });
+  }
   catch(err){ XGV.api = null; host.innerHTML = '<p class="xgv-n">Sayfa çizilemedi.</p>'; }
-  xgvZBtn(); xgvActs(); xgvMsg(XGV.msg, XGV.ok);
+  xgvActs(); xgvMsg(XGV.msg, XGV.ok);
   xgvFit();
 }
 function xgvClick(e){
@@ -12717,14 +12922,17 @@ function xgvClick(e){
   while (b && b !== this){ a = b.getAttribute ? b.getAttribute('data-xg') : null; if (a) break; b = b.parentNode; }
   if (!a || !b || b === this) return;
   if (a === 'pick'){ if (!XGV.busy && XGV.inp){ try { XGV.inp.click(); } catch(x){} } }
-  else if (a === 'z') xgvZoom(b.getAttribute('data-z'));
+  else if (a === 'z') xgvPreset(b.getAttribute('data-z'));
+  else if (a === 'zi') xgvStep(XGV_STEP);
+  else if (a === 'zo') xgvStep(1 / XGV_STEP);
+  else if (a === 'zf') xgvPreset('all');
   else if (a === 'ask'){ XGV.ask = true; xgvActs(); }
   else if (a === 'no'){ XGV.ask = false; xgvActs(); }
   else if (a === 'del') xgvDel();
 }
 function xgvDel(){                                                            /* modeli bu telefondan siler; Tablo'ya döner */
   LS.del('gk_xgv'); LS.del('gk_xgz');
-  XGV.m = null; XGV.nm = ''; XGV.t = 0; XGV.api = null; XGV.pd = false; XGV.ask = false; XGV.msg = ''; XGV.sx = 0; XGV.z = 'read';
+  XGV.m = null; XGV.nm = ''; XGV.t = 0; XGV.api = null; XGV.pd = false; XGV.ask = false; XGV.msg = ''; XGV.sx = 0; XGV.sy = -1; XGV.s = 0; XGV.fitm = true; XGV.pz = null; XGV.tp = null;
   if (BG.view === 'excel') bgSetView('tablo'); else bgApply(true);
 }
 function xgvEl(){
@@ -12738,6 +12946,15 @@ function xgvEl(){
   XGV.inp.addEventListener('change', xgvFile);
   s.appendChild(XGV.inp);
   s.addEventListener('click', xgvClick);
+  try {
+    s.addEventListener('touchstart', xgvTs, { passive:false });
+    s.addEventListener('touchmove', xgvTm, { passive:false });
+    s.addEventListener('touchend', xgvTe, { passive:true });
+    s.addEventListener('touchcancel', xgvTc, { passive:true });
+    s.addEventListener('wheel', xgvWheel, { passive:false });
+    s.addEventListener('dblclick', xgvDbk);
+    s.addEventListener('keydown', xgvKey);
+  } catch(e0){}
   try {
     if (window.ResizeObserver){
       XGV.ro = new ResizeObserver(function(){ if (XGV.raf) return; XGV.raf = window.requestAnimationFrame(function(){ XGV.raf = 0; xgvFit(); }); });
@@ -12753,11 +12970,13 @@ function xgvShow(){
   if (!XGV.pd) xgvPaint(); else xgvFit();
   return s;
 }
-function xgvKeep(){                                                           /* Bölge ekranı yeniden kurulurken Excel görünümü silinmesin (kaydırma yeri saklanır) */
+function xgvKeep(){                                                           /* Bölge ekranı yeniden kurulurken Excel görünümü silinmesin (yana ve aşağı kaydırma yeri saklanır) */
   var r = XGV.root;
   try {
     if (!r || !r.parentNode) return;
+    xgvPzEnd();
     if (XGV.api && XGV.api.el.scrollLeft) XGV.sx = XGV.api.el.scrollLeft;
+    if (BG.view === 'excel') XGV.sy = window.pageYOffset || 0;
     r.parentNode.removeChild(r);
   } catch(e){}
 }
@@ -12771,13 +12990,15 @@ function xgvSeg(seg){                                                         /*
   } catch(e){}
 }
 function xgvApply(root){                                                      /* deneme görünümünde hata olursa Bölge ekranının geri kalanı etkilenmez: Excel görünümü kapanır */
-  var on = !!(BG.on && BG.view === 'excel');
+  var on = !!(BG.on && BG.view === 'excel'), y;
   try {
+    if (!on && XGV.api && root.classList.contains('xgvon') && XGV.api.el.scrollLeft) XGV.sx = XGV.api.el.scrollLeft;   /* başka görünüme geçerken yana kaydırma yeri saklanır */
     if (root.classList.contains('xgvon') !== on) root.classList.toggle('xgvon', on);
-    if (!on) return;
+    if (!on){ XGV.sy = -1; return; }
     xgvEl();
     if (XGV.root.parentNode !== root) root.appendChild(XGV.root);
     xgvShow();
+    if (XGV.sy >= 0){ y = XGV.sy; XGV.sy = -1; try { window.scrollTo(0, y); } catch(e3){} }
   } catch(e){ try { root.classList.remove('xgvon'); } catch(e2){} }
 }
 
@@ -17726,8 +17947,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 95;
-var FUN_VER = 17;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 96;
+var FUN_VER = 18;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
