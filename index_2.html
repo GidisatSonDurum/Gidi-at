@@ -4570,10 +4570,13 @@ html[data-theme="light"]{--cqchip:#FFFFFF}
 .cz-qi.cq-mi .cq-mn b{min-width:0;font-family:inherit;font-size:calc(15px*var(--fz,1));font-weight:700;line-height:1.25;color:var(--ink)}
 .cz-qi.cq-mi .cq-mn small{font-size:calc(12.5px*var(--fz,1));color:var(--muted);line-height:1.25}
 .cq-mh{padding:7px 14px 9px;border-top:1px solid var(--line2);font-size:calc(12px*var(--fz,1));color:var(--muted)}
-/* ----- Gidişat «Excel» görünümü (deneme, yalnız Bölge) ----- */
+/* ----- Gidişat «Excel» görünümü (Bölge #viewBG · şube #viewGid) ----- */
 .xgv{display:none;padding:2px 0 84px;touch-action:pan-x pan-y;overflow-anchor:none}
 #viewBG.xgvon>.xgv{display:block}
 #viewBG.xgvon>:not(.bgctl):not(.xgv){display:none!important}
+#viewGid.xgvon>.xgv{display:block}
+#viewGid.xgvon>:not(.xgv){display:none!important}
+body[data-gv="excel"] .segrow #lgw{display:none}
 .xgv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:2px 2px 10px}
 .xgv-t{flex:1 1 130px;min-width:0}
 .xgv-t b{display:block;font-size:calc(15px*var(--fz,1));font-weight:800;line-height:1.3;color:var(--ink)}
@@ -4604,6 +4607,10 @@ html.mbot body.kpm .xgv-zp{bottom:calc(var(--bh,0px) + 14px)}
 .xgv-e .shb{margin:14px 0 0}
 .xgv-e .shmsg{margin:10px 0 0}
 @media (max-width:420px){ .seg.x3 button{padding:6px 8px;font-size:calc(12px*var(--fz,1))} .seg.x3 button svg{display:none} }
+/* şube: Kartlar | Tablo | Excel | MMA — sığmazsa (xgvSegFit): sq1 simgeler gizlenir · sq2 düğme boşluğu daralır · sq3 yazı küçülür */
+.seg.x4.sq1 button svg,.seg.x4.sq2 button svg,.seg.x4.sq3 button svg{display:none!important}
+.seg.x4.sq2 button{padding-left:7px!important;padding-right:7px!important}
+.seg.x4.sq3 button{padding-left:4px!important;padding-right:4px!important;font-size:calc(11px*var(--fz,1))!important}
 </style>
 </head>
 <body>
@@ -4631,7 +4638,7 @@ html.mbot body.kpm .xgv-zp{bottom:calc(var(--bh,0px) + 14px)}
   </div>
 </header>
 <div class="shell" id="shell">
-  <div class="segrow" id="segrow" hidden><div class="seg" role="tablist" aria-label="Görünüm"><button type="button" role="tab" id="segKart" class="on" aria-selected="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="4.6" rx="1.4"/><rect x="2" y="8.9" width="12" height="4.6" rx="1.4"/></svg>Kartlar</button><button type="button" role="tab" id="segTablo" aria-selected="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.8"/><path d="M2 6.4h12M2 10h12M6.2 6.4v7.1M9.8 6.4v7.1"/></svg>Tablo</button><button type="button" role="tab" id="segYr" aria-selected="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3h11v7.2H7.6L4.6 13v-2.8H2.5z"/></svg>MMA<span class="yrn" id="yrBdS" hidden></span></button><button type="button" role="tab" id="segTg" aria-selected="false" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2l1.7 3.5 3.8.5-2.8 2.7.7 3.8L8 10.9l-3.4 1.8.7-3.8L2.5 6.2l3.8-.5z"/></svg>Bölge</button></div></div>
+  <div class="segrow" id="segrow" hidden><div class="seg x4" role="tablist" aria-label="Görünüm"><button type="button" role="tab" id="segKart" class="on" aria-selected="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="4.6" rx="1.4"/><rect x="2" y="8.9" width="12" height="4.6" rx="1.4"/></svg>Kartlar</button><button type="button" role="tab" id="segTablo" aria-selected="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.8"/><path d="M2 6.4h12M2 10h12M6.2 6.4v7.1M9.8 6.4v7.1"/></svg>Tablo</button><button type="button" role="tab" id="segXl" aria-selected="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.8"/><path d="M2 6.2h12M5.9 6.2v7.3M2 9.8h12"/></svg>Excel</button><button type="button" role="tab" id="segYr" aria-selected="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3h11v7.2H7.6L4.6 13v-2.8H2.5z"/></svg>MMA<span class="yrn" id="yrBdS" hidden></span></button><button type="button" role="tab" id="segTg" aria-selected="false" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2l1.7 3.5 3.8.5-2.8 2.7.7 3.8L8 10.9l-3.4 1.8.7-3.8L2.5 6.2l3.8-.5z"/></svg>Bölge</button></div></div>
   <div class="segrow" id="esegrow" hidden><div class="seg" role="tablist" aria-label="Satış girişi görünümü"><button type="button" role="tab" id="esGir" class="on" aria-selected="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="4.6" rx="1.4"/><rect x="2" y="8.9" width="12" height="4.6" rx="1.4"/></svg>Giriş</button><button type="button" role="tab" id="esTab" aria-selected="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.8"/><path d="M2 6.4h12M2 10h12M6.2 6.4v7.1M9.8 6.4v7.1"/></svg>Tablo</button></div></div>
   <div class="sidew" id="sidew">
     <aside class="side" id="side" aria-label="Şube özeti">
@@ -8503,10 +8510,12 @@ function syncSide(){
     if (tb) tb.hidden = GVIEW !== 'tablo';
     if (yv) yv.hidden = GVIEW !== 'yorum';
   }
+  xgvApplyG();
   segAlign();
   stickyAdjust();
 }
 function segAlign(){                                                          /* 34. sürüm: alt başlıklar (Giriş | Tablo · Kartlar | Tablo | MMA) etkin ana sekmenin hemen altında (telefon düzeni) */
+  xgvSegFit();
   var tabs = $('#tabs'), act = $('#tabs .tab[aria-selected="true"]'), rows = [$('#esegrow'), $('#segrow')], i, r, sg, room, base;
   for (i = 0; i < rows.length; i++){
     r = rows[i]; if (!r) continue;
@@ -8532,9 +8541,10 @@ function tgTabSync(){                                                         /*
 function tgTabGo(){ if (!tgCan()) return; if (TAB !== 'gid') setTab('gid'); setGView('bolge'); }
 function setGView(v, first){
   if (v === 'bolge' && !tgCan()) v = 'kart';
-  if (v !== 'kart' && v !== 'tablo' && v !== 'yorum' && v !== 'bolge') v = 'kart';
+  if (v !== 'kart' && v !== 'tablo' && v !== 'yorum' && v !== 'bolge' && v !== 'excel') v = 'kart';
   GVIEW = v; document.body.setAttribute('data-gv', v);
-  var a = $('#segKart'), b = $('#segTablo'), c = $('#segYr'), d = $('#segTg');
+  var a = $('#segKart'), b = $('#segTablo'), c = $('#segYr'), d = $('#segTg'), xl = $('#segXl');
+  if (xl){ xl.className = v === 'excel' ? 'on' : ''; xl.setAttribute('aria-selected', v === 'excel' ? 'true' : 'false'); }
   if (d){ d.className = v === 'bolge' ? 'on' : ''; d.setAttribute('aria-selected', v === 'bolge' ? 'true' : 'false'); }
   if (a){ a.className = v === 'kart' ? 'on' : ''; a.setAttribute('aria-selected', v === 'kart' ? 'true' : 'false'); }
   if (b){ b.className = v === 'tablo' ? 'on' : ''; b.setAttribute('aria-selected', v === 'tablo' ? 'true' : 'false'); }
@@ -8673,10 +8683,13 @@ function initTabs(){
   });
   $('#segKart').addEventListener('click', function(){ setGView('kart'); });
   $('#segTablo').addEventListener('click', function(){ setGView('tablo'); });
+  var sxl = $('#segXl'); if (sxl) sxl.addEventListener('click', function(){ setGView('excel'); });
   window.addEventListener('resize', function(){ movePill(true); });
   window.addEventListener('load', function(){ movePill(true); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ movePill(true); });
-  var gv0 = LS.get('gk_gv'); setGView(gv0 === 'tablo' ? 'tablo' : 'kart', true);
+  xgvLoad();
+  var gv0 = LS.get('gk_gv'); setGView(xgvGv(gv0), true);
+  xgvSegInit();
   setTab(startTab(), true);
 }
 
@@ -11733,7 +11746,7 @@ function bgRowNone(it, s){
 }
 function bgSegHTML(){
   var sg = $('#segrow .seg');
-  return sg ? sg.innerHTML.replace(/<button[^>]*id="seg(Yr|Tg)"[\s\S]*?<\/button>/g, '').replace(/ id="seg(Kart|Tablo)"/g, '') : '';
+  return sg ? sg.innerHTML.replace(/<button[^>]*id="seg(Yr|Tg|Xl)"[\s\S]*?<\/button>/g, '').replace(/ id="seg(Kart|Tablo)"/g, '') : '';
 }
 function bgTbHead(){                                                         /* tablo başlık satırı: şube tablosu ve personel tabloları aynı satırı kullanır */
   return '<div class="tbr tbh"><span class="tbn"></span><span class="hc g"><span>Genel %</span></span>'
@@ -12589,19 +12602,21 @@ function bgBuildP(ref){
   BG.pdone = true;
 }
 
-/* ================= app23: Gidişat «Excel» görünümü — DENEME (yalnız Bölge uygulaması, yalnız bu telefon) =================
+/* ================= app23: Gidişat «Excel» görünümü — Bölge uygulaması (95/96. derleme) + şube uygulamaları (97. derleme) =================
    SON_DURUM.XLSM'deki GİDİŞAT sayfası Excel'deki gibi çizilir: renkler, birleşik başlıklar, kenarlıklar, yeşil/sarı/kırmızı kural.
-   96. derleme: sayfa açılınca TAMAMI tek resim gibi ekrana sığar. İki parmakla, + / − düğmesiyle, çift dokunmayla büyütülüp küçültülür;
+   Sayfa açılınca TAMAMI tek resim gibi ekrana sığar. İki parmakla, + / − düğmesiyle, çift dokunmayla büyütülüp küçültülür;
    yakınlaşınca yana kaydırılır ve isimler solda sabit kalır (uygulamanın kendi sayfa yakınlaştırması kapalı olduğundan hareketi bu görünüm kendisi işler).
-   Dosya bu telefonda bir kez seçilir; sayfanın küçük bir modeli (JSON) yalnız bu cihazın yerel kaydında (gk_xgv) durur.
-   Ağa, Firebase'e, ortak kayda HİÇBİR ŞEY yazılmaz; şube uygulamasında bu bölüm hiç çağrılmaz (girişler BG.on kodunun içindedir).
-   Çizim motoru ayrı <script> bloğunda (window.XV). Kaldırmak: «Bu telefondan sil» modeli siler; kodun kendisi sonraki derlemede çıkarılır. */
+   Dosya her telefonda bir kez seçilir; sayfanın küçük bir modeli (JSON) yalnız bu cihazın yerel kaydında (gk_xgv) durur.
+   Ağa, Firebase'e, ortak kayda HİÇBİR ŞEY yazılmaz. Ev sahibi: Bölge'de #viewBG (BG.view), şubede #viewGid (GVIEW = 'excel').
+   Çizim motoru ayrı <script> bloğunda (window.XV). Kaldırmak: «Bu telefondan sil» modeli siler. */
 var XGV = { root:null, c:null, inp:null, api:null, m:null, nm:'', t:0, pd:false, busy:false, msg:'', ok:true, sx:0, sy:-1, fit:'', fitm:true, s:0, pz:null, tp:null, lt:0, lx:0, ly:0, tt:0, wt:0, sc:false, ask:false, ro:null, raf:0 };
 var XGV_IC = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.8"/><path d="M2 6.2h12M5.9 6.2v7.3M2 9.8h12"/></svg>';
 var XGV_MAX = 40 * 1048576;
 var XGV_STEP = 1.3;
 
 function xgvView(v){ return v === 'kart' ? 'kart' : (v === 'excel' && XGV.m ? 'excel' : 'tablo'); }
+function xgvGv(v){ return v === 'tablo' ? 'tablo' : (v === 'excel' && XGV.m ? 'excel' : 'kart'); }   /* şube uygulaması: son görünüm (Excel yalnız bu telefonda dosya seçilmişse) */
+function xgvIs(){ return BG.on ? BG.view === 'excel' : GVIEW === 'excel'; }                            /* Excel görünümü şu an açık mı */
 function xgvOk(m){
   return !!(m && m.v === 1 && typeof m.nr === 'number' && typeof m.nc === 'number' && m.nr > 0 && m.nr <= 400 && m.nc > 0 && m.nc <= 60
     && m.cw instanceof Array && m.cw.length === m.nc && m.rh instanceof Array && m.rh.length === m.nr && m.mg instanceof Array && m.st instanceof Array && m.cl instanceof Array);
@@ -12662,7 +12677,7 @@ function xgvFile(e){
       XGV.busy = false; XGV.m = m; XGV.nm = String(f.name || '').slice(0, 80); XGV.t = Date.now(); XGV.ask = false;
       LS.set('gk_xgv', JSON.stringify({ v:1, nm:XGV.nm, t:XGV.t, m:m }));
       XGV.pd = false; XGV.sx = 0; XGV.sy = -1; XGV.msg = ''; XGV.s = 0; XGV.fitm = true;      /* yeni dosya: yine tamamı görünür */
-      if (BG.view === 'excel') xgvShow();
+      if (xgvIs()) xgvShow();
     }, 40);
   };
   fr.readAsArrayBuffer(f);
@@ -12894,7 +12909,7 @@ function xgvPaint(){
   if (!c) return;
   XGV.pd = true; XGV.api = null; XGV.fit = ''; XGV.pz = null; XGV.sc = false;
   if (!m){
-    c.innerHTML = '<div class="xgv-e"><b>Excel görünümü <em>deneme</em></b>'
+    c.innerHTML = '<div class="xgv-e"><b>Excel görünümü</b>'
       + '<span>SON_DURUM Excel dosyasını bir kez seç. GİDİŞAT sayfası Excel\'deki gibi (renkler, başlıklar, çizgiler, yeşil-sarı-kırmızı) burada görünür.</span>'
       + '<span>Dosya yalnız bu telefonda okunur; hiçbir yere gönderilmez.</span>'
       + '<button type="button" class="shb" data-xg="pick">Excel dosyasını seç</button><p class="shmsg" id="xgvMsg" role="status" aria-live="polite"></p></div>';
@@ -12905,7 +12920,7 @@ function xgvPaint(){
     + '<div class="seg xgv-z" role="group" aria-label="Boyut"><button type="button" data-xg="z" data-z="all">Tümü</button><button type="button" data-xg="z" data-z="read">Okunur</button><button type="button" data-xg="z" data-z="big">Büyük</button></div></div>'
     + '<div class="xgv-w" id="xgvHost"></div>'
     + '<div class="xgv-zp" role="group" aria-label="Büyüt ya da küçült"><button type="button" data-xg="zo" aria-label="Küçült">−</button><button type="button" class="xgv-zv" id="xgvPct" data-xg="zf" aria-label="Tümünü sığdır">100%</button><button type="button" data-xg="zi" aria-label="Büyüt">+</button></div>'
-    + '<p class="xgv-n" id="xgvNote">Deneme görünümü. İki parmakla ya da + / − ile büyüt, küçült; yana kaydırınca isimler solda sabit kalır.</p>'
+    + '<p class="xgv-n" id="xgvNote">İki parmakla ya da + / − ile büyüt, küçült; yana kaydırınca isimler solda sabit kalır.</p>'
     + '<div class="xgv-a"></div><p class="shmsg" id="xgvMsg" role="status" aria-live="polite"></p>';
   host = $('#xgvHost', c);
   try {
@@ -12933,7 +12948,9 @@ function xgvClick(e){
 function xgvDel(){                                                            /* modeli bu telefondan siler; Tablo'ya döner */
   LS.del('gk_xgv'); LS.del('gk_xgz');
   XGV.m = null; XGV.nm = ''; XGV.t = 0; XGV.api = null; XGV.pd = false; XGV.ask = false; XGV.msg = ''; XGV.sx = 0; XGV.sy = -1; XGV.s = 0; XGV.fitm = true; XGV.pz = null; XGV.tp = null;
-  if (BG.view === 'excel') bgSetView('tablo'); else bgApply(true);
+  if (BG.on){ if (BG.view === 'excel') bgSetView('tablo'); else bgApply(true); }
+  else if (GVIEW === 'excel') setGView('kart');
+  else xgvApplyG();
 }
 function xgvEl(){
   var s = XGV.root;
@@ -12990,7 +13007,7 @@ function xgvSeg(seg){                                                         /*
   } catch(e){}
 }
 function xgvApply(root){                                                      /* deneme görünümünde hata olursa Bölge ekranının geri kalanı etkilenmez: Excel görünümü kapanır */
-  var on = !!(BG.on && BG.view === 'excel'), y;
+  var on = xgvIs(), y;
   try {
     if (!on && XGV.api && root.classList.contains('xgvon') && XGV.api.el.scrollLeft) XGV.sx = XGV.api.el.scrollLeft;   /* başka görünüme geçerken yana kaydırma yeri saklanır */
     if (root.classList.contains('xgvon') !== on) root.classList.toggle('xgvon', on);
@@ -12999,8 +13016,36 @@ function xgvApply(root){                                                      /*
     if (XGV.root.parentNode !== root) root.appendChild(XGV.root);
     xgvShow();
     if (XGV.sy >= 0){ y = XGV.sy; XGV.sy = -1; try { window.scrollTo(0, y); } catch(e3){} }
-  } catch(e){ try { root.classList.remove('xgvon'); } catch(e2){} }
+  } catch(e){ try { root.classList.remove('xgvon'); } catch(e2){} try { if (!BG.on && GVIEW === 'excel') setGView('kart'); } catch(e4){} }
 }
+/* ---------- şube: Gidişat alt satırı (Kartlar | Tablo | Excel | MMA) dar ekrana sığsın: sığmazsa sq1 (simgeler gizlenir) → sq2 (düğme boşluğu) → sq3 (yazı) ---------- */
+var xgvSqRaf = 0;
+function xgvSegFit(){
+  var els = $$('#segrow .seg.x4, #mbseg .seg.x4'), i, n, sg, par, pl, cs, av, c1;
+  try {
+    for (i = 0; i < els.length; i++){
+      sg = els[i]; par = sg.parentNode;
+      if (!par || !par.clientWidth || !sg.offsetWidth) continue;                /* görünmeyen satır ölçülemez */
+      pl = par.style.paddingLeft; par.style.paddingLeft = '';                  /* sekmeye hizalama boşluğu (segAlign) ölçüyü bozmasın */
+      cs = window.getComputedStyle(par);
+      av = par.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+      c1 = String(sg.className).replace(/\s*\bsq[123]\b/g, '');
+      for (n = 0; n <= 3; n++){
+        sg.className = n ? c1 + ' sq' + n : c1;
+        if (sg.offsetWidth <= av + 0.5) break;
+      }
+      par.style.paddingLeft = pl;
+    }
+  } catch(e){}
+}
+function xgvSegInit(){
+  var sg = $('#segrow .seg.x4'), mb = $('#mbseg');
+  function soon(){ if (xgvSqRaf) return; xgvSqRaf = window.requestAnimationFrame(function(){ xgvSqRaf = 0; try { segAlign(); } catch(e){} }); }
+  try { if (window.ResizeObserver && sg) new ResizeObserver(soon).observe(sg); } catch(e1){}
+  try { if (window.MutationObserver && mb) new MutationObserver(soon).observe(mb, { childList:true }); } catch(e2){}
+  xgvSegFit();
+}
+function xgvApplyG(){ var vg = $('#viewGid'); if (vg && !BG.on) xgvApply(vg); }                            /* şube uygulaması: syncSide() her çağrıldığında */
 
 /* ----- görünüm: kırılım (Şube | Personel) × görünüm (Kartlar | Tablo | Excel) × personelde şube süzgeci ----- */
 function bgNormPf(){
@@ -17947,8 +17992,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 96;
-var FUN_VER = 18;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 97;
+var FUN_VER = 19;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
