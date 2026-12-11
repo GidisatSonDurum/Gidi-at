@@ -8645,6 +8645,7 @@ function pwaUpdate(){
     if (!lk || !/^https?:$/.test(W.protocol) || !window.Blob || !window.URL || !window.URL.createObjectURL) return;
     var root = W.protocol + '//' + W.host + W.pathname.replace(/[^\/]*$/, ''), page = W.protocol + '//' + W.host + W.pathname;
     var qs = BG.on ? '?bolge=' + bgListStr() + '&s=bolge' : (E.cfg && !LG.sess ? '?gk=' + encodeURIComponent(tokenOf(E.cfg)) : '') + (ik ? (E.cfg && !LG.sess ? '&' : '?') + 's=' + ik.slug : '');
+    if (PRV && !BG.on) qs += (qs ? '&' : '?') + 'onizle=' + PRV;                /* önizleme ana ekrandan açılınca da önizleme kalsın */
     var bgc = window.__gkBg ? window.__gkBg() : '#070A18';
     var m = {
       name: ik ? ik.ad + (BG.on ? ' Gidişat' : ' Şube Gerçekleşen') : 'Şube Gidişat', short_name: ik ? ik.ad : 'Gidişat', lang: 'tr',
@@ -17933,8 +17934,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 100;
-var FUN_VER = 22;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 101;
+var FUN_VER = 23;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
