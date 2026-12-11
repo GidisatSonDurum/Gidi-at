@@ -1458,6 +1458,10 @@ html[data-theme="light"] .tab .tbd{box-shadow:0 0 0 2px #fff}
 .cxv-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto;padding:6px}
 .cxv-img{display:block;max-width:100%;max-height:100%;object-fit:contain;touch-action:pinch-zoom}
 .cxv-img.pre{filter:blur(2px);opacity:.7}
+.cxv-nv{position:absolute;top:50%;margin-top:-26px;z-index:2;width:44px;height:52px;padding:0;border:0;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font-size:34px;line-height:48px;cursor:pointer}
+.cxv-nv.l{left:8px}.cxv-nv.r{right:8px}
+.cxv-nv[hidden]{display:none}
+.cxv-nv:disabled{opacity:.25}
 .cxv-n{margin:12px 20px;text-align:center;font-size:calc(15px*var(--fz,1));color:#d8dbe8}
 .cxv-f{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px}
 .cxv-f .cfi{width:72px;height:72px;margin:0 0 14px;border-radius:18px}
@@ -10183,8 +10187,20 @@ function cxViewEl(){
   var v = $('#cxv');
   if (v){ v.removeAttribute('data-ml'); return v; }
   v = el('div'); v.id = 'cxv'; v.hidden = true; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Ek');
-  v.innerHTML = '<div class="cxv-top"><button type="button" class="cxv-x" data-cxv="close" aria-label="Kapat">' + IC.xx + '</button><span id="cxvT"></span></div><div class="cxv-body" id="cxvB"></div><div class="cxv-act" id="cxvA"></div>';
+  v.innerHTML = '<div class="cxv-top"><button type="button" class="cxv-x" data-cxv="close" aria-label="Kapat">' + IC.xx + '</button><span id="cxvT"></span></div><div class="cxv-body" id="cxvB"></div><div class="cxv-act" id="cxvA"></div><button type="button" class="cxv-nv l" data-cxv="prev" aria-label="Önceki fotoğraf" hidden>‹</button><button type="button" class="cxv-nv r" data-cxv="next" aria-label="Sonraki fotoğraf" hidden>›</button>';
   document.body.appendChild(v);
+  (function(){                                                                /* sağa/sola kaydırma: fotoğraflar arasında geçiş (iki parmak ya da büyütülmüşken kaydırmaz) */
+    var sx = 0, sy = 0, on = false, t0 = 0;
+    v.addEventListener('touchstart', function(e){ on = e.touches.length === 1; if (on){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; t0 = Date.now(); } }, { passive:true });
+    v.addEventListener('touchmove', function(e){ if (e.touches.length > 1) on = false; }, { passive:true });
+    v.addEventListener('touchend', function(e){
+      var t = e.changedTouches && e.changedTouches[0], dx, dy, vv = window.visualViewport;
+      if (!on || !t) return; on = false;
+      if (vv && vv.scale > 1.05) return;
+      dx = t.clientX - sx; dy = t.clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - t0 < 900) cxViewStep(dx < 0 ? 1 : -1);
+    }, { passive:true });
+  })();
   v.addEventListener('click', function(e){
     var b = e.target, a, d = CXS.view;
     while (b && b !== v && !(b.getAttribute && b.getAttribute('data-cxv'))) b = b.parentNode;
@@ -10192,9 +10208,29 @@ function cxViewEl(){
     if (a === 'close') cxViewClose();
     else if (a === 'save' && d && d.blob) cxSave(d.blob, d.name);
     else if (a === 'open' && d && d.blob) cxOpenTab(d.blob);
+    else if (a === 'prev') cxViewStep(-1);
+    else if (a === 'next') cxViewStep(1);
   });
-  document.addEventListener('keydown', function(e){ if (!v.hidden && (e.key === 'Escape' || e.keyCode === 27)){ e.stopPropagation(); cxViewClose(); } }, true);
+  document.addEventListener('keydown', function(e){
+    if (v.hidden) return;
+    if (e.key === 'Escape' || e.keyCode === 27){ e.stopPropagation(); cxViewClose(); }
+    else if (e.keyCode === 37 || e.keyCode === 39){ e.stopPropagation(); cxViewStep(e.keyCode === 39 ? 1 : -1); }
+  }, true);
   return v;
+}
+function cxViewStep(d){                                                         /* aynı sohbetteki önceki / sonraki fotoğraf */
+  var c = CXS.view, i;
+  if (!c || !c.gal || c.gal.length < 2) return;
+  i = c.gi + d;
+  if (i < 0 || i >= c.gal.length) return;
+  cxAttOpen(c.ev, c.gal[i], c.from);
+}
+function cxViewNav(cur){                                                        /* oklar ve sayaç */
+  var v = $('#cxv'), l, r, n = cur.gal ? cur.gal.length : 0;
+  if (!v) return;
+  l = $('.cxv-nv.l', v); r = $('.cxv-nv.r', v);
+  if (n < 2 || cur.gi < 0){ l.hidden = true; r.hidden = true; return; }
+  l.hidden = false; r.hidden = false; l.disabled = cur.gi === 0; r.disabled = cur.gi === n - 1;
 }
 function cxViewClose(){
   var v = $('#cxv'), f = CXS.view && CXS.view.from;
@@ -10214,11 +10250,16 @@ function cxBlobGet(ev, aid, cb){
     } else cb(st === 200 ? 404 : st, null);
   }, 90000);
 }
-function cxAttOpen(ev, m){
+function cxAttOpen(ev, m, from){
   if (m.at === 'f' && vrIsAud(m.an)){ vrPlay(ev, m); return; }
-  var v = cxViewEl(), body = $('#cxvB'), act = $('#cxvA'), cur;
-  CXS.view = cur = { aid:m.a, name:m.an, blob:null, from:document.activeElement };
-  $('#cxvT').textContent = m.an;
+  var v = cxViewEl(), body = $('#cxvB'), act = $('#cxvA'), cur, vl, k;
+  CXS.view = cur = { aid:m.a, name:m.an, blob:null, from:from || document.activeElement, ev:ev, gal:[], gi:-1 };
+  if (m.at === 'i'){                                                          /* bu sohbetteki bütün fotoğraflar, eskiden yeniye */
+    try { vl = cxView(ev.all()); } catch(e){ vl = []; }
+    for (k = 0; k < vl.length; k++) if (vl[k] && !vl[k].tomb && vl[k].at === 'i' && vl[k].a){ if (vl[k].a === m.a) cur.gi = cur.gal.length; cur.gal.push(vl[k]); }
+  }
+  cxViewNav(cur);
+  $('#cxvT').textContent = (cur.gal.length > 1 && cur.gi >= 0 ? (cur.gi + 1) + ' / ' + cur.gal.length + ' · ' : '') + m.an;
   body.innerHTML = m.at === 'i' && m.th ? '<img class="cxv-img pre" src="' + esc(m.th) + '" alt=""><p class="cxv-n">Yükleniyor…</p>' : '<p class="cxv-n">Yükleniyor…</p>';
   act.innerHTML = ''; v.hidden = false; zoomSync();
   try { $('.cxv-x', v).focus(); } catch(e){}
@@ -10236,6 +10277,7 @@ function cxAttOpen(ev, m){
       body.innerHTML = '<img class="cxv-img" alt="Fotoğraf">';
       $('.cxv-img', body).src = 'data:' + (/^image\/(jpeg|png|webp|gif)$/i.test(j.y) ? j.y : 'image/jpeg') + ';base64,' + j.d;
       act.innerHTML = '<button type="button" class="cxs-b" data-cxv="save"><span class="cxs-i">' + IC.dl + '</span><span>Kaydet</span></button>';
+      for (k = -1; k <= 1; k += 2) if (cur.gal[cur.gi + k]) cxBlobGet(ev, cur.gal[cur.gi + k].a, function(){});   /* yandakiler önceden insin: kaydırınca hemen açılsın */
     } else {
       body.innerHTML = '<div class="cxv-f"><span class="cfi">' + IC.clip + '</span><b>' + esc(m.an) + '</b><i>' + esc(cxSize(m.as)) + '</i></div>';
       act.innerHTML = (cxOpenOk(j.y) ? '<button type="button" class="cxs-b" data-cxv="open"><span>Aç</span></button>' : '') + '<button type="button" class="cxs-b g" data-cxv="save"><span class="cxs-i">' + IC.dl + '</span><span>Kaydet</span></button>';
@@ -17934,8 +17976,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 102;
-var FUN_VER = 24;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 103;
+var FUN_VER = 25;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
