@@ -14,6 +14,27 @@
 <link rel="manifest" id="mf">
 <title>Şube Gidişat</title>
 <script>
+/* Önizleme (yalnız bakmak için): link «…&onizle=m» (müdür) ya da «…&onizle=p» (personel). Gerçek veriler okunur; HİÇBİR ŞEY yazılmaz, bildirim gitmez. */
+var PRV = (function(){ var m = /[?&]onizle=(m|p)(?=[&#]|$)/.exec(String(location.search)); return m ? m[1] : ''; })();
+(function(){
+  if (!PRV) return;
+  try {
+    var XO = XMLHttpRequest.prototype.open, XS = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function(m){ this.__pm = String(m || 'GET').toUpperCase(); return XO.apply(this, arguments); };
+    XMLHttpRequest.prototype.send = function(){
+      var x = this;
+      if (x.__pm && x.__pm !== 'GET'){ setTimeout(function(){ try { x.abort(); } catch(e){} try { if (x.onerror) x.onerror(new Event('error')); } catch(e){} }, 0); return; }
+      return XS.apply(x, arguments);
+    };
+    if (window.fetch){ var F0 = window.fetch; window.fetch = function(u, o){ var m = o && o.method ? String(o.method).toUpperCase() : 'GET'; if (m !== 'GET') return Promise.reject(new Error('önizleme')); return F0.apply(window, arguments); }; }
+    if (navigator.sendBeacon) navigator.sendBeacon = function(){ return true; };
+  } catch(e){}
+  document.addEventListener('DOMContentLoaded', function(){
+    var b = document.createElement('div'); b.id = 'prvBar';
+    b.textContent = '👁 Önizleme · ' + (PRV === 'p' ? 'personel' : 'müdür') + ' görünümü · hiçbir şey kaydedilmez';
+    document.body.appendChild(b);
+  });
+})();
 /* Tema: sayfa çizilmeden önce uygulanır (açık tema seçiliyken koyu renk bir an görünmesin). Seçim bu cihazda saklanır (gk_pref). */
 (function(){
   var D = document.documentElement, BG = {"gece":"#070A18","okyanus":"#05193A","mor":"#150B2E","gun":"#EDF1F8","nane":"#E3F3EA","seftali":"#FBEBE0","orman":"#071912","kor":"#180B07","grafit":"#0C0D0E","altin":"#171108","gul":"#FBE9EE","limon":"#F6F2D2"}, LIGHT = {"gun":1,"nane":1,"seftali":1,"gul":1,"limon":1};
@@ -4590,6 +4611,9 @@ html.mbot body.kpm .xgv-zp{bottom:calc(var(--bh,0px) + 14px)}
 .seg.x4.sq1 button svg,.seg.x4.sq2 button svg,.seg.x4.sq3 button svg{display:none!important}
 .seg.x4.sq2 button{padding-left:7px!important;padding-right:7px!important}
 .seg.x4.sq3 button{padding-left:4px!important;padding-right:4px!important;font-size:calc(11px*var(--fz,1))!important}
+
+/* 22. sürüm: önizleme şeridi */
+#prvBar{position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:4px 12px;border-radius:999px;background:rgba(200,60,20,.92);color:#fff;font:700 11.5px/1.3 -apple-system,system-ui,sans-serif;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -17909,8 +17933,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 99;
-var FUN_VER = 21;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 100;
+var FUN_VER = 22;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -19765,7 +19789,7 @@ function lgInit(){                                                            /*
   if (LG.sess && !loadCfg()) jset('gk_cfg', { u:DEFAULT_DB, k:LG.sess.k });
 }
 function lgSess(){ return !!LG.sess; }
-function lgRole(){ return BG.on ? 'b' : (LG.sess ? LG.sess.r : ''); }
+function lgRole(){ return BG.on ? 'b' : (LG.sess ? LG.sess.r : (PRV || '')); }
 function lgCanXl(){ return !LG.sess || LG.sess.r !== 'p'; }                  /* günlük Excel'i müdür, yardımcı ve Bölge yükler; personel yükleyemez (oturumsuz eski bağlantı eskisi gibi) */
 function xlRole(){                                                           /* «Excel yükle» düğmesi personelde gizli ve kapalı */
   var h = E.xlHost, f, sb, ok = lgCanXl();
