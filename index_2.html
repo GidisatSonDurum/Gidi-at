@@ -17934,8 +17934,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 101;
-var FUN_VER = 23;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 102;
+var FUN_VER = 24;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -19818,12 +19818,12 @@ function lgKick(why){
   lgReload(LG.sess && LG.sess.s ? '?s=' + LG.sess.s : (ikonOf() ? '?s=' + ikonOf().slug : ''));
 }
 function lgNeed(){                                                            /* kapı gerekli mi? */
-  if (!lgOn() || LG.sess) return false;
+  if (PRV || !lgOn() || LG.sess) return false;                                /* önizleme: kapı yok */
   if (!E.cfg) return true;
   return LS.get('gk_lgreq') === '1';
 }
 function lgFlag(){                                                            /* eski bağlantıyla bağlı cihaz: şube «giriş zorunlu» mu? */
-  if (!lgOn() || LG.sess || !E.cfg || LG.fl) return;
+  if (PRV || !lgOn() || LG.sess || !E.cfg || LG.fl) return;
   LG.fl = 1;
   xhr('GET', lgSt(E.cfg.k, '/cfg/req'), null, function(st, j){
     LG.fl = 0;
@@ -20007,7 +20007,7 @@ function lgDoorRender(focus){
 }
 function lgDoorShow(){
   var d = lgDoorEl(), n;
-  if (LGD.open){ return; }
+  if (PRV || LGD.open){ return; }                                             /* önizleme: giriş kapısı açılmaz */
   if (ID_ST.open) identHide();                                                /* kapı «Sen kimsin?» penceresinin önüne geçer; ikisi birden odak çalmasın */
   n = LS.get('gk_lgn');
   LGD.note = n && LG_NOTE[n] ? n : (E.cfg ? 'need' : '');
