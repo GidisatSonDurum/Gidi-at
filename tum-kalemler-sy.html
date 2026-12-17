@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Tüm Kalemler SY</title>
-<link rel="icon" href="icon-sy.png"><link rel="apple-touch-icon" href="icon-sy.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tüm Kalemler SY"><meta name="theme-color" content="#070A18">
+<title>SY Panel</title>
+<link rel="icon" href="icon-sy-panel.png"><link rel="apple-touch-icon" href="icon-sy-panel.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SY Panel"><meta name="theme-color" content="#070A18">
 <style>html{touch-action:manipulation}input,textarea{font-size:16px!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#070A18;color:#F2F5FF;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
@@ -90,7 +90,7 @@ function show(id,noHash){
   if(g.alt){lastSub[gi]=id;sg.innerHTML=g.alt.map(a=>'<button role="tab" data-id="'+a.id+'" aria-selected="'+(a.id===id)+'"'+(a.id===id?' class="on"':'')+'>'+esc(a.ad)+'</button>').join('');sr.classList.add('on')}
   else{sr.classList.remove('on');sg.innerHTML=''}
   setFrame(id);
-  document.title=NAMES[id]+' · Tüm Kalemler SY';
+  document.title=NAMES[id]+' · SY Panel';
   if(!noHash){try{history.replaceState(null,'','#'+id)}catch(e){}}
   place();
 }

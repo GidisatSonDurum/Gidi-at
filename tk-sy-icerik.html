@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Tüm Kalemler SY</title>
-<link rel="icon" href="icon-sy.png"><link rel="apple-touch-icon" href="icon-sy.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tüm Kalemler SY"><meta name="theme-color" content="#0f172a">
+<title>SY Panel</title>
+<link rel="icon" href="icon-sy-panel.png"><link rel="apple-touch-icon" href="icon-sy-panel.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SY Panel"><meta name="theme-color" content="#0f172a">
 <style>html{touch-action:manipulation}input,textarea{font-size:16px!important}
 *{box-sizing:border-box}html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f1f5f9;color:#334155;-webkit-text-size-adjust:100%}
 #bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 8px;background:#0f172a;color:#e2e8f0;font-size:12px}
@@ -148,7 +148,7 @@ function setData(j,at){
  if(j===curJ)return;let D;try{D=JSON.parse(j)}catch(e){return}
  if(!valid(D))return;curJ=j;cur=D;
  const d=at?new Date(at):null;
- document.title=D.baslik+' · Tüm Kalemler SY';base=D.baslik+(d?' · yüklenme '+pad(d.getDate())+'.'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes()):'');status();show();
+ document.title=D.baslik+' · SY Panel';base=D.baslik+(d?' · yüklenme '+pad(d.getDate())+'.'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes()):'');status();show();
 }
 function fail(t){if(cur)return;$('fr').style.display='none';const m=$('msg');m.style.display='block';m.textContent=t;base='Veri yok';status()}
 const ck='gcache_'+KEY;
