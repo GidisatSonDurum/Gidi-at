@@ -130,6 +130,7 @@ async function readXlsx(file){
   const cache={};
   return{
     names:sheets.filter(s=>!s.hidden).map(s=>s.name),
+    hiddenNames:sheets.filter(s=>s.hidden).map(s=>s.name),
     async sheet(name){
       if(cache[name])return cache[name];
       const sh=sheets.find(s=>s.name===name);if(!sh||!sh.path)throw new Error('Sayfa bulunamadı: '+name);
@@ -243,15 +244,29 @@ function calc(D){
 }
 const close=(a,b,t=1e-9)=>a==null&&b==null||(a!=null&&b!=null&&Math.abs(a-b)<=t*Math.max(1,Math.abs(a),Math.abs(b)));
 
+const MAYLAR=['OCAK','ŞUBAT','MART','NİSAN','MAYIS','HAZİRAN','TEMMUZ','AĞUSTOS','EYLÜL','EKİM','KASIM','ARALIK'];
+const ATLA=/TABLO|TAHM[İI]N|ARŞ[İI]V|KIYAS|RAPOR/;   /* adında bunlar geçen sayfa, veri sayfası sayılmaz */
+const LAB=[[5,/GÜN SAYISI/],[6,/1\. VER/],[7,/2\. VER/],[8,/^AY ADI/],[9,/^ÖNCEKİ AY ADI/],[10,/HAL/],[11,/^2 AY/],[12,/^YIL/]];
+function duzenHata(c,ad){
+  const e=[];
+  if(tU(c(4,1))!=='ŞUBE')e.push('"'+ad+'" sayfasında A4 hücresi "Şube" değil; sayfa düzeni beklenenden farklı.');
+  for(const[r,re]of LAB)if(!re.test(tU(c(r,7))))e.push('G'+r+' hücresi beklenen girdi başlığı değil (bulunan: "'+(c(r,7)||'boş')+'").');
+  return e;
+}
+const yenilik=c=>{const y=c(12,8),m=MAYLAR.indexOf(tU(c(8,8))),d=c(7,8);return(num(y)?y:0)*10000+(m+1)*100+(num(d)?d:0)};
+
 async function parse(wb){
   const er=[],wn=[];
-  const sn=wb.names.find(n=>/VERİ/.test(tU(n))&&!/TABLO/.test(tU(n)));
-  if(!sn)throw new Error('"… Veri" sayfası bulunamadı (örnek: "Kasım Veri"). Dosyadaki sayfalar: '+wb.names.join(', '));
-  const c=await wb.sheet(sn);
-  if(tU(c(4,1))!=='ŞUBE')er.push('"'+sn+'" sayfasında A4 hücresi "Şube" değil; sayfa düzeni beklenenden farklı.');
-  const lab=[[5,/GÜN SAYISI/],[6,/1\. VER/],[7,/2\. VER/],[8,/^AY ADI/],[9,/^ÖNCEKİ AY ADI/],[10,/HAL/],[11,/^2 AY/],[12,/^YIL/]];
-  for(const[r,re]of lab)if(!re.test(tU(c(r,7))))er.push('G'+r+' hücresi beklenen girdi başlığı değil (bulunan: "'+(c(r,7)||'boş')+'").');
-  if(er.length)return{D:null,preview:'',errors:er,warns:wn};
+  /* Veri sayfası Excel'de GİZLİ olsa da bulunur. Aday: adında "Veri" geçen; tablo, tahmin, arşiv, kıyas, rapor olmayan sayfalar.
+     Düzeni uyanlar arasından en yeni (yıl, ay, gün) olan okunur. */
+  const tum=[...wb.names,...wb.hiddenNames];
+  const aday=tum.filter(n=>/VERİ/.test(tU(n))&&!ATLA.test(tU(n)));
+  if(!aday.length)throw new Error('"… Veri" sayfası bulunamadı (örnek: "Kasım Veri"). Dosyadaki sayfalar: '+wb.names.join(', ')+(wb.hiddenNames.length?' · gizli: '+wb.hiddenNames.join(', '):''));
+  const oku=[];for(const n of aday){const cc=await wb.sheet(n);oku.push({n,c:cc,e:duzenHata(cc,n)})}
+  const uyan=oku.filter(x=>!x.e.length).sort((a,b)=>yenilik(b.c)-yenilik(a.c));
+  if(!uyan.length)return{D:null,preview:'',errors:oku[0].e,warns:wn};
+  const sn=uyan[0].n,c=uyan[0].c;
+  if(uyan.length>1)wn.push('Dosyada birden fazla veri sayfası var ('+uyan.map(x=>x.n).join(', ')+'); en yeni tarihli olan "'+sn+'" okundu.');
   const n=c(5,8),d1=c(6,8),d2=c(7,8),year=c(12,8),str=r=>String(c(r,8)==null?'':c(r,8)).trim();
   [['H5 (ay gün sayısı)',n],['H6 (1. veri günü)',d1],['H7 (2. veri günü)',d2],['H12 (yıl)',year]].forEach(([k,v])=>{if(!num(v))er.push(k+' sayı değil.')});
   const month=str(8),prev=str(9),prevTo=str(10),prev2=str(11);
@@ -278,7 +293,8 @@ async function parse(wb){
   const tot=[2,3,4,5].map(k=>c(tr,k)),sums=[0,0,0,0];rows.forEach(r=>{for(let k=0;k<4;k++)sums[k]+=r[k+1]});
   tot.forEach((x,k)=>{if(!num(x))er.push('Genel Toplam satırı '+String.fromCharCode(66+k)+' sütunu sayı değil.');else if(Math.abs(x-sums[k])>0.5)er.push('Genel Toplam satırı '+String.fromCharCode(66+k)+' sütununda fark var: Excel '+TL(x)+', şubelerin toplamı '+TL(sums[k])+'.')});
   // Excel'in kendi rapor tablosuyla birebir karşılaştırma
-  const tn=wb.names.find(n=>/TABLO/.test(tU(n)));let chk='';
+  const tabl=tum.filter(n=>/TABLO/.test(tU(n))&&!/ARŞ[İI]V/.test(tU(n)));
+  const tn=tabl.find(n=>tU(n).includes(tU(month)))||tabl[0];let chk='';
   if(!tn){wn.push('Excel\'de rapor tablosu sayfası ("… Tablo") bulunamadı; hesaplar Excel tablosuyla karşılaştırılamadı.')}
   else{
     const t=await wb.sheet(tn),bad=[];let cnt=0;
