@@ -169,7 +169,7 @@ async function refresh(){
   try{
     const r=await fget();ONLINE=true;
     if(r&&r.j){let D=null;try{D=JSON.parse(r.j)}catch(e){}
-      if(D&&APP.valid(D)){const o={at:r.at||0,D};if(!CUR||o.at>CUR.at||(o.at===CUR.at&&r.j!==JSON.stringify(CUR.D))){CUR=o;saveLocal(o);paint();return}}}
+      if(D&&APP.valid(D)){const o={at:r.t||0,D};if(!CUR||o.at>CUR.at||(o.at===CUR.at&&r.j!==JSON.stringify(CUR.D))){CUR=o;saveLocal(o);paint();return}}}
     setStatus();
   }catch(e){ONLINE=false;setStatus()}
 }
@@ -202,11 +202,11 @@ function showMenu(){
 }
 async function publish(){
   const D=PENDING.D;$('oy').disabled=true;$('oy').textContent='Yayınlanıyor…';
-  const o={at:Date.now(),j:JSON.stringify(D)};
+  const o={t:Date.now(),j:JSON.stringify(D)};
   try{
     await fput(o);const back=await fget();
     if(!back||back.j!==o.j)throw new Error('Yayın doğrulanamadı: sunucudaki veri gönderilenle aynı değil.');
-    CUR={at:o.at,D};saveLocal(CUR);ONLINE=true;paint();
+    CUR={at:o.t,D};saveLocal(CUR);ONLINE=true;paint();
     openOv('<h3>Yayınlandı ✓</h3><div class="msg ok">'+esc(APP.statusText(D))+' herkese açık bağlantıda güncellendi. Kullanıcılar en geç 1 dakika içinde görür.</div><div class="row"><button class="btn pri" id="oc">Tamam</button></div>');$('oc').onclick=closeOv;
   }catch(err){
     const c=err&&err.code;
