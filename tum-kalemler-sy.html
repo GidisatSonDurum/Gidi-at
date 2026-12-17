@@ -2,33 +2,40 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tüm Kalemler SY</title>
-<link rel="icon" href="icon-sy.png"><link rel="apple-touch-icon" href="icon-sy.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tüm Kalemler SY"><meta name="theme-color" content="#0f172a">
+<link rel="icon" href="icon-sy.png"><link rel="apple-touch-icon" href="icon-sy.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tüm Kalemler SY"><meta name="theme-color" content="#070A18">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f1f5f9;color:#1e293b;-webkit-text-size-adjust:100%}
-#top{height:calc(44px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);display:flex;align-items:center;gap:8px;padding-left:10px;padding-right:10px;background:#0f172a;color:#fff}
-#top b{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#top button{font:inherit;font-size:14px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:5px 11px;cursor:pointer}
-#home{max-width:640px;margin:0 auto;padding:14px 12px 30px}
-#home h1{font-size:13px;margin:4px 4px 12px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
-.grp{background:#fff;border:1px solid #e2e8f0;border-radius:14px;margin-bottom:10px;overflow:hidden}
-.gh{width:100%;display:flex;align-items:center;gap:12px;padding:16px 14px;border:0;background:none;font:inherit;font-size:17px;font-weight:700;color:#0f172a;text-align:left;cursor:pointer}
-.gh i{font-style:normal;font-size:22px;width:30px;text-align:center}
-.gh span{flex:1}.gh em{font-style:normal;color:#94a3b8;font-size:18px;transition:transform .15s}
-.grp.open .gh em{transform:rotate(90deg)}
-.sub{display:none;border-top:1px solid #e2e8f0;background:#f8fafc}
-.grp.open .sub{display:block}
-.sub button{width:100%;display:flex;align-items:center;gap:10px;padding:14px 16px 14px 56px;border:0;border-top:1px solid #eef2f7;background:none;font:inherit;font-size:15px;font-weight:600;color:#334155;text-align:left;cursor:pointer}
-.sub button:first-child{border-top:0}.sub button:active,.gh:active{background:#e2e8f0}
-#fr{display:none;width:100%;height:calc(100% - 44px - env(safe-area-inset-top));border:0;background:#fff}
+html,body{margin:0;height:100%;background:#070A18;color:#F2F5FF;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column}
+/* Üst alan: Gidişat ana uygulamasındaki gibi koyu zemin; başlıklar yan yana, seçili olan renkli hapta; alt başlıklar küçük seçicide */
+#top{flex:none;position:relative;z-index:5;padding:calc(7px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 7px calc(8px + env(safe-area-inset-left));background:radial-gradient(120% 150% at 50% -45%,#141C52 0%,rgba(7,10,24,0) 70%),#070A18;border-bottom:1px solid rgba(140,160,255,.3);box-shadow:0 6px 16px rgba(0,0,0,.28)}
+#in{max-width:640px;margin:0 auto}
+#r1{display:flex;align-items:center;gap:6px}
+#tabs{position:relative;display:flex;flex:1;min-width:0;padding:3px;border-radius:15px;background:rgba(255,255,255,.06);border:1px solid rgba(140,160,255,.3)}
+.tab{position:relative;z-index:1;flex:1 1 auto;min-width:0;padding:10px 3px;border:0;border-radius:12px;background:none;font:inherit;font-size:clamp(10.5px,2.95vw,11.5px);font-weight:780;line-height:1.1;color:#B7C1E3;text-align:center;cursor:pointer;transition:color .3s}
+.tab[aria-selected="true"]{color:#fff}
+#tabs:not(.pl) .tab[aria-selected="true"]{background:rgba(255,255,255,.14)}
+#tabs.pl .tab[aria-selected="true"]{color:#06101C}
+.tab:active{transform:scale(.96)}
+#pill{position:absolute;z-index:0;top:3px;bottom:3px;left:0;width:0;border-radius:12px;background:linear-gradient(90deg,#3CD7FF,#8B7BFF);box-shadow:0 0 16px rgba(60,215,255,.55);opacity:0}
+#tabs.pl #pill{opacity:1}
+#tabs.an #pill{transition:transform .38s cubic-bezier(.3,.9,.3,1),width .38s cubic-bezier(.3,.9,.3,1)}
+#bs{flex:none;width:38px;height:38px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:13px;border:1px solid rgba(140,160,255,.3);background:rgba(255,255,255,.06);color:#B7C1E3;font:inherit;font-size:18px;line-height:1;cursor:pointer}
+#sr{display:none;margin-top:7px}
+#sr.on{display:block}
+#sg{display:inline-flex;padding:2px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(140,160,255,.3)}
+#sg button{display:inline-flex;align-items:center;padding:8px 13px;border:0;border-radius:9px;background:none;font:inherit;font-size:12.5px;font-weight:780;line-height:1.1;color:#B7C1E3;white-space:nowrap;cursor:pointer}
+#sg button.on{color:#06101C;background:linear-gradient(90deg,#3CD7FF,#8B7BFF);box-shadow:0 0 14px rgba(60,215,255,.45)}
+#fr{flex:1;min-height:0;width:100%;border:0;background:#fff}
+@media (prefers-reduced-motion:reduce){#tabs.an #pill,.tab{transition:none}}
 #ov{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:9;align-items:center;justify-content:center;padding:14px}
-#ov .c{background:#fff;border-radius:12px;max-width:460px;width:100%;padding:16px;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
+#ov .c{background:#fff;color:#1e293b;border-radius:12px;max-width:460px;width:100%;padding:16px;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
 #ov h3{margin:0 0 8px;font-size:16px}#ov textarea{width:100%;font:inherit;font-size:13px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;min-height:64px}
-#ov .r{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}#ov button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer}
+#ov .r{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}#ov button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;cursor:pointer}
 #ov button.p{background:#0f172a;color:#fff;border-color:#0f172a}.ok{color:#15803d;margin:6px 0}.er{color:#b91c1c;margin:6px 0}.mu{color:#64748b;font-size:12.5px}
 </style></head><body>
-<div id="top"><button id="bk" style="display:none">‹ Geri</button><b id="tt">Tüm Kalemler SY</b><button id="bs" aria-label="Ayarlar">⚙</button></div>
-<div id="home"></div>
+<div id="top"><div id="in"><div id="r1"><div id="tabs" role="tablist" aria-label="Başlıklar"></div><button id="bs" aria-label="Ayarlar">⚙</button></div>
+<div id="sr"><div id="sg" role="tablist" aria-label="Alt başlıklar"></div></div></div></div>
 <iframe id="fr" title="Uygulama"></iframe>
 <div id="ov"><div class="c"><h3>Bağlantı ayarı</h3>
 <p class="mu">Bu cihazda Sorgu verisi açılmıyorsa, Sorgu bağlantınızı (içinde <b>gk=</b> geçen link) ya da sadece <b>GK1~…</b> kodunu buraya yapıştırın. Bir kez yapmanız yeter.</p>
@@ -55,35 +62,55 @@ function src(id){
     case 'sol': return 'sorgu.html?'+j(['tip=sol',a,GK()?'gk='+encodeURIComponent(GK()):'']);
   }
 }
-/* BAŞLIKLAR: yeni bir uygulama eklemek için bu listeye bir satır eklemek yeter. */
+/* BAŞLIKLAR: yeni bir uygulama eklemek için bu listeye bir satır eklemek yeter. Başlıklar üstte yan yana durur.
+   Alt başlığı olan başlık (alt:[…]) seçilince altında küçük seçici çıkar; olmayan başlık uygulamayı doğrudan açar. */
 const MENU=[
- {ic:'📊',ad:'Tüm Kalemler',id:'tk'},
- {ic:'💰',ad:'Gelirler',alt:[{ad:'Aylık Cihaz Gelirleri',id:'cihaz'},{ad:'Gelir Getirenler',id:'getiren'}]},
- {ic:'🔎',ad:'Sorgu',alt:[{ad:'TFŞ Sorgu',id:'tfs'},{ad:'SOL Sorgu',id:'sol'}]}
+ {ad:'Tüm Kalemler',id:'tk'},
+ {ad:'Cihaz Gelirleri',id:'cihaz'},
+ {ad:'Gelir Getirenler',id:'getiren'},
+ {ad:'Sorgu',alt:[{ad:'TFŞ Sorgu',id:'tfs'},{ad:'SOL Sorgu',id:'sol'}]}
 ];
 const NAMES={};MENU.forEach(g=>{if(g.id)NAMES[g.id]=g.ad;(g.alt||[]).forEach(a=>NAMES[a.id]=g.ad+' · '+a.ad)});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function drawHome(){
-  const h=$('home');
-  h.innerHTML='<h1>Başlıklar</h1>'+MENU.map((g,i)=>g.alt
-   ?'<div class="grp" data-i="'+i+'"><button class="gh"><i>'+g.ic+'</i><span>'+esc(g.ad)+'</span><em>›</em></button><div class="sub">'+g.alt.map(a=>'<button data-id="'+a.id+'">'+esc(a.ad)+'</button>').join('')+'</div></div>'
-   :'<div class="grp"><button class="gh" data-id="'+g.id+'"><i>'+g.ic+'</i><span>'+esc(g.ad)+'</span><em>›</em></button></div>').join('');
-  h.querySelectorAll('.grp').forEach(el=>{const gh=el.querySelector('.gh');
-    if(!gh.dataset.id)gh.onclick=()=>{const was=el.classList.contains('open');h.querySelectorAll('.grp.open').forEach(x=>x.classList.remove('open'));if(!was)el.classList.add('open')}});
-  h.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openApp(b.dataset.id));
+let cur='';const lastSub={};
+const groupOf=id=>MENU.findIndex(g=>g.id===id||(g.alt||[]).some(a=>a.id===id));
+function drawTabs(){
+  $('tabs').innerHTML='<i id="pill" aria-hidden="true"></i>'+MENU.map((g,i)=>'<button class="tab" role="tab" data-g="'+i+'" aria-selected="false">'+esc(g.ad)+'</button>').join('');
 }
-function openApp(id,noPush){
-  const f=$('fr');f.src=src(id);f.style.display='block';$('home').style.display='none';
-  $('bk').style.display='';$('tt').textContent=NAMES[id]||id;document.title=(NAMES[id]||'')+' · Tüm Kalemler SY';
-  if(!noPush)history.pushState({id},'','#'+id);
+/* Renkli hapı seçili başlığın altına, alt başlık seçicisini de seçili başlığın hizasına yerleştirir. */
+function place(){
+  const tabs=$('tabs'),t=tabs.querySelector('.tab[aria-selected="true"]'),p=$('pill');
+  if(!t||!t.offsetWidth)return;
+  p.style.width=t.offsetWidth+'px';p.style.transform='translateX('+t.offsetLeft+'px)';tabs.classList.add('pl');
+  const sr=$('sr'),sg=$('sg');
+  if(sr.classList.contains('on')){
+    sg.style.marginLeft='0px';
+    const rw=tabs.getBoundingClientRect().right-sr.getBoundingClientRect().left,sw=sg.offsetWidth,c=t.getBoundingClientRect().left+t.offsetWidth/2-sr.getBoundingClientRect().left;
+    sg.style.marginLeft=Math.round(Math.max(0,Math.min(c-sw/2,rw-sw)))+'px';
+  }
 }
-function goHome(noPush){
-  const f=$('fr');f.style.display='none';f.src='about:blank';$('home').style.display='';$('bk').style.display='none';
-  $('tt').textContent='Tüm Kalemler SY';document.title='Tüm Kalemler SY';
-  if(!noPush)history.pushState({},'',location.pathname+location.search);
+/* Uygulamayı iframe'e "replace" ile yükler: geçmişe fazladan kayıt eklenmez. */
+function setFrame(id){const f=$('fr'),u=src(id);f.title=NAMES[id]||'Uygulama';try{f.contentWindow.location.replace(u)}catch(e){f.src=u}}
+function show(id,noHash){
+  if(!NAMES[id])id='tk';
+  if(id===cur)return;
+  const gi=groupOf(id),g=MENU[gi];cur=id;
+  $('tabs').querySelectorAll('.tab').forEach((t,i)=>t.setAttribute('aria-selected',i===gi?'true':'false'));
+  const sr=$('sr'),sg=$('sg');
+  if(g.alt){lastSub[gi]=id;sg.innerHTML=g.alt.map(a=>'<button role="tab" data-id="'+a.id+'" aria-selected="'+(a.id===id)+'"'+(a.id===id?' class="on"':'')+'>'+esc(a.ad)+'</button>').join('');sr.classList.add('on')}
+  else{sr.classList.remove('on');sg.innerHTML=''}
+  setFrame(id);
+  document.title=NAMES[id]+' · Tüm Kalemler SY';
+  if(!noHash){try{history.replaceState(null,'','#'+id)}catch(e){}}
+  place();
 }
-$('bk').onclick=()=>history.back();
-window.addEventListener('popstate',e=>{const id=(location.hash||'').slice(1);if(NAMES[id])openApp(id,true);else goHome(true)});
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;const gi=+b.dataset.g,g=MENU[gi];
+  if(g.id)show(g.id);else if(groupOf(cur)!==gi)show(lastSub[gi]||g.alt[0].id)};
+$('sg').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)show(b.dataset.id)};
+window.addEventListener('hashchange',()=>{const id=(location.hash||'').slice(1);if(NAMES[id])show(id,true)});
+window.addEventListener('resize',place);
+if(window.ResizeObserver)new ResizeObserver(place).observe($('tabs'));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
 /* ayarlar */
 function closeOv(){$('ov').style.display='none'}
 $('bs').onclick=()=>{$('gs').innerHTML=GK()?'<div class="ok">Sorgu kodu bu cihazda kayıtlı.</div>':'<div class="mu">Sorgu kodu kayıtlı değil.</div>';$('gk').value='';$('ov').style.display='flex'};
@@ -93,6 +120,7 @@ $('oy').onclick=()=>{
   if(!m){$('gs').innerHTML='<div class="er">Geçerli bir Sorgu kodu bulunamadı.</div>';return}
   LS.set('hub_gk',m[0]);LS.set('sorgu_gk',m[0]);$('gs').innerHTML='<div class="ok">Kaydedildi.</div>';
 };
-drawHome();
-{const id=(location.hash||'').slice(1);if(NAMES[id])openApp(id,true)}
+drawTabs();
+{const h=(location.hash||'').slice(1);show(NAMES[h]?h:'tk')}
+requestAnimationFrame(()=>requestAnimationFrame(()=>$('tabs').classList.add('an')));
 </script></body></html>
