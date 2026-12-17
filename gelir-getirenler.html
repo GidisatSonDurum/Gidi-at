@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Gelir Getirenler</title>
 <link rel="icon" href="icon-gelir-getirenler.png"><link rel="apple-touch-icon" href="icon-gelir-getirenler.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gelir Getirenler"><meta name="theme-color" content="#0F5E4D">
-<style>
+<style>html{touch-action:manipulation}input,textarea{font-size:16px!important}
 :root{--bg:#eef2f7;--card:#fff;--ink:#18222f;--mut:#667488;--line:#dde4ee;--pri:#0F5E4D;--pos:#0b7a3b;--neg:#c0392b;--r:12px;--acc:#1F9D7D;--kzp:var(--pri);--kza:var(--acc);--kzm:var(--mut);--kzl:var(--line);--kzt:var(--ink)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
@@ -143,7 +143,7 @@ html.kzlock,html.kzlock body{overflow:hidden}
 .kzb.kzcol tr.kzsec td{border-top:0}
 .kzw{margin-left:-10px;margin-right:-10px;border-radius:0;border-left:0;border-right:0}
 .kzb td.p{color:var(--pos)}.kzb td.n{color:var(--neg)}.kzb td.z{color:var(--mut)}
-</style></head><body>
+</style><script>(function(){var f=function(e){try{e.preventDefault()}catch(x){}};try{document.addEventListener('gesturestart',f,{passive:false});document.addEventListener('gesturechange',f,{passive:false});document.addEventListener('gestureend',f,{passive:false})}catch(e){}})();</script></head><body>
 <header><div class="t"><b id="ttl">Gelir Getirenler</b><small id="sub"></small></div><button id="bUp" hidden aria-label="Excel yükle" title="Excel yükle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Excel yükle</span></button></header>
 <div id="st" class="st">Yükleniyor…</div>
 <div id="empty" hidden></div>
