@@ -836,11 +836,17 @@ $('ov').addEventListener('click',function(e){
     var body={tip:tip,tarih:d.tarih,gun:d.gun,ad:d.ad,stores:d.stores.map(strip),staff:d.staff.map(strip)};
     pack(body).then(function(p){rec={t:Date.now(),f:p.f,z:p.z,ad:d.ad};return fb('PUT',tip,rec)}).then(function(){
       return loadOne(tip);
-    }).then(function(){NET='ok';draw();$('rs').innerHTML='<div class="m-ok">Yayınlandı. Linki açan herkes en geç 1 dakikada günceli görür.</div>';PEND=null;ST.tip=tip;draw()}).catch(function(er){
+    }).then(function(){NET='ok';draw();$('rs').innerHTML='<div class="m-ok">Yayınlandı. Linki açan herkes en geç 1 dakikada günceli görür.</div>';PEND=null;ST.tip=tip;draw();synSend('sy-'+tip,(tip==='sol'?'SOL':'TFŞ')+' Sorgu: yeni veri yayında')}).catch(function(er){
       $('rs').innerHTML='<div class="m-e">'+(er.message==='izin'?'İzin yok: Firebase kuralları yayınlanmamış. “Bağlantı ve kurallar” bölümünden kuralları ekleyin.':'Yayınlanamadı: '+esc(er.message))+'</div>';e.target.disabled=false});
     return;
   }
 });
+/* SY Panel bildirimi: yayınlama başarıyla bitince ntfy.sh konusuna kısa haber gider (rakam yok).
+   Konu adı SY bağlantı kodundan türer, kodun kendisi dışarı çıkmaz. SY Panel'den açılmadıysa (kod yoksa) sessizce atlanır.
+   Hata olursa hiçbir şey göstermez: yayınlamayı asla bozmaz. */
+function synSend(tag,msg,k0){try{var k=/^[a-z0-9]{20,64}$/.test(k0||'')?k0:(localStorage.getItem('hub_k')||'');if(!/^[a-z0-9]{20,64}$/.test(k)||!window.crypto||!crypto.subtle||!window.TextEncoder||!window.fetch)return;
+ crypto.subtle.digest('SHA-256',new TextEncoder().encode('sy-ntfy:'+k)).then(function(b){var h=Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('').slice(0,24);
+  return fetch('https://ntfy.sh/sy-'+h+'?title='+encodeURIComponent('SY Panel')+'&tags='+encodeURIComponent(tag),{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:msg,keepalive:true})}).catch(function(){})}catch(e){}}
 function strip(o){var r={},k;for(k in o){if(k==='sy'||k==='ad'||k==='ad2')continue;r[k]=o[k]}return r}
 $('ov').addEventListener('change',function(e){
   if(e.target.id!=='fl')return;

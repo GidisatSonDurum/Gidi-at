@@ -133,6 +133,12 @@ const okKey=s=>/^[a-z0-9]{20,64}$/.test(s);
 const vurl=k=>'https://'+HOST+'/g/'+k+'/v.json';
 async function fget(k){const r=await fetch(vurl(k),{cache:'no-store'});if(!r.ok)throw {code:r.status};return r.json()}
 async function fput(k,o){const r=await fetch(vurl(k),{method:'PUT',body:JSON.stringify(o)});if(!r.ok)throw {code:r.status}}
+/* SY Panel bildirimi: yayınlama başarıyla bitince ntfy.sh konusuna kısa haber gider (rakam yok).
+   Konu adı SY bağlantı kodundan türer, kodun kendisi dışarı çıkmaz. SY Panel'den açılmadıysa (kod yoksa) sessizce atlanır.
+   Hata olursa hiçbir şey göstermez: yayınlamayı asla bozmaz. */
+function synSend(tag,msg,k0){try{var k=/^[a-z0-9]{20,64}$/.test(k0||'')?k0:(localStorage.getItem('hub_k')||'');if(!/^[a-z0-9]{20,64}$/.test(k)||!window.crypto||!crypto.subtle||!window.TextEncoder||!window.fetch)return;
+ crypto.subtle.digest('SHA-256',new TextEncoder().encode('sy-ntfy:'+k)).then(function(b){var h=Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('').slice(0,24);
+  return fetch('https://ntfy.sh/sy-'+h+'?title='+encodeURIComponent('SY Panel')+'&tags='+encodeURIComponent(tag),{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:msg,keepalive:true})}).catch(function(){})}catch(e){}}
 let cur=null,curJ='',pending=null,base='Yükleniyor…',note='';
 const pad=n=>String(n).padStart(2,'0');
 function toMudur(D){const k=(i,n)=>({n:n,v:D.ort[i].v});
@@ -189,6 +195,6 @@ function openUp(){pending=null;$('oy').disabled=true;$('ov').classList.remove('d
 const closeUp=()=>{$('ov').style.display='none'};
 $('bUp').onclick=openUp;$('oc').onclick=closeUp;$('ox').onclick=closeUp;$('ov').onclick=e=>{if(e.target===$('ov'))closeUp()};
 $('oy').onclick=async()=>{if(!pending)return;$('oy').disabled=true;
- try{const P=pending,tm=Date.now();await fput(KEY,{t:tm,j:JSON.stringify(P)});const M=Object.assign({},P,{sy:[],notlar:[],subeler:P.subeler.map(x=>Object.assign({},x,{sy:''}))});await fput(MKEY,{t:tm,j:JSON.stringify(M)});$('ov').classList.add('done');$('oc').textContent='Kapat';ob.innerHTML='<div class="ok"><b>✓ Yayınlandı.</b> SY ve müdür bağlantılarını açan herkes '+esc(P.baslik)+' verisini görecek (en geç 1 dakikada).</div>';pending=null;load()}
+ try{const P=pending,tm=Date.now();await fput(KEY,{t:tm,j:JSON.stringify(P)});const M=Object.assign({},P,{sy:[],notlar:[],subeler:P.subeler.map(x=>Object.assign({},x,{sy:''}))});await fput(MKEY,{t:tm,j:JSON.stringify(M)});$('ov').classList.add('done');$('oc').textContent='Kapat';ob.innerHTML='<div class="ok"><b>✓ Yayınlandı.</b> SY ve müdür bağlantılarını açan herkes '+esc(P.baslik)+' verisini görecek (en geç 1 dakikada).</div>';pending=null;load();synSend('sy-tk','Tüm Kalemler: '+P.baslik+' verisi yayında',new URLSearchParams(location.search).get('k'))}
  catch(e){ob.insertAdjacentHTML('beforeend','<div class="er">Kaydedilemedi ('+esc(e&&e.code||'hata')+'). '+(e&&(e.code===401||e.code===403)?'Firebase kuralları yazmaya izin vermiyor.':'İnternet bağlantısını kontrol edip tekrar deneyin.')+'</div>');$('oy').disabled=false}};
 </script></body></html>

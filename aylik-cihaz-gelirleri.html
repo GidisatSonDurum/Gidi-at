@@ -163,6 +163,12 @@ const ADMIN=new URLSearchParams(location.search).get('a')==='1';
 const vurl=()=>'https://'+HOST+'/g/'+APPKEY+'/v.json';
 async function fget(){const r=await fetch(vurl(),{cache:'no-store'});if(!r.ok)throw{code:r.status};return r.json()}
 async function fput(o){const r=await fetch(vurl(),{method:'PUT',body:JSON.stringify(o)});if(!r.ok)throw{code:r.status}}
+/* SY Panel bildirimi: yayınlama başarıyla bitince ntfy.sh konusuna kısa haber gider (rakam yok).
+   Konu adı SY bağlantı kodundan türer, kodun kendisi dışarı çıkmaz. SY Panel'den açılmadıysa (kod yoksa) sessizce atlanır.
+   Hata olursa hiçbir şey göstermez: yayınlamayı asla bozmaz. */
+function synSend(tag,msg,k0){try{var k=/^[a-z0-9]{20,64}$/.test(k0||'')?k0:(localStorage.getItem('hub_k')||'');if(!/^[a-z0-9]{20,64}$/.test(k)||!window.crypto||!crypto.subtle||!window.TextEncoder||!window.fetch)return;
+ crypto.subtle.digest('SHA-256',new TextEncoder().encode('sy-ntfy:'+k)).then(function(b){var h=Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('').slice(0,24);
+  return fetch('https://ntfy.sh/sy-'+h+'?title='+encodeURIComponent('SY Panel')+'&tags='+encodeURIComponent(tag),{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:msg,keepalive:true})}).catch(function(){})}catch(e){}}
 const nf0=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0});
 const nf1=new Intl.NumberFormat('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
 const TL=n=>n==null?'—':nf0.format(Math.round(n))+' ₺';
@@ -279,7 +285,7 @@ async function publish(){
     await fput(o);const back=await fget();
     if(!back||back.j!==o.j)throw new Error('Yayın doğrulanamadı: sunucudaki veri gönderilenle aynı değil.');
     CUR={at:o.t,D};saveLocal(CUR);ONLINE=true;paint();
-    openOv('<h3>Yayınlandı</h3><div class="msg ok">'+esc(APP.statusText(D))+' herkese açık bağlantıda güncellendi. Kullanıcılar en geç 1 dakika içinde görür.</div><div class="row"><button class="btn pri" id="oc">Tamam</button></div>','ok');$('oc').onclick=closeOv;
+    openOv('<h3>Yayınlandı</h3><div class="msg ok">'+esc(APP.statusText(D))+' herkese açık bağlantıda güncellendi. Kullanıcılar en geç 1 dakika içinde görür.</div><div class="row"><button class="btn pri" id="oc">Tamam</button></div>','ok');$('oc').onclick=closeOv;synSend('sy-cihaz','Cihaz Gelirleri: '+APP.statusText(D)+' yayında');
   }catch(err){
     const c=err&&err.code;
     const m=c===401||c===403?'Veritabanı yazma izni vermedi (Firebase kuralları). Ayrıntı için bana yazın.':(err&&err.message&&!c?err.message:'İnternet bağlantısını kontrol edip tekrar deneyin.');
