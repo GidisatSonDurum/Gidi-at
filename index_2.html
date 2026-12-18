@@ -8635,7 +8635,7 @@ function isStandalone(){
 }
 /* Mağaza ikonu: link "…?gk=KOD&s=ad-kodu" ise ana ekran ikonu ve adı o mağazanınkidir.
    İkon dosyaları sayfanın yanında durur (icon-ad-kodu.png); ad/dosya tablosu derlemede yazılır (gizli bir şey içermez). */
-var SUBE_IKON = {"uskudar-extra":{"ad":"Üsküdar Extra","ikon":"icon-uskudar-extra.png"},"istinyepark":{"ad":"İstinyePark","ikon":"icon-istinyepark.png"},"akasya":{"ad":"Akasya","ikon":"icon-akasya.png"},"uskudar-carsi":{"ad":"Üsküdar Çarşı","ikon":"icon-uskudar-carsi.png"},"umraniye-carsi":{"ad":"Ümraniye Çarşı","ikon":"icon-umraniye-carsi.png"},"capitol":{"ad":"Capitol","ikon":"icon-capitol.png"},"sariyer":{"ad":"Sarıyer","ikon":"icon-sariyer.png"},"ozdilek":{"ad":"Özdilek","ikon":"icon-ozdilek.png"},"bolge":{"ad":"Bölge","ikon":"icon-bolge.png"}};
+var SUBE_IKON = {"uskudar-extra":{"ad":"Üsküdar Extra","ikon":"icon-uskudar-extra.png"},"istinyepark":{"ad":"İstinyePark","ikon":"icon-istinyepark.png"},"akasya":{"ad":"Akasya","ikon":"icon-akasya.png"},"uskudar-carsi":{"ad":"Üsküdar Çarşı","ikon":"icon-uskudar-carsi.png"},"umraniye-carsi":{"ad":"Ümraniye Çarşı","ikon":"icon-umraniye-carsi.png"},"capitol":{"ad":"Capitol","ikon":"icon-capitol.png"},"sariyer":{"ad":"Sarıyer","ikon":"icon-sariyer.png"},"ozdilek":{"ad":"Özdilek","ikon":"icon-ozdilek.png"},"ifm":{"ad":"İFM","ikon":"icon-ifm.png"},"bolge":{"ad":"Bölge","ikon":"icon-bolge.png"}};
 function ikonOf(){
   var sl = urlSlug(), r;
   if (!BG.on && E.cfg && E.cfg.s && E.cfg.s !== sl) sl = E.cfg.s;          /* 61. sürüm: bu cihaz hangi mağazaya bağlıysa ikon ve ad onun */
@@ -18044,8 +18044,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 105;
-var FUN_VER = 26;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 106;
+var FUN_VER = 27;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };

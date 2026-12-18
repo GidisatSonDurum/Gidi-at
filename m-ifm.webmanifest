@@ -1,0 +1,25 @@
+{
+  "id": "gidisat-ifm",
+  "name": "İFM Şube Gerçekleşen",
+  "short_name": "İFM",
+  "lang": "tr",
+  "start_url": "index_2.html?s=ifm",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070A18",
+  "theme_color": "#070A18",
+  "icons": [
+    {
+      "src": "icon-ifm.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-ifm-m.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
