@@ -143,6 +143,47 @@ html.kzlock,html.kzlock body{overflow:hidden}
 .kzb.kzcol tr.kzsec td{border-top:0}
 .kzw{margin-left:-10px;margin-right:-10px;border-radius:0;border-left:0;border-right:0}
 .kzb td.p{color:var(--pos)}.kzb td.n{color:var(--neg)}.kzb td.z{color:var(--mut)}
+/* ===== Tablo sekmesi: Excel'deki dört blok (Özel No, VAS, Primli Cihaz, 2.El Alım) tek tabloda, tüm şubeler tek sayfada ===== */
+.tabs button.tb{grid-column:1/-1}
+.tg-w{--fm:clamp(9.5px,2.8vw,11.5px);--fn:clamp(10px,2.7vw,11.5px);--fs:clamp(8.8px,2.4vw,10px);--fp:clamp(9px,2.55vw,10.5px);margin:0 -10px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tg-h,.tg-r{display:grid;grid-template-columns:minmax(0,1.65fr) repeat(4,minmax(0,1fr));grid-template-areas:"nm on1 vas1 pc1 el1" "nm on2 vas2 pc2 el2" "nm on3 vas3 pc3 el3";grid-template-rows:auto auto 1fr}
+.tg-r{align-items:start}
+.tg-nm{grid-area:nm}
+.tg-on1{grid-area:on1}.tg-on2{grid-area:on2}.tg-on3{grid-area:on3}.tg-vas1{grid-area:vas1}.tg-vas2{grid-area:vas2}.tg-vas3{grid-area:vas3}
+.tg-pc1{grid-area:pc1}.tg-pc2{grid-area:pc2}.tg-pc3{grid-area:pc3}.tg-el1{grid-area:el1}.tg-el2{grid-area:el2}.tg-el3{grid-area:el3}
+.tg-h{position:sticky;top:calc(var(--hh,0px) - 1px);z-index:15;background:var(--pri);color:#fff;box-shadow:0 2px 6px rgba(10,50,40,.3)}
+.tg-hc{min-width:0;align-self:end}
+.tg-hc button{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;font-size:clamp(9px,2.5vw,10px);font-weight:700;line-height:1.15;text-align:right;padding:7px 6px 3px 0;cursor:pointer;overflow-wrap:break-word}
+.tg-hc.tg-nm button{text-align:left;padding-left:10px;padding-bottom:6px}
+.tg-hc.sub button{font-weight:600;padding-top:0;padding-bottom:3px;color:#c9e6dd}
+.tg-hc.sub.last button{padding-bottom:6px}
+.tg-hc.on button{background:rgba(255,255,255,.17);color:#fff}
+.tg-hc i{font-style:normal;font-size:.85em;margin-left:3px}
+.tg-r{border-top:1px solid #edf1f6;font-variant-numeric:tabular-nums}
+.tg-r:nth-child(even):not(.tg-t){background:#f8fafc}
+.tg-c{min-width:0;white-space:nowrap;text-align:right}
+.tg-c.l1{padding:7px 6px 0 0;font-size:calc(var(--fm)*var(--tm,1));font-weight:600;line-height:1.25}
+.tg-c.l2{padding:1px 6px 0 0;display:flex;align-items:baseline;gap:4px;font-size:calc(var(--fs)*var(--ts,1));font-weight:600;line-height:1.2;color:var(--mut)}
+.tg-c.l2 .sr{font-weight:700}
+.tg-c.l2 .ad{margin-left:auto}
+.tg-c.l3{padding:1px 6px 7px 0;font-size:calc(var(--fp)*var(--tp,1));font-weight:700;line-height:1.25}
+.tg-c.tg-nm{align-self:center;text-align:left;white-space:normal;padding:6px 3px 6px 10px;font-weight:700;font-size:calc(var(--fn)*var(--tn,1));line-height:1.2;overflow-wrap:break-word}
+.tg-c.zr{color:var(--mut);font-weight:500}
+.tg-t{background:#e2f1ec;border-top:0}
+.tg-t .tg-c.l1{font-weight:700;font-size:calc(var(--fm)*var(--tt,1))}
+.tg-t .tg-c.tg-nm{font-weight:800;color:var(--pri)}
+.tg-e{padding:18px 12px;text-align:center;color:var(--mut)}
+/* Ölçüm satırları: yalnızca sığdırma hesabı sırasında eklenir, görünmez, yer kaplamaz, hesaptan hemen sonra silinir */
+.tg-pb{height:0;overflow:hidden;visibility:hidden;border:0;pointer-events:none}
+.tg-pb .tg-pn{white-space:nowrap}
+.tg-pn .w{display:block;width:max-content}
+@media(min-width:700px){
+ .tg-w{--fm:13px;--fn:13px;--fs:11.5px;--fp:12px}
+ .tg-c.l1,.tg-c.l2,.tg-c.l3{padding-right:10px}
+ .tg-c.tg-nm{padding:9px 6px 9px 12px;line-height:1.25}
+ .tg-hc button{font-size:11px;padding-right:10px}
+ .tg-hc.tg-nm button{padding-left:12px}
+}
 </style><script>(function(){var f=function(e){try{e.preventDefault()}catch(x){}};try{document.addEventListener('gesturestart',f,{passive:false});document.addEventListener('gesturechange',f,{passive:false});document.addEventListener('gestureend',f,{passive:false})}catch(e){}})();</script></head><body>
 <header><div class="t"><b id="ttl">Gelir Getirenler</b><small id="sub"></small></div><button id="bUp" hidden aria-label="Excel yükle" title="Excel yükle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Excel yükle</span></button></header>
 <div id="st" class="st">Yükleniyor…</div>
@@ -527,7 +568,7 @@ async function parse(wb){
   const pv='<table><tr><td>Sekme</td><td>'+esc(cur.n)+'</td></tr><tr><td>Şube sayısı</td><td>'+N+'</td></tr>'+rows.map(([a,b])=>'<tr><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>').join('')+'</table>'+[srcInfo,cmpInfo].filter(Boolean).map(x=>'<div class="msg ok">'+esc(x)+'</div>').join('');
   return{D,preview:pv,errors:er,warns:wn};
 }
-let ST={tab:'on',sort:'rank',dir:1,q:'',open:null};
+let ST={tab:'tb',sort:'rank',dir:1,q:'',open:null,ts:'on',td:1};
 let GD=null;
 const gIdx=()=>{const m={};BL.forEach(b=>unpack(GD,b.k).forEach(x=>{(m[x.name]=m[x.name]||{})[b.k]=x}));return m};
 const kzg=KZ({
@@ -554,8 +595,9 @@ function render(D){
   GD=D;
   $('ttl').textContent=D.day+' · Gelir Getirenler';$('sub').textContent=(D.b.on.rows.length)+' şube · ay başından birikimli';
   document.title='Gelir Getirenler';
-  let h='<div class="tabs">'+BL.map(b=>'<button data-t="'+b.k+'" class="'+(ST.tab===b.k?'on':'')+'">'+esc(b.t)+'</button>').join('')+'<button data-t="sb" class="'+(ST.tab==='sb'?'on':'')+'">Şube</button><button data-t="kz" class="'+(ST.tab==='kz'?'on':'')+'">Kıyas</button></div>';
+  let h='<div class="tabs"><button data-t="tb" class="tb '+(ST.tab==='tb'?'on':'')+'">Tablo</button>'+BL.map(b=>'<button data-t="'+b.k+'" class="'+(ST.tab===b.k?'on':'')+'">'+esc(b.t)+'</button>').join('')+'<button data-t="sb" class="'+(ST.tab==='sb'?'on':'')+'">Şube</button><button data-t="kz" class="'+(ST.tab==='kz'?'on':'')+'">Kıyas</button></div>';
   if(ST.tab==='kz')h+='<div id="kzh"></div>';
+  else if(ST.tab==='tb')h+='<div class="tools"><input id="q" type="search" placeholder="Şube ara…" value="'+esc(ST.q)+'"></div><div id="tgx"></div>';
   else if(ST.tab==='sb')h+='<div class="tools"><input id="q" type="search" placeholder="Şube ara…" value="'+esc(ST.q)+'"></div><div id="lst"></div>';
   else{
     const b=BL.find(x=>x.k===ST.tab),B=D.b[b.k],t=B.tot;
@@ -563,14 +605,102 @@ function render(D){
      (b.m==='ag'?'<div class="kpi"><small>Adet</small><div class="v">'+INT(t.adet)+'</div></div><div class="kpi"><small>Adet başı gelir</small><div class="v">'+TL(t.adet?t.gelir/t.adet:null)+'</div></div>':'')+'</div>';
     h+='<div class="tools"><input id="q" type="search" placeholder="Şube ara…" value="'+esc(ST.q)+'"><div class="chips">'+[['rank','Sıra'],['pct','Değişim %'],['name','A-Z']].map(([k,l])=>'<button data-s="'+k+'" class="'+(ST.sort===k?'on':'')+'">'+l+(ST.sort===k?(ST.dir>0?' ↓':' ↑'):'')+'</button>').join('')+'</div></div><div class="tbl" id="lst"></div>';
   }
-  h+='<div class="foot">'+D.notes.map(esc).join('<br>')+'</div>';
+  h+='<div class="foot">'+(ST.tab==='tb'?'Özel No, VAS ve Primli Cihaz sütunlarında üstte gelir (₺), altında sıra (#) ve adet, en altta yüzde değişim; 2.El Alım sütununda üstte alım adedi vardır. Yüzde, '+esc(D.b.on.lab[D.b.on.lab.length-1])+' gibi önceki rapora göre değişimdir. Tutarlar tam sayıya yuvarlanmıştır. Sıralamak için sütun başlığına dokunun.<br>':'')+D.notes.map(esc).join('<br>')+'</div>';
   $('app').innerHTML=h;
   $('app').querySelectorAll('.tabs button').forEach(x=>x.onclick=()=>{ST.tab=x.dataset.t;ST.q='';ST.open=null;render(D)});
   $('app').querySelectorAll('.chips button').forEach(x=>x.onclick=()=>{const k=x.dataset.s;if(ST.sort===k)ST.dir=-ST.dir;else{ST.sort=k;ST.dir=1}render(D)});
   if(ST.tab==='kz'){$('kzh').innerHTML=kzg.view();kzg.bind($('kzh'),()=>render(D))}
+  else if(ST.tab==='tb'){$('q').oninput=e=>{ST.q=e.target.value;tabla(D)};tabla(D)}
   else{$('q').oninput=e=>{ST.q=e.target.value;list(D)};list(D)}
-  document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
+  setHH();
 }
+/* Sabit duran üst çubuğun yüksekliği: Tablo başlığı hemen altında takılı kalır. Ekran dönünce de yenilenir. */
+function setHH(){try{document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}catch(e){}}
+/* ---- Tablo sekmesi: Excel'deki dört blok tek tabloda, tüm şubeler tek sayfada ----
+   Her şube üç satır: üstte ana tutar (gelir ₺; 2.El Alım'da adet), ortada sıra (#) ve adet, altta yüzde değişim; yana kaydırmaya gerek kalmaz.
+   Başlığa dokununca o sütuna göre sıralanır. */
+function tbRows(D){const m={};BL.forEach(b=>unpack(D,b.k).forEach(x=>{(m[x.name]=m[x.name]||{name:x.name})[b.k]=x}));return Object.keys(m).map(n=>m[n])}
+function tbVal(r,k){
+  const i=k.indexOf(':'),bk=i<0?k:k.slice(0,i),f=i<0?'':k.slice(i+1),b=BL.find(x=>x.k===bk),x=r[bk];
+  return !x?null:f==='a'?x.adet:f==='p'?x.pct:metric(b,x);
+}
+function tbSort(L,k,d){
+  const rk=r=>r.on&&r.on.rank!=null?r.on.rank:1e9;
+  if(k==='name')L.sort((a,b)=>d*a.name.localeCompare(b.name,'tr'));
+  else L.sort((a,b)=>{const x=tbVal(a,k),y=tbVal(b,k);if(x==null&&y==null)return rk(a)-rk(b);if(x==null)return 1;if(y==null)return -1;return d*(y-x)||rk(a)-rk(b)||a.name.localeCompare(b.name,'tr')});
+}
+const tbCell=(b,x,tot)=>{
+  const v=metric(b,x),k=b.k;
+  return '<div class="tg-c l1 tg-'+k+'1'+(v===0?' zr':'')+'" role="cell">'+INT(v)+'</div>'+
+   '<div class="tg-c l2 tg-'+k+'2" role="cell">'+(tot||x.rank==null?'':'<span class="sr">#'+x.rank+'</span>')+(b.m==='ag'?'<span class="ad">'+INT(x.adet)+' adet</span>':'')+'</div>'+
+   '<div class="tg-c l3 tg-'+k+'3 '+pcls(x.pct)+'" role="cell">'+PCT(x.pct)+'</div>';
+};
+function tabla(D){
+  const host=$('tgx');if(!host)return;
+  const q=tU(ST.q);let L=tbRows(D);if(q)L=L.filter(r=>tU(r.name).includes(q));
+  tbSort(L,ST.ts,ST.td);
+  const hc=(k,a,lbl,cls)=>{const on=ST.ts===k,asc=k==='name'?ST.td>0:ST.td<0;
+    return '<div class="tg-hc tg-'+a+(on?' on':'')+(cls?' '+cls:'')+'" role="columnheader"'+(on?' aria-sort="'+(asc?'ascending':'descending')+'"':'')+'><button type="button" data-ts="'+k+'">'+lbl+(on?'<i aria-hidden="true">'+(asc?'▲':'▼')+'</i>':'')+'</button></div>'};
+  const head='<div class="tg-h" role="row">'+hc('name','nm','Şube')+BL.map(b=>hc(b.k,b.k+'1',esc(b.t))+(b.m==='ag'?hc(b.k+':a',b.k+'2','adet','sub'):'')+hc(b.k+':p',b.k+'3','değişim %','sub last')).join('')+'</div>';
+  const tot='<div class="tg-r tg-t" role="row"><div class="tg-c tg-nm" role="rowheader">Genel Toplam</div>'+BL.map(b=>tbCell(b,D.b[b.k].tot,true)).join('')+'</div>';
+  const row=r=>'<div class="tg-r" role="row"><div class="tg-c tg-nm" role="rowheader">'+esc(r.name)+'</div>'+BL.map(b=>r[b.k]?tbCell(b,r[b.k]):'').join('')+'</div>';
+  host.innerHTML='<div class="tg-w" role="table" aria-label="Şube gelirleri tablosu">'+head+tot+(L.length?L.map(row).join(''):'<div class="tg-e">Eşleşen şube yok.</div>')+'</div>';
+  host.querySelectorAll('.tg-h button').forEach(b=>b.onclick=()=>{const k=b.dataset.ts;if(ST.ts===k)ST.td=-ST.td;else{ST.ts=k;ST.td=1}tabla(D)});
+  TF.D=D;tfit();
+}
+/* Sığdırma. iPhone'un sistem yazı tipi bilgisayardakinden %10 kadar geniştir; 8 haneli «Genel Toplam» rakamları sütuna sığmayabilir.
+   Bu yüzden gerçek yazı tipiyle ölçülür: en geniş rakam ve en uzun şube adı sütuna sığana kadar o grubun yazısı küçültülür
+   (--tm normal satırların ana tutarları, --ts sıra + adet satırı, --tp yüzde satırı, --tt Genel Toplam tutarları, --tn şube adları).
+   Yazı tipi darsa hiçbir şey küçülmez. Ölçüm, tablodaki satırlara değil bütün şubelerin en uzun değerlerine göre yapılır;
+   böylece arama yazarken yazı boyutu oynamaz. */
+const TF={D:null,mD:null,cw:0,tm:1,ts:1,tp:1,tt:1,tn:1};
+function tfit(){
+  const w=document.querySelector('.tg-w'),D=TF.D;if(!w||!D)return;
+  const cw=Math.round(w.getBoundingClientRect().width);if(cw<100)return;   /* sekme gizliyken ölçülemez; görününce yeniden denenir */
+  const KS=['tm','ts','tp','tt','tn'],put=()=>KS.forEach(k=>w.style.setProperty('--'+k,TF[k]));
+  if(TF.mD===D&&TF.cw===cw){put();return}
+  KS.forEach(k=>w.style.setProperty('--'+k,'1'));
+  const R=tbRows(D);
+  const z=s=>String(s).replace(/\d/g,'0').replace(/^[+-]/,'+');
+  const lg=f=>R.reduce((m,r)=>{const t=String(f(r));return t.length>m.length?t:m},'');
+  const c=(cls,s)=>'<div class="tg-c '+cls+'">'+s+'</div>';
+  const l2=(rk,ad)=>(rk?'<span class="sr">'+z(rk)+'</span>':'')+(ad?'<span class="ad">'+z(ad)+'</span>':'');
+  const words=[...new Set(R.flatMap(r=>String(r.name).split(/\s+/)).filter(t=>t.length>=6))];
+  let pN='<div class="tg-r tg-pb" aria-hidden="true">'+c('tg-nm tg-pn',words.map(t=>'<span class="w">'+esc(t)+'</span>').join('')),
+      pT='<div class="tg-r tg-t tg-pb" aria-hidden="true">'+c('tg-nm','Genel Toplam');
+  BL.forEach(b=>{
+    const k=b.k,xs=r=>r[k]||{},tt=D.b[k].tot;
+    pN+=c('l1 tg-'+k+'1',z(lg(r=>INT(metric(b,xs(r))))))+c('l2 tg-'+k+'2',l2(lg(r=>xs(r).rank==null?'':'#'+xs(r).rank),b.m==='ag'?lg(r=>INT(xs(r).adet)+' adet'):''))+
+        c('l3 tg-'+k+'3',z(lg(r=>PCT(xs(r).pct))));
+    pT+=c('l1 tg-'+k+'1',z(INT(metric(b,tt))))+c('l2 tg-'+k+'2',l2('',b.m==='ag'?INT(tt.adet)+' adet':''))+
+        c('l3 tg-'+k+'3',z(PCT(tt.pct)));
+  });
+  w.insertAdjacentHTML('beforeend',pN+'</div>'+pT+'</div>');
+  const pn=w.querySelector('.tg-pb:not(.tg-t)'),pt=w.querySelector('.tg-pb.tg-t'),nm=pn.querySelector('.tg-nm');
+  const rg=document.createRange();
+  const tw=e=>{rg.selectNodeContents(e);return rg.getBoundingClientRect().width};
+  /* adet satırı: solda sıra, sağda adet; ikisinin genişliği + aradaki boşluk */
+  const nat=e=>e.children.length?[...e.children].reduce((a,x)=>a+tw(x),0)+4*(e.children.length-1):tw(e);
+  const av=e=>{const s=getComputedStyle(e);return e.getBoundingClientRect().width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)};
+  const fs=e=>parseFloat(getComputedStyle(e).fontSize)||11;
+  const fit=(key,base,minPx,ratio)=>{const fl=Math.min(1,minPx/base);let s=1;
+    for(let i=0;i<6;i++){const r=ratio();if(r>=.999)break;s=Math.max(fl,s*r*.99);w.style.setProperty('--'+key,s.toFixed(4));if(s<=fl)break}
+    return s};
+  const rat=cells=>()=>cells.reduce((m,e)=>{const n=nat(e);return n>0?Math.min(m,(av(e)-1)/n):m},1);
+  const rwd=()=>{const a=av(nm)-1;return [...nm.querySelectorAll('.w')].reduce((m,x)=>Math.min(m,a/Math.max(1,x.getBoundingClientRect().width)),1)};
+  const q=(r,sel)=>[...r.querySelectorAll(sel)];
+  TF.tm=fit('tm',fs(q(pn,'.l1')[0]),8,rat(q(pn,'.l1')));
+  TF.ts=fit('ts',fs(q(pn,'.l2')[0]),7.5,rat([...q(pn,'.l2'),...q(pt,'.l2')]));
+  TF.tp=fit('tp',fs(q(pn,'.l3')[0]),8,rat([...q(pn,'.l3'),...q(pt,'.l3')]));
+  TF.tt=fit('tt',fs(q(pt,'.l1')[0]),8,rat(q(pt,'.l1')));
+  TF.tn=fit('tn',fs(nm),8.5,rwd);
+  w.querySelectorAll('.tg-pb').forEach(e=>e.remove());
+  TF.mD=D;TF.cw=cw;put();
+}
+let tfr=0;
+function tfitLater(){cancelAnimationFrame(tfr);tfr=requestAnimationFrame(()=>{setHH();tfit()})}
+window.addEventListener('resize',tfitLater);window.addEventListener('orientationchange',tfitLater);
+try{new ResizeObserver(tfitLater).observe(document.documentElement)}catch(e){}
 function list(D){
   const q=tU(ST.q);
   if(ST.tab==='sb'){
