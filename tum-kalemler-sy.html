@@ -31,6 +31,7 @@ body{display:flex;flex-direction:column}
 #bell{position:relative;flex:none;width:40px;height:40px;padding:0;border-radius:13px;border:1px solid rgba(140,160,255,.3);background:rgba(255,255,255,.06);color:#B7C1E3;display:grid;place-items:center;cursor:pointer}
 #bell svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #bell:active{transform:scale(.94)}
+#bell[hidden]{display:none!important}
 #bell.on{color:#06101C;border-color:transparent;background:linear-gradient(90deg,#3CD7FF,#8B7BFF);box-shadow:0 0 14px rgba(60,215,255,.45)}
 #bell i{position:absolute;top:6px;right:7px;width:8px;height:8px;border-radius:50%;background:#3CD7FF;box-shadow:0 0 0 2px #0B1030;display:none}
 #bell.nu i{display:block}
@@ -133,6 +134,9 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
    Konu adı SY bağlantı kodundan (k) türer, kodun kendisi dışarı çıkmaz. Bildirimde gelir rakamı olmaz. */
 const PN=(()=>{
   const NTFY='https://ntfy.sh',SW='sw-sy.js',EVERY=12*3600*1000;
+  /* ntfy.sh 16 Aralık 2026'dan beri başka web sitelerinden kayıt ve gönderimi reddediyor (HTTP 403), bu yüzden bildirim
+     şimdilik KAPALI: zil gizli, hiçbir yere istek gitmez. Yeni yol hazır olunca true → false yapılır; aşağıdaki kod olduğu gibi duruyor. */
+  const OFF=true;
   const SC=new URL('tum-kalemler-sy.html',location.href).pathname;
   const VAPID='BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc';   /* ntfy.sh herkese açık anahtarı */
   const ios=()=>{const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&(navigator.maxTouchPoints||0)>1)};
@@ -287,8 +291,20 @@ const PN=(()=>{
     }catch(e){}
   }
   /* uygulama her açıldığında */
+  /* bildirim kapalıyken: zili gizle; bu cihazda daha önce kurulamadan kalmış kayıt varsa temizle */
+  function off(){
+    try{$('bell').hidden=true}catch(e){}
+    try{
+      if(!navigator.serviceWorker)return;
+      navigator.serviceWorker.getRegistration(SC).then(r=>{
+        if(!r)return;
+        return Promise.resolve(r.pushManager&&r.pushManager.getSubscription()).then(x=>x&&x.unsubscribe()).catch(()=>{}).then(()=>r.unregister());
+      }).catch(()=>{});
+    }catch(e){}
+  }
   function boot(){
     mf();
+    if(OFF){off();return}
     try{navigator.serviceWorker.onmessage=e=>{const d=e&&e.data;if(d&&d.sy==='git'&&typeof d.tab==='string'&&Object.prototype.hasOwnProperty.call(NAMES,d.tab))show(d.tab)}}catch(e){}
     const s=st();
     if(s&&!why()){
