@@ -841,12 +841,15 @@ $('ov').addEventListener('click',function(e){
     return;
   }
 });
-/* SY Panel haberi: yayınlama başarıyla bitince altta «SY'lere haber verin» çubuğu çıkar; «Paylaş»a basınca telefonun paylaşma ekranı
-   (WhatsApp vb.) hazır mesaj + SY Panel bağlantısıyla açılır. Mesajda rakam yok. Ağa hiçbir istek gitmez:
-   ntfy.sh 16 Aralık 2026'dan beri başka sitelerden gönderimi reddediyor, bu yüzden bildirim doğrudan gönderilemiyor.
+/* SY Panel haberi: yayınlama başarıyla bitince SY'lere haber gider. Mesajda rakam yok.
+   1) Bildirim aracı adresi (SY_RELAY) doluysa: sayfa aracı çağırır, araç SY Panel'de bildirimi açmış telefonlara kısa bir haber gönderir (Web Push).
+      (ntfy.sh 16 Aralık 2026'dan beri başka sitelerin sayfalarından gönderimi reddediyor; bu yüzden haberi kendi bildirim aracımız gönderir. Araç: bildirim-araci/Code.gs)
+   2) Adres boşsa, araç gönderemezse ya da bildirimi açmış telefon yoksa: altta «SY'lere haber verin» çubuğu çıkar; «Paylaş»a basınca telefonun paylaşma ekranı
+      (WhatsApp vb.) hazır mesaj + SY Panel bağlantısıyla açılır.
    Çubuk bilerek yükleme penceresinin (#ov, z-index 9–90) ALTINDA durur: penceredeki «Tamam/Kapat» düğmesini kapatmaz, pencere kapanınca görünür.
-   SY Panel'den açılmadıysa (kod yoksa) çubuk çıkmaz. Hata olursa hiçbir şey göstermez: yayınlamayı asla bozmaz. */
-function synSend(tag,msg,k0){try{var k=/^[a-z0-9]{20,64}$/.test(k0||'')?k0:(localStorage.getItem('hub_k')||'');if(!/^[a-z0-9]{20,64}$/.test(k))return;
+   SY Panel'den açılmadıysa (kod yoksa) hiçbir şey olmaz. Hata olursa hiçbir şey göstermez: yayınlamayı asla bozmaz. */
+var SY_RELAY='https://script.google.com/macros/s/AKfycbxVPJMQSss1I0jsr_oomR44IjHZNuCjsvIZq-aP7Qk3hDWgWYmw0xj0k5rsTz9pQWA/exec';
+function synBar(tag,msg,k){try{
  var u=new URL('tum-kalemler-sy.html',location.href);u.search='';u.hash='';u.searchParams.set('k',k);
  var txt=String(msg)+'\nSY Panel: '+u.href,o=document.getElementById('synb');if(o)o.remove();
  var d=document.createElement('div');d.id='synb';d.setAttribute('role','status');d.setAttribute('data-tag',String(tag));
@@ -859,6 +862,13 @@ function synSend(tag,msg,k0){try{var k=/^[a-z0-9]{20,64}$/.test(k0||'')?k0:(loca
   try{if(navigator.share){navigator.share({text:txt}).catch(function(e){if(!e||e.name!=='AbortError')wa()})}else wa()}catch(e){wa()}};
  x.onclick=function(){d.remove()};
  d.appendChild(t);d.appendChild(b);d.appendChild(x);(document.body||document.documentElement).appendChild(d)}catch(e){}}
+function synSend(tag,msg,k0){try{var k=/^[a-z0-9]{20,64}$/.test(k0||'')?k0:(localStorage.getItem('hub_k')||'');if(!/^[a-z0-9]{20,64}$/.test(k))return;
+ if(!SY_RELAY||!window.crypto||!crypto.subtle||!window.TextEncoder||!window.fetch){synBar(tag,msg,k);return}
+ var ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(function(){ac.abort()},20000):0;
+ crypto.subtle.digest('SHA-256',new TextEncoder().encode('sy-ntfy:'+k)).then(function(b){
+  var h=Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('').slice(0,24);
+  return fetch(SY_RELAY,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({op:'pub',topic:'sy-'+h,title:'SY Panel',msg:String(msg),tags:String(tag)}),keepalive:true,signal:ac?ac.signal:undefined})
+ }).then(function(r){return r.json()}).then(function(j){clearTimeout(tm);if(!j||j.ok!==true||!(j.sent>0))synBar(tag,msg,k)}).catch(function(){clearTimeout(tm);synBar(tag,msg,k)})}catch(e){}}
 function strip(o){var r={},k;for(k in o){if(k==='sy'||k==='ad'||k==='ad2')continue;r[k]=o[k]}return r}
 $('ov').addEventListener('change',function(e){
   if(e.target.id!=='fl')return;

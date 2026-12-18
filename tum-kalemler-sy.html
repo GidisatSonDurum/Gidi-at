@@ -129,16 +129,19 @@ window.addEventListener('hashchange',()=>{const id=(location.hash||'').slice(1);
 window.addEventListener('resize',place);
 if(window.ResizeObserver)new ResizeObserver(place).observe($('tabs'));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
-/* ===== BİLDİRİM: yayınlama olunca telefona kısa haber (Web Push, ntfy.sh) =====
-   Ana Gidişat uygulamasındaki düzenin aynısı: haberi ntfy.sh gönderir, sw-sy.js bu uygulamanın adı ve simgesiyle gösterir.
+/* ===== BİLDİRİM: yayınlama olunca telefona kısa haber (Web Push, kendi bildirim aracımız) =====
+   Ana Gidişat uygulamasındaki düzenin aynısı: haberi bildirim aracımız (Google Apps Script) gönderir, sw-sy.js bu uygulamanın adı ve simgesiyle gösterir.
    Konu adı SY bağlantı kodundan (k) türer, kodun kendisi dışarı çıkmaz. Bildirimde gelir rakamı olmaz. */
 const PN=(()=>{
   const NTFY='https://ntfy.sh',SW='sw-sy.js',EVERY=12*3600*1000;
-  /* ntfy.sh 16 Aralık 2026'dan beri başka web sitelerinden kayıt ve gönderimi reddediyor (HTTP 403), bu yüzden bildirim
-     şimdilik KAPALI: zil gizli, hiçbir yere istek gitmez. Yeni yol hazır olunca true → false yapılır; aşağıdaki kod olduğu gibi duruyor. */
-  const OFF=true;
+  /* ntfy.sh 16 Aralık 2026'dan beri başka web sitelerinin sayfalarından gelen kayıt ve gönderimi reddediyor (HTTP 403).
+     Bu yüzden bildirim, kendi bildirim aracımız üzerinden gider (Google Apps Script web uygulaması, bildirim-araci/Code.gs):
+     araç telefonlara Web Push'u kendisi gönderir. Araç adresi (RELAY) boşsa bildirim KAPALI kalır: zil gizli, hiçbir yere istek gitmez. */
+  const RELAY='https://script.google.com/macros/s/AKfycbxVPJMQSss1I0jsr_oomR44IjHZNuCjsvIZq-aP7Qk3hDWgWYmw0xj0k5rsTz9pQWA/exec';
+  const OFF=!RELAY;
   const SC=new URL('tum-kalemler-sy.html',location.href).pathname;
-  const VAPID='BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc';   /* ntfy.sh herkese açık anahtarı */
+  const VAPID='BD6p3nGGWImvojnjj9rSca7sjHXhj6ZFyytausZtJdvpxUGZIHTUVPH8lEBjEtPkSvIjLN8LX2XoPwFF_1jde2s';   /* bildirim aracımızın herkese açık VAPID anahtarı (özel anahtar yalnızca araçta durur) */
+  const PV=2;         /* kayıt sürümü: 2 = kendi aracımız. Eski (ntfy) kayıtlı telefonlar uygulama açılınca kendiliğinden yeniden kaydolur */
   const ios=()=>{const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&(navigator.maxTouchPoints||0)>1)};
   const standalone=()=>{try{return navigator.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)}catch(e){return false}};
   const perm=()=>{try{return window.Notification?Notification.permission:'denied'}catch(e){return 'denied'}};
@@ -166,7 +169,9 @@ const PN=(()=>{
     if(n==='ntfy'){
       if(!s)return 'Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.';
       if(s===429)return 'Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.';
-      return 'Bildirim sunucusu kaydı kabul etmedi ('+s+'). Aynı internet bağlantısında çok fazla telefon kayıtlıysa bu olur: mobil veriyle deneyin.';
+      if(s>=500)return 'Bildirim sunucusuna şu an ulaşılamıyor. Biraz sonra tekrar deneyin.';
+      if(s===409)return 'Uygulama güncel değil. Kapatıp yeniden açın, sonra tekrar deneyin.';
+      return 'Bildirim kaydı kabul edilmedi ('+s+'). Biraz sonra tekrar deneyin.';
     }
     if(n==='NotAllowedError')return denied();
     if(n==='sw')return 'Bildirim dosyası (sw-sy.js) açılamadı. tum-kalemler-sy.html ile aynı yere yüklenmiş olmalı.'+c;
@@ -189,36 +194,46 @@ const PN=(()=>{
       w.addEventListener('statechange',chk);chk();
     },e=>fin({name:'sw',cause:e&&e.name}))}catch(e){fin({name:'sw',cause:e&&e.name})}
   })}
-  /* var olan aboneliği al; yoksa (ya da anahtarı eskiyse) yenisini oluştur */
-  function subscribe(r){
+  /* var olan aboneliği al; yoksa (ya da anahtarı eskiyse) yenisini oluştur. force: kayıt sürümü eskiyse (ntfy anahtarıyla yapılmış abonelik) baştan kurulur */
+  function subscribe(r,force){
     const k=vkey(VAPID);
     return r.pushManager.getSubscription().then(s=>{
-      if(s&&sameKey(s,k))return s;
+      if(s&&!force&&sameKey(s,k))return s;
       return (s?s.unsubscribe():Promise.resolve(true)).then(()=>r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k}));
     }).catch(e=>{throw e&&e.name==='NotAllowedError'?e:{name:'abone',cause:e&&e.name}});
   }
-  /* ntfy.sh: abonelik kaydı (POST) / silme (DELETE). Konu listesi her kayıtta baştan yazılır. */
-  function post(method,body){return new Promise(res=>{
+  /* aracıya tek JSON isteği (text/plain gider: tarayıcı ön istek yapmaz). {ok: araç ntfy.sh'ın kabul ettiğini bildirdi mi, st: durum kodu} */
+  function relay(obj){return new Promise(res=>{
+    const x=new XMLHttpRequest();
+    try{x.open('POST',RELAY,true);x.timeout=20000;x.setRequestHeader('Content-Type','text/plain;charset=UTF-8');
+      x.onreadystatechange=()=>{if(x.readyState!==4)return;let j=null;if(x.status>=200&&x.status<300){try{j=JSON.parse(x.responseText)}catch(e){}}res({ok:!!(j&&j.ok===true),st:j&&j.status?j.status:x.status})};
+      x.ontimeout=()=>res({ok:false,st:0});x.onerror=()=>res({ok:false,st:0});x.send(JSON.stringify(obj))}catch(e){res({ok:false,st:0})}
+  })}
+  /* abonelik kaydı (POST) / silme (DELETE). Konu listesi her kayıtta baştan yazılır. */
+  function post(method,body){if(RELAY)return relay({op:'reg',m:method,endpoint:body.endpoint,auth:body.auth,p256dh:body.p256dh,topics:body.topics,k:VAPID});return new Promise(res=>{
     const x=new XMLHttpRequest();
     try{x.open(method,NTFY+'/v1/webpush',true);x.timeout=15000;x.setRequestHeader('Content-Type','text/plain;charset=UTF-8');
       x.onreadystatechange=()=>{if(x.readyState===4)res({ok:x.status>=200&&x.status<300,st:x.status})};
       x.ontimeout=()=>res({ok:false,st:0});x.onerror=()=>res({ok:false,st:0});x.send(JSON.stringify(body))}catch(e){res({ok:false,st:0})}
   })}
-  function send(topic,title,body,tag){return new Promise(res=>{
+  function send(topic,title,body,tag){if(RELAY)return relay({op:'pub',topic:topic,title:title,msg:body,tags:tag}).then(o=>o.ok);return new Promise(res=>{
     const x=new XMLHttpRequest();
     try{x.open('POST',NTFY+'/'+topic+'?title='+encodeURIComponent(title)+'&tags='+encodeURIComponent(tag),true);x.timeout=15000;x.setRequestHeader('Content-Type','text/plain;charset=UTF-8');
       x.onreadystatechange=()=>{if(x.readyState===4)res(x.status>=200&&x.status<300)};
       x.ontimeout=()=>res(false);x.onerror=()=>res(false);x.send(body)}catch(e){res(false)}
   })}
-  /* kayıt + abonelik + ntfy'ye bildirim */
-  function sync(){
-    let sb;
-    return regSW().then(subscribe).then(s=>{sb=s;return topics()}).then(tp=>{
+  /* kayıt + abonelik + araca bildirim. Eş zamanlı çağrılar sıraya girer (biri aboneliği iptal edip yeniden kurarken diğeri karışmasın);
+     her çağrı durumu kendi sırası gelince okur. */
+  let chain=Promise.resolve();
+  function sync(){const p=chain.then(sync1);chain=p.catch(()=>{});return p}
+  function sync1(){
+    let sb;const s0=st(),force=!s0||s0.v!==PV;      /* eski sürümle yapılmış kayıt: aboneliği yeni anahtarla baştan kur */
+    return regSW().then(r=>subscribe(r,force)).then(s=>{sb=s;return topics()}).then(tp=>{
       const j=sb.toJSON?sb.toJSON():null,k=j&&j.keys;
       if(!sb.endpoint||!k||!k.auth||!k.p256dh)throw{name:'abone',cause:'anahtar'};
       return post('POST',{endpoint:sb.endpoint,auth:k.auth,p256dh:k.p256dh,topics:tp}).then(o=>{
         if(!o.ok)throw{name:'ntfy',status:o.st};
-        LS.set('sy_push',JSON.stringify({t:Date.now(),tp:tp.join(',')}));
+        LS.set('sy_push',JSON.stringify({t:Date.now(),tp:tp.join(','),v:PV}));
         return tp;
       });
     });
@@ -310,7 +325,7 @@ const PN=(()=>{
     if(s&&!why()){
       if(perm()!=='granted')LS.set('sy_push','');   /* izin geri alınmış */
       else topics().then(tp=>{
-        if(s.tp===tp.join(',')&&Date.now()-(s.t||0)<EVERY)return;   /* kaydı en çok 12 saatte bir tazele (ntfy 60 gün dolunca siler) */
+        if(s.v===PV&&s.tp===tp.join(',')&&Date.now()-(s.t||0)<EVERY)return;   /* kaydı en çok 12 saatte bir tazele; sürüm eskiyse hemen yenile */
         setTimeout(()=>{sync().then(bell,()=>{})},3000);
       },()=>{});
     }

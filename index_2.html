@@ -8841,7 +8841,7 @@ function mbApply(){
 var PREF_KEY = 'gk_pref';
 var TEMALAR = [{"k":"gece","n":"Gece","dark":true,"sw":["#070A18","#3CD7FF","#8B7BFF"]},{"k":"okyanus","n":"Okyanus","dark":true,"sw":["#05193A","#56CCFF","#6F93FF"]},{"k":"mor","n":"Mor","dark":true,"sw":["#150B2E","#C79BFF","#FF7ADB"]},{"k":"gun","n":"Gün","dark":false,"sw":["#EDF1F8","#0A74B8","#6A4DE0"]},{"k":"nane","n":"Nane","dark":false,"sw":["#E3F3EA","#1769C8","#4B5BD8"]},{"k":"seftali","n":"Şeftali","dark":false,"sw":["#FBEBE0","#5B3FD0","#B23BA8"]},{"k":"orman","n":"Orman","dark":true,"sw":["#071912","#4FE3A8","#C3F25C"]},{"k":"kor","n":"Kor","dark":true,"sw":["#180B07","#FF9A4D","#FF7C9C"]},{"k":"grafit","n":"Grafit","dark":true,"sw":["#0C0D0E","#8CC8FF","#B9A9FF"]},{"k":"altin","n":"Altın","dark":true,"sw":["#171108","#FFC93C","#FF9F5A"]},{"k":"gul","n":"Gül","dark":false,"sw":["#FBE9EE","#B3164E","#6B3AC4"]},{"k":"limon","n":"Limon","dark":false,"sw":["#F6F2D2","#0B6A82","#456E0C"]}];
 IC.chk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-var PF = { tema:'gece', bil:true, ses:true, tit:true, ntfy:false, push:false, pushT:0, pushTp:'', hrk:'normal', yz:'n', sk:'rahat', ac:'son', sp:'can', rk:false, yk:false, qs:false, qa:23, qb:7, ust:false, kut:true, soz:true, ozg:true, mfx:true, em:'', rc:'', rcb:true, mdb:true, mk:'ust' };
+var PF = { tema:'gece', bil:true, ses:true, tit:true, ntfy:false, push:false, pushT:0, pushTp:'', pushV:0, hrk:'normal', yz:'n', sk:'rahat', ac:'son', sp:'can', rk:false, yk:false, qs:false, qa:23, qb:7, ust:false, kut:true, soz:true, ozg:true, mfx:true, em:'', rc:'', rcb:true, mdb:true, mk:'ust' };
 function prefLoad(){
   var o = null;
   try { o = JSON.parse(window.localStorage.getItem(PREF_KEY) || 'null'); } catch(e){}
@@ -8850,6 +8850,7 @@ function prefLoad(){
   ['bil', 'ses', 'tit', 'ntfy', 'push', 'rcb', 'mdb'].forEach(function(k){ if (typeof o[k] === 'boolean') PF[k] = o[k]; });
   if (typeof o.pushT === 'number' && isFinite(o.pushT) && o.pushT >= 0) PF.pushT = o.pushT;
   if (typeof o.pushTp === 'string' && /^gk-[0-9a-f]{24}$/.test(o.pushTp)) PF.pushTp = o.pushTp;
+  if (typeof o.pushV === 'number' && isFinite(o.pushV) && o.pushV >= 0) PF.pushV = o.pushV;
   funPrefLoad(o);
 }
 function prefSave(){ try { window.localStorage.setItem(PREF_KEY, JSON.stringify(PF)); } catch(e){} }
@@ -8969,6 +8970,29 @@ function remShow(){
 
 /* ----- telefona bildirim (ntfy.sh): konu adı mağaza kodundan türetilir, kodun kendisi dışarı çıkmaz ----- */
 var NTFY = 'https://ntfy.sh';
+/* ntfy.sh 16 Aralık 2026'dan beri başka web sitelerinin sayfalarından gelen bildirim kaydını ve gönderimini reddediyor (HTTP 403).
+   Bu yüzden sayfa ntfy.sh'a doğrudan yazmaz: aşağıdaki aracıya (Google Apps Script web uygulaması) yazar, araç ntfy.sh'a sunucu olarak iletir.
+   Adres boşsa eski doğrudan yol denenir (şu an çalışmaz). Aracın kodu: bildirim-araci/Code.gs */
+var RELAY = 'https://script.google.com/macros/s/AKfycbxVPJMQSss1I0jsr_oomR44IjHZNuCjsvIZq-aP7Qk3hDWgWYmw0xj0k5rsTz9pQWA/exec';
+/* aracıya tek bir JSON isteği; cb(ok, durum). Gövde text/plain gider (tarayıcı ön istek yapmaz). beacon: sayfa kapanırken de gider. */
+function relayCall(obj, cb, beacon){
+  var x, done = false, body = JSON.stringify(obj);
+  function fin(ok, st){ if (!done){ done = true; if (cb) cb(ok, st); } }
+  if (beacon && navigator.sendBeacon){
+    try { fin(!!navigator.sendBeacon(RELAY, new Blob([body], { type:'text/plain;charset=UTF-8' })), 0); return; } catch(e){}
+  }
+  try {
+    x = new XMLHttpRequest(); x.open('POST', RELAY, true); x.timeout = 20000; x.setRequestHeader('Content-Type', 'text/plain;charset=UTF-8');
+    x.onreadystatechange = function(){
+      var j = null;
+      if (x.readyState !== 4) return;
+      if (x.status >= 200 && x.status < 300){ try { j = JSON.parse(x.responseText); } catch(e){} }
+      fin(!!(j && j.ok === true), j && j.status ? j.status : x.status);
+    };
+    x.ontimeout = function(){ fin(false, 0); }; x.onerror = function(){ fin(false, 0); };
+    x.send(body);
+  } catch(e){ fin(false, 0); }
+}
 function sha256hex(msg){
   var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
     0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
@@ -9005,6 +9029,7 @@ function ntfySend(title, msg, cb, beacon, topic, ctag){
   var tp = topic || ntfyTopic(), url, x, done = false;
   function fin(ok){ if (!done){ done = true; if (cb) cb(ok); } }
   if (!tp){ fin(false); return; }
+  if (RELAY){ relayCall({ op:'pub', topic:tp, title:title, msg:msg, tags: ctag ? 'bar_chart,' + ctag : 'bar_chart' }, function(ok){ fin(ok); }, beacon); return; }
   url = NTFY + '/' + tp + '?title=' + encodeURIComponent(title) + '&tags=' + encodeURIComponent(ctag ? 'bar_chart,' + ctag : 'bar_chart');
   if (beacon && navigator.sendBeacon){
     try { fin(!!navigator.sendBeacon(url, new Blob([msg], { type:'text/plain;charset=UTF-8' }))); return; } catch(e){}
@@ -11107,11 +11132,13 @@ function identAct(act){
 }
 function identInit(){ ID_ST.live = true; identBar(); identCheck(); }
 /* ================= app14: uygulamanın kendi bildirimi (Web Push) =================
-   Bildirim ntfy.sh üzerinden gelir ama bu uygulamanın adı ve simgesiyle görünür (bildirimi sw.js gösterir).
+   Bildirim kendi bildirim aracımız üzerinden gelir (Google Apps Script web uygulaması, bildirim-araci/Code.gs; ntfy.sh'a bağımlı değil)
+   ve bu uygulamanın adı ve simgesiyle görünür (bildirimi sw.js gösterir).
    Android'de ana ekrana eklemeden de çalışır; iPhone'da yalnızca ana ekrandaki simgeden.
    Konu adı mağaza kodundan türetilir (ntfyTopic); kodun kendisi dışarı çıkmaz.
    Eski yöntem (ntfy uygulaması) yedek olarak yerinde durur. */
-var PUSH_VAPID = 'BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc';   /* ntfy.sh herkese açık anahtarı */
+var PUSH_VAPID = 'BD6p3nGGWImvojnjj9rSca7sjHXhj6ZFyytausZtJdvpxUGZIHTUVPH8lEBjEtPkSvIjLN8LX2XoPwFF_1jde2s';   /* bildirim aracımızın herkese açık VAPID anahtarı (özel anahtar yalnızca araçta durur) */
+var PUSH_VER = 2;                       /* kayıt sürümü: 2 = kendi aracımız. Eski (ntfy) kayıtlı telefonlar uygulama açılınca kendiliğinden yeniden kaydolur */
 var PUSH_EVERY = 12 * 3600 * 1000;      /* kaydı en çok 12 saatte bir tazele (ntfy 60 gün dolunca siler) */
 var PUSH_CACHE = 'gk-app';
 
@@ -11147,7 +11174,9 @@ function pushErr(e){
   if (n === 'ntfy'){
     if (!st) return 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.';
     if (st === 429) return 'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.';
-    return 'Bildirim sunucusu kaydı kabul etmedi (' + st + '). Aynı internet bağlantısında çok fazla telefon kayıtlıysa bu olur: mobil veriyle dene ya da eski yöntemi kullan.';
+    if (st >= 500) return 'Bildirim sunucusuna şu an ulaşılamıyor. Biraz sonra tekrar dene.';
+    if (st === 409) return 'Uygulama güncel değil. Kapatıp yeniden aç, sonra tekrar dene.';
+    return 'Bildirim kaydı kabul edilmedi (' + st + '). Biraz sonra tekrar dene.';
   }
   if (n === 'NotAllowedError') return pushDenied();
   if (n === 'sw') return 'Bildirim dosyası (sw.js) açılamadı. index_2.html ile aynı yere yüklenmiş olmalı.' + c;
@@ -11191,11 +11220,12 @@ function sameKey(s, key){
     return true;
   } catch(e){ return true; }
 }
-/* var olan aboneliği al; yoksa (ya da anahtarı eskiyse) yenisini oluştur */
-function pushSub(reg, cb){
+/* var olan aboneliği al; yoksa (ya da anahtarı eskiyse) yenisini oluştur.
+   force: kayıt sürümü eskiyse (ntfy anahtarıyla yapılmış abonelik) tarayıcı anahtarı bildirmese bile abonelik yenilenir */
+function pushSub(reg, cb, force){
   var key = pushKey(PUSH_VAPID);
   reg.pushManager.getSubscription().then(function(s){
-    if (s && sameKey(s, key)) return s;
+    if (s && !force && sameKey(s, key)) return s;
     return (s ? s.unsubscribe() : Promise.resolve(true)).then(function(){
       return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
     });
@@ -11205,6 +11235,7 @@ function pushSub(reg, cb){
 function pushPost(method, body, cb){
   var x, done = false;
   function fin(ok, st){ if (!done){ done = true; cb(ok, st); } }
+  if (RELAY){ relayCall({ op:'reg', m: method, endpoint: body.endpoint, auth: body.auth, p256dh: body.p256dh, topics: body.topics, poll: body.poll, k: PUSH_VAPID }, fin, false); return; }
   try {
     x = new XMLHttpRequest(); x.open(method, NTFY + '/v1/webpush', true); x.timeout = 15000;
     x.setRequestHeader('Content-Type', 'text/plain;charset=UTF-8');
@@ -11268,12 +11299,24 @@ function pushId(){
   t = pushTopics();
   return t.length ? 'gk-' + sha256hex((BG.on ? 'bolge:' : 'sube:') + t.join(',')).slice(0, 24) : '';
 }
+/* Aracın dakikada bir kendisi okuyacağı konular: zamanlayıcının (GitHub) ntfy.sh'a bıraktığı hatırlatma ve günsonu özetleri.
+   Şube: şubenin «aşağı» konusu (+ müdür/yardımcı ise «müdür» konusu). Bölge: bölge özeti konusu. Hepsi bu telefonun dinlediği konular arasındadır. */
+function pushPoll(tps){
+  var c = [], o = [], i;
+  if (BG.on) c.push(bgSelfTopic());
+  else if (E.cfg){
+    c.push(tpDown(E.cfg.k));
+    if (LG.sess && (LG.sess.r === 'm' || LG.sess.r === 'y')) c.push(tpMgr(E.cfg.k));
+  }
+  for (i = 0; i < c.length; i++) if (c[i] && tps.indexOf(c[i]) >= 0 && o.indexOf(c[i]) < 0) o.push(c[i]);
+  return o;
+}
 function pushSend(sub, cb){
   var j = null, k, tps = pushTopics();
   try { j = sub.toJSON(); } catch(e){}
   k = j && j.keys;
   if (!tps.length || !sub.endpoint || !k || !k.auth || !k.p256dh){ cb(false, -1); return; }
-  pushPost('POST', { endpoint: sub.endpoint, auth: k.auth, p256dh: k.p256dh, topics: tps }, cb);
+  pushPost('POST', { endpoint: sub.endpoint, auth: k.auth, p256dh: k.p256dh, topics: tps, poll: pushPoll(tps) }, cb);
 }
 /* bildirime dokununca sw.js'nin açacağı adres ve bildirimde görünecek simge (mağaza kodu içermez) */
 function pushStash(){
@@ -11288,17 +11331,30 @@ function pushStash(){
     }).then(null, function(){});
   } catch(e){}
 }
-/* kayıt + abonelik + ntfy'ye bildirim; cb(hata|null) */
+/* kayıt + abonelik + ntfy'ye bildirim; cb(hata|null).
+   Aynı anda tek kayıt yürür: iki kayıt birbirinin aboneliğini iptal edip yeniden kurmasın (güncellemeden sonraki ilk açılışta birkaç tetik üst üste gelir).
+   Süren varken gelen çağrı onun sonucunu paylaşır; sessiz yenileme istekleri (pushRefresh) ise süren bitince gerekirse bir kez daha bakar. */
+var PUSH_RUN = null;
 function pushSync(cb){
+  var force, run;
+  if (PUSH_RUN){ PUSH_RUN.wait.push(cb); return; }
+  run = PUSH_RUN = { wait: [cb], again: false };
+  force = PF.pushV !== PUSH_VER;                           /* eski sürümle yapılmış kayıt: aboneliği yeni anahtarla baştan kur */
+  function fin(e){
+    var i;
+    PUSH_RUN = null;
+    for (i = 0; i < run.wait.length; i++){ try { run.wait[i](e); } catch(x){} }
+    if (run.again) pushRefresh();
+  }
   pushReg(function(e, reg){
-    if (e){ cb(e); return; }
+    if (e){ fin(e); return; }
     pushSub(reg, function(e2, sub){
-      if (e2){ cb(e2); return; }
+      if (e2){ fin(e2); return; }
       pushSend(sub, function(ok, st){
-        if (ok){ PF.push = true; PF.pushT = Date.now(); PF.pushTp = pushId(); prefSave(); pushStash(); }
-        cb(ok ? null : { name:'ntfy', status: st });
+        if (ok){ PF.push = true; PF.pushT = Date.now(); PF.pushTp = pushId(); PF.pushV = PUSH_VER; prefSave(); pushStash(); }
+        fin(ok ? null : { name:'ntfy', status: st });
       });
-    });
+    }, force);
   });
 }
 function pushEnable(){
@@ -11342,7 +11398,8 @@ function pushTest(){
 }
 function pushRefresh(){
   if (!PF.push || !pushReady() || pushSupport() || pushPerm() !== 'granted') return;
-  if (PF.pushTp === pushId() && Date.now() - (PF.pushT || 0) < PUSH_EVERY){ pushStash(); return; }
+  if (PUSH_RUN){ PUSH_RUN.again = true; return; }          /* kayıt sürüyor: bitince gerekirse yeniden bakılır */
+  if (PF.pushV === PUSH_VER && PF.pushTp === pushId() && Date.now() - (PF.pushT || 0) < PUSH_EVERY){ pushStash(); return; }
   pushSync(function(){});                                 /* sessiz: olmazsa bir sonraki açılışta yeniden dener */
 }
 /* uygulama her açıldığında */
@@ -11361,7 +11418,7 @@ function pushSoon(){
 function pushCfg(){
   if (!PF.push) return;
   if (!E.cfg){ pushOff(null); return; }                   /* bağlantı kaldırıldı: bu telefona bildirim gelmesin */
-  if (PF.pushTp !== pushId()) pushSync(function(){});     /* başka mağazaya geçildi: yeni konulara kaydet (eskisinin yerine geçer) */
+  if (PF.pushTp !== pushId()) pushRefresh();              /* başka mağazaya geçildi: yeni konulara kaydet (eskisinin yerine geçer) */
 }
 
 /* Ayarlar penceresindeki kart */
@@ -14015,6 +14072,7 @@ function bmNtfy(topic, title, id, cb, ctag){
   var x, done = false;
   function fin(ok){ if (!done){ done = true; cb(ok); } }
   if (!topic){ fin(false); return; }
+  if (RELAY){ relayCall({ op:'pub', topic:topic, title:title, msg:BM_PUSH, tags:'gk-bm-' + id + (ctag ? ',' + ctag : '') }, function(ok){ fin(ok); }, false); return; }
   try {
     x = new XMLHttpRequest();
     x.open('POST', NTFY + '/' + topic + '?title=' + encodeURIComponent(title) + '&tags=' + encodeURIComponent('gk-bm-' + id + (ctag ? ',' + ctag : '')), true);
@@ -17986,8 +18044,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 104;
-var FUN_VER = 25;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 105;
+var FUN_VER = 26;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
