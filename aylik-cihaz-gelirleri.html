@@ -143,6 +143,40 @@ html.kzlock,html.kzlock body{overflow:hidden}
 .kzb.kzcol tr.kzsec td{border-top:0}
 .kzw{margin-left:-10px;margin-right:-10px;border-radius:0;border-left:0;border-right:0}
 .kzb td.p{color:var(--pos)}.kzb td.n{color:var(--neg)}.kzb td.z{color:var(--mut)}
+
+/* ===== Tablo sekmesi: Excel'deki bütün sütunlar tek sayfada ===== */
+.tg-w{margin:0 -10px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tg-h,.tg-r{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));grid-template-areas:"nm kas d1 d2 prj" "nm . . p1 p2";grid-template-rows:auto 1fr}
+.tg-r{align-items:start}
+.tg-nm{grid-area:nm}.tg-kas{grid-area:kas}.tg-d1{grid-area:d1}.tg-d2{grid-area:d2}.tg-p1{grid-area:p1}.tg-prj{grid-area:prj}.tg-p2{grid-area:p2}
+.tg-h{position:sticky;top:calc(var(--hh,0px) - 1px);z-index:15;background:var(--pri);color:#fff;box-shadow:0 2px 6px rgba(20,40,70,.28)}
+.tg-hc{min-width:0;align-self:end}
+.tg-hc button{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;font-size:clamp(9px,2.5vw,10px);font-weight:700;line-height:1.15;text-align:right;padding:7px 6px 4px 0;cursor:pointer;overflow-wrap:break-word}
+.tg-hc.tg-nm button{text-align:left;padding-left:10px}
+.tg-hc.tg-p1 button,.tg-hc.tg-p2 button{font-weight:600;padding-top:1px;padding-bottom:6px;color:#cfdcf0}
+.tg-hc.on button{background:rgba(255,255,255,.16);color:#fff}
+.tg-hc i{font-style:normal;font-size:.85em;margin-left:3px}
+.tg-r{border-top:1px solid #edf1f6;font-variant-numeric:tabular-nums}
+.tg-r:nth-child(even):not(.tg-t){background:#f8fafc}
+.tg-c{min-width:0;white-space:nowrap;text-align:right;padding:7px 6px 0 0;font-size:clamp(9.5px,2.8vw,11.5px);font-weight:600;line-height:1.25}
+.tg-c.tg-nm{align-self:center;text-align:left;white-space:normal;padding:6px 3px 6px 10px;font-weight:700;font-size:clamp(10px,2.7vw,11.5px);line-height:1.2;overflow-wrap:break-word}
+.tg-c.tg-p1,.tg-c.tg-p2{padding:1px 6px 7px 0;font-size:clamp(9px,2.55vw,10.5px);font-weight:700}
+.tg-c.zr{color:var(--mut);font-weight:500}
+.tg-t{background:#e3ecf7;border-top:0}
+.tg-t .tg-c{font-weight:800}
+.tg-t .tg-c.tg-nm{color:var(--pri)}
+.tg-e{padding:18px 12px;text-align:center;color:var(--mut)}
+.wd{display:none}
+@media(min-width:700px){
+ .tg-h,.tg-r{grid-template-columns:minmax(150px,1.7fr) repeat(6,minmax(0,1fr));grid-template-areas:"nm kas d1 d2 p1 prj p2";grid-template-rows:auto}
+ .tg-r{align-items:center}
+ .tg-c,.tg-c.tg-p1,.tg-c.tg-p2{padding:9px 10px 9px 0;font-size:13px}
+ .tg-c.tg-nm{padding:9px 6px 9px 12px;font-size:13px;line-height:1.25}
+ .tg-hc button{font-size:11px;padding:9px 10px 8px 0}
+ .tg-hc.tg-nm button{padding-left:12px}
+ .tg-hc.tg-p1 button,.tg-hc.tg-p2 button{font-weight:700;padding:9px 10px 8px 0}
+ .wd{display:inline}
+}
 </style><script>(function(){var f=function(e){try{e.preventDefault()}catch(x){}};try{document.addEventListener('gesturestart',f,{passive:false});document.addEventListener('gesturechange',f,{passive:false});document.addEventListener('gestureend',f,{passive:false})}catch(e){}})();</script></head><body>
 <header><div class="t"><b id="ttl">Aylık Cihaz Gelirleri</b><small id="sub"></small></div><button id="bUp" hidden aria-label="Excel yükle" title="Excel yükle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Excel yükle</span></button></header>
 <div id="st" class="st">Yükleniyor…</div>
@@ -448,7 +482,7 @@ function calc(D){
   const R=D.rows.map((r,i)=>({i,name:r[0],b:r[1],c:r[2],d:r[3],e:r[4]}));
   R.sort((x,y)=>(y.e-x.e)||(y.c-x.c)||(x.i-y.i));
   let sb=0,sc=0,sd=0,se=0;
-  R.forEach((r,k)=>{r.rank=k+1;r.p1=r.d===0?null:(r.e/D.d2)/(r.d/D.d1)-1;r.p2=r.c===0?null:(r.e/D.d2*D.n)/r.c-1;sb+=r.b;sc+=r.c;sd+=r.d;se+=r.e});
+  R.forEach((r,k)=>{r.rank=k+1;r.proj=r.e/D.d2*D.n;r.p1=r.d===0?null:(r.e/D.d2)/(r.d/D.d1)-1;r.p2=r.c===0?null:(r.e/D.d2*D.n)/r.c-1;sb+=r.b;sc+=r.c;sd+=r.d;se+=r.e});
   const T={prev:sc,cur:se,p1:sd===0?null:(se/D.d2)/(sd/D.d1)-1,p2:sc===0?null:(se/D.d2*D.n)/sc-1,proj:se/D.d2*D.n,sumPrev2:sb,sumD:sd};
   return{R,T};
 }
@@ -534,7 +568,7 @@ async function parse(wb){
   return{D,preview:pv,errors:er,warns:wn};
 }
 
-let ST={tab:'l',sort:'rank',dir:1,q:''};
+let ST={tab:'t',sort:'rank',dir:1,q:'',ts:'e',td:1};
 let CD=null,CR=null;
 const kzc=KZ({
  key:'kz_cihaz',max:6,fc:74,tiles:0,corner:'',ph:'Şube ara…',
@@ -559,24 +593,58 @@ function render(D){
   $('ttl').textContent=tt.title;$('sub').textContent=D.rows.length+' şube';
   document.title='Aylık Cihaz Gelirleri';
   const app=$('app');
-  let h='<div class="kpis"><div class="kpi big"><small>'+esc(tt.cols[1])+' · Genel Toplam</small><div class="v">'+TL(T.cur)+'</div><div class="s">Ay sonu tahmini: '+TL(T.proj)+'</div></div>'+
+  /* Tablo sekmesinde özet kutuları yok: aynı rakamlar tablonun «Genel Toplam» satırında, tablo hemen ekranın başında olsun. */
+  let h=ST.tab==='t'?'':'<div class="kpis"><div class="kpi big"><small>'+esc(tt.cols[1])+' · Genel Toplam</small><div class="v">'+TL(T.cur)+'</div><div class="s">Ay sonu tahmini: '+TL(T.proj)+'</div></div>'+
    '<div class="kpi"><small>'+esc(tt.cols[0])+'</small><div class="v">'+MN(T.prev)+'</div><div class="s">'+TL(T.prev)+'</div></div>'+
    '<div class="kpi"><small>'+esc(D.d1+'-'+D.d2+' '+D.month+' değişim')+'</small><div class="v '+pcls(T.p1)+'">'+PCT(T.p1)+'</div><div class="s mut">günlük ortalama bazlı</div></div>'+
    '<div class="kpi"><small>'+esc(D.prevTo+' göre büyüme / küçülme')+'</small><div class="v '+pcls(T.p2)+'">'+PCT(T.p2)+'</div><div class="s mut">ay sonu tahmini ile</div></div></div>';
-  h+='<div class="tabs"><button data-t="l" class="'+(ST.tab==='l'?'on':'')+'">Şubeler</button><button data-t="o" class="'+(ST.tab==='o'?'on':'')+'">Özet</button><button data-t="k" class="'+(ST.tab==='k'?'on':'')+'">Kıyas</button></div>';
-  if(ST.tab==='l'){
+  h+='<div class="tabs"><button data-t="t" class="'+(ST.tab==='t'?'on':'')+'">Tablo</button><button data-t="l" class="'+(ST.tab==='l'?'on':'')+'">Şubeler</button><button data-t="o" class="'+(ST.tab==='o'?'on':'')+'">Özet</button><button data-t="k" class="'+(ST.tab==='k'?'on':'')+'">Kıyas</button></div>';
+  if(ST.tab==='t'){
+    h+='<div class="tools"><input id="q" type="search" placeholder="Şube ara…" value="'+esc(ST.q)+'"></div><div id="tgx"></div>';
+  }else if(ST.tab==='l'){
     h+='<div class="tools"><input id="q" type="search" placeholder="Şube ara…" value="'+esc(ST.q)+'"><div class="chips">'+
      [['rank','Gerçekleşen'],['p1','Değişim %'],['p2',D.prevTo+' göre %'],['name','A-Z']].map(([k,l])=>'<button data-s="'+k+'" class="'+(ST.sort===k?'on':'')+'">'+esc(l)+(ST.sort===k?(ST.dir>0?' ↓':' ↑'):'')+'</button>').join('')+'</div></div><div id="lst"></div>';
   }else if(ST.tab==='k')h+='<div id="kzh"></div>';else h+='<div id="ozt"></div>';
-  h+='<div class="foot">'+esc(tt.note)+'</div>';
+  h+='<div class="foot">'+(ST.tab==='t'?esc(D.d1+' ve '+D.d2+' '+D.month)+' sütunları ay başından o güne kümülatif gerçekleşendir; tutarlar ₺, tam sayıya yuvarlanmıştır. Sıralamak için sütun başlığına dokunun.<br>':'')+esc(tt.note)+'</div>';
   app.innerHTML=h;
   app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ST.tab=b.dataset.t;render(D)});
-  if(ST.tab==='l'){
+  if(ST.tab==='t'){
+    $('q').oninput=e=>{ST.q=e.target.value;tablo(D,R,T)};
+    tablo(D,R,T);
+  }else if(ST.tab==='l'){
     app.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(ST.sort===k)ST.dir=-ST.dir;else{ST.sort=k;ST.dir=1}render(D)});
     $('q').oninput=e=>{ST.q=e.target.value;list(D,R,tt)};
     list(D,R,tt);
   }else if(ST.tab==='k'){$('kzh').innerHTML=kzc.view();kzc.bind($('kzh'),()=>render(D))}else overview(D,R,tt);
-  document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
+  setHH();
+}
+/* Sabit duran üst çubuğun yüksekliği: Tablo başlığı hemen altında takılı kalır. Ekran dönünce de yenilenir. */
+function setHH(){try{document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}catch(e){}}
+window.addEventListener('resize',setHH);
+/* ---- Tablo sekmesi: Excel'deki bütün sütunlar, tüm şubeler tek sayfada ----
+   Dar ekranda (telefon, dikey) her şube iki satır: üstte tutarlar, altta iki yüzde değişim; yana kaydırmaya gerek kalmaz.
+   Geniş ekranda (telefon yatay, tablet, bilgisayar) yedi sütun tek satırda. Başlığa dokununca o sütuna göre sıralanır. */
+function tsort(L,k,d){
+  if(k==='name')L.sort((a,b)=>d*a.name.localeCompare(b.name,'tr')||a.rank-b.rank);
+  else L.sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return a.rank-b.rank;if(x==null)return 1;if(y==null)return -1;return d*(y-x)||a.rank-b.rank});
+}
+function tablo(D,R,T){
+  const host=$('tgx');if(!host)return;
+  const q=tU(ST.q);let L=R.slice();if(q)L=L.filter(r=>tU(r.name).includes(q));
+  tsort(L,ST.ts,ST.td);
+  const num=(a,v)=>'<div class="tg-c tg-'+a+(v===0?' zr':'')+'" role="cell">'+INT(v)+'</div>';
+  const pct=(a,v)=>'<div class="tg-c tg-'+a+' '+pcls(v)+'" role="cell">'+PCT(v)+'</div>';
+  const row=r=>'<div class="tg-r" role="row"><div class="tg-c tg-nm" role="rowheader">'+esc(r.name)+'</div>'+
+    num('kas',r.c)+num('d1',r.d)+num('d2',r.e)+pct('p1',r.p1)+num('prj',r.proj)+pct('p2',r.p2)+'</div>';
+  const hc=(k,a,lbl)=>{const on=ST.ts===k,asc=k==='name'?ST.td>0:ST.td<0;
+    return '<div class="tg-hc tg-'+a+(on?' on':'')+'" role="columnheader"'+(on?' aria-sort="'+(asc?'ascending':'descending')+'"':'')+'><button type="button" data-ts="'+k+'">'+lbl+(on?'<i aria-hidden="true">'+(asc?'▲':'▼')+'</i>':'')+'</button></div>'};
+  const wd='<span class="wd">&nbsp;%</span>';
+  const head='<div class="tg-h" role="row">'+hc('name','nm','Şube')+hc('c','kas',esc(D.prev)+' kapanış')+hc('d','d1',esc(D.d1+' '+D.month))+hc('e','d2',esc(D.d2+' '+D.month))+
+    hc('p1','p1',esc(D.d1+'-'+D.d2)+' değişim'+wd)+hc('proj','prj',esc(D.month)+' tahmini')+hc('p2','p2',esc(D.prevTo)+' göre'+wd)+'</div>';
+  const tot='<div class="tg-r tg-t" role="row"><div class="tg-c tg-nm" role="rowheader">Genel Toplam</div>'+
+    num('kas',T.prev)+num('d1',T.sumD)+num('d2',T.cur)+pct('p1',T.p1)+num('prj',T.proj)+pct('p2',T.p2)+'</div>';
+  host.innerHTML='<div class="tg-w" role="table" aria-label="Şube gelirleri tablosu">'+head+tot+(L.length?L.map(row).join(''):'<div class="tg-e">Eşleşen şube yok.</div>')+'</div>';
+  host.querySelectorAll('.tg-h button').forEach(b=>b.onclick=()=>{const k=b.dataset.ts;if(ST.ts===k)ST.td=-ST.td;else{ST.ts=k;ST.td=1}tablo(D,R,T)});
 }
 function list(D,R,tt){
   let L=R.slice();const q=tU(ST.q);if(q)L=L.filter(r=>tU(r.name).includes(q));
