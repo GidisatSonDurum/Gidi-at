@@ -65,7 +65,32 @@ const tpMgr  = function(code){ return tpHash('gk-mgr:' + code); };      /* yaln�
 const tpBolge = function(codes){ const c = codes.filter(Boolean).slice().sort().join(','); return c ? tpHash('gk-ntfy:bolge:' + c) : ''; };
 
 /* ---------------- ayar ---------------- */
-function loadConfig(raw){
+/* Ek mağazalar: isteğe bağlı ikinci gizli ayar STORES_EXTRA_JSON. Ana ayar (STORES_JSON) kaydedildikten sonra GitHub'da okunamaz;
+   yeni şubeyi eklemek için onu baştan yazmak yerine yalnız yeni şubeler bu ayara yazılır. Biçim, STORES_JSON'daki «stores» ile aynı:
+   {"stores":[{"s":"ifm","ad":"İFM","tur":"AVM","k":"<mağaza kodu>"}]}  (doğrudan liste de olur).
+   Ana ayarda zaten olan şube atlanır. Hatalı satır yok sayılır ve zamanlayıcı DURMAZ (mevcut şubelerin bildirimleri bu yüzden kesilmesin);
+   sebep c.warn'a yazılır. Kod ve ad günlüklere yazılmaz, yalnız kısa ad. */
+function extraStores(rawExtra, have, warn){
+  if (rawExtra == null || !String(rawExtra).trim()) return [];
+  let x;
+  try { x = JSON.parse(rawExtra); } catch (e) { warn.push('STORES_EXTRA_JSON geçerli bir JSON değil, yok sayıldı'); return []; }
+  const xs = Array.isArray(x) ? x : (x && Array.isArray(x.stores) ? x.stores : null);
+  if (!xs) { warn.push('STORES_EXTRA_JSON içinde «stores» listesi yok, yok sayıldı'); return []; }
+  const out = [];
+  xs.forEach(function(s, i){
+    const no = 'STORES_EXTRA_JSON ' + (i + 1) + '. satır';
+    if (!s || typeof s !== 'object') { warn.push(no + ': nesne değil, atlandı'); return; }
+    if (!/^[a-z0-9-]{1,40}$/.test(String(s.s || ''))) { warn.push(no + ': kısa ad geçersiz, atlandı'); return; }
+    if (!PROFILES[s.tur]) { warn.push(no + ' («' + s.s + '»): tur AVM ya da Cadde olmalı, atlandı'); return; }
+    if (!s.ad) { warn.push(no + ' («' + s.s + '»): ad yok, atlandı'); return; }
+    if (s.k != null && s.k !== '' && !/^[a-z0-9]{20,64}$/.test(String(s.k))) { warn.push(no + ' («' + s.s + '»): kod geçersiz (20–64 küçük harf ya da rakam olmalı), atlandı'); return; }
+    if (have[s.s]) { warn.push(no + ' («' + s.s + '»): zaten tanımlı, atlandı'); return; }
+    have[s.s] = 1;
+    out.push(s);
+  });
+  return out;
+}
+function loadConfig(raw, rawExtra){
   let c;
   try { c = JSON.parse(raw); } catch (e) { throw new Error('STORES_JSON geçerli bir JSON değil'); }
   if (!c || typeof c !== 'object') throw new Error('STORES_JSON boş');
@@ -73,6 +98,10 @@ function loadConfig(raw){
   c.db = String(c.db || '').replace(/\/+$/, '');
   if (!c.db) throw new Error('STORES_JSON içinde «db» (Firebase adresi) yok');
   if (!Array.isArray(c.stores) || !c.stores.length) throw new Error('STORES_JSON içinde «stores» listesi yok');
+  c.warn = [];
+  const have = {};
+  c.stores.forEach(function(s){ if (s && typeof s === 'object') have[String(s.s)] = 1; });
+  c.stores = c.stores.concat(extraStores(rawExtra, have, c.warn));        /* ek şubeler listenin sonuna eklenir (Bölge bağlantısında da sonda durur) */
   const seen = {};
   c.all = [];
   c.stores = c.stores.filter(function(s){
@@ -294,7 +323,8 @@ if (require.main === module) {
     const raw = process.env.STORES_JSON;
     if (!raw) { console.log('STORES_JSON tanımlı değil: yapılacak bir şey yok.'); return; }
     let cfg;
-    try { cfg = loadConfig(raw); } catch (e) { console.log('Ayar hatası: ' + e.message); process.exitCode = 1; return; }
+    try { cfg = loadConfig(raw, process.env.STORES_EXTRA_JSON); } catch (e) { console.log('Ayar hatası: ' + e.message); process.exitCode = 1; return; }
+    (cfg.warn || []).forEach(function(w){ console.log('Uyarı: ' + w); });
     const now = process.env.ZAM_NOW ? Number(process.env.ZAM_NOW) : Date.now();
     /* özellik anahtarları: depodaki ayar.json (gizli değil; ben değiştiririm). Dosya yoksa yalnız saatlik hatırlatma açık. */
     let ay = {};

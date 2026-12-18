@@ -174,7 +174,7 @@ async function main(){
   const raw = process.env.STORES_JSON;
   if (!raw) { console.log('STORES_JSON tanımlı değil: yapılacak bir şey yok.'); return; }
   let cfg;
-  try { cfg = Z.loadConfig(raw); } catch (e) { console.log('Ayar hatası: ' + e.message); process.exitCode = 1; return; }
+  try { cfg = Z.loadConfig(raw, process.env.STORES_EXTRA_JSON); } catch (e) { console.log('Ayar hatası: ' + e.message); process.exitCode = 1; return; }
   const now = process.env.ZAM_NOW ? Number(process.env.ZAM_NOW) : Date.now();
   let ay = {}; try { ay = JSON.parse(fs.readFileSync(__dirname + '/ayar.json', 'utf8')); } catch (e) { ay = {}; }
   const dry = process.env.ZAM_DRY === '1', nt = new Z.Ntfy(cfg.ntfy, dry), d0 = Z.dayStartMs(now);

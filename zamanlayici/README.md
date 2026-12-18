@@ -48,6 +48,21 @@ Settings → Secrets and variables → Actions → New repository secret. Adı `
 `tur`: `AVM` ya da `Cadde`. Kodu olmayan mağaza (`"k": ""`) bildirim almaz, ama Bölge bağlantısında sırası korunur.
 Yeni bir mağazanın kodu gelince `STORES_JSON` ve Bölge bağlantısı birlikte güncellenir: Bölge özetinin konusu kodların listesinden türer.
 
+## Yeni şube eklemek: ikinci gizli ayar `STORES_EXTRA_JSON`
+
+GitHub, kaydedilmiş bir gizli ayarın değerini bir daha göstermez; bu yüzden `STORES_JSON` yeni şube için baştan yazılmak zorunda kalmasın diye
+yalnız YENİ şubeler ikinci bir gizli ayara yazılır. Adı `STORES_EXTRA_JSON`, değeri `stores` ile aynı biçimde:
+
+```json
+{ "stores": [ { "s": "ifm", "ad": "İFM", "tur": "AVM", "k": "<mağaza kodu>" } ] }
+```
+
+- Bu şubeler `STORES_JSON`'daki şubelerin SONUNA eklenir (Bölge bağlantısında da sonda durur). Bölge özetinin konusu bütün kodlardan türediği için
+  Bölge uygulamasına eklenen her yeni şube bu ayara da yazılmalıdır; yoksa Bölge'ye 22:20 özeti ulaşmaz.
+- Ana ayarda zaten olan şube atlanır. Hatalı satır (kısa ad, `tur`, `ad` ya da 20–64 karakterlik küçük harf/rakam kodu bozuksa) yok sayılır ve günlüğe «Uyarı: …» yazılır;
+  zamanlayıcı DURMAZ, mevcut şubelerin bildirimleri kesilmez. Ayar yoksa hiçbir şey değişmez.
+- Çalıştığını görmek için günlükteki «mağaza N» sayısına bakılır (ek şube kodluysa N bir artar).
+
 ## Deneme
 
 Actions → Zamanlayici → Run workflow → «Kuru çalışma» işaretli: hiçbir şey göndermez, kaç bildirim gideceğini yazar.

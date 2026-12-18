@@ -1,6 +1,7 @@
 # Gidişat zamanlayıcı: Türkiye saati 09:00–23:55 arasında saatte 18 kez tetiklenir. GitHub tetiklemeleri seyrek yapabiliyor
 # (ilk gün yaklaşık 2 saatte bir geldi): dakikalar bilerek yuvarlak değil (:00/:05 dakikaları en kalabalık), gün sonu özetinin penceresi de 3 saat.
 # Gizli ayar: Settings → Secrets and variables → Actions → STORES_JSON  (biçimi zamanlayici/README.md'de).
+# İsteğe bağlı ikinci gizli ayar: STORES_EXTRA_JSON (ana ayarı baştan yazmadan yeni şube eklemek için; yine README'de).
 # Gizli ayar yoksa hiçbir şey yapmadan biter.
 # Gün sonu özeti (ikinci adım) yalnız zamanlayıcı «bekleyen özet var» (ozet=1) dediğinde ve zamanlayici/ayar.json'da açıkken çalışır.
 name: Zamanlayici
@@ -40,12 +41,14 @@ jobs:
         id: zam
         env:
           STORES_JSON: ${{ secrets.STORES_JSON }}
+          STORES_EXTRA_JSON: ${{ secrets.STORES_EXTRA_JSON }}
           ZAM_DRY: ${{ inputs.kuru && '1' || '0' }}
         run: node zamanlayici/zamanlayici.js
       - name: Gun sonu ozeti
         if: steps.zam.outputs.ozet == '1'
         env:
           STORES_JSON: ${{ secrets.STORES_JSON }}
+          STORES_EXTRA_JSON: ${{ secrets.STORES_EXTRA_JSON }}
           ZAM_DRY: ${{ inputs.kuru && '1' || '0' }}
         run: |
           npm install --no-save --no-audit --no-fund playwright-core
