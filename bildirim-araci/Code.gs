@@ -34,7 +34,7 @@ var B64U_RE = /^[A-Za-z0-9_-]{16,200}$/;
 var PUSH_HOST_RE = /^https:\/\/(?:web\.push\.apple\.com|fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.notify\.windows\.com)\/[^\s]{1,500}$/;
 var MAX_BODY = 6000;        /* istek gövdesi (karakter) */
 var MAX_SUBS = 400;         /* kayıtlı telefon sayısı tavanı (Script Properties 500 KB sınırı); dolunca en eski kayıt silinir */
-var MAX_POLL = 60;          /* ntfy'den okunacak en çok konu */
+var MAX_POLL = 60;          /* ntfy'den her dakika okunacak en çok konu (fazlası dilimlenir) */
 var DAY_LIMIT = 18000;      /* günlük en çok push (Apps Script günlük 20.000 UrlFetch sınırının altında) */
 var STALE_DAYS = 90;        /* bu kadar gündür tazelenmeyen kayıt silinir */
 
@@ -424,10 +424,15 @@ function dayOk_(n) {
 /* ========================= tick: zamanlayıcının ntfy.sh haberlerini telefonlara ilet ========================= */
 /* Zaman tetikleyicisi (her dakika) bunu çalıştırır. Yalnızca kayıtların "poll" dediği konular okunur (zamanlayıcının yazdığı konular). */
 function tick() {
-  var P = props_(), subs = subs_(), cnt = {}, topics, now = Math.floor(Date.now() / 1000), seen, msgs = [], i, j, c, r, lines, m, chunk, sinceT = now - 300, k, txt, note;
+  var P = props_(), subs = subs_(), cnt = {}, all, topics, cyc, now = Math.floor(Date.now() / 1000), seen, msgs = [], i, j, c, r, lines, m, chunk, sinceT, k, txt, note;
   for (i = 0; i < subs.length; i++) for (j = 0; j < (subs[i].q || []).length; j++) cnt[subs[i].q[j]] = (cnt[subs[i].q[j]] || 0) + 1;
-  topics = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || (a < b ? -1 : 1); }).slice(0, MAX_POLL);
-  if (!topics.length) return 'konu-yok';
+  all = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || (a < b ? -1 : 1); });
+  if (!all.length) return 'konu-yok';
+  /* konu çoksa her dakika bir dilim (en çok MAX_POLL konu) okunur; her konuya en geç cyc dakikada bir uğranır, hiçbiri aç kalmaz.
+     Okuma penceresi (since) uğrama aralığından uzun tutulur: ntfy'deki ileti bir sonraki uğrayışta mutlaka bulunur (aynı ileti iki kez gitmez: seen). */
+  cyc = Math.ceil(all.length / MAX_POLL);
+  topics = all.slice((Math.floor(now / 60) % cyc) * MAX_POLL, (Math.floor(now / 60) % cyc) * MAX_POLL + MAX_POLL);
+  sinceT = now - Math.max(300, (cyc + 3) * 60);
   try { seen = JSON.parse(P.getProperty('seen') || '{}'); } catch (e) { seen = {}; }
   for (c = 0; c < topics.length; c += 40) {
     chunk = topics.slice(c, c + 40);
@@ -452,7 +457,9 @@ function tick() {
   P.setProperty('seen', JSON.stringify(seen));
   if (msgs.length) { r = deliver_(msgs); note = 'iletildi ' + msgs.length + ' ileti, ' + r.sent + ' telefon'; }
   prune_(now);
-  return note || 'haber-yok';
+  note = note || 'haber-yok';
+  if (note !== 'haber-yok') console.log('tick: ' + note);      /* yalnızca bir şey olduysa (iletildi / ntfy hatası) Çalıştırma günlüğüne yazar */
+  return note;
 }
 
 /* günde bir: uzun süredir tazelenmeyen kayıtları sil */
@@ -508,6 +515,27 @@ function selfTestPush() {
     jobs.push({ s: { e: hosts[i], p: b64u_(uaPub), a: b64u_(auth), t: ['gk-000000000000000000000000'], k: 'sinama' }, plain: plain });
   }
   out.push('send_ -> ' + JSON.stringify(send_(jobs)));
+  console.log(out.join('\n'));
+  return out.join('\n');
+}
+/* Zamanlayıcı yolunu canlı sınar: tick() ile aynı biçimde ntfy.sh'tan okur; ayrıca rastgele bir konuya bir ileti bırakıp geri okumayı dener.
+   «OKUMA TAMAM» çıkarsa GitHub zamanlayıcısının bıraktığı haberler bu araç tarafından da okunabilir demektir (asıl önemli olan budur).
+   Bırakma reddedilirse (ör. Google'ın ortak adreslerine ntfy.sh kota uygular) sorun değildir: bu araç ntfy.sh'a yayın yapmaz. Sonuç: Çalıştırma günlüğü. */
+function selfTestNtfy() {
+  var t = 'gk-' + hex_(rnd_(12)), out = [], since = Math.floor(Date.now() / 1000) - 60, found = false, r, pc, rc, lines, i, m;
+  r = UrlFetchApp.fetch(NTFY + '/' + t + '?title=' + encodeURIComponent('Araç sınaması') + '&tags=bar_chart', { method: 'post', contentType: 'text/plain; charset=utf-8', payload: 'sınama iletisi', muteHttpExceptions: true, followRedirects: false });
+  pc = r.getResponseCode();
+  out.push('ntfy.sh yayın -> ' + pc + ' ' + String(r.getContentText()).slice(0, 120));
+  r = UrlFetchApp.fetch(NTFY + '/' + t + '/json?poll=1&since=' + since, { muteHttpExceptions: true, followRedirects: false });
+  rc = r.getResponseCode();
+  out.push('ntfy.sh okuma -> ' + rc + ' ' + (rc === 200 ? '' : String(r.getContentText()).slice(0, 120)));
+  lines = String(r.getContentText()).split('\n');
+  for (i = 0; i < lines.length; i++) {
+    try { m = JSON.parse(lines[i]); } catch (e) { continue; }
+    if (m && m.event === 'message' && m.topic === t && m.message === 'sınama iletisi') found = true;
+  }
+  out.push(rc === 200 ? 'OKUMA TAMAM: zamanlayıcı haberleri bu araçtan okunabilir' : 'OKUMA HATA: ' + rc);
+  out.push(found ? 'TAMAM: bırakılan ileti geri okundu' : 'bırakıp geri okuma yapılamadı (yayın ' + pc + '); bu araç için gerekmez');
   console.log(out.join('\n'));
   return out.join('\n');
 }

@@ -15,7 +15,7 @@ Tek adres (`/exec`). İstek `text/plain` gövdesinde JSON gelir (tarayıcıda ö
   `topics`: telefonun dinlediği konular (en çok 50). `poll`: bunların içinden zamanlayıcının ntfy.sh'a bıraktığı konular (en çok 20). `k`: istemcinin bildiği anahtar; araçtakiyle uyuşmazsa `409 anahtar-uyumsuz` döner (telefon eski anahtarla abone kalmış demektir; uygulama bunu kendisi onarır).
 - **pub**: bir konuya haber yazar; o konuyu dinleyen kayıtlı telefonlara şifreli push gider.
   `{"op":"pub","topic":…,"title":…,"msg":…,"tags":…}`. Dinleyen telefon yoksa `ok:true, sent:0`; telefonlara hiç ulaşılamazsa `ok:false, status:502`.
-- **tick**: her dakika çalışan zaman tetikleyicisi. GitHub zamanlayıcısı (`zamanlayici/`) hatırlatma ve özetleri hâlâ ntfy.sh'a bırakır (değişmedi). Araç, kayıtlardaki `poll` konularını ntfy.sh'tan okur (`poll=1&since=şimdi-5dk`) ve aynı telefonlara iletir. Aynı haber iki kez gitmez. Her dakikada en çok 60 konu okunur (dinleyeni en çok olanlardan başlanır); bu sınırı aşan fazla konular okunmaz.
+- **tick**: her dakika çalışan zaman tetikleyicisi. GitHub zamanlayıcısı (`zamanlayici/`) hatırlatma ve özetleri hâlâ ntfy.sh'a bırakır (değişmedi). Araç, kayıtlardaki `poll` konularını ntfy.sh'tan okur (`poll=1&since=şimdi-5dk`) ve aynı telefonlara iletir. Aynı haber iki kez gitmez. 60'tan fazla konu varsa her dakika bir dilim okunur, hiçbir konu aç kalmaz.
 
 Telefona giden içerik ntfy biçimindedir (`{event:"message", topic, message:{id,time,topic,message,title,tags}}`); bu yüzden `sw.js` ve `sw-sy.js` aynen çalışır.
 
@@ -48,8 +48,9 @@ Sağlık kontrolü: adresi tarayıcıda aç, `{"ok":true,"svc":"gidisat-bildirim
 - `selfTest`: şifreleme ve imza (RFC 8291 Ek A örneğini birebir üretmeli). Sonunda `HEPSİ TAMAM`.
 - `selfTestHttp`: ikili gövde ve başlıkların UrlFetchApp'ten bozulmadan çıktığı.
 - `selfTestPush`: sahte abonelikle gerçek push servisleri; VAPID imzası kabul ediliyorsa 400/404/410 gibi "abonelik geçersiz" cevapları döner (imza hatası 401/403 olurdu).
+- `selfTestNtfy`: ntfy.sh'tan okumanın çalıştığını gösterir (`OKUMA TAMAM`): zamanlayıcı haberlerinin yolu. Rastgele bir konuya ileti bırakmayı da dener; Google'ın ortak adreslerinden bırakma günlük kota yüzünden reddedilebilir (429), bu araç için sorun değildir.
 
-`tick` günlüğe yazmaz; çalıştığını editörde «Yürütmeler» sayfasından (her dakika bir satır, durum «Tamamlandı») görürsün.
+`tick` yalnızca bir şey olunca (haber iletildi ya da ntfy.sh hata verdi) Yürütme günlüğüne yazar. Çalıştığını editörde «Yürütmeler» sayfasından da görürsün (her dakika bir satır, durum «Tamamlandı»).
 
 ## Bilinen sınırlar
 
