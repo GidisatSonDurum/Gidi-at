@@ -2602,6 +2602,16 @@ html[data-theme="light"] .sqpl.g small,html[data-theme="light"] .sqpl.a small,ht
 html[data-theme="light"] .sqsm.ok{color:#0A8056}
 html[data-theme="light"] .sqsm.er,html[data-theme="light"] .sqmn span.er{color:#B3243F}
 html[data-theme="light"] .sqrl.warn{border-color:rgba(156,101,0,.5)}
+/* Bölge: Sorgu Takip başlığında «Excel yükle» + «Bağlantı»; yükleme penceresi */
+#sq .hb-act{margin-left:6px;padding:0 12px}
+.hb-act.g{background:none;border:1px solid var(--line2);color:var(--ink);font-weight:750}
+@media (max-width:380px){ #sq .hb-act{margin-left:4px;padding:0 9px;font-size:calc(13px*var(--fz,1))} }
+.sqbtn{text-align:center}
+.sqsm b{font-weight:850}
+.sqsm.wn{color:#FFC857}
+.sqxf{margin:0 4px 8px;font-size:calc(14.5px*var(--fz,1));line-height:1.45;color:var(--ink2);word-break:break-word;overflow-wrap:anywhere}
+.sqxf b{color:var(--ink)}
+html[data-theme="light"] .sqsm.wn{color:#8A5A00}
 
 /* geniş ekran */
 @media (min-width:760px){
@@ -17976,7 +17986,7 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 103;
+var FUN_BUILD = 104;
 var FUN_VER = 25;                                                         /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
@@ -27809,8 +27819,8 @@ function sqEmptyHTML(){
   if (SQ.net === 'bekle') return '<div class="sqem"><b>Yükleniyor…</b></div>';
   if (SQ.net === 'izin') return '<div class="sqem er"><b>Veri okunamadı (izin yok)</b>Firebase\'de sorgu kuralı yayında olmayabilir.' + (BG.on ? '' : ' Bölge müdürüne söyle.') + '</div>';
   if (SQ.net === 'yok' && !SQ.TS[SQ.tip]) return '<div class="sqem er"><b>Bağlantı yok</b>İnternetini kontrol et. Bağlanınca kendiliğinden gelir.</div>';
-  if (SQ.bad[SQ.tip]) return '<div class="sqem er"><b>' + t + ' verisi okunamadı</b>Kayıt bozuk görünüyor. Sorgu uygulamasına Excel\'i yeniden yükle.</div>';
-  return '<div class="sqem"><b>' + t + ' verisi henüz yok</b>Excel sorgu uygulamasına yüklenince burada görünür.</div>';
+  if (SQ.bad[SQ.tip]) return '<div class="sqem er"><b>' + t + ' verisi okunamadı</b>Kayıt bozuk görünüyor. ' + (BG.on ? 'Excel\'i yeniden yükle.<button type="button" class="sqbtn" data-sq="up">Excel yükle</button>' : 'Sorgu uygulamasına Excel\'i yeniden yükle.') + '</div>';
+  return '<div class="sqem"><b>' + t + ' verisi henüz yok</b>' + (BG.on ? 'Excel dosyasını buradan yükleyebilirsin.<button type="button" class="sqbtn" data-sq="up">Excel yükle</button>' : 'Excel sorgu uygulamasına yüklenince burada görünür.') + '</div>';
 }
 function sqStoreOpts(d, sel){
   var l = d.stores.slice().sort(function(a, b){ return String(a.ad).localeCompare(String(b.ad), 'tr'); });
@@ -27935,12 +27945,14 @@ function sqShell(){
   c = el('div'); c.id = 'sq'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-labelledby', 'sqTitle'); c.hidden = true;
   c.innerHTML = '<div class="hb-wrap wide"><div class="hb-top"><button class="ch-back" type="button" data-sq="close" aria-label="Geri">' + IC.back + '</button>'
     + '<div class="ch-ti"><b id="sqTitle">Sorgu Takip</b><span id="sqSub"></span></div>'
-    + '<button type="button" class="hb-act" id="sqCfgB" data-sq="cfg" hidden>Bağlantı</button></div>'
+    + '<button type="button" class="hb-act g" id="sqCfgB" data-sq="cfg" hidden>Bağlantı</button>'
+    + '<button type="button" class="hb-act" id="sqUpB" data-sq="up" aria-label="Sorgu Excel dosyası yükle" hidden>Excel yükle</button></div>'
     + '<div class="sqmain"><div class="sqseg sqtop" id="sqTip" role="tablist" aria-label="Sorgu türü"></div>'
     + '<div class="hb-tg" id="sqTg" role="tablist" aria-label="Bölüm"></div>'
     + '<div class="hb-msg" id="sqMsg" role="status" aria-live="polite" hidden></div>'
     + '<div class="hb-body" id="sqBody" tabindex="0"></div></div></div>'
-    + '<div class="hb-sheet" id="sqSheet" hidden></div>';
+    + '<div class="hb-sheet" id="sqSheet" hidden></div>'
+    + '<input type="file" id="sqXl" accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12" hidden tabindex="-1" aria-hidden="true">';
   document.body.appendChild(c);
   c.addEventListener('click', sqClick);
   c.addEventListener('keydown', function(e){
@@ -27972,7 +27984,7 @@ function sqRender(force){
   SQ.sig = sig;
   body = $('#sqBody'); top = body.scrollTop;
   $('#sqSub').textContent = sqSubText();
-  btn = $('#sqCfgB'); btn.hidden = !BG.on;
+  btn = $('#sqCfgB'); btn.hidden = !BG.on; $('#sqUpB').hidden = !BG.on;
   tip = $('#sqTip');
   tip.innerHTML = ['tfs', 'sol'].map(function(x){ return '<button type="button" role="tab" aria-selected="' + (SQ.tip === x) + '" class="' + (SQ.tip === x ? 'on' : '') + '" data-sq="tip" data-v="' + x + '">' + sqTipName(x) + '<span class="sqs"> Sorgu</span></button>'; }).join('');
   tg = $('#sqTg');
@@ -28014,7 +28026,7 @@ function sqAfter(){
 /* ----- Bölge: «Sorgu bağlantısı» penceresi ----- */
 function sqSheetSig(){
   var r = SQ.syncRows ? SQ.syncRows.map(function(x){ return x.s + ':' + x.st + ':' + x.want; }).join(',') : '';
-  return [SQ.tok, SQ.syncAt, r, SQ.sheetMsg, BM.rulesNew ? 1 : 0, BM.rules ? 1 : 0, BM.need ? (BM.need.rc ? 'r' : '') + (BM.need.gc ? 'g' : '') + (BM.need.kz ? 'k' : '') : '-', BG.list.length, SQ.TS.tfs, SQ.TS.sol].join('|');
+  return [SQ.tok, SQ.syncAt, r, SQ.sheetMsg, BM.rulesNew ? 1 : 0, BM.rules ? 1 : 0, BM.need ? (BM.need.rc ? 'r' : '') + (BM.need.gc ? 'g' : '') + (BM.need.kz ? 'k' : '') : '-', BG.list.length, SQ.TS.tfs, SQ.TS.sol, SQX.ph, SQX.msg].join('|');
 }
 var SQ_ST = { tamam:'✓ Aldı', yazildi:'✓ Gönderildi', bekle:'Gönderiliyor…', kural:'Kural eksik', yok:'Ulaşılamadı' };
 function sqRulesBox(){                                                            /* eksik kural varsa: yalnız eksik bloğu EKLEME yönergesi (hiçbir şey silinmez) */
@@ -28031,6 +28043,7 @@ function sqRulesBox(){                                                          
 }
 function sqSheetHTML(){
   var h = '<div class="cxs-bg" data-sq="sx"></div><div class="cxs-p" role="document"><h3 class="hb-sh">Sorgu bağlantısı</h3>', d, rows, dv;
+  if (SQ.sheet === 'up') return sqXSheetHTML();
   if (!SQ.tok || SQ.sheet === 'chg'){
     dv = sqDevTok();
     h += '<p class="cxs-h">' + (SQ.tok ? 'Yeni bir sorgu bağlantısı ekleyince eskisinin yerine geçer.' : 'Sorgu uygulamasının bağlantısını bir kez ekle. Şubelerin telefonlarına kendiliğinden dağıtılır.') + '</p>';
@@ -28071,7 +28084,7 @@ function sqSheetRender(){
   if (v != null && $('#sqTokIn')){ $('#sqTokIn').value = v; try { $('#sqTokIn').focus(); } catch(e){} }
 }
 function sqSheetOpen(m){ SQ.sheet = m || 'cfg'; SQ.sheetMsg = ''; SQ.sheetOk = false; SQ.sig = ''; if (BG.on && SQ.tok) sqBgSync(true); sqRender(true); }
-function sqSheetClose(){ SQ.sheet = ''; SQ.sheetMsg = ''; SQ.sig = ''; sqRender(true); try { $('#sqCfgB').focus(); } catch(e){} }
+function sqSheetClose(){ var up = SQ.sheet === 'up'; SQ.sheet = ''; SQ.sheetMsg = ''; SQ.sig = ''; if (up && SQX.ph !== 'yolla') sqXReset(); sqRender(true); try { $(up ? '#sqUpB' : '#sqCfgB').focus(); } catch(e){} }
 function sqSheetNote(t, ok){ SQ.sheetMsg = t; SQ.sheetOk = !!ok; SQ.sig = ''; sqRender(true); }
 function sqTokTry(text){                                                          /* yapıştırılan bağlantıyı doğrula (yalnız okur): veri tabanı doğru mu, belirteç çalışıyor mu */
   var r = sqParseTok(text), host = sqHost(DEFAULT_DB), base, left = 2, oks = 0, data = 0, deny = 0, net = 0, tok;
@@ -28095,6 +28108,225 @@ function sqTokTry(text){                                                        
       if (!SQ.pollBusy) sqPoll();
     });
   });
+}
+
+/* ================= Bölge: sorgu Excel'ini BURADAN yükle (TFŞ ya da SOL) =================
+   Sorgu uygulamasındaki «Excel yükle» ile AYNI ayrıştırma, AYNI kayıt, AYNI düğüm: sorgu/<belirteç>/tfs | sol = { t, f, z, ad }  (f: 1 gzip, z: base64).
+   Yayınlanınca sorgu uygulaması, SY Panel, müdür ve şube telefonları kaydı kendiliğinden alır (yoklama); bu ekran da hemen yeni veriyi gösterir.
+   Yalnız Bölge cihazı yazar; başka rolde düğme yoktur. Dosya telefonda okunur, hiçbir yere gönderilmez; yalnız ayrıştırılmış rakamlar kaydedilir.
+   Hiçbir sayı değiştirilmez: Excel'deki değerler aynen alınır. Başlıklar beklenen yerde değilse ya da bir hücre sayı değilse HİÇBİR ŞEY yayınlanmaz
+   (sorgu uygulamasıyla aynı sıkı denetim). Belirteç yoksa önce «Bağlantı» ekranı açılır (eski bağlantı yapıştırılır; yenisi üretilmez, SY'lerdeki bağlantılar bozulmasın). */
+var SQX = { ph:'', d:null, ad:'', msg:'', list:[], fin:null };                  /* ph: '' | 'oku' | 'hazir' | 'hata' | 'yolla' | 'bitti' */
+var SQX_MAX = 41943040;                                                         /* seçilecek Excel en çok 40 MB */
+var SQX_WANT = [{ name:'SORGU', opt:true }, { name:'USER', opt:true }, { name:'NASIL ÇALIŞIYORUZ', opt:true }, { name:'DM ÖZET', opt:true }, { name:'DM USER BAZLI SORGU', opt:true }, { name:'SORGU PARAMETRE', opt:true }];
+/* [sütun, anahtar, beklenen başlık|null, tür]  tür: n = sayı (zorunlu) · o = sayı (boş olabilir) · s = metin  (sorgu.html'deki tablolarla BİREBİR aynı) */
+var SQX_TS = [['B','k','ŞUBE KODU','s'],['C','m','MAĞAZA MÜDÜRÜ','s'],['A','sg',null,'s'],['D','dk','DEKORASYON','s'],['E','v','VAR','n'],['F','y','YOK','n'],['G','t','TOPLAM','n'],['H','pc','PUAN ÇIKAN MÜŞTERİ ORANI','n'],['I','h','HAYIR','n'],['J','e','EVET','n'],['K','pt','TOPLAM','n'],['L','d','PUAN ÇIKAN MÜŞTERİNİN SATIŞA DÖNME ORANI','n'],['M','kss','KSS','n'],['N','ter','TOPLAM TERMİNAL','n'],['O','tah','TAHSİLAT','n'],['P','c','ÇALIŞAN SAYISI','n'],['U','g','ÇALIŞILAN GÜN','n'],['V','dok','DOKUNULAN MUSTERI SAYISI (GUNDE KAC MUSTERIYE BAKIYOR)','n'],['W','kac','GUNLUK BAKILAN MUSTERININ KACINA SORGU YAPILIYOR','n'],['X','hd','GÜNLÜK KİŞİ BAŞI SORGU HEDEFİ','n'],['Y','yp','TOPLAM YAPILAN SORGU ADEDİ','n'],['Z','gr','OLMASI GEREKEN ŞUBE SORGUSU','n'],['AA','ky','KAYIP SORGU','n'],['AB','u','SORGU HEDEFINE ULASMA %','n'],['AC','st','MEVCUT SORGUDA YAPILAN CİHAZ SATIŞI','n'],['AD','ts','HEDEF SORGUDA TAHMİNİ CİHAZ SATIŞI','n'],['AE','tk','TAHMİNİ CİHAZ SATIŞ KAYBI','n'],['AF','rS',null,'s'],['AG','rD',null,'s'],['AH','nS','SORGU SIRA NO','n'],['AI','nD','SATIŞA DÖNÜŞ SIRA NO','n']];
+var SQX_TU = [['A','k','BAYİ KODU','s'],['B','a','AD SOYAD','s'],['C','v','VAR','n'],['D','y','YOK','n'],['E','t','TOPLAM','n'],['F','pc','PUAN ÇIKAN MÜŞTERİ ORANI','n'],['G','h','HAYIR','n'],['H','e','EVET','n'],['I','pt','TOPLAM','n'],['J','d','PUAN ÇIKAN MÜŞTERİNİN SATIŞA DÖNME ORANI','n'],['K','g','ÇALIŞILAN GÜN','n'],['L','dok','GÜNLÜK ORT.BAKILAN MÜŞTERİ SAYISI','n'],['M','kac','GUNLUK BAKILAN MUSTERININ KACINA SORGU YAPILIYOR','n'],['N','hd','GÜNLÜK SORGU HEDEFİ','n'],['O','yp','TOPLAM YAPILAN SORGU ADEDİ','n'],['P','gr','OLMASI GEREKEN SORGU','n'],['Q','ky','KAYIP SORGU','n'],['R','u','SORGU HEDEFINE ULASMA %','n'],['S','st','MEVCUT SORGUDA YAPILAN CİHAZ SATIŞI','n'],['T','ts','HEDEF SORGUDA TAHMİNİ CİHAZ SATIŞI','n'],['U','tk','TAHMİNİ CİHAZ SATIŞ KAYBI','n'],['V','rS',null,'s'],['W','rD',null,'s'],['X','nS','SORGU SIRA NO','n'],['Y','nD','SATIŞA DÖNÜŞ SIRA NO','n']];
+var SQX_SS = [['A','k','ŞUBE KODU','s'],['B','m','MAĞAZA MÜDÜRÜ','s'],['C','dk','DEKORASYON','s'],['D','hed','SOL HEDEF','n'],['E','ger','SOL GERÇEKLEŞEN','n'],['F','sbG','SUPERBOX HARİÇ GERÇ.','o'],['G','sbS','SUPERBOX HARİÇ SOL SATIŞ','o'],['H','hg','HG','n'],['I','akt','AKTİFLENME ORANI','o'],['J','sq','SOL SORGU','n'],['K','dn','SOL DÖNÜŞÜM','n'],['L','kss','KSS','n'],['M','kq','KSS SORGU ORAN','o'],['O','sbH','SUPERBOX HEDEF','o'],['P','sbR','SUPERBOX GERÇ.','o'],['Q','hgo','HGO','o'],['R','c','ÇALIŞAN SAYISI','n'],['S','g','ÇALIŞILAN GÜN','n'],['T','dok','DOKUNULAN MUSTERI SAYISI (GUNDE KAC MUSTERIYE BAKIYOR)','n'],['U','hd','GÜNLÜK KİŞİ BAŞI SORGU HEDEFİ','n'],['V','yp','TOPLAM YAPILAN SORGU ADEDİ','n'],['W','gr','OLMASI GEREKEN ŞUBE SORGUSU','n'],['X','fark','HEDEFE GÖRE SORGU FARKI','n'],['Y','u','SORGU HEDEFINE ULASMA %','n'],['Z','st','MEVCUT SORGUDA YAPILAN SOL SATIŞI','n'],['AA','ts','HEDEF SORGUDA TAHMİNİ SOL SATIŞI','n'],['AB','tf','TAHMİNİ SOL SATIŞ FARKI','n'],['AC','rS',null,'s'],['AD','rD',null,'s'],['AE','nS','SORGU SIRA NO (SIRALAMA İÇİN)','n'],['AF','nD','SATIŞA DÖNÜŞ SIRA NO (SIRALAMA İÇİN)','n']];
+var SQX_SU = [['A','k','TİM KODU','s'],['B','a','KULLANICI ADI SOYADI','s'],['C','ger','SOL GERÇ.','n'],['D','sq','SOL SORGU','n'],['E','dn','DÖNÜŞÜM','n'],['F','g','ÇALIŞILAN GÜN','n'],['G','dok','GÜNLÜK ORT.BAKILAN MÜŞTERİ SAYISI','n'],['H','kac','GUNLUK BAKILAN MUSTERININ KACINA SORGU YAPILIYOR','n'],['I','hd','GÜNLÜK SORGU HEDEFİ','n'],['J','yp','TOPLAM YAPILAN SORGU ADEDİ','n'],['K','gr','OLMASI GEREKEN SORGU','n'],['L','fark','HEDEFE GÖRE SORGU FARKI','n'],['M','u','SORGU HEDEFINE ULASMA %','n'],['N','st','MEVCUT SORGUDA YAPILAN SOL SATIŞI','n'],['O','ts','HEDEF SORGUDA TAHMİNİ SOL SATIŞI','n'],['P','tf','TAHMİNİ SOL SATIŞ FARKI','n'],['Q','rS',null,'s'],['R','rD',null,'s'],['S','nS','SORGU SIRA NO (SIRALAMA İÇİN)','n'],['T','nD','SATIŞA DÖNÜŞ SIRA NO (SIRALAMA İÇİN)','n']];
+function sqXNh(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').replace(/^ | $/g, '').toLocaleUpperCase('tr-TR'); }
+function sqXCol(s){ var n = 0, i; for (i = 0; i < s.length; i++) n = n * 26 + s.charCodeAt(i) - 64; return n; }
+function sqXGrid(S){                                                              /* okuyucunun sayfası -> { c:{ adres:değer }, max:son satır } (sorgu uygulamasının okuyucusuyla aynı biçim) */
+  var c = {}, max = 0, k, x, m;
+  for (k in S.c){
+    if (!Object.prototype.hasOwnProperty.call(S.c, k)) continue;
+    x = S.c[k];
+    c[k] = x.e ? x.e : (x.v === '' ? null : x.v);
+    m = /(\d+)$/.exec(k); if (m && +m[1] > max) max = +m[1];
+  }
+  return { c:c, max:max };
+}
+function sqXTable(S, sheetName, hrow, first, spec, errs){
+  var i, out = [], bad = 0, h, got, r, sp, o, v, q, kod;
+  for (i = 0; i < spec.length; i++){
+    h = spec[i][2]; if (h == null) continue;
+    got = sqXNh(S.c[spec[i][0] + hrow]);
+    if (got !== sqXNh(h)){ errs.push(sheetName + '!' + spec[i][0] + hrow + ' başlığı “' + h + '” olmalı, bulunan: “' + (S.c[spec[i][0] + hrow] == null ? 'boş' : String(S.c[spec[i][0] + hrow]).replace(/\s+/g, ' ')) + '”'); bad = 1; }
+  }
+  if (bad) return null;
+  for (r = first; r <= S.max; r++){
+    kod = S.c[spec[0][0] + r];
+    if (kod == null || String(kod).replace(/\s/g, '') === '') continue;
+    o = {};
+    for (q = 0; q < spec.length; q++){
+      sp = spec[q]; v = S.c[sp[0] + r];
+      if (sp[3] === 's') o[sp[1]] = v == null ? '' : String(v).replace(/\s+/g, ' ').replace(/^ | $/g, '');
+      else if (typeof v === 'number') o[sp[1]] = v;
+      else if (sp[3] === 'o' && (v == null || v === '')) o[sp[1]] = null;
+      else { if (errs.length < 12) errs.push(sheetName + '!' + sp[0] + r + ' (' + sp[1] + ') sayı değil: ' + (v == null ? 'boş' : '“' + v + '”')); o[sp[1]] = null; }
+    }
+    out.push(o);
+  }
+  return out;
+}
+function sqXDate(S){                                                              /* «RAPOR TARİHİ» yanındaki Excel tarihi -> YYYY-AA-GG */
+  var keys, i, v, m, cn, j, ref, d, dt;
+  if (!S) return null;
+  keys = Object.keys(S.c);
+  for (i = 0; i < keys.length; i++){
+    v = S.c[keys[i]];
+    if (typeof v === 'string' && sqXNh(v).indexOf('RAPOR TARİHİ') === 0){
+      m = /^([A-Z]+)(\d+)$/.exec(keys[i]); if (!m) continue;
+      cn = sqXCol(m[1]);
+      for (j = 1; j <= 3; j++){
+        ref = String.fromCharCode(64 + cn + j) + m[2]; d = S.c[ref];
+        if (typeof d === 'number' && d > 40000 && d < 80000){
+          dt = new Date(Date.UTC(1899, 11, 30) + Math.round(d) * 86400000);
+          return dt.getUTCFullYear() + '-' + ('0' + (dt.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + dt.getUTCDate()).slice(-2);
+        }
+      }
+    }
+  }
+  return null;
+}
+function sqXParse(buf, fname){                                                    /* Excel -> { tip, ad, tarih, gun, stores, staff, uyari } ; hata olursa fırlatır (XlError, .list ayrıntı) */
+  var X = window.XL, wb = X.readWorkbook(buf, SQX_WANT), tfs, sol, tip, S, errs = [], warns = [], stores, staff, kodlar = {}, miss = [], orphan, gset = {}, a, b;
+  function G(n){ var s = wb.sheet(n); return s ? sqXGrid(s) : null; }
+  tfs = !!wb.sheet('SORGU') && !!wb.sheet('USER');
+  sol = !!wb.sheet('DM ÖZET') && !!wb.sheet('DM USER BAZLI SORGU');
+  if (!tfs && !sol) throw new X.XlError('Bu dosya TFŞ ya da SOL sorgu dosyası değil. TFŞ için “SORGU” ve “USER”, SOL için “DM ÖZET” ve “DM USER BAZLI SORGU” sayfaları olmalı. Dosyadaki sayfalar: ' + wb.order.join(', '));
+  tip = tfs ? 'tfs' : 'sol';
+  if (tfs){
+    S = [G('SORGU'), G('USER'), G('NASIL ÇALIŞIYORUZ')];
+    stores = sqXTable(S[0], 'SORGU', 2, 3, SQX_TS, errs); staff = sqXTable(S[1], 'USER', 2, 3, SQX_TU, errs);
+  } else {
+    S = [G('DM ÖZET'), G('DM USER BAZLI SORGU'), G('SORGU PARAMETRE')];
+    stores = sqXTable(S[0], 'DM ÖZET', 1, 2, SQX_SS, errs); staff = sqXTable(S[1], 'DM USER BAZLI SORGU', 1, 2, SQX_SU, errs);
+  }
+  if (errs.length) throw new X.XlError('Excel sayfalarının düzeni beklenenden farklı ya da hücrelerde sayı yok; hiçbir veri alınmadı.', errs);
+  if (!stores.length) throw new X.XlError('Şube listesi boş.');
+  if (!staff.length) throw new X.XlError('Personel listesi boş.');
+  stores.forEach(function(s){ if (!SQ_NAMES.hasOwnProperty(s.k)) miss.push(s.k); kodlar[s.k] = 1; });
+  if (miss.length) warns.push('Mağaza listesinde olmayan şube kodu: ' + miss.join(', ') + ' (kodu olduğu gibi görünür)');
+  orphan = staff.filter(function(p){ return !kodlar[p.k]; }).length;
+  if (orphan) warns.push(orphan + ' personelin şubesi şube listesinde yok');
+  stores.forEach(function(s){ gset[s.g] = 1; });
+  if (Object.keys(gset).length > 1) warns.push('Şubelerde çalışılan gün aynı değil: ' + Object.keys(gset).join(', '));
+  if (tfs){
+    a = 0; b = 0; stores.forEach(function(s){ a += s.t; }); staff.forEach(function(p){ b += p.t; });
+    if (a !== b) warns.push('Şube toplamı sorgu (' + sqN(a) + ') personel toplamından (' + sqN(b) + ') farklı; Excel\'de de böyle.');
+  } else {
+    a = 0; b = 0; stores.forEach(function(s){ a += s.sq; }); staff.forEach(function(p){ b += p.sq; });
+    if (Math.abs(a - b) > 1e-6) warns.push('Şube SOL sorgu toplamı (' + sqN(a) + ') personel toplamından (' + sqN(b) + ') farklı.');
+  }
+  return { tip:tip, ad:fname, tarih:sqXDate(S[2]), gun:stores[0].g, stores:stores, staff:staff, uyari:warns };
+}
+function sqXStrip(o){ var r = {}, k; for (k in o) if (Object.prototype.hasOwnProperty.call(o, k) && k !== 'sy' && k !== 'ad' && k !== 'ad2') r[k] = o[k]; return r; }
+function sqXB64(u8){
+  var s = '', i, j, e, a, n = u8.length;
+  for (i = 0; i < n; i += 4096){ e = Math.min(n, i + 4096); a = []; for (j = i; j < e; j++) a.push(u8[j]); s += String.fromCharCode.apply(null, a); }
+  return btoa(s);
+}
+function sqXPack(obj, cb){                                                        /* gzip + base64; tarayıcı sıkıştıramazsa yalnız base64 (f:0) — okuyan taraf ikisini de çözer */
+  var js = JSON.stringify(obj), done = false;
+  function fin(p){ if (done) return; done = true; cb(p); }
+  function plain(){ var p = null; try { p = { f:0, z:btoa(unescape(encodeURIComponent(js))) }; } catch(e){} fin(p); }
+  if (typeof CompressionStream === 'undefined' || typeof Response === 'undefined' || typeof Blob === 'undefined'){ plain(); return; }
+  try {
+    new Response(new Blob([js]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer().then(function(b){
+      var p = null;
+      try { p = { f:1, z:sqXB64(new Uint8Array(b)) }; } catch(e){}
+      if (p) fin(p); else plain();
+    }, plain);
+  } catch(e){ plain(); }
+}
+function sqXTipName(t){ return t === 'tfs' ? 'TFŞ sorgu' : 'SOL sorgu'; }
+function sqXReset(){ SQX.ph = ''; SQX.d = null; SQX.ad = ''; SQX.msg = ''; SQX.list = []; SQX.fin = null; }
+function sqXRedraw(){ SQ.sig = ''; sqRender(true); }
+function sqXFail(m, list){ SQX.ph = 'hata'; SQX.d = null; SQX.msg = m; SQX.list = list instanceof Array ? list.slice(0, 10) : []; sqXRedraw(); }
+function sqXErrText(e){ var m = e && typeof e.message === 'string' ? e.message : ''; return m && m.length < 420 ? m : 'Bu dosya okunamadı. Excel (.xlsx) dosyası seç.'; }
+function sqXOpen(){
+  if (!BG.on) return;
+  if (!SQ.tok){ sqSheetOpen('cfg'); sqSheetNote('Excel yüklemek için önce sorgu bağlantısını ekle. SY\'lerin kullandığı sorgu bağlantısını yapıştırman yeter; yeni bir tane üretilmez.', false); return; }
+  if (SQX.ph !== 'yolla') sqXReset();
+  SQ.sheet = 'up'; SQ.sheetMsg = ''; SQ.sheetOk = false;
+  sqXRedraw();
+}
+function sqXPickOpen(){
+  var i = $('#sqXl');
+  if (!i || SQX.ph === 'yolla' || SQX.ph === 'oku') return;
+  try { i.value = ''; } catch(e){}
+  try { i.click(); } catch(e){}
+}
+function sqXPick(f){
+  var fr;
+  if (!f || !BG.on || SQ.sheet !== 'up' || SQX.ph === 'yolla') return;
+  if (f.size > SQX_MAX){ SQX.ad = f.name; sqXFail('Dosya çok büyük (' + cxSize(f.size) + '). TFŞ ya da SOL sorgu dosyasını seç.'); return; }
+  if (typeof FileReader === 'undefined' || !window.ArrayBuffer || !window.XL){ sqXFail('Bu tarayıcı Excel dosyası okuyamıyor. Güncel Chrome, Edge ya da Safari kullan.'); return; }
+  SQX.ph = 'oku'; SQX.d = null; SQX.ad = f.name; SQX.msg = ''; SQX.list = []; SQX.fin = null; sqXRedraw();
+  fr = new FileReader();
+  fr.onerror = function(){ sqXFail('Dosya okunamadı. Tekrar dene.'); };
+  fr.onload = function(){
+    setTimeout(function(){
+      var d;
+      if (SQ.sheet !== 'up' || SQX.ph !== 'oku') return;
+      try { d = sqXParse(fr.result, f.name); }
+      catch(e){ sqXFail(sqXErrText(e), e && e.list); return; }
+      SQX.d = d; SQX.ph = 'hazir'; SQX.msg = ''; SQX.list = [];
+      sqXRedraw();
+    }, 30);
+  };
+  fr.readAsArrayBuffer(f);
+}
+function sqXPublish(){
+  var d = SQX.d, gen = SQ.gen, tok = SQ.tok, tip, body;
+  if (!d || SQX.ph !== 'hazir' || !tok || !sqDb()) return;
+  tip = d.tip;
+  SQX.ph = 'yolla'; SQX.msg = ''; SQX.list = []; sqXRedraw();
+  body = { tip:tip, tarih:d.tarih, gun:d.gun, ad:d.ad, stores:d.stores.map(sqXStrip), staff:d.staff.map(sqXStrip) };
+  sqXPack(body, function(p){
+    var rec;
+    if (gen !== SQ.gen || tok !== SQ.tok) return;                                /* bu arada başka bağlantıya geçildi */
+    if (!p){ SQX.ph = 'hazir'; SQX.msg = 'Dosya hazırlanamadı. Tekrar dene.'; sqXRedraw(); return; }
+    if (p.z.length >= 4000000){ SQX.ph = 'hazir'; SQX.msg = 'Veri çok büyük; yayınlanamadı.'; sqXRedraw(); return; }
+    rec = { t:Date.now(), f:p.f, z:p.z, ad:d.ad };
+    xhr('PUT', sqUrl('/' + tip + '.json'), JSON.stringify(rec), function(st){
+      var sum;
+      if (gen !== SQ.gen || tok !== SQ.tok) return;
+      if (st >= 200 && st < 300){
+        sum = d.stores.length + ' şube · ' + d.staff.length + ' personel · ' + d.gun + '. gün' + (d.tarih ? ' · rapor tarihi ' + sqDstr(d.tarih) : '');
+        sqLoadTip(tip, gen, function(){                                          /* yeni kaydı indir ve çöz: ekran hemen güncellensin */
+          if (gen !== SQ.gen) return;
+          SQX.ph = 'bitti'; SQX.d = null; SQX.msg = ''; SQX.list = []; SQX.fin = { t:sqXTipName(tip), s:d.ad + ' — ' + sum };
+          SQ.net = 'ok'; SQ.okAt = Date.now();
+          if (SQ.tip !== tip) sqTipSet(tip);
+          sqAfter(); sqXRedraw();
+        });
+        return;
+      }
+      SQX.ph = 'hazir';
+      SQX.msg = st === 401 || st === 403 ? 'İzin yok: Firebase\'de sorgu kuralı yayında değil. Sorgu uygulamasındaki «Bağlantı ve kurallar» bölümünden kuralı ekle.'
+              : (st === 0 ? 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.' : 'Yayınlanamadı (' + st + '). Tekrar dene.');
+      sqXRedraw();
+    }, 60000);
+  });
+}
+function sqXSheetHTML(){
+  var ph = SQX.ph, d = SQX.d, h = '<div class="cxs-bg" data-sq="sx"></div><div class="cxs-p" role="document"><h3 class="hb-sh">Excel yükle</h3>', i, old, ot;
+  if (ph === 'bitti' && SQX.fin){
+    return h + '<p class="sqsm ok" role="status"><b>' + esc(SQX.fin.t) + ' yayınlandı.</b></p><p class="sqxf">' + esc(SQX.fin.s) + '</p>'
+      + '<p class="cxs-h">Bu ekran güncellendi. SY Panel, sorgu uygulaması ve şubelerin telefonları en geç 1 dakikada günceli görür.</p>'
+      + '<button type="button" class="cxs-b hb-pub" data-sq="sx"><span>Tamam</span></button><button type="button" class="cxs-b g" data-sq="pick"><span>Başka dosya yükle</span></button></div>';
+  }
+  if (ph === 'oku') return h + '<p class="sqxf"><b>' + esc(SQX.ad) + '</b></p><p class="sqsm" role="status">Excel okunuyor…</p><button type="button" class="cxs-b g" data-sq="sx"><span>Kapat</span></button></div>';
+  if (ph === 'yolla') return h + '<p class="sqxf"><b>' + esc(SQX.ad) + '</b></p><p class="sqsm" role="status">Yayınlanıyor…</p></div>';
+  if (ph === 'hazir' && d){
+    old = SQ.rec[d.tip]; ot = SQ.D[d.tip];
+    h += '<p class="sqsm ok" role="status"><b>' + sqXTipName(d.tip) + '</b> dosyası okundu.</p><p class="sqxf"><b>' + esc(d.ad) + '</b><br>' + d.stores.length + ' şube · ' + d.staff.length + ' personel · ' + d.gun + '. gün' + (d.tarih ? ' · rapor tarihi ' + esc(sqDstr(d.tarih)) : '') + '</p>';
+    for (i = 0; i < d.uyari.length; i++) h += '<p class="sqsm wn">⚠ ' + esc(d.uyari[i]) + '</p>';
+    if (ot && ot.tarih && d.tarih && d.tarih < ot.tarih) h += '<p class="sqsm wn">⚠ Yayındaki veri bu dosyadan daha yeni (' + esc(sqDstr(ot.tarih)) + '). Yine de yayınlarsan eskisinin yerine geçer.</p>';
+    if (old && old.t) h += '<p class="cxs-h">Şu an yayında: ' + esc(sqStamp(old.t)) + (old.ad ? ' · ' + esc(old.ad) : '') + '. Yayınlarsan bu değişir.</p>';
+    if (SQX.msg) h += '<p class="sqsm er" role="status">' + esc(SQX.msg) + '</p>';
+    return h + '<button type="button" class="cxs-b hb-pub" data-sq="pub"><span>Yayınla</span></button><button type="button" class="cxs-b g" data-sq="pick"><span>Başka dosya seç</span></button><button type="button" class="cxs-b g" data-sq="sx"><span>Vazgeç</span></button></div>';
+  }
+  if (ph === 'hata'){
+    if (SQX.ad) h += '<p class="sqxf"><b>' + esc(SQX.ad) + '</b></p>';
+    h += '<p class="sqsm er" role="status"><b>' + esc(SQX.msg) + '</b></p>';
+    for (i = 0; i < SQX.list.length; i++) h += '<p class="sqsm er">• ' + esc(SQX.list[i]) + '</p>';
+    return h + '<button type="button" class="cxs-b hb-pub" data-sq="pick"><span>Başka dosya seç</span></button><button type="button" class="cxs-b g" data-sq="sx"><span>Kapat</span></button></div>';
+  }
+  return h + '<p class="cxs-h">TFŞ ya da SOL sorgu dosyasını (.xlsx) seç. Hangisi olduğunu kendisi anlar. Yayınlayınca SY Panel, sorgu uygulaması ve şubeler kendiliğinden güncellenir.</p>'
+    + '<button type="button" class="cxs-b hb-pub" data-sq="pick"><span>Excel dosyası seç</span></button><button type="button" class="cxs-b g" data-sq="sx"><span>Kapat</span></button></div>';
 }
 
 /* ----- tıklamalar ----- */
@@ -28126,6 +28358,9 @@ function sqClick(e){
   }
   else if (a === 'whoagain'){ sqPickSet(SQ.tip, ''); SQ.me = null; sqRender(true); }
   else if (a === 'cfg'){ if (BG.on) sqSheetOpen('cfg'); }
+  else if (a === 'up'){ if (BG.on) sqXOpen(); }
+  else if (a === 'pick'){ if (BG.on) sqXPickOpen(); }
+  else if (a === 'pub'){ if (BG.on) sqXPublish(); }
   else if (a === 'sx') sqSheetClose();
   else if (a === 'chg'){ SQ.sheet = 'chg'; SQ.sheetMsg = ''; SQ.sig = ''; sqRender(true); }
   else if (a === 'tokdev'){ o = sqDevTok(); if (o) sqTokTry('GK1~' + (o.host || sqHost(DEFAULT_DB)) + '~' + o.tok); }
@@ -28137,6 +28372,7 @@ function sqClick(e){
 function sqChange(e){
   var t = e.target, a = t && t.getAttribute ? t.getAttribute('data-sq') : '', s, m;
   if (!t) return;
+  if (t.id === 'sqXl'){ s = t.files && t.files[0] ? t.files[0] : null; if (BG.on && s) sqXPick(s); return; }
   if (t.id === 'sqSort'){ SQ.sort = t.value; (function(){ var l = sqSortList(), i; for (i = 0; i < l.length; i++) if (l[i][0] === SQ.sort) SQ.dir = l[i][2]; })(); SQ.lim = SQ_LIM; sqDrawAll(); }
   else if (t.id === 'sqStf'){ SQ.store = t.value; SQ.lim = SQ_LIM; sqDrawList(); }
   else if (a === 'map'){
