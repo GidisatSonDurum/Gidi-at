@@ -1,0 +1,29 @@
+# GEÇİCİ deneme (iş bitince bu dal silinir): ntfy.sh, GitHub sunucusundan (tarayıcı olmadan) gelen istekleri kabul ediyor mu?
+name: ntfy-deneme
+on:
+  push:
+    branches: [ntfy-deneme]
+permissions:
+  contents: read
+jobs:
+  deneme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Dene
+        run: |
+          T="deneme-$(date +%s%N | sha256sum | cut -c1-14)"
+          echo "konu: $T"
+          c() { curl -sS --max-time 20 -o /tmp/o -w '%{http_code}' "$@" 2>/tmp/e; echo; }
+          echo "--- 1) betikten yayın (Origin yok)"
+          echo "HTTP $(c -X POST -H 'Content-Type: text/plain;charset=UTF-8' -d 'deneme-1' "https://ntfy.sh/$T?title=deneme&tags=bar_chart")"; head -c 200 /tmp/o; echo; head -c 200 /tmp/e
+          echo "--- 2) aynı yayın, tarayıcı gibi Origin ile"
+          echo "HTTP $(c -X POST -H 'Origin: https://gidisatsondurum.github.io' -H 'Content-Type: text/plain;charset=UTF-8' -d 'deneme-2' "https://ntfy.sh/$T")"; head -c 200 /tmp/o; echo; head -c 200 /tmp/e
+          echo "--- 3) web push kaydı, Origin yok, GEÇERSİZ gövde (kayıt oluşmaz)"
+          echo "HTTP $(c -X POST -H 'Content-Type: text/plain;charset=UTF-8' -d '{"endpoint":"x"}' https://ntfy.sh/v1/webpush)"; head -c 300 /tmp/o; echo; head -c 200 /tmp/e
+          echo "--- 4) aynı geçersiz kayıt, Origin ile"
+          echo "HTTP $(c -X POST -H 'Origin: https://gidisatsondurum.github.io' -H 'Content-Type: text/plain;charset=UTF-8' -d '{"endpoint":"x"}' https://ntfy.sh/v1/webpush)"; head -c 300 /tmp/o; echo; head -c 200 /tmp/e
+          echo "--- 5) geçmişi oku (1. mesaj saklandı mı)"
+          echo "HTTP $(c "https://ntfy.sh/$T/json?poll=1&since=all")"; head -c 400 /tmp/o; echo
+          echo "--- 6) kullanılan çıkış adresi"
+          curl -sS --max-time 10 https://api.ipify.org || true; echo
