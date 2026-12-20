@@ -101,14 +101,14 @@ table.all td:first-child,table.all th:first-child,table.hm td:first-child,table.
 table.all th:first-child{z-index:4}
 </style></head><body>
 <header>
-<h1><span>Q3 Segment · Şengüller</span><small id="stamp"></small><button id="gear" style="display:none;background:none;border:0;color:#fff;font-size:20px;margin-left:8px">⚙</button></h1>
+<h1><span id="ttl">Q3 Segment · Şengüller</span><small id="stamp"></small><button id="gear" style="display:none;background:none;border:0;color:#fff;font-size:20px;margin-left:8px">⚙</button></h1>
 <select class="sel" id="sy"></select>
 <nav><button id="n1" class="on">Mağazalarım</button><button id="n2">SY Özeti</button></nav>
 </header>
-<div id="up" style="display:none;background:#fff;padding:12px 14px;border-bottom:1px solid var(--line)"><b>Excel yükle</b><div style="font-size:12px;color:var(--mut);margin:4px 0 8px">Q3_Segment_Hepsi.xlsx dosyasını seçin. Okunduktan sonra Yayınla'ya basın.</div><input type="file" id="fi" accept=".xlsx"><div id="pv" class="pv" style="margin:8px 0"></div><button id="oy" style="display:none;padding:10px 16px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-weight:700;font-size:15px">Yayınla</button></div>
+<div id="up" style="display:none;background:#fff;padding:12px 14px;border-bottom:1px solid var(--line)"><b>Excel yükle</b><div style="font-size:12px;color:var(--mut);margin:4px 0 8px">Segment Excel dosyasını (örn. Q3_Segment_Hepsi.xlsx) seçin. Okunduktan sonra Yayınla'ya basın.</div><input type="file" id="fi" accept=".xlsx"><div id="pv" class="pv" style="margin:8px 0"></div><button id="oy" style="display:none;padding:10px 16px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-weight:700;font-size:15px">Yayınla</button></div>
 <main id="app"><div class="card" style="text-align:center;color:var(--mut)">Yükleniyor…</div></main>
 <script>
-document.getElementById('ai').href=document.querySelector('link[rel=icon]').href;let DATA=[];let SYS=[];
+document.getElementById('ai').href=document.querySelector('link[rel=icon]').href;let DATA=[];let SYS=[];let QC='Q3',QP='Q2';
 /* ===== Excel okuyucu (xlsx → veri) ===== */
 async function inflateRaw(u8){const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer())}
 async function zipOpen(buf){
@@ -153,14 +153,22 @@ return rows;
 }
 const numOrNull=x=>(typeof x==='number'&&isFinite(x))?x:null;
 const rnd=o=>typeof o==='number'?Math.round(o*1e4)/1e4:Array.isArray(o)?o.map(rnd):(o&&typeof o==='object')?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,rnd(v)])):o;
-function sufKey(s){
-if(s.includes('Q2'))return 'q2';if(s.includes('Değişim'))return 'chg';if(s.includes('Katsayı'))return 'k';if(s.includes('Puan Dağ'))return 'pd';
+/* Çeyrek adları başlıklardan okunur (Q3 / Q2 → Q4 / Q3 → Q1 / Q4 …): ilk görülen Q-adı bu çeyrek, ondan farklı ilk ad geçen çeyrek.
+   Önceki çeyrek ilk sırada görünürse (Q2, sonra Q3) yer değiştirilir. Hiç Q-adı yoksa eski varsayılan (Q3 / Q2). */
+function qDetect(h2,width){let c='',p='';for(let i=7;i<width;i++){const s=h2[i];if(typeof s!=='string')continue;const m=/Q[1-4]/.exec(s);if(!m)continue;if(!c)c=m[0];else if(m[0]!==c&&!p)p=m[0]}
+if(!c)return ['Q3','Q2',true];
+if(p&&+c[1]%4+1===+p[1]){const t=c;c=p;p=t}
+return [c,p,false]}
+const qPrev=q=>'Q'+((+q[1]+2)%4+1);
+function qSet(){const d0=DATA[0]||{};QC=/^Q[1-4]$/.test(d0.q||'')?d0.q:'Q3';QP=/^Q[1-4]$/.test(d0.pq||'')?d0.pq:qPrev(QC);document.title=QC+' Segment – SY';const e=document.getElementById('ttl');if(e)e.textContent=QC+' Segment · Şengüller'}
+function sufKey(s,qp){
+if(qp&&s.includes(qp))return 'q2';if(s.includes('Değişim'))return 'chg';if(s.includes('Katsayı'))return 'k';if(s.includes('Puan Dağ'))return 'pd';
 if(s.includes('Segm. & Kul'))return 'seg';if(s.includes('Kulvar Ort'))return 'kul';if(s.includes('Kulvar İçi Sıra'))return 'rank';if(s.includes('Metrik Değeri'))return 'val';return s}
 async function excelToData(buf,prog){
 const wb=await xlOpen(buf);
-if(!wb.sheets['Kontrol Düzen'])throw new Error('"Kontrol Düzen" sayfası bulunamadı. Doğru Q3 Segment dosyasını seçtiniz mi?');
+if(!wb.sheets['Kontrol Düzen'])throw new Error('"Kontrol Düzen" sayfası bulunamadı. Doğru Segment dosyasını seçtiniz mi?');
 const kd=await wb.grid('Kontrol Düzen');const h1=kd[0]||[],h2=kd[1]||[];
-const width=Math.max(h1.length,h2.length);const groups=[];let cur=null;
+const width=Math.max(h1.length,h2.length);const QQ=qDetect(h2,width);const groups=[];let cur=null;
 for(let i=7;i<width;i++){const a=h1[i],b=h2[i];if(a){cur={name:a,cols:{}};groups.push(cur)}if(b==null||cur==null)continue;cur.cols[i]=b}
 const out=[];const rows=kd.slice(2).filter(r=>r&&r[0]);
 let k=0;
@@ -175,7 +183,7 @@ for(const row of g){for(let c=9;c<row.length;c++){if(row[c]===':'&&c>=10&&row[c-
 const used=new Set();
 const metrics=groups.map(gr=>{
 const m={n:gr.name};
-for(const [c,suf] of Object.entries(gr.cols))m[sufKey(suf)]=numOrNull(r[c]);
+for(const [c,suf] of Object.entries(gr.cols))m[sufKey(suf,QQ[1])]=numOrNull(r[c]);
 let vals=s100[gr.name];
 if(vals)used.add(gr.name);
 if(!vals){for(const [L,v] of Object.entries(s100)){if(L.startsWith(gr.name.slice(0,8))||gr.name.startsWith(L.slice(0,8))){vals=v;used.add(L);break}}}
@@ -185,9 +193,9 @@ for(const [L,v] of Object.entries(s100)){if(used.has(L)||L==='Contribution'||L==
 const SG=['BLACK','PLATINUM','GOLD+','GOLD','SILVER','BRONZE'];const segTbl=[],ranks=[];
 for(const row of g){if(!row)continue;if(SG.includes(row[3])&&numOrNull(row[4])!=null)segTbl.push({seg:row[3],adet:numOrNull(row[4]),skorAlt:numOrNull(row[5]),upAlt:numOrNull(row[6]),upUst:numOrNull(row[7])});
 const a=numOrNull(row[0]),b=numOrNull(row[1]);if(a!=null&&b!=null&&Number.isInteger(a)&&a>0&&a<1000&&typeof row[0]!=='string')ranks.push([a,Math.round(b*100)/100])}
-out.push({code,kulvar:r[1],segment:r[2],kulvarAdet:r[3],sira:r[4],skor:r[5],analiz:r[6],name:meta['Bayi Adı'],dir:meta['Direktörlük'],bolge:meta['Bölge'],il:meta['İl'],ilce:meta['İlçe'],bm:meta['Bölge Müdürü'],sy:meta['Satış Yöneticisi'],konum:meta['Konum'],metrics,segTbl,ranks});
+out.push({code,kulvar:r[1],segment:r[2],kulvarAdet:r[3],sira:r[4],skor:r[5],analiz:r[6],name:meta['Bayi Adı'],dir:meta['Direktörlük'],bolge:meta['Bölge'],il:meta['İl'],ilce:meta['İlçe'],bm:meta['Bölge Müdürü'],sy:meta['Satış Yöneticisi'],konum:meta['Konum'],metrics,segTbl,ranks,q:QQ[0],pq:QQ[1]||''});
 }
-return rnd(out);
+const R=rnd(out);R.qguess=QQ[2]===true;return R;
 }
 function validData(D){return Array.isArray(D)&&D.length>0&&D.every(d=>d&&d.code&&Array.isArray(d.metrics)&&d.metrics.some(m=>m.n==='ÜRETİM')&&d.metrics.some(m=>m.n==='KALİTE'))}
 /* ===== Firebase (REST) ===== */
@@ -227,7 +235,7 @@ try{
 const D=await excelToData(await f.arrayBuffer(),(a,b)=>{pv.textContent='Okunuyor… '+a+'/'+b});
 if(!validData(D))throw new Error('Veri okunamadı.');
 const sys=new Set(D.map(d=>syName(d.sy)));
-pending=D;pv.innerHTML='<b>'+D.length+' mağaza</b>, '+'okundu. Kontrol edip Yayınla\'ya basın.';
+pending=D;pv.innerHTML='<b>'+D.length+' mağaza</b>, '+esc(D[0].q||'')+' verisi okundu'+(D[0].pq?' (karşılaştırma: '+esc(D[0].pq)+')':'')+'. Kontrol edip Yayınla\'ya basın.'+(D.qguess?' <b style="color:#b45309">⚠ Başlıklarda çeyrek adı (Q1–Q4) bulunamadı, '+esc(D[0].q)+' varsayıldı; dosyayı kontrol edin.</b>':'');
 $('#oy').style.display='';
 }catch(err){pv.className='pv err';pv.textContent='Hata: '+(err&&err.message||err)}
 };
@@ -264,7 +272,7 @@ let state={tab:1,sy:'',seg:'ALL',q:'',sort:'sira',store:null,cmpSort:'skor'};
 const saved=(()=>{try{return localStorage.getItem('sy')}catch(e){return null}})();
 function fillSel(){const s=$('#sy');s.innerHTML=SYS.map(x=>`<option value="${esc(x)}">${esc(x)} (${DATA.filter(d=>d.syk===x).length} mağaza)</option>`).join('');
 if(!SYS.includes(state.sy))state.sy=(saved&&SYS.includes(saved))?saved:SYS[0];s.value=state.sy}
-function setData(D){DATA=D;prep();fillSel();if(state.store&&!DATA.find(d=>d.code===state.store))state.store=null;render()}
+function setData(D){DATA=D;prep();qSet();fillSel();if(state.store&&!DATA.find(d=>d.code===state.store))state.store=null;render()}
 $('#sy').onchange=e=>{state.sy=e.target.value;state.store=null;state.seg='ALL';try{localStorage.setItem('sy',state.sy)}catch(_){}render();scrollTo(0,0)};
 $('#n1').onclick=()=>{state.tab=1;state.store=null;render()};
 $('#n2').onclick=()=>{state.tab=2;render()};
@@ -321,7 +329,7 @@ if(m.k!=null&&m.pd!=null){const g=(m.k100-m.s100)*m.k;gain=g>0?`<div class="gn">
 const rows=[];
 if(m.kul!=null)rows.push(R('Kulvar ortalaması',fmt(n,m.kul)));
 if(m.seg!=null)rows.push(R('Segment+kulvar ort.',fmt(n,m.seg)));
-if(m.q2!=null)rows.push(R('Geçen çeyrek (Q2)',fmt(n,m.q2)));
+if(m.q2!=null)rows.push(R('Geçen çeyrek ('+QP+')',fmt(n,m.q2)));
 if(m.chg!=null&&Math.abs(m.chg)>1e-9)rows.push(R('Geçen çeyreğe göre',`<span class="${m.chg>0?'good':'badc'}">${m.chg>0?'▲ arttı':'▼ düştü'} ${fmtD(n,m.chg)}</span>`));
 if(m.rank!=null)rows.push(R('Kulvarda sıranız',`${m.rank}. <span class="sm">(${d.kulvarAdet} bayi içinde)</span>`));
 if(m.s100!=null)rows.push(R('100 üzerinden puanınız',`${nf(m.s100,0)} <span class="sm">(kulvar ort. ${nf(m.k100,0)})</span>`));
@@ -347,7 +355,7 @@ const known=new Set(['ÜRETİM','KALİTE',...CONTRIB,...QUAL,...Object.values(SU
 const REST=d.metrics.map(m=>m.n).filter(n=>!known.has(n));
 const TABS=['Özet','Üretim','Kalite','Alt kalemler','Sıralama','Tüm tablo'];
 const info=[['Şube',d.sad],['Bayi kodu',d.code],['Bayi adı',d.name],['İl',d.il],['İlçe',d.ilce],['Konum',d.konum],['Bölge',d.bolge],['Direktörlük',d.dir],['Bölge Müdürü',d.bm],['Turkcell SY',d.tsy],['Kulvar',d.kulvar],['Segment',d.segment],['Kulvar bayi adedi',d.kulvarAdet],['Sıra',d.sira+'/'+d.kulvarAdet]].filter(x=>x[1]!=null&&x[1]!=='').map(x=>`<span>${x[0]}: <b>${esc(x[1])}</b></span>`).join('');
-const help=`<div class="help"><b>Kutular nasıl okunur?</b> Büyük rakam sizin Q3 değeriniz. Altında kulvar (benzer mağazalar) ortalaması, geçen çeyrek ve sıranız var. <b>Skora katkısı</b>, bu kalemin mağaza skorunuza kaç puan eklediğidir; <b>ağırlığı</b> o kalemin skordaki payıdır.</div>`;
+const help=`<div class="help"><b>Kutular nasıl okunur?</b> Büyük rakam sizin ${QC} değeriniz. Altında kulvar (benzer mağazalar) ortalaması, geçen çeyrek ve sıranız var. <b>Skora katkısı</b>, bu kalemin mağaza skorunuza kaç puan eklediğidir; <b>ağırlığı</b> o kalemin skordaki payıdır.</div>`;
 const segT=(d.segTbl||[]);const rk=(d.ranks||[]);
 const p0=`<section><div class="kpis"><div class="kpi"><div class="l">Mağaza skoru</div><div class="v">${nf(d.skor,1)}</div><div class="s">Kulvarda ${d.sira}. / ${d.kulvarAdet}</div></div><div class="kpi"><div class="l">Segment</div><div class="v" style="font-size:18px;padding-top:6px">${segBadge(d.segment)}</div><div class="s">${esc(d.kulvar)}</div></div><div class="kpi"><div class="l">Üretim bloğu</div><div class="v">${nf(C.pd,1)}</div><div class="s">skorun %58'i · en fazla 58</div></div><div class="kpi"><div class="l">Kalite bloğu</div><div class="v">${nf(Q.pd,1)}</div><div class="s">skorun %42'si · en fazla 42</div></div></div>
 <div class="card"><h2>Skor nasıl oluşuyor?</h2><div style="display:flex;justify-content:space-between;font-size:13px"><span>Üretim (Contribution)</span><b>${nf(C.pd,1)} / 58</b></div><div class="meter"><i style="width:${Math.min(100,C.pd/0.58)}%;background:var(--pri)"></i></div><div style="display:flex;justify-content:space-between;font-size:13px"><span>Kalite (Quality)</span><b>${nf(Q.pd,1)} / 42</b></div><div class="meter"><i style="width:${Math.min(100,Q.pd/0.42)}%;background:var(--acc)"></i></div><div class="note">Mağaza skoru = Üretim puanı + Kalite puanı. Çubuk, bloğun alabileceği en yüksek puana göre doluluğu gösterir.</div></div>
@@ -358,7 +366,7 @@ const p2=`<section>${help}<div class="mg">${QUAL.map(n=>mcard(d,n,SUBS[n])).join
 const p3=`<section>${help}<div class="mg">${REST.map(n=>mcard(d,n)).join('')}</div></section>`;
 const p4=`<section><div class="card"><h2>Kulvardaki sıralama (skor)</h2>${rk.length?`<table><tr><th>Sıra</th><th>Mağaza skoru</th></tr>${rk.map(r=>`<tr class="${r[0]===d.sira?'me':''}"><td>${r[0]}${r[0]===d.sira?' ← siz':''}</td><td>${nf(r[1],2)}</td></tr>`).join('')}</table><div class="note">Kulvarın birincisi, sizin çevrenizdeki bayiler ve sonuncusu.</div>`:'<div class="note">Bu veri eski sürümle yüklenmiş. Excel\'i ⚙ ile yeniden yükleyip Yayınla\'ya basın.</div>'}</div><div class="card"><h2>Segment limitleri</h2>${segT.length?`<div class="wrap"><table><tr><th>Segment</th><th>Kulvardaki bayi</th><th>Skor alt limiti</th><th>Üretim puanı alt limiti</th><th>Üretim puanı üst limiti</th></tr>${segT.map(s=>`<tr class="${s.seg===d.segment?'me':''}"><td>${segBadge(s.seg)}</td><td>${s.adet==null?'–':s.adet}</td><td>${s.skorAlt==null?'–':nf(s.skorAlt,2)}</td><td>${s.upAlt==null?'–':nf(s.upAlt,0)}</td><td>${s.upUst==null?'–':nf(s.upUst,0)}</td></tr>`).join('')}</table></div><div class="note">Bir üst segmente çıkmak için skor alt limitini geçmeniz gerekir.</div>`:'<div class="note">Bu veri eski sürümle yüklenmiş. Excel\'i ⚙ ile yeniden yükleyip Yayınla\'ya basın.</div>'}</div></section>`;
 const allN=d.metrics.map(m=>m.n);
-const p5=`<section><div class="card"><h2>Excel'deki tüm başlıklar</h2><div class="wrap" style="max-height:72vh;overflow:auto"><table class="all"><tr><th>Kalem</th><th>Q3 Metrik Değeri</th><th>Q3 Kulvar Ort.</th><th>Q3 Segm. &amp; Kul. Ort.</th><th>Kulvar İçi Sıra</th><th>100'lük Puan</th><th>Kulvar Ort. (100'lük)</th><th>Metrik Puan Dağ.</th><th>Metrik Katsayı</th><th>Q2 Metrik Değeri</th><th>Değişim +/-</th></tr>${allN.map(n=>trow(d,n)).join('')}</table></div><div class="note">Excel'deki sütun başlıklarının aynısı. Sağa kaydırarak tümünü görebilirsiniz.</div></div></section>`;
+const p5=`<section><div class="card"><h2>Excel'deki tüm başlıklar</h2><div class="wrap" style="max-height:72vh;overflow:auto"><table class="all"><tr><th>Kalem</th><th>${QC} Metrik Değeri</th><th>${QC} Kulvar Ort.</th><th>${QC} Segm. &amp; Kul. Ort.</th><th>Kulvar İçi Sıra</th><th>100'lük Puan</th><th>Kulvar Ort. (100'lük)</th><th>Metrik Puan Dağ.</th><th>Metrik Katsayı</th><th>${QP} Metrik Değeri</th><th>Değişim +/-</th></tr>${allN.map(n=>trow(d,n)).join('')}</table></div><div class="note">Excel'deki sütun başlıklarının aynısı. Sağa kaydırarak tümünü görebilirsiniz.</div></div></section>`;
 return `<div class="sbar"><div class="r1"><div><button class="bk" id="bk">‹ ${esc(d.syk)} şubeleri</button><div class="nm">${esc(d.sad)}</div><div class="sub" style="font-size:12px;color:var(--mut)">${esc(d.ilce||d.il)} · ${esc(d.konum)}</div><div style="margin-top:4px">${segBadge(d.segment)}</div></div><div class="big">${nf(d.skor,1)}<small>mağaza skoru</small></div></div><div class="info">${info}</div><div class="an ${c}" style="padding:6px 8px;border-radius:8px;font-size:12px;margin-bottom:6px">${esc(d.analiz||'')}</div><div class="tabs">${TABS.map((t,i)=>`<button data-pn="${i}" class="${i===0?'on':''}">${t}</button>`).join('')}</div></div><div class="pan" id="pan">${p0}${p1}${p2}${p3}${p4}${p5}</div>`;
 }
 function compare(){
