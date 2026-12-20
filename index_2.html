@@ -5008,7 +5008,8 @@ function extract(wb, opt){
   var ay = H.v('V2'), gun = H.v('V3'), toplam = H.v('V4');
   if (H.v('AC1') !== ay || H.v('AC2') !== gun || H.v('AC3') !== toplam) bad('HEDEF dönem hücreleri (V2:V4 ve AC1:AC3) tutmuyor');
   if (typeof ay !== 'string' || MONTHS.indexOf(ay) < 0) bad('HEDEF!V2 ay adı anlaşılamadı: ' + ay);
-  if (typeof gun !== 'number' || typeof toplam !== 'number' || !(gun >= 1) || !(toplam >= gun)) bad('HEDEF çalışılan/toplam gün anlaşılamadı: ' + gun + ' / ' + toplam);
+  if (typeof gun === 'number' && typeof toplam === 'number' && gun < 1 && toplam >= 1) bad('HEDEF sayfasında çalışılan gün 0 görünüyor (' + gun + ' / ' + toplam + '). Ay yeni başladıysa henüz tamamlanmış gün yok; dosya çalışılan gün en az 1 olunca (ayın 2. günü) yüklenebilir.');
+  else if (typeof gun !== 'number' || typeof toplam !== 'number' || !(gun >= 1) || !(toplam >= gun)) bad('HEDEF çalışılan/toplam gün anlaşılamadı: ' + gun + ' / ' + toplam);
   var dm = /(\d{2})\.(\d{2})\.(\d{4})/.exec(GN.str('B2')), dl = /AY SONUNA (\d+) GÜN KALDI/.exec(GN.str('E8'));
   if (!dm) bad('Günlük!B2 tarihi okunamadı'); if (!dl) bad('Günlük!E8 “AY SONUNA n GÜN KALDI” metni okunamadı');
   if (P.length) throw new XlError('Excel\'den dönem bilgisi okunamadı.', P);
