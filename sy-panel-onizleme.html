@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>SY Panel (önizleme)</title>
+<link rel="icon" href="icon-sy-panel.png"><link rel="apple-touch-icon" href="icon-sy-panel.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SY Panel Önizleme"><meta name="theme-color" content="#070A18">
+<style>html{touch-action:manipulation}input,textarea{font-size:16px!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#070A18;color:#F2F5FF;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column}
+/* Üst alan: Gidişat ana uygulamasındaki gibi koyu zemin; başlıklar yan yana, seçili olan renkli hapta; alt başlıklar küçük seçicide */
+#top{flex:none;position:relative;z-index:5;padding:calc(7px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 7px calc(8px + env(safe-area-inset-left));background:radial-gradient(120% 150% at 50% -45%,#141C52 0%,rgba(7,10,24,0) 70%),#070A18;border-bottom:1px solid rgba(140,160,255,.3);box-shadow:0 6px 16px rgba(0,0,0,.28)}
+#in{max-width:640px;margin:0 auto}
+#r1{display:flex;align-items:center;gap:6px}
+#tabs{position:relative;display:flex;flex:1;min-width:0;padding:3px;border-radius:15px;background:rgba(255,255,255,.06);border:1px solid rgba(140,160,255,.3)}
+.tab{position:relative;z-index:1;flex:1 1 auto;min-width:0;padding:10px 3px;border:0;border-radius:12px;background:none;font:inherit;font-size:clamp(10.5px,2.95vw,11.5px);font-weight:780;line-height:1.1;color:#B7C1E3;text-align:center;cursor:pointer;transition:color .3s}
+.tab[aria-selected="true"]{color:#fff}
+#tabs:not(.pl) .tab[aria-selected="true"]{background:rgba(255,255,255,.14)}
+#tabs.pl .tab[aria-selected="true"]{color:#06101C}
+.tab:active{transform:scale(.96)}
+#pill{position:absolute;z-index:0;top:3px;bottom:3px;left:0;width:0;border-radius:12px;background:linear-gradient(90deg,#3CD7FF,#8B7BFF);box-shadow:0 0 16px rgba(60,215,255,.55);opacity:0}
+#tabs.pl #pill{opacity:1}
+#tabs.an #pill{transition:transform .38s cubic-bezier(.3,.9,.3,1),width .38s cubic-bezier(.3,.9,.3,1)}
+#sr{display:none;margin-top:7px}
+#sr.on{display:block}
+#sg{display:inline-flex;padding:2px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(140,160,255,.3)}
+#sg button{display:inline-flex;align-items:center;padding:8px 13px;border:0;border-radius:9px;background:none;font:inherit;font-size:12.5px;font-weight:780;line-height:1.1;color:#B7C1E3;white-space:nowrap;cursor:pointer}
+#sg button.on{color:#06101C;background:linear-gradient(90deg,#3CD7FF,#8B7BFF);box-shadow:0 0 14px rgba(60,215,255,.45)}
+#fr{flex:1;min-height:0;width:100%;border:0;background:#fff}
+@media (prefers-reduced-motion:reduce){#tabs.an #pill,.tab{transition:none}}
+/* Bildirim zili ve penceresi */
+#bell{position:relative;flex:none;width:40px;height:40px;padding:0;border-radius:13px;border:1px solid rgba(140,160,255,.3);background:rgba(255,255,255,.06);color:#B7C1E3;display:grid;place-items:center;cursor:pointer}
+#bell svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#bell:active{transform:scale(.94)}
+#bell[hidden]{display:none!important}
+#bell.on{color:#06101C;border-color:transparent;background:linear-gradient(90deg,#3CD7FF,#8B7BFF);box-shadow:0 0 14px rgba(60,215,255,.45)}
+#bell i{position:absolute;top:6px;right:7px;width:8px;height:8px;border-radius:50%;background:#3CD7FF;box-shadow:0 0 0 2px #0B1030;display:none}
+#bell.nu i{display:block}
+#ns{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(3,5,14,.62)}
+#ns.on{display:flex}
+#nsc{width:100%;max-width:520px;max-height:88%;overflow:auto;-webkit-overflow-scrolling:touch;background:#0E1330;border:1px solid rgba(140,160,255,.3);border-bottom:0;border-radius:20px 20px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+#nsg{width:38px;height:4px;border-radius:2px;background:rgba(183,193,227,.35);margin:2px auto 10px}
+#nsh{display:flex;align-items:center;justify-content:space-between}
+#nsh h2{margin:0;font-size:17px;font-weight:800}
+#nsx{width:34px;height:34px;border:0;border-radius:10px;background:rgba(255,255,255,.08);color:#B7C1E3;font:inherit;font-size:22px;line-height:1;cursor:pointer}
+.nsp{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:#C9D2F0}
+.nsp b{color:#F2F5FF;font-weight:750}
+.nsr{display:flex;align-items:center;justify-content:space-between;margin:12px 0 2px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(140,160,255,.2);font-size:13.5px;color:#C9D2F0}
+.chip{padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12.5px;font-weight:800;color:#B7C1E3}
+.chip.ok{background:linear-gradient(90deg,#3CD7FF,#8B7BFF);color:#06101C}
+.nb{display:block;width:100%;margin-top:10px;padding:13px 14px;border:0;border-radius:13px;font:inherit;font-size:14.5px;font-weight:800;color:#06101C;background:linear-gradient(90deg,#3CD7FF,#8B7BFF);cursor:pointer}
+.nb.g{color:#C9D2F0;background:rgba(255,255,255,.08)}
+.nb:active{transform:scale(.98)}
+.nb:disabled{opacity:.55}
+#nsm{margin-top:10px;font-size:13px;line-height:1.4}
+#nsm.ok{color:#7CE8B0}
+#nsm.er{color:#FF9AA2}
+</style><script>(function(){var f=function(e){try{e.preventDefault()}catch(x){}};try{document.addEventListener('gesturestart',f,{passive:false});document.addEventListener('gesturechange',f,{passive:false});document.addEventListener('gestureend',f,{passive:false})}catch(e){}})();</script></head><body>
+<div id="top"><div id="in"><div id="r1"><div id="tabs" role="tablist" aria-label="Başlıklar"></div><button id="bell" type="button" aria-label="Bildirimler" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i aria-hidden="true"></i></button></div>
+<div id="sr"><div id="sg" role="tablist" aria-label="Alt başlıklar"></div></div></div></div>
+<iframe id="fr" title="Uygulama"></iframe>
+<div id="ns" role="dialog" aria-modal="true" aria-labelledby="nst"><div id="nsc"><div id="nsg"></div><div id="nsh"><h2 id="nst">Bildirimler</h2><button id="nsx" type="button" aria-label="Kapat">×</button></div><div id="nsb"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search);
+const LS={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* Bağlantıdaki anahtarlar bir kez cihaza kaydedilir; sonraki açılışlarda link kısa olsa da çalışır. */
+const okKey=s=>/^[a-z0-9]{20,64}$/.test(s||'');
+['k','m'].forEach(n=>{const v=Q.get(n);if(okKey(v))LS.set('hub_'+n,v)});
+const gkq=Q.get('gk');if(gkq&&/^GK1~/.test(gkq)){LS.set('hub_gk',gkq);LS.set('sorgu_gk',gkq)}
+const K=()=>okKey(Q.get('k'))?Q.get('k'):LS.get('hub_k'), M=()=>okKey(Q.get('m'))?Q.get('m'):LS.get('hub_m');
+const GK=()=>LS.get('hub_gk')||LS.get('sorgu_gk');
+const ADMIN=()=>okKey(M())||Q.get('a')==='1';
+function src(id){
+  const a=ADMIN()?'a=1':'';const j=x=>x.filter(Boolean).join('&');
+  switch(id){
+    case 'tk': return 'tk-sy-icerik.html?'+j(['k='+K(),M()?'m='+M():'']);
+    case 'cihaz': return 'aylik-cihaz-gelirleri.html?'+a;
+    case 'getiren': return 'gelir-getirenler.html?'+a;
+    case 'tfs': return 'sorgu.html?'+j(['tip=tfs',a,GK()?'gk='+encodeURIComponent(GK()):'']);
+    case 'sol': return 'sorgu.html?'+j(['tip=sol',a,GK()?'gk='+encodeURIComponent(GK()):'']);
+    case 'sd': return 'sabit-destek.html?'+a;
+    case 'seg': return 'q3-segment-sy.html?'+a;
+    case 'dash': return 'sube-dashboard.html?'+a;
+  }
+}
+/* BAŞLIKLAR: yeni bir uygulama eklemek için bu listeye bir satır eklemek yeter. Başlıklar üstte yan yana durur.
+   Alt başlığı olan başlık (alt:[…]) seçilince altında küçük seçici çıkar; olmayan başlık uygulamayı doğrudan açar. */
+const MENU=[
+ {ad:'Tüm Kalemler',id:'tk'},
+ {ad:'Cihaz Gelirleri',id:'cihaz'},
+ {ad:'Gelir Getirenler',id:'getiren'},
+ {ad:'Sorgu',alt:[{ad:'TFŞ Sorgu',id:'tfs'},{ad:'SOL Sorgu',id:'sol'}]},
+ {ad:'Raporlar',alt:[{ad:'Sabit Destek',id:'sd'},{ad:'Segment',id:'seg'},{ad:'Dashboard',id:'dash'}]}
+];
+const NAMES={};MENU.forEach(g=>{if(g.id)NAMES[g.id]=g.ad;(g.alt||[]).forEach(a=>NAMES[a.id]=g.ad+' · '+a.ad)});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let cur='';const lastSub={};
+const groupOf=id=>MENU.findIndex(g=>g.id===id||(g.alt||[]).some(a=>a.id===id));
+function drawTabs(){
+  $('tabs').innerHTML='<i id="pill" aria-hidden="true"></i>'+MENU.map((g,i)=>'<button class="tab" role="tab" data-g="'+i+'" aria-selected="false">'+esc(g.ad)+'</button>').join('');
+}
+/* Renkli hapı seçili başlığın altına, alt başlık seçicisini de seçili başlığın hizasına yerleştirir. */
+function place(){
+  const tabs=$('tabs'),t=tabs.querySelector('.tab[aria-selected="true"]'),p=$('pill');
+  if(!t||!t.offsetWidth)return;
+  p.style.width=t.offsetWidth+'px';p.style.transform='translateX('+t.offsetLeft+'px)';tabs.classList.add('pl');
+  const sr=$('sr'),sg=$('sg');
+  if(sr.classList.contains('on')){
+    sg.style.marginLeft='0px';
+    const rw=tabs.getBoundingClientRect().right-sr.getBoundingClientRect().left,sw=sg.offsetWidth,c=t.getBoundingClientRect().left+t.offsetWidth/2-sr.getBoundingClientRect().left;
+    sg.style.marginLeft=Math.round(Math.max(0,Math.min(c-sw/2,rw-sw)))+'px';
+  }
+}
+/* Uygulamayı iframe'e "replace" ile yükler: geçmişe fazladan kayıt eklenmez. */
+function setFrame(id){const f=$('fr'),u=src(id);f.title=NAMES[id]||'Uygulama';try{f.contentWindow.location.replace(u)}catch(e){f.src=u}}
+function show(id,noHash){
+  if(!NAMES[id])id='tk';
+  if(id===cur)return;
+  const gi=groupOf(id),g=MENU[gi];cur=id;
+  $('tabs').querySelectorAll('.tab').forEach((t,i)=>t.setAttribute('aria-selected',i===gi?'true':'false'));
+  const sr=$('sr'),sg=$('sg');
+  if(g.alt){lastSub[gi]=id;sg.innerHTML=g.alt.map(a=>'<button role="tab" data-id="'+a.id+'" aria-selected="'+(a.id===id)+'"'+(a.id===id?' class="on"':'')+'>'+esc(a.ad)+'</button>').join('');sr.classList.add('on')}
+  else{sr.classList.remove('on');sg.innerHTML=''}
+  setFrame(id);
+  document.title=NAMES[id]+' · SY Panel';
+  if(!noHash){try{history.replaceState(null,'','#'+id)}catch(e){}}
+  place();
+}
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;const gi=+b.dataset.g,g=MENU[gi];
+  if(g.id)show(g.id);else if(groupOf(cur)!==gi)show(lastSub[gi]||g.alt[0].id)};
+$('sg').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)show(b.dataset.id)};
+window.addEventListener('hashchange',()=>{const id=(location.hash||'').slice(1);if(NAMES[id])show(id,true)});
+window.addEventListener('resize',place);
+if(window.ResizeObserver)new ResizeObserver(place).observe($('tabs'));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+/* ===== BİLDİRİM: yayınlama olunca telefona kısa haber (Web Push, kendi bildirim aracımız) =====
+   Ana Gidişat uygulamasındaki düzenin aynısı: haberi bildirim aracımız (Google Apps Script) gönderir, sw-sy.js bu uygulamanın adı ve simgesiyle gösterir.
+   Konu adı SY bağlantı kodundan (k) türer, kodun kendisi dışarı çıkmaz. Bildirimde gelir rakamı olmaz. */
+const PN=(()=>{
+  const NTFY='https://ntfy.sh',SW='sw-sy.js',EVERY=12*3600*1000;
+  /* ntfy.sh 16 Aralık 2026'dan beri başka web sitelerinin sayfalarından gelen kayıt ve gönderimi reddediyor (HTTP 403).
+     Bu yüzden bildirim, kendi bildirim aracımız üzerinden gider (Google Apps Script web uygulaması, bildirim-araci/Code.gs):
+     araç telefonlara Web Push'u kendisi gönderir. Araç adresi (RELAY) boşsa bildirim KAPALI kalır: zil gizli, hiçbir yere istek gitmez. */
+  const RELAY='';   /* önizleme: bildirim kapalı, hiçbir yere istek gitmez */
+  const OFF=!RELAY;
+  const SC=new URL('tum-kalemler-sy.html',location.href).pathname;
+  const VAPID='BD6p3nGGWImvojnjj9rSca7sjHXhj6ZFyytausZtJdvpxUGZIHTUVPH8lEBjEtPkSvIjLN8LX2XoPwFF_1jde2s';   /* bildirim aracımızın herkese açık VAPID anahtarı (özel anahtar yalnızca araçta durur) */
+  const PV=2;         /* kayıt sürümü: 2 = kendi aracımız. Eski (ntfy) kayıtlı telefonlar uygulama açılınca kendiliğinden yeniden kaydolur */
+  const ios=()=>{const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&(navigator.maxTouchPoints||0)>1)};
+  const standalone=()=>{try{return navigator.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)}catch(e){return false}};
+  const perm=()=>{try{return window.Notification?Notification.permission:'denied'}catch(e){return 'denied'}};
+  const hex=b=>Array.prototype.map.call(new Uint8Array(b),x=>('0'+x.toString(16)).slice(-2)).join('');
+  const st=()=>{try{const o=JSON.parse(LS.get('sy_push')||'null');return o&&typeof o==='object'?o:null}catch(e){return null}};
+  const on=()=>!!st()&&perm()==='granted';
+  /* '' = bu pencerede olur; değilse nedeni */
+  const why=()=>{
+    if(!/^https?:$/.test(location.protocol)||window.isSecureContext===false)return 'adres';
+    if(ios()&&!standalone())return 'ios';
+    if(!navigator.serviceWorker||!window.PushManager||!window.Notification||!window.Uint8Array||!window.TextEncoder||!window.crypto||!crypto.subtle)return ios()?'ioseski':'eski';
+    if(!K())return 'kod';
+    return '';
+  };
+  const WHY={
+    ios:"iPhone'da bildirim yalnızca ana ekrana eklenen uygulamadan çalışır. Paylaş düğmesi → «Ana Ekrana Ekle» → Ekle. Sonra SY Panel'i o simgeden açıp buraya tekrar gelin.",
+    ioseski:"Bunun için iPhone'un iOS 16.4 veya daha yeni olması gerekir.",
+    adres:'Uygulama internet adresinden açılmalı (dosya olarak değil).',
+    eski:'Bu tarayıcı uygulama bildirimini desteklemiyor. Chrome kullanın.',
+    kod:'Bildirim için size gönderilen bağlantının tamamını (kodlu olanı) açın.'
+  };
+  const denied=()=>ios()?'Bildirim izni kapalı. iPhone Ayarlar → Bildirimler → SY Panel → Bildirimlere İzin Ver.':"Bildirim izni kapalı. Adres çubuğundaki kilit simgesine dokunup Bildirimler'e izin verin, sonra tekrar deneyin.";
+  function err(e){
+    const n=e&&e.name,s=e&&e.status,c=e&&e.cause?' (kod: '+e.cause+')':'';
+    if(n==='ntfy'){
+      if(!s)return 'Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.';
+      if(s===429)return 'Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.';
+      if(s>=500)return 'Bildirim sunucusuna şu an ulaşılamıyor. Biraz sonra tekrar deneyin.';
+      if(s===409)return 'Uygulama güncel değil. Kapatıp yeniden açın, sonra tekrar deneyin.';
+      return 'Bildirim kaydı kabul edilmedi ('+s+'). Biraz sonra tekrar deneyin.';
+    }
+    if(n==='NotAllowedError')return denied();
+    if(n==='sw')return 'Bildirim dosyası (sw-sy.js) açılamadı. tum-kalemler-sy.html ile aynı yere yüklenmiş olmalı.'+c;
+    if(n==='abone')return 'Bildirim kaydı yapılamadı. İnternetinizi kontrol edip tekrar deneyin.'+c;
+    return 'Bildirim açılamadı. Tekrar deneyin.'+(n?' (kod: '+n+')':'');
+  }
+  /* Konular: biri herkesin dinlediği (yayınlama haberi), biri yalnızca bu telefonun (deneme bildirimi). */
+  function personal(){let p=LS.get('sy_tp');if(!/^[0-9a-f]{24}$/.test(p)){const a=new Uint8Array(12);crypto.getRandomValues(a);p=hex(a);LS.set('sy_tp',p)}return p}
+  const topics=()=>crypto.subtle.digest('SHA-256',new TextEncoder().encode('sy-ntfy:'+K())).then(b=>['sy-'+hex(b).slice(0,24),'syt-'+personal()]);
+  function vkey(s){const p='===='.slice(0,(4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+  function sameKey(s,k){try{const o=s.options&&s.options.applicationServerKey;if(!o)return true;const a=new Uint8Array(o);if(a.length!==k.length)return false;for(let i=0;i<a.length;i++)if(a[i]!==k[i])return false;return true}catch(e){return true}}
+  /* bildirim dosyasını kaydet, çalışır olmasını bekle */
+  function regSW(){return new Promise((res,rej)=>{
+    let done=false;const tm=setTimeout(()=>fin({name:'sw',cause:'zaman'}),20000);
+    function fin(e,r){if(done)return;done=true;clearTimeout(tm);e?rej(e):res(r)}
+    try{navigator.serviceWorker.register(SW,{scope:SC}).then(r=>{
+      if(r.active)return fin(null,r);
+      const w=r.installing||r.waiting;if(!w)return fin({name:'sw',cause:'yok'});
+      const chk=()=>{if(w.state==='activated')fin(null,r);else if(w.state==='redundant')fin({name:'sw',cause:'redundant'})};
+      w.addEventListener('statechange',chk);chk();
+    },e=>fin({name:'sw',cause:e&&e.name}))}catch(e){fin({name:'sw',cause:e&&e.name})}
+  })}
+  /* var olan aboneliği al; yoksa (ya da anahtarı eskiyse) yenisini oluştur. force: kayıt sürümü eskiyse (ntfy anahtarıyla yapılmış abonelik) baştan kurulur */
+  function subscribe(r,force){
+    const k=vkey(VAPID);
+    return r.pushManager.getSubscription().then(s=>{
+      if(s&&!force&&sameKey(s,k))return s;
+      return (s?s.unsubscribe():Promise.resolve(true)).then(()=>r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k}));
+    }).catch(e=>{throw e&&e.name==='NotAllowedError'?e:{name:'abone',cause:e&&e.name}});
+  }
+  /* aracıya tek JSON isteği (text/plain gider: tarayıcı ön istek yapmaz). {ok: araç ntfy.sh'ın kabul ettiğini bildirdi mi, st: durum kodu} */
+  function relay(obj){return new Promise(res=>{
+    const x=new XMLHttpRequest();
+    try{x.open('POST',RELAY,true);x.timeout=20000;x.setRequestHeader('Content-Type','text/plain;charset=UTF-8');
+      x.onreadystatechange=()=>{if(x.readyState!==4)return;let j=null;if(x.status>=200&&x.status<300){try{j=JSON.parse(x.responseText)}catch(e){}}res({ok:!!(j&&j.ok===true),st:j&&j.status?j.status:x.status})};
+      x.ontimeout=()=>res({ok:false,st:0});x.onerror=()=>res({ok:false,st:0});x.send(JSON.stringify(obj))}catch(e){res({ok:false,st:0})}
+  })}
+  /* abonelik kaydı (POST) / silme (DELETE). Konu listesi her kayıtta baştan yazılır. */
+  function post(method,body){if(RELAY)return relay({op:'reg',m:method,endpoint:body.endpoint,auth:body.auth,p256dh:body.p256dh,topics:body.topics,k:VAPID});return new Promise(res=>{
+    const x=new XMLHttpRequest();
+    try{x.open(method,NTFY+'/v1/webpush',true);x.timeout=15000;x.setRequestHeader('Content-Type','text/plain;charset=UTF-8');
+      x.onreadystatechange=()=>{if(x.readyState===4)res({ok:x.status>=200&&x.status<300,st:x.status})};
+      x.ontimeout=()=>res({ok:false,st:0});x.onerror=()=>res({ok:false,st:0});x.send(JSON.stringify(body))}catch(e){res({ok:false,st:0})}
+  })}
+  function send(topic,title,body,tag){if(RELAY)return relay({op:'pub',topic:topic,title:title,msg:body,tags:tag}).then(o=>o.ok);return new Promise(res=>{
+    const x=new XMLHttpRequest();
+    try{x.open('POST',NTFY+'/'+topic+'?title='+encodeURIComponent(title)+'&tags='+encodeURIComponent(tag),true);x.timeout=15000;x.setRequestHeader('Content-Type','text/plain;charset=UTF-8');
+      x.onreadystatechange=()=>{if(x.readyState===4)res(x.status>=200&&x.status<300)};
+      x.ontimeout=()=>res(false);x.onerror=()=>res(false);x.send(body)}catch(e){res(false)}
+  })}
+  /* kayıt + abonelik + araca bildirim. Eş zamanlı çağrılar sıraya girer (biri aboneliği iptal edip yeniden kurarken diğeri karışmasın);
+     her çağrı durumu kendi sırası gelince okur. */
+  let chain=Promise.resolve();
+  function sync(){const p=chain.then(sync1);chain=p.catch(()=>{});return p}
+  function sync1(){
+    let sb;const s0=st(),force=!s0||s0.v!==PV;      /* eski sürümle yapılmış kayıt: aboneliği yeni anahtarla baştan kur */
+    return regSW().then(r=>subscribe(r,force)).then(s=>{sb=s;return topics()}).then(tp=>{
+      const j=sb.toJSON?sb.toJSON():null,k=j&&j.keys;
+      if(!sb.endpoint||!k||!k.auth||!k.p256dh)throw{name:'abone',cause:'anahtar'};
+      return post('POST',{endpoint:sb.endpoint,auth:k.auth,p256dh:k.p256dh,topics:tp}).then(o=>{
+        if(!o.ok)throw{name:'ntfy',status:o.st};
+        LS.set('sy_push',JSON.stringify({t:Date.now(),tp:tp.join(','),v:PV}));
+        return tp;
+      });
+    });
+  }
+  /* izin penceresi: dokunuşun içinde, hiçbir şey beklemeden çağrılmalı (iPhone şartı) */
+  function askPerm(cb){let done=false;const fin=p=>{if(!done){done=true;cb(p)}};try{const r=Notification.requestPermission(fin);if(r&&r.then)r.then(fin,()=>fin('default'))}catch(e){fin('default')}}
+  function msg(t,ok){const m=$('nsm');if(m){m.className=ok===true?'ok':ok===false?'er':'';m.textContent=t}}
+  function bell(){const b=$('bell'),o=on();b.classList.toggle('on',o);b.classList.toggle('nu',!o&&!LS.get('sy_seen'));b.setAttribute('aria-pressed',o?'true':'false')}
+  function draw(){
+    const w=why(),o=on();let h='<p class="nsp">Excel yayınlandığında telefonunuza kısa bir haber gelir, örneğin <b>“Cihaz Gelirleri: 16 Aralık verisi yayında”</b>. Bildirimde gelir rakamı olmaz.</p>';
+    h+='<div class="nsr"><span>Bu telefonda</span><b class="chip'+(o?' ok':'')+'">'+(o?'Açık':'Kapalı')+'</b></div>';
+    if(o)h+='<button class="nb" type="button" data-a="test">Deneme bildirimi gönder</button><button class="nb g" type="button" data-a="off">Bildirimleri kapat</button>';
+    else if(w)h+='<p class="nsp">'+esc(WHY[w]||'')+'</p>';
+    else if(perm()==='denied')h+='<p class="nsp">'+esc(denied())+'</p>';
+    else h+='<button class="nb" type="button" data-a="on">Bildirimleri aç</button>';
+    h+='<div id="nsm" role="status" aria-live="polite"></div>';
+    $('nsb').innerHTML=h;
+  }
+  function enable(){
+    const w=why();
+    if(w){msg(WHY[w]||'',false);return}
+    if(perm()==='denied'){msg(denied(),false);return}
+    msg('İzin isteniyor…',null);
+    askPerm(p=>{
+      if(p!=='granted'){msg(p==='denied'?denied():'İzin verilmedi. Tekrar «Bildirimleri aç»a dokunup «İzin Ver»i seçin.',false);return}
+      msg('Kaydediliyor…',null);
+      sync().then(()=>{LS.set('sy_off','');draw();bell();msg('Açıldı. Şimdi «Deneme bildirimi gönder»e basın.',true)},e=>msg(err(e),false));
+    });
+  }
+  function disable(){
+    LS.set('sy_push','');LS.set('sy_off','1');draw();bell();msg('Kapatılıyor…',null);
+    const fin=()=>msg('Kapatıldı. Bu telefona artık bildirim gelmez.',true);
+    try{navigator.serviceWorker.getRegistration(SC).then(r=>{
+      if(!r||!r.pushManager)return;
+      return r.pushManager.getSubscription().then(s=>{if(!s)return;return post('DELETE',{endpoint:s.endpoint}).then(()=>s.unsubscribe())});
+    }).then(fin,fin)}catch(e){fin()}
+  }
+  function test(){
+    msg('Gönderiliyor…',null);
+    sync().then(tp=>send(tp[1],'SY Panel','Deneme bildirimi: telefonunuza geldiyse hazırsınız.','sy-deneme')).then(
+      ok=>msg(ok?'Gönderildi. Telefonu kilitleyin; birkaç saniye içinde bildirim gelmeli.':'Gönderilemedi. İnternetinizi kontrol edip tekrar deneyin.',ok),
+      e=>msg(err(e),false));
+  }
+  /* iPhone'da ana ekran uygulaması olarak açılması (ve bildirim alabilmesi) için manifest; başlangıç adresi bağlantı kodlarını taşır
+     (ana ekran uygulamasının saklama alanı Safari'den ayrıdır; kod adreste gelmezse bağlantı kaybolurdu). */
+  function mf(){
+    try{
+      if(!/^https?:$/.test(location.protocol)||!window.Blob||!window.URL||!URL.createObjectURL||document.querySelector('link[rel="manifest"]'))return;
+      const root=location.origin+location.pathname.replace(/[^\/]*$/,''),page=location.origin+location.pathname,q=[];
+      if(K())q.push('k='+K());if(M())q.push('m='+M());if(Q.get('a')==='1')q.push('a=1');if(GK())q.push('gk='+encodeURIComponent(GK()));
+      const m={name:'SY Panel',short_name:'SY Panel',lang:'tr',start_url:page+(q.length?'?'+q.join('&'):''),scope:root,display:'standalone',background_color:'#070A18',theme_color:'#070A18',icons:[{src:root+'icon-sy-panel.png',sizes:'512x512',type:'image/png',purpose:'any'}]};
+      const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
+    }catch(e){}
+  }
+  const open=()=>{draw();$('ns').classList.add('on');LS.set('sy_seen','1');bell()};
+  const close=()=>$('ns').classList.remove('on');
+  $('bell').onclick=open;$('nsx').onclick=close;$('ns').onclick=e=>{if(e.target===$('ns'))close()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  $('nsb').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;if(a==='on')enable();else if(a==='off')disable();else if(a==='test')test()};
+  /* Bildirim kapalıysa pencere kendiliğinden açılır (yalnız telefon/tablet), açana kadar her açılışta hatırlatır.
+     İzni tarayıcı yalnızca kişinin kendi dokunuşuyla ve onayıyla verdirir, zorla açılamaz. Kişi kendisi kapattıysa bir daha sorulmaz;
+     izin tamamen reddedilmişse (yalnız telefon ayarlarından düzelir) günde bir kez hatırlatılır. */
+  function nudge(){
+    try{
+      if(!K()||on()||LS.get('sy_off'))return;
+      if(!(ios()||(window.matchMedia&&matchMedia('(pointer: coarse)').matches)))return;
+      const w=why();if(w&&w!=='ios')return;
+      if(!w&&perm()==='denied'){const d=new Date().toDateString();if(LS.get('sy_nd')===d)return;LS.set('sy_nd',d)}
+      setTimeout(()=>{if(!$('ns').classList.contains('on'))open()},1000);
+    }catch(e){}
+  }
+  /* uygulama her açıldığında */
+  /* bildirim kapalıyken: zili gizle; bu cihazda daha önce kurulamadan kalmış kayıt varsa temizle */
+  function off(){
+    try{$('bell').hidden=true}catch(e){}
+    try{
+      if(!navigator.serviceWorker)return;
+      navigator.serviceWorker.getRegistration(SC).then(r=>{
+        if(!r)return;
+        return Promise.resolve(r.pushManager&&r.pushManager.getSubscription()).then(x=>x&&x.unsubscribe()).catch(()=>{}).then(()=>r.unregister());
+      }).catch(()=>{});
+    }catch(e){}
+  }
+  function boot(){
+    mf();
+    if(OFF){off();return}
+    try{navigator.serviceWorker.onmessage=e=>{const d=e&&e.data;if(d&&d.sy==='git'&&typeof d.tab==='string'&&Object.prototype.hasOwnProperty.call(NAMES,d.tab))show(d.tab)}}catch(e){}
+    const s=st();
+    if(s&&!why()){
+      if(perm()!=='granted')LS.set('sy_push','');   /* izin geri alınmış */
+      else topics().then(tp=>{
+        if(s.v===PV&&s.tp===tp.join(',')&&Date.now()-(s.t||0)<EVERY)return;   /* kaydı en çok 12 saatte bir tazele; sürüm eskiyse hemen yenile */
+        setTimeout(()=>{sync().then(bell,()=>{})},3000);
+      },()=>{});
+    }
+    bell();nudge();
+  }
+  return{boot};
+})();
+drawTabs();
+{const h=(location.hash||'').slice(1);show(NAMES[h]?h:'tk')}
+requestAnimationFrame(()=>requestAnimationFrame(()=>$('tabs').classList.add('an')));
+PN.boot();
+</script></body></html>
