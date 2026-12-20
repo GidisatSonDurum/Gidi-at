@@ -511,18 +511,27 @@ async function parse(wb){
      Düzeni uyanlar arasından en yeni (yıl, ay, gün) olan okunur. */
   const tum=[...wb.names,...wb.hiddenNames];
   const aday=tum.filter(n=>/VERİ/.test(tU(n))&&!ATLA.test(tU(n)));
-  if(!aday.length)throw new Error('"… Veri" sayfası bulunamadı (örnek: "Kasım Veri"). Dosyadaki sayfalar: '+wb.names.join(', ')+(wb.hiddenNames.length?' · gizli: '+wb.hiddenNames.join(', '):''));
+  if(!aday.length)throw new Error('"… Veri" sayfası bulunamadı (örnek: "Ocak Veri"). Dosyadaki sayfalar: '+wb.names.join(', ')+(wb.hiddenNames.length?' · gizli: '+wb.hiddenNames.join(', '):''));
   const oku=[];for(const n of aday){const cc=await wb.sheet(n);oku.push({n,c:cc,e:duzenHata(cc,n)})}
   const uyan=oku.filter(x=>!x.e.length).sort((a,b)=>yenilik(b.c)-yenilik(a.c));
   if(!uyan.length)return{D:null,preview:'',errors:oku[0].e,warns:wn};
   const sn=uyan[0].n,c=uyan[0].c;
   if(uyan.length>1)wn.push('Dosyada birden fazla veri sayfası var ('+uyan.map(x=>x.n).join(', ')+'); en yeni tarihli olan "'+sn+'" okundu.');
+  /* Yıl atlaması: okunan sayfadan (ör. Aralık) sonraki aya (Ocak/Şubat) ait ama AYNI ya da daha eski yılı yazan bir sayfa varsa yıl hücresi (H12) güncellenmemiş olabilir. */
+  {const cm=MAYLAR.indexOf(tU(c(8,8))),cy=c(12,8);
+   uyan.slice(1).forEach(x=>{const xm=MAYLAR.indexOf(tU(x.c(8,8))),xy=x.c(12,8),ileri=(xm-cm+12)%12;
+    if(cm>=0&&xm>=0&&xm<cm&&ileri>=1&&ileri<=2&&num(xy)&&num(cy)&&xy<=cy)wn.push('"'+x.n+'" sayfası '+cy+' yılından sonraki aya ('+x.c(8,8)+') ait görünüyor ama yılı (H12) '+xy+' yazıyor; bu yüzden "'+sn+'" okundu. Yeni yıl için H12 hücresini güncellediniz mi?')})}
   const n=c(5,8),d1=c(6,8),d2=c(7,8),year=c(12,8),str=r=>String(c(r,8)==null?'':c(r,8)).trim();
   [['H5 (ay gün sayısı)',n],['H6 (1. veri günü)',d1],['H7 (2. veri günü)',d2],['H12 (yıl)',year]].forEach(([k,v])=>{if(!num(v))er.push(k+' sayı değil.')});
   const month=str(8),prev=str(9),prevTo=str(10),prev2=str(11);
   [['H8 (ay adı)',month],['H9 (önceki ay adı)',prev],['H10 (önceki ay, -e hali)',prevTo],['H11 (2 ay önceki ay adı)',prev2]].forEach(([k,v])=>{if(!v)er.push(k+' boş.')});
   if(num(n)&&num(d1)&&num(d2)&&!(d1>=1&&d1<d2&&d2<=n))er.push('Gün girdileri tutarsız: 1. veri günü < 2. veri günü ≤ ay gün sayısı olmalı (bulunan: '+d1+', '+d2+', '+n+').');
   if(er.length)return{D:null,preview:'',errors:er,warns:wn};
+  /* Veri tarihi (H12 yıl, H8 ay, H7 gün) bugüne uygun mu? Yeni yılda yıl hücresi (H12) güncellenmeden kalabilir. */
+  {const mi=MAYLAR.indexOf(tU(month));
+   if(mi>=0){const dt=new Date(year,mi,d2),fark=Math.round((Date.now()-dt.getTime())/86400000);
+    if(fark>45)wn.push('Veri tarihi '+d2+' '+month+' '+year+' görünüyor, bugünden '+fark+' gün önce. Yıl (H12) ya da ay (H8) güncellenmemiş olabilir.');
+    else if(fark<-2)wn.push('Veri tarihi '+d2+' '+month+' '+year+' görünüyor, bugünden sonraki bir gün. Yıl (H12) ya da ay (H8) yanlış olabilir.')}}
   const rows=[],seen=new Set();let tr=null;
   for(let r=5;r<400;r++){
     const nm=c(r,1);
@@ -544,8 +553,13 @@ async function parse(wb){
   tot.forEach((x,k)=>{if(!num(x))er.push('Genel Toplam satırı '+String.fromCharCode(66+k)+' sütunu sayı değil.');else if(Math.abs(x-sums[k])>0.5)er.push('Genel Toplam satırı '+String.fromCharCode(66+k)+' sütununda fark var: Excel '+TL(x)+', şubelerin toplamı '+TL(sums[k])+'.')});
   // Excel'in kendi rapor tablosuyla birebir karşılaştırma
   const tabl=tum.filter(n=>/TABLO/.test(tU(n))&&!/ARŞ[İI]V/.test(tU(n)));
-  const tn=tabl.find(n=>tU(n).includes(tU(month)))||tabl[0];let chk='';
-  if(!tn){wn.push('Excel\'de rapor tablosu sayfası ("… Tablo") bulunamadı; hesaplar Excel tablosuyla karşılaştırılamadı.')}
+  /* Ay adı taşıyan tablo sayfası aranır; yoksa yalnızca ay adı taşımayan TEK bir "Tablo" sayfası kullanılır.
+     Başka ayın tablosuyla (ör. Ocak verisine "16 Aralık Tablo") karşılaştırma yapılmaz: anlamsız bir "uyuşmuyor" hatası verirdi. */
+  const ayKey=tU(month),baskaAy=n=>MAYLAR.some(a=>a!==ayKey&&tU(n).includes(a));
+  let tn=tabl.find(n=>tU(n).includes(ayKey));
+  if(!tn){const ay0=tabl.filter(n=>!baskaAy(n));if(ay0.length===1)tn=ay0[0]}
+  let chk='';
+  if(!tn){wn.push(tabl.length?'Excel\'de "'+month+'" ayının rapor tablosu sayfası ("… '+month+' Tablo") yok (bulunan: '+tabl.join(', ')+'); hesaplar Excel tablosuyla karşılaştırılamadı.':'Excel\'de rapor tablosu sayfası ("… Tablo") bulunamadı; hesaplar Excel tablosuyla karşılaştırılamadı.')}
   else{
     const t=await wb.sheet(tn),bad=[];let cnt=0;
     cc.R.forEach((r,k)=>{

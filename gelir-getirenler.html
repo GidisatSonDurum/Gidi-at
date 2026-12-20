@@ -480,7 +480,18 @@ const colL=n=>n<=26?String.fromCharCode(64+n):'A'+String.fromCharCode(64+n-26);
 function valid(D){return !!(D&&D.day&&D.b&&BL.every(b=>D.b[b.k]&&Array.isArray(D.b[b.k].rows)&&D.b[b.k].rows.length))}
 const statusText=D=>D.day+' verisi';
 const nv=x=>num(x)?x:null;
-function sheetKey(n){const m=/^\s*(\d{1,2})\s+(\S+)\s+TEK SAYFA\s*$/.exec(tU(n));if(!m)return null;const mi=MON.indexOf(m[2]);return mi<0?null:{d:+m[1],m:mi,v:mi*100+ +m[1]}}
+const MONN=MON.map(NN);
+function sheetKey(n){const m=/^\s*(\d{1,2})\s+(\S+)\s+TEK SAYFA\s*$/.exec(NN(n));if(!m)return null;const mi=MONN.indexOf(m[2]);return mi<0?null:{d:+m[1],m:mi,v:mi*100+ +m[1]}}
+/* Sekme adlarında yıl yok: yıl sınırında "29 Aralık" ile "2 Ocak" aynı dosyada olabilir. Bulunan ayları dairesel dizer:
+   en büyük boşluktan sonraki ay dizinin başıdır (Aralık → Ocak). Tek ay ya da eşit boşlukta eski sıra (Ocak…Aralık) korunur. */
+function monthPos(ms){
+  const u=[...new Set(ms)].sort((a,b)=>a-b),pos={},k=u.length;
+  if(k<2){u.forEach((m,i)=>{pos[m]=i});return pos}
+  let best=-1,bi=k-1;
+  for(let i=0;i<k;i++){const g=(u[(i+1)%k]-u[i]+12)%12;if(g>best||(g===best&&i===k-1)){best=g;bi=i}}
+  for(let j=0;j<k;j++)pos[u[(bi+1+j)%k]]=j;
+  return pos;
+}
 function readBlocks(c,er,tag){
   const out={},hdr={};let tr=null;
   for(let r=4;r<400;r++)if(tU(c(r,3))==='TOPLAM'){tr=r;break}
@@ -506,8 +517,9 @@ function readBlocks(c,er,tag){
 function metric(b,x){return b.k==='el'?x.adet:x.gelir}
 async function parse(wb){
   const er=[],wn=[];
-  const cand=wb.names.map(n=>({n,k:sheetKey(n)})).filter(x=>x.k).sort((a,b)=>b.k.v-a.k.v);
-  if(!cand.length)throw new Error('"… Kasım Tek Sayfa" biçiminde bir rapor sekmesi bulunamadı. Dosyadaki sayfalar: '+wb.names.join(', '));
+  const cand=wb.names.map(n=>({n,k:sheetKey(n)})).filter(x=>x.k);
+  const mpos=monthPos(cand.map(x=>x.k.m));cand.forEach(x=>{x.k.v=mpos[x.k.m]*100+x.k.d});cand.sort((a,b)=>b.k.v-a.k.v);
+  if(!cand.length)throw new Error('"<gün> <ay> Tek Sayfa" biçiminde (örn. "2 Ocak Tek Sayfa") bir rapor sekmesi bulunamadı. Dosyadaki sayfalar: '+wb.names.join(', '));
   const cur=cand[0],prevS=cand[1]||null;
   const c=await wb.sheet(cur.n),R=readBlocks(c,er,cur.n);
   if(!R||er.length)return{D:null,preview:'',errors:er,warns:wn};
