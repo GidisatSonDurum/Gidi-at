@@ -101,13 +101,24 @@ const SD_SEG=['BLACK','PLATINUM','GOLD+','GOLD','SILVER','BRONZE'];
 const tU=s=>String(s==null?'':s).trim().toLocaleUpperCase('tr');
 function validData(D){return !!(D&&D.meta&&Array.isArray(D.rows)&&D.rows.length>0&&typeof D.meta.built==='string')}
 function titleOf(D){const p=D.meta.built.split('-'),M=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];return 'Sabit Destek · '+(+p[2])+' '+M[+p[1]-1]}
-function injectData(app,D){const a=app.indexOf('var DATA = ')+11,b=app.indexOf(';\n',a);return app.slice(0,a)+JSON.stringify(D).replace(/</g,'\\u003c')+app.slice(b)}
+/* Şablondaki dönem yazıları (Q3'26 / Q4'26) Excel'deki dönem başlıklarına çevrilir; eski yayınlarda alan yoksa Q3'26 / Q4'26 kalır.
+   Yalnız şablon kısmına uygulanır, veri (JSON) kısmına dokunulmaz. Tek geçişte yapılır: Q3→Q4 yapıp sonra Q4→Q1 yapmak yanlış sonuç verirdi. */
+function qLab(D){const m=D.meta||{};return{a:m.qa||"Q3'26",b:m.qb||"Q4'26"}}
+function injectData(app,D){
+  const a=app.indexOf('var DATA = ')+11,b=app.indexOf(';\n',a),q=qLab(D);
+  const fix=s=>(q.a==="Q3'26"&&q.b==="Q4'26")?s:s.replace(/Q([34])(\\?)'26/g,(m,d,bs)=>{const L=d==='3'?q.a:q.b;return bs?L.replace(/'/g,"\\'"):L});
+  return fix(app.slice(0,a))+JSON.stringify(D).replace(/</g,'\\u003c')+fix(app.slice(b));
+}
 async function parseExcel(wb,fname,cur){
  const sh=wb.sheets.find(s=>tU(s.name)==='SEGMENTLER');
  if(!sh)throw new Error('"SEGMENTLER" sayfası bulunamadı. Dosyadaki sayfalar: '+wb.sheets.map(s=>s.name).join(', '));
  const cell=await wb.sheet(sh.name),er=[],warns=[],rows=[];
  if(tU(cell(2,2))!=='KOD'||tU(cell(2,3))!=='ŞUBE'||tU(cell(2,4))!=='GK')er.push('Başlık satırı (2. satır) beklenen düzende değil: KOD / ŞUBE / GK');
- if(String(cell(2,5)||'').trim()!=="Q3'26"||String(cell(2,6)||'').trim()!=="Q4'26")er.push("Dönem başlıkları Q3'26 / Q4'26 değil. Uygulamadaki başlıklar bu döneme göre yazıldı; yeni dönem için güncelleme gerekir.");
+ /* Dönem başlıkları (E2, F2): "Q3'26" biçiminde ve F2, E2'den sonraki çeyrek olmalı (ör. Q4'26 → Q1'27); uygulamadaki yazılar bunlara göre değişir */
+ const qn=v=>{const m=/^Q([1-4])['’](\d{2})$/.exec(String(v==null?'':v).trim().toUpperCase());return m?{q:+m[1],y:+m[2],t:'Q'+m[1]+"'"+m[2]}:null};
+ const qa=qn(cell(2,5)),qb=qn(cell(2,6));
+ if(!qa||!qb)er.push('Dönem başlıkları (E2 ve F2) "Q3\'26" biçiminde değil (bulunan: "'+(cell(2,5)||'boş')+'" / "'+(cell(2,6)||'boş')+'").');
+ else if(qb.y*4+qb.q!==qa.y*4+qa.q+1)er.push('Dönem başlıkları ardışık değil: E2 "'+qa.t+'", F2 "'+qb.t+'" (F2, E2\'den hemen sonraki çeyrek olmalı).');
  const num=x=>typeof x==='number'&&isFinite(x);
  const seen={};
  for(let r=3;r<=400;r++){
@@ -124,11 +135,11 @@ async function parseExcel(wb,fname,cur){
  if(rows.length<40)er.push('Şube sayısı beklenenden az: '+rows.length);
  if(er.length>12){const n=er.length;er.length=12;er.push('… ve '+(n-12)+' hata daha')}
  const d=new Date(),p2=n=>String(n).padStart(2,'0');
- const data={meta:{file:fname,sheet:sh.name,built:d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),hdrQ3Total:String(cell(2,14)||'').trim()},rows};
+ const data={meta:{file:fname,sheet:sh.name,qa:qa?qa.t:undefined,qb:qb?qb.t:undefined,built:d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),hdrQ3Total:String(cell(2,14)||'').trim()},rows};
  const fm=n=>Math.round(n).toLocaleString('tr-TR');
  const t3=rows.reduce((a,r)=>a+(num(r.t3)?r.t3:0),0),t4=rows.reduce((a,r)=>a+(num(r.t4)?r.t4:0),0);
  if(cur&&cur.rows&&cur.rows.length!==rows.length)warns.push('Şube sayısı değişti: yayındaki '+cur.rows.length+', yeni '+rows.length);
- return {data,errors:er,warns,summary:'<b>'+esc(fname)+'</b><br>'+rows.length+' şube · Toplam Q3\'26: '+fm(t3)+' ₺ · Q4\'26: '+fm(t4)+' ₺<br>Bu iki toplamı Excel\'deki toplam sütunlarıyla karşılaştırabilirsiniz.'};
+ return {data,errors:er,warns,summary:'<b>'+esc(fname)+'</b><br>'+rows.length+' şube · Toplam '+(qa?qa.t:'1. dönem')+': '+fm(t3)+' ₺ · '+(qb?qb.t:'2. dönem')+': '+fm(t4)+' ₺<br>Bu iki toplamı Excel\'deki toplam sütunlarıyla karşılaştırabilirsiniz.'};
 }
 
 const $=id=>document.getElementById(id);
