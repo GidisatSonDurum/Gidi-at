@@ -531,7 +531,10 @@ async function parse(wb){
   {const mi=MAYLAR.indexOf(tU(month));
    if(mi>=0){const dt=new Date(year,mi,d2),fark=Math.round((Date.now()-dt.getTime())/86400000);
     if(fark>45)wn.push('Veri tarihi '+d2+' '+month+' '+year+' görünüyor, bugünden '+fark+' gün önce. Yıl (H12) ya da ay (H8) güncellenmemiş olabilir.');
-    else if(fark<-2)wn.push('Veri tarihi '+d2+' '+month+' '+year+' görünüyor, bugünden sonraki bir gün. Yıl (H12) ya da ay (H8) yanlış olabilir.')}}
+    else if(fark<-2)wn.push('Veri tarihi '+d2+' '+month+' '+year+' görünüyor, bugünden sonraki bir gün. Yıl (H12) ya da ay (H8) yanlış olabilir.');
+    /* Ay sonu tahmini = gerçekleşen / veri günü × H5; H5 ayın gerçek gün sayısıyla (Şubat 28/29, Nisan 30…) uyuşmuyorsa tüm tahminler sessizce kayar. */
+    const gercekGun=new Date(year,mi+1,0).getDate();
+    if(n!==gercekGun)wn.push('H5 (ay gün sayısı) '+n+' yazıyor ama '+month+' '+year+' '+gercekGun+' gün çıkar; ay sonu tahminleri H5\'e göre hesaplandığı için '+(n>gercekGun?'olduğundan yüksek':'olduğundan düşük')+' çıkar.')}}
   const rows=[],seen=new Set();let tr=null;
   for(let r=5;r<400;r++){
     const nm=c(r,1);
