@@ -79,8 +79,11 @@ async function xlOpen(buf){
 }
 function xlBuild(cell,gun,baslik){
  const keys=['sp','iot','term','akt','aks','swdo','akg','sol','rekont','egyg','mma','sabit'];
- const row=r=>{const a=[];for(let c=5;c<=16;c++)a.push(cell(r,c));return a};
- const subeler=[];for(let r=4;r<=57;r++)subeler.push({sy:cell(r,2),kod:cell(r,3),ad:cell(r,4),v:row(r),durum:cell(r,17)});
+ /* Değer sütunları 3. satırdaki başlıktan bulunur: "DEĞ." (değişim) sütunları veri sayılmaz. */
+ const cols=[];let dc=0;for(let c=5;c<=60;c++){const h=String(cell(3,c)??'').trim().toLocaleUpperCase('tr');if(h==='DURUM'){dc=c;break}if(h&&!h.includes('DEĞ'))cols.push(c)}
+ if(cols.length!==12)throw new Error('3. satırda 12 kalem başlığı bekleniyordu, '+cols.length+' bulundu');
+ const row=r=>cols.map(c=>cell(r,c));
+ const subeler=[];for(let r=4;r<=57;r++)subeler.push({sy:cell(r,2),kod:cell(r,3),ad:cell(r,4),v:row(r),durum:dc?cell(r,dc):null});
  const lab=['985 ORTALAMASI','639 ORTALAMASI','1469 ORTALAMASI','ŞİRKET ORTALAMASI','TR ORTALAMASI'];
  const ort=lab.map((l,i)=>({ad:l,v:row(58+i)}));
  const sy=[];for(let r=66;r<=71;r++)sy.push({ad:cell(r,4),n:cell(r,3),v:row(r)});
