@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="icon-512.png" id="ic1">
 <link rel="apple-touch-icon" href="icon-512.png" id="ic2">
 <link rel="manifest" id="mf">
-<title>Şube Gidişat · Sade önizleme</title>
+<title>Şube Gidişat · Yeni sürüm önizleme</title>
 <script>
 /* Önizleme (yalnız bakmak için): link «…&onizle=m» (müdür) ya da «…&onizle=p» (personel). Gerçek veriler okunur; HİÇBİR ŞEY yazılmaz, bildirim gitmez. */
 var PRV = (function(){ var s = String(location.search), m = /[?&]onizle=(m|p)(?=[&#]|$)/.exec(s); if (m) return m[1]; if (/[?&]bolge=/.test(s) || /[?&]s=bolge(?=[&#]|$)/.test(s)) return 'b'; return /[?&#]gk=/.test(s + String(location.hash)) ? 'm' : ''; })();
@@ -4727,6 +4727,12 @@ html.sade .shh .wav{background:none;box-shadow:inset 0 0 0 2.5px var(--cy)}
 
 /* önizleme çubuğu: daha sakin */
 html.sade #prvBar{background:rgba(70,80,110,.9);font-weight:600;font-size:11px;box-shadow:none;opacity:.92}
+/* ---- Adil sıralama (önizleme): Genel % rengi ve «n/11 hedefte» satırı ---- */
+.pscore.good,.pscore.warn,.pscore.bad,.stscore.good,.stscore.warn,.stscore.bad{color:var(--c);text-shadow:0 0 16px var(--cg)}
+.phit{margin-top:1px;font-size:calc(10.5px*var(--fz,1));line-height:1.25;font-weight:650;color:var(--ink2);white-space:nowrap}
+html.sade .pscore.good,html.sade .pscore.warn,html.sade .pscore.bad,html.sade .stscore.good,html.sade .stscore.warn,html.sade .stscore.bad{color:var(--c);text-shadow:none}
+html[data-theme="light"] .pscore.good,html[data-theme="light"] .pscore.warn,html[data-theme="light"] .pscore.bad,html[data-theme="light"] .stscore.good,html[data-theme="light"] .stscore.warn,html[data-theme="light"] .stscore.bad{text-shadow:none}
+.tg-lbl small.tg-min{margin-left:8px;font-size:calc(11.5px*var(--fz,1));font-weight:600;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -6654,9 +6660,16 @@ function pv(k, m){ return k === 'aksesuar' ? m.pr * 100 : m.p; }
 function stOf(k, m){ if (m.nt) return ''; var p = pv(k, m); return p >= 100 ? 'good' : (p >= 90 ? 'warn' : 'bad'); }
 var ST = { good:{t:'Hedefte', i:'check'}, warn:{t:'Sınırda', i:'dash'}, bad:{t:'Geride', i:'down'} };
 var GCAP = 140;                                                            /* genel yüzde: her başlık en fazla %140 sayılır, fazlası sayılmaz */
+/* ADİL SIRALAMA (önizleme): üst sınır %100; madalya/taç/podyum/ödül yalnız Genel % >= MEDAL_MIN olana */
+var MEDAL_MIN = 90;
+function adil(){ try { return !!PF.adil; } catch(e){ return false; } }
+function gcap(){ return adil() ? 100 : GCAP; }
+function okAv(av){ return !adil() || av >= MEDAL_MIN - 1e-9; }              /* av: Genel % sayı */
+function earned(S, n){ return okAv(n ? S / n : 0); }
+function gstat(S, n){ return n ? (S / n >= 99.95 ? 'good' : (S / n >= MEDAL_MIN ? 'warn' : 'bad')) : ''; }
 function score(p, keys){
   var S = 0, n = 0, c = { good:0, warn:0, bad:0 };
-  keys.forEach(function(k){ var m = p.m[k]; if (m.nt) return; S += Math.min(GCAP, m.p); n++; c[stOf(k, m)]++; });
+  keys.forEach(function(k){ var m = p.m[k]; if (m.nt) return; S += Math.min(gcap(), m.p); n++; c[stOf(k, m)]++; });
   return { S:S, n:n, c:c };
 }
 function fg(g){ return g.n ? f1(g.S, g.n) : '–'; }
@@ -6722,11 +6735,12 @@ function medal(rank){
 function ringHTML(f){
   return '<svg class="ring" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><circle class="rb" cx="28" cy="28" r="25.5"/><circle class="rf" data-r="' + f + '" cx="28" cy="28" r="25.5" pathLength="100"/></svg>';
 }
-function setBadge(w, rank, frac){
-  var label, ring = frac == null ? '' : ringHTML(frac);
-  w.innerHTML = ring + '<span class="rk' + (rank >= 1 && rank <= 3 ? ' t' + rank : '') + '">' + rank + '</span>'; label = rank + '. sıra';
+function setBadge(w, rank, frac, ok){                                       /* ok === false: sıra numarası görünür ama madalya/altın yok (adil sıralama) */
+  var label, ring = frac == null ? '' : ringHTML(frac), top = ok !== false && rank >= 1 && rank <= 3;
+  w.innerHTML = ring + '<span class="rk' + (top ? ' t' + rank : '') + '">' + rank + '</span>'; label = rank + '. sıra';
   w.setAttribute('role', 'img'); w.setAttribute('aria-label', label); w.setAttribute('data-rank', rank);
-  fxBadge(w, rank);
+  if (ok === false) w.setAttribute('data-e', '0'); else w.removeAttribute('data-e');
+  fxBadge(w, top ? rank : 0);
 }
 
 /* ---------- kutu dolumu, çubuklar ve sayaçlar ---------- */
@@ -6889,6 +6903,7 @@ function buildCard(o, idx, store){
   var c = { root:root, btn:btn, body:body, bdg:$('.bdg', btn), score:$('.pscore', btn) };
   var g = score(o, ALL);
   setCu(c.score, fg(g), g.n ? g.S / g.n : 0, 'pct1');
+  if (adil() && g.n){ c.score.classList.add(gstat(g.S, g.n)); $('.psc', btn).insertAdjacentHTML('beforeend', '<span class="phit">' + g.c.good + '/' + g.n + ' hedefte</span>'); }
   btn.addEventListener('click', function(){ setOpen(c, btn.getAttribute('aria-expanded') !== 'true'); });
   return c;
 }
@@ -6906,8 +6921,8 @@ function buildList(){
   var made = V.kisiler.map(function(p, i){ return buildCard(p, i, false); });
   gi.forEach(function(o, pos){
     var p = V.kisiler[o.i], c = made[o.i], g = score(p, ALL);
-    setBadge(c.bdg, o.rank, g.n ? g.S / g.n / 100 : 0);
-    if (o.rank >= 1 && o.rank <= 3) c.root.classList.add('r' + o.rank);
+    setBadge(c.bdg, o.rank, g.n ? g.S / g.n / 100 : 0, earned(g.S, g.n));
+    if (earned(g.S, g.n) && o.rank >= 1 && o.rank <= 3) c.root.classList.add('r' + o.rank);
     c.root.style.setProperty('--i', Math.min(pos + 1, 10));
     c.btn.setAttribute('aria-label', o.rank + '. sıra, ' + p.adT + ', genel ' + fg(g) + '. Ayrıntılar için dokunun.');
     list.appendChild(c.root); CARDS.push(c); phMark(c.root, p.adT, '');
@@ -6930,6 +6945,7 @@ function buildStore(){
     + '<span class="stcn" role="img" aria-label="' + c.good + ' başlık hedefte, ' + c.warn + ' sınırda, ' + c.bad + ' geride">' + cn('good', c.good) + cn('warn', c.warn) + cn('bad', c.bad) + '</span>'
     + '<b class="stscore cu" id="stscore"></b></div>' + tilesHTML(s, true) + '</div>';
   setCu($('#stscore'), fg(g), g.n ? g.S / g.n : 0, 'pct1');
+  if (adil() && g.n) $('#stscore').classList.add(gstat(g.S, g.n));
   kpInit('#store');
 }
 
@@ -6970,12 +6986,12 @@ function buildStoreG(){
 function buildListG(gi){
   var list = $('#listG');
   gi.forEach(function(o, pos){
-    var p = V.kisiler[o.i];
-    var root = el('section', 'pc dc stg' + (o.rank <= 3 ? ' r' + o.rank : ''));
+    var p = V.kisiler[o.i], gg = score(p, ALL), okg = earned(gg.S, gg.n);
+    var root = el('section', 'pc dc stg' + (okg && o.rank <= 3 ? ' r' + o.rank : ''));
     root.setAttribute('data-i', o.i); root.setAttribute('aria-label', p.adT + ', bugün yapılması gereken');
     root.style.setProperty('--i', Math.min(pos + 1, 10));
     root.innerHTML = '<div class="dhead"><span class="bdg"></span><span class="pname">' + esc(p.adT) + '</span></div>' + dRows(p);
-    setBadge($('.bdg', root), o.rank);
+    setBadge($('.bdg', root), o.rank, null, okg);
     list.appendChild(root); phMark(root, p.adT, '');
   });
 }
@@ -8404,7 +8420,7 @@ function readCard(card){
     extras[k] = { st:stOfEl(t), v:dtxt(t, '.txv'), sub:dtxt(t, '.txs'), a:dtxt(t, '.txa'), c:dtxt(t, '.txc'), ic:ic ? ic.outerHTML : '' };
   });
   var bg = card.querySelector('.bdg');
-  return { idx:card.getAttribute('data-i'), rank:bg ? (+bg.getAttribute('data-rank') || 0) : 0, name:dtxt(card, '.pname'), genel:dtxt(card, '.pscore'), cells:cells, extras:extras, sico:ico ? ico.outerHTML : '' };
+  return { idx:card.getAttribute('data-i'), rank:bg ? (+bg.getAttribute('data-rank') || 0) : 0, ok:!(bg && bg.getAttribute('data-e') === '0'), name:dtxt(card, '.pname'), genel:dtxt(card, '.pscore'), cells:cells, extras:extras, sico:ico ? ico.outerHTML : '' };
 }
 function tbCell(o, k){
   var st, v, s, ic, c, pc;
@@ -8423,8 +8439,8 @@ function tbRow(o, i, isS){
   var p = o.name.split(' '), a = p.length < 2 ? o.name : p.slice(0, -1).join(' '), b = p.length < 2 ? '' : p[p.length - 1];
   if (isS){ a = 'Şube'; b = 'gidişatı'; }
   var rk = isS ? 0 : (o.rank || (i + 1));                          /* kartlardaki sıra (eşit başarıda aynı sıra) */
-  var bd = isS ? '<span class="bd sb">' + (o.sico || '') + '</span>' : '<span class="bd r' + (rk <= 3 ? rk : 0) + '">' + rk + '</span>';
-  return '<div role="group" class="tbr' + (isS ? ' sube' : '') + (!isS && rk <= 3 ? ' top' + rk : '') + '" aria-label="' + hh((isS ? 'Şube gidişatı' : rk + '. sıra, ' + o.name) + ', genel ' + o.genel + '.') + '">'
+  var tp = rk <= 3 && o.ok !== false, bd = isS ? '<span class="bd sb">' + (o.sico || '') + '</span>' : '<span class="bd r' + (tp ? rk : 0) + '">' + rk + '</span>';
+  return '<div role="group" class="tbr' + (isS ? ' sube' : '') + (!isS && tp ? ' top' + rk : '') + '" aria-label="' + hh((isS ? 'Şube gidişatı' : rk + '. sıra, ' + o.name) + ', genel ' + o.genel + '.') + '">'
     + '<span class="tbn">' + bd + '<span class="nm"><b>' + hh(a) + '</b><i>' + hh(b) + '</i></span></span>'
     + '<span class="tbg"><b>' + hh(o.genel.replace('%', '')) + '</b></span>'
     + TB_COLS.map(function(c){ return tbCell(o, c[0]); }).join('')
@@ -8452,13 +8468,13 @@ function buildTable(){
 var K5 = ['sw', 'rekont', 'sol', 'akg', 'egyg'], L5 = ['SW', 'REKONT', 'SOL', 'AKG', 'EGYG'];
 function krRow(name, o){
   var g = score(o, K5);
-  return { name:name, avg:fg(g), cells:K5.map(function(k){ var m = o.m[k]; return m.nt ? { nt:1 } : { h:m.hT, g:m.gT, pT:m.pT, st:stOf(k, m) }; }) };
+  return { name:name, avg:fg(g), ok:earned(g.S, g.n), cells:K5.map(function(k){ var m = o.m[k]; return m.nt ? { nt:1 } : { h:m.hT, g:m.gT, pT:m.pT, st:stOf(k, m) }; }) };
 }
 function buildKrt(){
   var v = $('#viewKrt'), b = M.bugun, dd = pad2(b.gun) + '.' + pad2(b.ayNo) + '.' + String(M.yil).slice(2), h, items, sube = krRow('Şube', V.sube);
   var cell = function(c){ return c.nt ? '<span class="bc"><span class="bl">hedef yok</span></span>'
     : '<span class="bc ' + c.st + '"><span class="bl">hedef <b>' + hh(c.h) + '</b></span><span class="bl">gerç. <b>' + hh(c.g) + '</b></span><span class="bp' + (String(c.pT).length >= 5 ? ' l5' : '') + '">' + hh(c.pT) + '</span></span>'; };
-  var nameCell = function(r, rk){ return '<span class="bn">' + (rk ? '<span class="rk' + (rk <= 3 ? ' t' + rk : '') + '">' + rk + '</span>' : '') + '<span class="bt"><b>' + hh(r.name) + '</b><i' + (String(r.avg).length >= 6 ? ' class="l6"' : (String(r.avg).length === 5 ? ' class="l5"' : '')) + '>' + hh(r.avg) + '</i></span></span>'; };
+  var nameCell = function(r, rk){ return '<span class="bn">' + (rk ? '<span class="rk' + (rk <= 3 && r.ok !== false ? ' t' + rk : '') + '">' + rk + '</span>' : '') + '<span class="bt"><b>' + hh(r.name) + '</b><i' + (String(r.avg).length >= 6 ? ' class="l6"' : (String(r.avg).length === 5 ? ' class="l5"' : '')) + '>' + hh(r.avg) + '</i></span></span>'; };
   items = rankBy(function(q){ var g = score(q, K5); return [g.n ? g.S / g.n : 0]; });
   h = '<div class="bhd"><b>Kritik Başlıklar' + fxInfoSpan() + '</b><span>' + dd + ' · ' + M.gun + '/' + M.toplam + '. gün</span></div>'
     + '<p class="bnote">Her kutuda <b>hedef</b>, <b>gerçekleşen</b> ve ay sonu tahmin <b>yüzdesi</b> var (Gidişat sekmesiyle aynı). Adın altındaki mavi yüzde, 5 başlığın ortalaması; sıra ona göre.</p>'
@@ -8941,7 +8957,7 @@ function mbApply(){
 var PREF_KEY = 'gk_pref';
 var TEMALAR = [{"k":"gece","n":"Gece","dark":true,"sw":["#070A18","#3CD7FF","#8B7BFF"]},{"k":"okyanus","n":"Okyanus","dark":true,"sw":["#05193A","#56CCFF","#6F93FF"]},{"k":"mor","n":"Mor","dark":true,"sw":["#150B2E","#C79BFF","#FF7ADB"]},{"k":"gun","n":"Gün","dark":false,"sw":["#EDF1F8","#0A74B8","#6A4DE0"]},{"k":"nane","n":"Nane","dark":false,"sw":["#E3F3EA","#1769C8","#4B5BD8"]},{"k":"seftali","n":"Şeftali","dark":false,"sw":["#FBEBE0","#5B3FD0","#B23BA8"]},{"k":"orman","n":"Orman","dark":true,"sw":["#071912","#4FE3A8","#C3F25C"]},{"k":"kor","n":"Kor","dark":true,"sw":["#180B07","#FF9A4D","#FF7C9C"]},{"k":"grafit","n":"Grafit","dark":true,"sw":["#0C0D0E","#8CC8FF","#B9A9FF"]},{"k":"altin","n":"Altın","dark":true,"sw":["#171108","#FFC93C","#FF9F5A"]},{"k":"gul","n":"Gül","dark":false,"sw":["#FBE9EE","#B3164E","#6B3AC4"]},{"k":"limon","n":"Limon","dark":false,"sw":["#F6F2D2","#0B6A82","#456E0C"]}];
 IC.chk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-var PF = { tema:'gece', bil:true, ses:true, tit:true, ntfy:false, push:false, pushT:0, pushTp:'', pushV:0, hrk:'sakin', yz:'n', sk:'rahat', ac:'son', sp:'can', rk:false, yk:false, qs:false, qa:23, qb:7, ust:false, kut:false, soz:false, ozg:false, mfx:false, sd:true, em:'', rc:'', rcb:true, mdb:true, mk:'ust' };
+var PF = { tema:'gece', bil:true, ses:true, tit:true, ntfy:false, push:false, pushT:0, pushTp:'', pushV:0, hrk:'sakin', yz:'n', sk:'rahat', ac:'son', sp:'can', rk:false, yk:false, qs:false, qa:23, qb:7, ust:false, kut:false, soz:false, ozg:false, mfx:false, sd:true, adil:true, em:'', rc:'', rcb:true, mdb:true, mk:'ust' };
 function sadeForce(){ PF.kut = false; PF.soz = false; PF.ozg = false; PF.mfx = false; PF.hrk = 'sakin'; }
 function prefLoad(){ prefLoad0(); if (PF.sd) sadeForce(); }
 function prefLoad0(){
@@ -12693,8 +12709,8 @@ function bgSecP(it, s, n, ref){                                              /* 
   made = V.kisiler.map(function(p, i){ return buildCard(p, 'bp' + n + '_' + i, false); });
   gi.forEach(function(o, pos){
     var p = V.kisiler[o.i], c = made[o.i], g = score(p, ALL), key = 'p:' + it.s + ':' + RID[o.i];
-    setBadge(c.bdg, o.rank, g.n ? g.S / g.n / 100 : 0);
-    if (o.rank >= 1 && o.rank <= 3) c.root.classList.add('r' + o.rank);
+    setBadge(c.bdg, o.rank, g.n ? g.S / g.n / 100 : 0, earned(g.S, g.n));
+    if (earned(g.S, g.n) && o.rank >= 1 && o.rank <= 3) c.root.classList.add('r' + o.rank);
     c.root.style.setProperty('--i', Math.min(pos + 1, 10));
     c.btn.setAttribute('aria-label', o.rank + '. sıra, ' + p.adT + ', genel ' + fg(g) + '. Ayrıntılar için dokunun.');
     c.key = key; c.slug = it.s; phMark(c.root, p.adT, it.s);
@@ -16411,6 +16427,18 @@ function tgPack(){
   });
   return JSON.stringify({ v:1, d:tgPer(), a:a });
 }
+function tgFix(q){                                                           /* adil sıralama: Genel % ve hedefte sayısı, kayıttaki başlık yüzdelerinden bu cihazda yeniden hesaplanır */
+  var S = 0, n = 0, g = 0, i, c, x;
+  if (!adil()) return q;
+  for (i = 0; i < q.h.length; i++){
+    c = q.h[i]; if (!c) continue;
+    x = parseFloat(String(c[0]).replace('%', '').replace(/\./g, '').replace(',', '.'));
+    if (!isFinite(x)) continue;
+    S += Math.min(gcap(), x); n++; if (c[1] === 'g') g++;
+  }
+  if (n){ q.av = Math.round(S / n * 1000) / 1000; q.gd = g; q.gt = f1(S, n); }
+  return q;
+}
 /* kayıttan gelen özet yabancı veridir: tür ve uzunluk denetlenir; metinler ekrana yalnız esc() ile basılır */
 function tgParse(j){
   var o, out = [], i, k, r, c, h;
@@ -16425,8 +16453,8 @@ function tgParse(j){
       c = tgArr(r[5]) ? r[5][k] : null;
       h.push(tgArr(c) && typeof c[0] === 'string' ? [tgStr(c[0], 8), /^[gwb]$/.test(c[1]) ? c[1] : 'b', c.length > 2 ? tgStr(c[2], 8) : null] : null);
     }
-    out.push({ i:i, ad:tgStr(r[0], 40), gt:tgStr(r[1], 8) || '–', av:(typeof r[2] === 'number' && isFinite(r[2])) ? r[2] : 0, gd:(typeof r[3] === 'number' && isFinite(r[3])) ? r[3] : 0,
-      mm:tgArr(r[4]) ? [tgStr(r[4][0], 6), tgStr(r[4][1], 6), /^[gwb]$/.test(r[4][2]) ? r[4][2] : ''] : null, h:h });
+    out.push(tgFix({ i:i, ad:tgStr(r[0], 40), gt:tgStr(r[1], 8) || '–', av:(typeof r[2] === 'number' && isFinite(r[2])) ? r[2] : 0, gd:(typeof r[3] === 'number' && isFinite(r[3])) ? r[3] : 0,
+      mm:tgArr(r[4]) ? [tgStr(r[4][0], 6), tgStr(r[4][1], 6), /^[gwb]$/.test(r[4][2]) ? r[4][2] : ''] : null, h:h }));
   }
   return { d:(typeof o.d === 'number' && isFinite(o.d) && o.d > 0) ? Math.floor(o.d) : 0, a:out };
 }
@@ -16568,11 +16596,11 @@ function tgTiles(p){
   return row(TG_ROW1) + row(TG_ROW2) + '<span class="tg-note">Adet yalnız MMA · Rekont · SOL · SW · EGYG’de görünür. Diğerleri yalnız %.</span>';
 }
 function tgRowHTML(o){
-  var r = o.rank, top = r <= TG_TOP, open = !!TG.open[o.key], st = bgName(o.sl);
-  return '<div class="pc tg-pc' + (top ? ' tg-top' : '') + (r <= 3 ? ' stg r' + r : '') + (o.me ? ' tg-me' : '') + (open ? ' open' : '') + '" data-tg="' + esc(o.key) + '">'
-    + (r === 1 ? '<div class="marq" aria-hidden="true"></div>' : '')
+  var r = o.rank, ok = okAv(o.p.av), top = r <= TG_TOP && ok, open = !!TG.open[o.key], st = bgName(o.sl);
+  return '<div class="pc tg-pc' + (top ? ' tg-top' : '') + (r <= 3 && ok ? ' stg r' + r : '') + (o.me ? ' tg-me' : '') + (open ? ' open' : '') + '" data-tg="' + esc(o.key) + '">'
+    + (r === 1 && ok ? '<div class="marq" aria-hidden="true"></div>' : '')
     + '<button type="button" class="pbtn" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + esc(r + '. sıra, ' + o.p.ad + ', ' + st + ', genel ' + o.p.gt + (top ? ', ödül sırasında' : '') + '. Ayrıntı için dokun.') + '">'
-    + '<span class="phead"><span class="bdg" data-r="' + r + '" data-f="' + Math.max(0, Math.min(1.4, o.p.av / 100)) + '"></span>'
+    + '<span class="phead"><span class="bdg" data-r="' + r + '" data-e="' + (ok ? 1 : 0) + '" data-f="' + Math.max(0, Math.min(1.4, o.p.av / 100)) + '"></span>'
     + '<span class="pname">' + esc(o.p.ad) + (o.me ? '<i class="tg-sen">Sen</i>' : '') + '<small class="tg-st">' + esc(st) + '</small></span>'
     + '<span class="psc"><span class="pscore">' + esc(o.p.gt) + '</span><span class="plab">Genel</span></span>' + IC.chev + '</span>'
     + '<span class="pcoll tg-tiles"' + (open ? '' : ' hidden') + '>' + (open ? tgTiles(o.p) : '') + '</span></button></div>';
@@ -16592,25 +16620,25 @@ function tgRender(){
     else if (r.st === 'ay') prev.push(bgName(s));
     else { stores++; if (r.st === 'gun') old.push(bgName(s)); }
   });
-  rows.forEach(function(o){ if (o.me) mine = o; if (o.rank <= TG_TOP) topN++; });
+  rows.forEach(function(o){ if (o.me) mine = o; if (o.rank <= TG_TOP && okAv(o.p.av)) topN++; });
   h += '<section class="tg-hd"><div class="tg-h1"><b>Tüm Bölge Geneli</b><span>' + (miss.length || prev.length ? stores + '/' + known.length : stores) + ' şube · ' + rows.length + ' İletişim Danışmanı</span></div>';
   if (mine) h += '<button type="button" class="tg-mine" data-tgme="1" aria-label="' + esc('Senin sıran ' + mine.rank + ' / ' + rows.length + ', genel ' + mine.p.gt + '. Satırına gitmek için dokun.') + '"><span>Senin sıran</span><b>' + mine.rank + '</b><i>/ ' + rows.length + '</i><em>' + esc(mine.p.gt) + '</em></button>'
-    + '<p class="tg-go">' + (mine.rank <= TG_TOP ? 'Ödül sırasındasın, tebrikler!' : 'Ödül sırasına ' + (mine.rank - TG_TOP) + ' sıra kaldı.') + '</p>';
+    + '<p class="tg-go">' + (!okAv(mine.p.av) ? 'Ödül sırası için Genel %' + MEDAL_MIN + ' ve üstü gerekir.' : (mine.rank <= TG_TOP ? 'Ödül sırasındasın, tebrikler!' : 'Ödül sırasına ' + (mine.rank - TG_TOP) + ' sıra kaldı.')) + '</p>';
   if (miss.length) h += '<p class="tg-warn warn">Verisi henüz gelmeyen: ' + esc(miss.join(', ')) + '</p>';
   if (prev.length) h += '<p class="tg-warn warn">Yeni ayın verisi henüz gelmedi (sıralamada yok): ' + esc(prev.join(', ')) + '</p>';
   if (old.length) h += '<p class="tg-warn warn">Verisi eski: ' + esc(old.join(', ')) + '</p>';
   h += '</section>';
   if (!rows.length){ host.innerHTML = h + '<p class="tg-em">Sıralama henüz hazır değil. Şubeler güncel sürümle Excel yükledikçe burada görünür.</p>'; return; }
-  h += '<p class="tg-lbl"><span class="tg-cup" aria-hidden="true">🏆</span>İlk ' + TG_TOP + ' — ödül sırası</p>';
+  if (topN || !adil()) h += '<p class="tg-lbl"><span class="tg-cup" aria-hidden="true">🏆</span>İlk ' + TG_TOP + ' — ödül sırası' + (adil() ? '<small class="tg-min">Genel %' + MEDAL_MIN + ' ve üstü</small>' : '') + '</p>';
   for (i = 0; i < rows.length; i++){
     if (i === topN) h += '<p class="tg-lbl">Sıralama <small>yalnız yüzdeler görünür</small></p>';
     h += tgRowHTML(rows[i]);
   }
   host.innerHTML = h;
   $$('.bdg', host).forEach(function(w){
-    var r = +w.getAttribute('data-r'), f = +w.getAttribute('data-f');
-    if (r > 3 && r <= TG_TOP){ w.className = 'bdg tg-b'; w.innerHTML = TG_STAR + '<span class="rk">' + r + '</span>'; w.setAttribute('role', 'img'); w.setAttribute('aria-label', r + '. sıra'); }
-    else setBadge(w, r, f);
+    var r = +w.getAttribute('data-r'), f = +w.getAttribute('data-f'), ok = w.getAttribute('data-e') !== '0';
+    if (ok && r > 3 && r <= TG_TOP){ w.className = 'bdg tg-b'; w.innerHTML = TG_STAR + '<span class="rk">' + r + '</span>'; w.setAttribute('role', 'img'); w.setAttribute('aria-label', r + '. sıra'); }
+    else setBadge(w, r, f, ok);
   });
 }
 function tgUp(e, cls){ while (e && e.nodeType === 1){ if (e.classList && e.classList.contains(cls)) return e; e = e.parentNode; } return null; }
@@ -18153,7 +18181,7 @@ var FUN_URLCALM = calm;                                                      /* 
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
 var FZ = { k:0.92, n:1, b:1.14 }, FZT = { k:0.96, n:1, b:1.04 };            /* FZT: sabit genişlikli sayı kutuları (daha az büyür/küçülür) */
 var FUN_SEG = { hrk:['sakin', 'normal', 'cosku'], yz:['k', 'n', 'b'], sk:['rahat', 'siki'], ac:['son', 'gir', 'gun', 'gid', 'krt'], sp:['can', 'kasa'], mk:['ust', 'alt'] };
-var FUN_BOOL = ['rk', 'yk', 'qs', 'ust', 'soz', 'ozg', 'kut', 'mfx', 'sd'];
+var FUN_BOOL = ['rk', 'yk', 'qs', 'ust', 'soz', 'ozg', 'kut', 'mfx', 'sd', 'adil'];
 var FUN_EMO = ['😀', '😎', '🦊', '🐯', '🦁', '🐼', '🐸', '🦄', '🚀', '⚡', '🔥', '⭐', '🌈', '🎯', '💎', '👑', '🍀', '🎸', '⚽', '🏆'];
 var FUN_RC = ['#FF6B8F', '#FF9A4D', '#FFC93C', '#4FE3A8', '#3CD7FF', '#6F93FF', '#B9A9FF', '#FF7ADB'];
 var FUN_COL = ['#FF6B8F', '#FFC93C', '#4FE3A8', '#3CD7FF', '#B9A9FF', '#FF9A4D'];
@@ -18277,6 +18305,11 @@ function funSw(k){                                                           /* 
   if (k === 'sd'){                                                           /* sade görünüm: açılınca süsler kapanır; kapanınca eski varsayılanlar döner */
     if (PF.sd) sadeForce(); else { PF.kut = true; PF.soz = true; PF.ozg = true; PF.mfx = true; PF.hrk = 'normal'; }
     prefSave(); funApply(); try { fxPref(); } catch(e){} try { funDecoRefresh(); } catch(e){} funRelayout();
+  }
+  if (k === 'adil'){                                                         /* adil sıralama: hesap değiştiği için ekranlar yeniden kurulur */
+    prefSave();
+    if (BG.on){ try { window.location.reload(); } catch(e){} }
+    else { try { buildViews(); } catch(e){ try { window.location.reload(); } catch(e2){} } }
   }
   if (k === 'kut' && !PF.kut && FUN_CONF.cv) funConfStop();
 }
@@ -18451,7 +18484,8 @@ function funCelebrate(keys, subj, mine){
   if (!funQuiet()){ if (PF.ses) fanfare(); if (PF.tit) buzz(); }
 }
 function funRankNote(was, now, names){
-  var up = now < was, t, s;
+  var up = now < was, t, s, me0 = (E.me != null && V.kisiler[E.me]) ? V.kisiler[E.me] : null, g0;
+  if (up && me0){ g0 = score(me0, ALL); if (!earned(g0.S, g0.n)) return; }          /* adil sıralama: Genel %90 altındaki kişiye yükseliş tebriği çıkmaz */
   if (up){
     t = now === 1 ? '👑 Birinci oldun!' : '🚀 ' + now + '. sıraya çıktın';
     s = names.length === 1 ? names[0] + ' geride kaldı.' : (names.length > 1 ? names.length + ' kişiyi geçtin.' : 'Tebrikler!');
@@ -19504,6 +19538,7 @@ function funLookHTML(){                                                         
     + funRow('Menü konumu', funSeg('mk', [['ust', 'Üstte'], ['alt', 'Altta']], 'Menü konumu'), 'Başlık, düğmeler, Kartlar | Tablo satırı ve sekmeler ekranın altında durur. Yalnız telefon dik dururken; yatayda menü üstte kalır.')
     + '</div><div class="swlist">'
     + swRow('sd', 'Sade görünüm', 'Süsleri, parlamaları ve renk dolgularını kaldırır; hareketi sakinleştirir.')
+    + swRow('adil', 'Adil sıralama', 'Genel %’de her başlık en fazla %100 sayılır. Madalya ve ödül yalnız Genel %90 ve üstüne verilir; kartta kaç başlığın hedefte olduğu yazar.')
     + swRow('rk', 'Renk körlüğü uyumlu renkler', 'Yeşil ve kırmızı yerine mavi, sarı ve turuncu kullanılır.')
     + swRow('yk', 'Yüksek kontrast', 'Yazılar ve çizgiler daha belirgin olur.') + '</div>';
 }
@@ -27331,6 +27366,7 @@ function fxPodium(){
   if (!fxPodWant() || FX.pod || FX.info || fxBusy()) return false;
   gi = rankBy(function(q){ var g = score(q, ALL); return [g.n ? g.S / g.n : 0, g.c.good]; });
   for (i = 0; i < 3; i++){ if (!score(V.kisiler[gi[i].i], ALL).n) return false; }          /* hedefi girilmemiş kişiler podyuma çıkmaz */
+  for (i = 0; i < 3; i++){ var pg = score(V.kisiler[gi[i].i], ALL); if (!earned(pg.S, pg.n)) return false; }          /* adil sıralama: ilk üçün hepsi Genel %90+ değilse podyum çıkmaz */
   ties = gi.filter(function(o){ return o.rank <= 3; }).length > 3;
   LS.set('gk_fx_pod', dayKey());
   w = el('div', 'fxp'); w.id = 'fxp'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'fxpt'); w.tabIndex = -1;
@@ -27366,15 +27402,16 @@ function fxPodKick(fresh){                                                   /* 
 /* ----- (i) Genel % nasıl hesaplanır ----- */
 function fxInfoSpan(){ return '<span class="fxi" role="button" tabindex="0" data-fxi="open" aria-label="Genel yüzde nasıl hesaplanır?"></span>'; }
 function fxInfoHTML(){
-  var names = DORD.map(function(k){ return DLB[k]; }).join(', '), ex = [120, 90, GCAP + 20], cnt = [], S = 0, i;
-  for (i = 0; i < ex.length; i++){ cnt.push(Math.min(GCAP, ex[i])); S += cnt[i]; }
+  var names = DORD.map(function(k){ return DLB[k]; }).join(', '), ex = [120, 90, gcap() + 20], cnt = [], S = 0, i;
+  for (i = 0; i < ex.length; i++){ cnt.push(Math.min(gcap(), ex[i])); S += cnt[i]; }
   return '<div class="shh"><h2 id="fxit">Genel % nasıl hesaplanır?</h2><button type="button" class="shx" data-fxi="x" aria-label="Kapat">×</button></div>'
     + '<ol class="fxl">'
     + '<li><b>Hangi başlıklar:</b> ' + esc(names) + ' (' + DORD.length + ' başlık). MMA, P. terminal, Kasa K., Sepete taksit, Özel no ve VAS hesaba girmez.</li>'
     + '<li><b>Her başlığın yüzdesi:</b> kutuda gördüğün gidişat yüzdesidir (ay sonu tahmininin hedefe oranı). Hedefi olmayan başlık hesaba girmez.</li>'
-    + '<li><b>Üst sınır:</b> bir başlık %' + GCAP + '’ı geçse bile hesapta en fazla %' + GCAP + ' sayılır.</li>'
+    + '<li><b>Üst sınır:</b> bir başlık %' + gcap() + (gcap() === 100 ? '’ü' : '’ı') + ' geçse bile hesapta en fazla %' + gcap() + ' sayılır.</li>'
     + '<li><b>Genel %:</b> sayılan yüzdelerin ortalamasıdır (toplam ÷ başlık sayısı). Tek ondalıkla gösterilir.</li>'
     + '<li><b>Sıra:</b> Genel %’si büyük olan öne geçer. Tam eşitlikte hedefte (%100 ve üstü) olan başlığı çok olan öne geçer; o da eşitse aynı sırayı alırlar.</li>'
+    + (adil() ? '<li><b>Madalya ve ödül:</b> madalya, taç, podyum ve bölge ödülü yalnız Genel %' + MEDAL_MIN + ' ve üstündekilere verilir. Altındakilerde sıra numarası görünür ama madalya çıkmaz. Kartta «3/11 hedefte» kaç başlığın hedefte olduğunu gösterir.</li>' : '')
     + '<li><b>Kritik Başlıklar:</b> aynı yöntem, yalnız ' + L5.length + ' başlıkla (' + esc(L5.join(', ')) + '); eşitlikte aynı sıra verilir.</li></ol>'
     + '<p class="shs fxex"><b>Örnek:</b> üç başlığın yüzdesi %' + ex[0] + ', %' + ex[1] + ' ve %' + ex[2] + ' ise sayılan değerler %' + cnt[0] + ', %' + cnt[1] + ' ve %' + cnt[2]
     + ' olur. Genel % = (' + cnt.join(' + ') + ') ÷ 3 = ' + f1(S, 3) + '.</p>'

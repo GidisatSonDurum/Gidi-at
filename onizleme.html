@@ -45,9 +45,10 @@ h2{margin:22px 2px 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-
   <div id="app" hidden>
     <h2>Görünüm</h2>
     <div class="seg" role="group" aria-label="Görünüm">
-      <button type="button" id="lkSade" aria-pressed="true">Sade<small>yeni, önizleme</small></button>
+      <button type="button" id="lkSade" aria-pressed="true">Yeni<small>sade görünüm + adil sıralama</small></button>
       <button type="button" id="lkEski" aria-pressed="false">Mevcut<small>şimdiki uygulama</small></button>
     </div>
+    <p class="note" id="lkNot">«Yeni» görünümde Ayarlar ▸ Görünüm bölümünde «Sade görünüm» ve «Adil sıralama» ayrı anahtarlardır; birini kapatıp açarak farkı görebilirsin.</p>
 
     <div id="bolgeW">
       <h2>Bölge</h2>
@@ -86,6 +87,7 @@ h2{margin:22px 2px 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-
     $('list').innerHTML = h;
     $('bolge').setAttribute('href', file() + '?bolge=' + list.map(function(x){ return x.s + '.' + x.k; }).join(',') + '&s=bolge');
     $('bolgeW').hidden = look !== 'sade';
+    $('lkNot').hidden = look !== 'sade';
     $('lkSade').setAttribute('aria-pressed', look === 'sade' ? 'true' : 'false');
     $('lkEski').setAttribute('aria-pressed', look === 'sade' ? 'false' : 'true');
   }
