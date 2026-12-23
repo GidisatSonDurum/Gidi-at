@@ -61,7 +61,9 @@ anchor = "white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}\n</style>"
 sub1(anchor, "white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}\n" + css + "\n</style>", 'stil sonu')
 
 # 6) Önizleme dosyasında «Yeni sürüm hazır» çıkmasın; başlık
-sub1("var FUN_BUILD = 106;", "var FUN_BUILD = 99999;", 'FUN_BUILD')
+_fb = re.search(r"var FUN_BUILD = (\d+);", out)                           # canlı sürüm numarası değişse de önizleme hep 99999 sayılır (güncelleme çubuğu çıkmaz)
+if not _fb: sys.exit('HATA: FUN_BUILD bulunamadı')
+sub1(_fb.group(0), "var FUN_BUILD = 99999;", 'FUN_BUILD')
 sub1("<title>Şube Gidişat</title>", "<title>Şube Gidişat · Yeni sürüm önizleme</title>", 'başlık')
 
 # 8) ADİL SIRALAMA -------------------------------------------------------------------------------------------------------

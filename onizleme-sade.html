@@ -8234,7 +8234,7 @@ function onXlAct(e){
   if (!a || !p) return;
   E.xlPend = null;
   if (a === 'yes') installData(p.veri, 'excel', (p.uyari || []).slice());
-  else { E.xgvPend = null; xlShow('Vazgeçildi. Hiçbir şey değişmedi.', true); }
+  else xlShow('Vazgeçildi. Hiçbir şey değişmedi.', true);
 }
 function onXlFile(e){
   var f = e.target.files && e.target.files[0]; if (!f) return;
@@ -8246,12 +8246,13 @@ function onXlFile(e){
   fr.onerror = function(){ xlShow('Dosya okunamadı. Dosyayı kapatıp yeniden seç.', false); };
   fr.onload = function(){
     setTimeout(function(){
-      var r;
+      var r, xn;
       try { r = window.XL.parse(fr.result, { now:Date.now(), prev:V }); }
       catch(err){ xlShow(err && err.message ? err.message : 'Excel okunamadı.', false, err && err.list ? err.list : []); return; }
       var bad = checkV(r.veri); if (bad){ xlShow('Excel verisi beklenen biçimde değil: ' + bad + '.', false); return; }
       kzParsed(r);
-      if (seq === E.xlSeq) E.xgvPend = { veri:r.veri, buf:fr.result, nm:f.name };       /* 99. sürüm: yükleme kabul edilirse Excel görünümü de bu dosyadan tazelenir */
+      xn = xgvAttach(r.veri, fr.result);                                                 /* 100. sürüm: GİDİŞAT sayfası kazançsız model olarak ortak veriyle birlikte gider (veri.xg) */
+      if (xn) r.uyari = (r.uyari || []).concat([xn]);
       xlGate(r, seq);
     }, 40);
   };
@@ -8267,21 +8268,20 @@ function loadSnap(){
   V = v;
 }
 function installData(veri, src, warns){
-  var old = V, wl = (warns || []).slice(), xp = null;
-  if (src === 'excel'){ xp = E.xgvPend; E.xgvPend = null; }                         /* 99. sürüm */
+  var old = V, wl = (warns || []).slice();
   if (old && old.meta && old.meta.src !== 'ornek') rosterNotes(old, veri).reverse().forEach(function(t){ wl.unshift(t); });
   veri.meta.src = src; if (!veri.meta.stamp) veri.meta.stamp = Date.now();
   yrCarry(old, veri);
   if (src === 'excel') funHist(old, veri);                                  /* rozet geçmişi Excel verisiyle birlikte taşınır */
   if (src === 'excel') veri.meta.stamp = Math.max(veri.meta.stamp, Date.now(), SNAP.t + 1);        /* saat farkı olsa da "en son yükleyen kazanır" */
+  xgvNorm(veri); xgvShared(veri);                                           /* 100. sürüm: ortak Excel görünümü (kazançsız); biçimi bozuk olan atılır */
   try { rebuildAll(veri); }
-  catch(err){ try { rebuildAll(old); } catch(e2){} xlShow('Veri uygulanamadı: ' + (err && err.message ? err.message : 'bilinmeyen hata'), false); return false; }
+  catch(err){ try { rebuildAll(old); } catch(e2){} xgvShared(old); xlShow('Veri uygulanamadı: ' + (err && err.message ? err.message : 'bilinmeyen hata'), false); return false; }
   SNAP.t = Math.max(SNAP.t, veri.meta.stamp);
   saveSnap(veri);
   kzInstalled(veri, src);
   csAfter();
   yrAnnounce(old, veri);
-  if (xp && xp.veri === veri) xgvAfter(xp);                                  /* 99. sürüm: Excel görünümü de bu dosyadan tazelenir (yalnız bu telefonda) */
   var msg = NP + ' kişi, ' + M.gun + '. gün verisi alındı.';
   if (src === 'excel'){
     E.own = veri.meta.stamp; LS.set('gk_own', String(E.own));
@@ -12753,10 +12753,11 @@ function bgBuildP(ref){
    SON_DURUM.XLSM'deki GİDİŞAT sayfası Excel'deki gibi çizilir: renkler, birleşik başlıklar, kenarlıklar, yeşil/sarı/kırmızı kural.
    Sayfa açılınca TAMAMI tek resim gibi ekrana sığar. İki parmakla, + / − düğmesiyle, çift dokunmayla büyütülüp küçültülür;
    yakınlaşınca yana kaydırılır ve isimler solda sabit kalır (uygulamanın kendi sayfa yakınlaştırması kapalı olduğundan hareketi bu görünüm kendisi işler).
-   Dosya her telefonda bir kez seçilir; sayfanın küçük bir modeli (JSON) yalnız bu cihazın yerel kaydında (gk_xgv) durur.
-   Ağa, Firebase'e, ortak kayda HİÇBİR ŞEY yazılmaz. Ev sahibi: Bölge'de #viewBG (BG.view), şubede #viewGid (GVIEW = 'excel').
-   Çizim motoru ayrı <script> bloğunda (window.XV). Kaldırmak: «Bu telefondan sil» modeli siler. */
-var XGV = { root:null, c:null, inp:null, api:null, m:null, nm:'', t:0, pd:false, busy:false, msg:'', ok:true, sx:0, sy:-1, fit:'', fitm:true, s:0, pz:null, tp:null, lt:0, lx:0, ly:0, tt:0, wt:0, sc:false, ask:false, ro:null, raf:0 };
+   100. derleme: şube uygulamasında (müdür + personel) görünüm ORTAKTIR. Müdür günlük Excel'i yükleyince GİDİŞAT sayfasının küçük bir modeli (JSON)
+   kazançsız olarak ortak Excel verisinin içine (veri.xg) konur; herkeste Gidişat ▸ Excel kendiliğinden görünür (aşağıda xgvSan / xgvAttach).
+   Bölge uygulamasında dosya eskisi gibi bu telefonda bir kez seçilir; model yalnız bu cihazın yerel kaydında (gk_xgv) durur.
+   Ev sahibi: Bölge'de #viewBG (BG.view), şubede #viewGid (GVIEW = 'excel'). Çizim motoru ayrı <script> bloğunda (window.XV). */
+var XGV = { root:null, c:null, inp:null, api:null, m:null, nm:'', t:0, sh:false, san:null, pd:false, busy:false, msg:'', ok:true, sx:0, sy:-1, fit:'', fitm:true, s:0, pz:null, tp:null, lt:0, lx:0, ly:0, tt:0, wt:0, sc:false, ask:false, ro:null, raf:0 };
 var XGV_IC = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.8"/><path d="M2 6.2h12M5.9 6.2v7.3M2 9.8h12"/></svg>';
 var XGV_MAX = 40 * 1048576;
 var XGV_STEP = 1.3;
@@ -12768,15 +12769,122 @@ function xgvOk(m){
   return !!(m && m.v === 1 && typeof m.nr === 'number' && typeof m.nc === 'number' && m.nr > 0 && m.nr <= 400 && m.nc > 0 && m.nc <= 60
     && m.cw instanceof Array && m.cw.length === m.nc && m.rh instanceof Array && m.rh.length === m.nr && m.mg instanceof Array && m.st instanceof Array && m.cl instanceof Array);
 }
-function xgvLoad(){                                                           /* yerel kayıttan model (hata olursa uygulama etkilenmez) */
-  var s, o = null;
-  XGV.m = null; XGV.nm = ''; XGV.t = 0;
+/* ---------- 100. sürüm: kazançsız, doğrulanmış model ----------
+   xgvSan her modeli (Excel'den yeni çıkan, ortak kayıttan gelen, yerelde kalmış eski) YENİDEN kurar: yalnız izin verilen hücreler, yalnız biçimi doğrulanmış değerler.
+   İzin listesi: 1.-2. blok A:S (satır 1-33), 3. blok A:M (satır 34 - «ŞUBE TOPLAMI»). 3. bloğun N:S sütunları GÜNCEL / TAHMİNİ kazançtır: silinir.
+   Gizli satır/sütun ve tablonun dışı da alınmaz. Düzen beklenenden farklıysa (A34 «Personel», «ŞUBE TOPLAMI» satırı yok) model üretilmez: null. Dönüş: yeni model ya da null. */
+var XG_TOPC = 19, XG_LOWR = 34, XG_LOWC = 13, XG_ENDMAX = 80, XG_CELLS = 2500, XG_LIM = 380000;
+var XG_HA = { left:1, center:1, right:1, centerContinuous:1, general:1, fill:1, justify:1, distributed:1 };
+var XG_VA = { top:1, center:1, bottom:1, justify:1, distributed:1 };
+var XG_LEAK = /(^| )(KAZANC\w*|KESINTI\w*|PRIM|PRIMLER\w*|MAAS\w*|UCRET\w*|KOMISYON\w*|HAKEDIS\w*|TAHMINI\w*)( |$)/;
+function xgvTxt(s, sp){
+  s = String(s == null ? '' : s).toUpperCase().replace(/İ/g, 'I').replace(/Ç/g, 'C').replace(/Ğ/g, 'G').replace(/Ö/g, 'O').replace(/Ş/g, 'S').replace(/Ü/g, 'U');
+  return sp ? s.replace(/[^A-Z0-9]+/g, ' ').replace(/^ | $/g, '') : s.replace(/[^A-Z0-9]/g, '');
+}
+function xgvInt(x, a, b){ return typeof x === 'number' && x === Math.floor(x) && x >= a && x <= b; }
+function xgvNum(x, a, b, d){ x = typeof x === 'number' && isFinite(x) ? x : d; return Math.max(a, Math.min(b, x)); }
+function xgvCol(x){ return typeof x === 'string' && /^#[0-9A-Fa-f]{3,8}$/.test(x) ? x : ''; }
+function xgvBd(x){ return typeof x === 'string' && /^[A-Za-z]{3,24}\|#[0-9A-Fa-f]{3,8}$/.test(x) ? x : ''; }
+function xgvSt(s){
+  var o;
+  if (!s || typeof s !== 'object') s = {};
+  o = { f:xgvCol(s.f), c:xgvCol(s.c), b:s.b ? 1 : 0, i:s.i ? 1 : 0, u:s.u ? 1 : 0, z:xgvNum(s.z, 4, 40, 11), n:String(s.n == null ? '' : s.n).replace(/[^\w \-\u00C0-\uFFFF]/g, '').slice(0, 40),
+        h:XG_HA[s.h] === 1 ? s.h : '', v:XG_VA[s.v] === 1 ? s.v : '', w:s.w ? 1 : 0, L:xgvBd(s.L), R:xgvBd(s.R), T:xgvBd(s.T), B:xgvBd(s.B) };
+  if (typeof s.d === 'number' && s.d > 0) o.d = xgvNum(Math.round(s.d), 1, 20, 1);
+  return o;
+}
+function xgvSan(m){
+  var cwN = [], rhN = [], rowEnd = 0, p3 = false, i, x, r, c, k, t, key, nc, nr, st = [], sx = {}, sm = {}, cl = [], mg = [], seen = {}, g, r2, c2, blank = 0, drop = 0, out, sk;
+  if (!xgvOk(m)) return null;
+  for (i = 0; i < m.nc; i++) cwN.push(xgvNum(m.cw[i], 0, 1000, 0));
+  for (i = 0; i < m.nr; i++) rhN.push(xgvNum(m.rh[i], 0, 600, 0));
+  function good(a, b){ return a >= 1 && a <= rowEnd && b >= 1 && b <= (a >= XG_LOWR ? XG_LOWC : XG_TOPC) && b <= m.nc && cwN[b - 1] > 0 && rhN[a - 1] > 0; }
+  for (i = 0; i < m.cl.length; i++){                                          /* düzen doğrulaması: A34 «Personel», «ŞUBE TOPLAMI» satırları (ayrıştırıcının doğruladığı yerler) */
+    x = m.cl[i];
+    if (!(x instanceof Array) || !xgvInt(x[0], 1, 400) || x[1] !== 1 || typeof x[3] !== 'string') continue;
+    key = xgvTxt(x[3]);
+    if (x[0] === XG_LOWR && key.indexOf('PERSONEL') === 0) p3 = true;
+    if (key.indexOf('SUBETOPLAMI') === 0 && x[0] <= XG_ENDMAX && x[0] > rowEnd) rowEnd = x[0];
+  }
+  if (!p3 || rowEnd < XG_LOWR + 2 || rowEnd > m.nr) return null;
+  for (i = 0; i < m.cl.length && cl.length < XG_CELLS; i++){
+    x = m.cl[i];
+    if (!(x instanceof Array) || !xgvInt(x[0], 1, 400) || !xgvInt(x[1], 1, 60) || !xgvInt(x[2], 0, m.st.length - 1) || typeof x[3] !== 'string') continue;
+    r = x[0]; c = x[1]; k = r + ',' + c;
+    if (seen[k]) continue;
+    seen[k] = 1;
+    if (!good(r, c)){ if (x[3]) drop++; continue; }                           /* izin listesinin dışı: hücre HİÇ alınmaz */
+    t = x[3].replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').slice(0, 160);
+    key = xgvTxt(t);
+    if (t && (key === 'GUNCEL' || XG_LEAK.test(xgvTxt(t, true)) || /\d\s*\(\s*[-\u2212\u2013]\s*\d/.test(t))){ t = ''; blank++; }   /* ikinci güvence: kazanç/kesinti/prim/GÜNCEL/TAHMİNİ sözcüğü ya da «8888 (−1111)» biçimli net kazanç metni geçen hücre boşaltılır */
+    if (sm[x[2]] === undefined){
+      sk = JSON.stringify(xgvSt(m.st[x[2]]));
+      if (sx[sk] === undefined){ sx[sk] = st.length; st.push(JSON.parse(sk)); }
+      sm[x[2]] = sx[sk];
+    }
+    cl.push([r, c, sm[x[2]], t]);
+  }
+  for (i = 0; i < m.mg.length && mg.length < 400; i++){
+    g = m.mg[i];
+    if (!(g instanceof Array) || !xgvInt(g[0], 1, 400) || !xgvInt(g[1], 1, 60) || !xgvInt(g[2], g[0], 400) || !xgvInt(g[3], g[1], 60) || !good(g[0], g[1])) continue;
+    r2 = Math.min(g[2], g[0] >= XG_LOWR ? rowEnd : XG_LOWR - 1);
+    c2 = Math.min(g[3], g[0] >= XG_LOWR ? XG_LOWC : XG_TOPC);
+    if (r2 > g[0] || c2 > g[1]) mg.push([g[0], g[1], r2, c2]);
+  }
+  nc = Math.min(m.nc, XG_TOPC); nr = rowEnd;
+  out = { v:1, nm:'GİDİŞAT', nr:nr, nc:nc, cw:cwN.slice(0, nc), rh:rhN.slice(0, nr), mg:mg, st:st, cl:cl };
+  if (!xgvOk(out) || cl.length < 20) return null;
+  XGV.san = { blank:blank, drop:drop };
+  return out;
+}
+function xgvNorm(v){                                                          /* veri.xg (yüklemeden ya da ortak kayıttan): süzgeçten geçer, geçmezse silinir; geçen modeli döner */
+  var o, m = null;
+  if (!v || typeof v !== 'object' || !('xg' in v)) return null;
+  o = v.xg;
+  try { m = o && typeof o === 'object' && o.v === 1 ? xgvSan(o.m) : null; } catch(e){ m = null; }
+  if (m) v.xg = { v:1, t:xgvNum(o.t, 0, 4e12, 0), m:m };
+  else { try { delete v.xg; } catch(e2){} }
+  return m;
+}
+function xgvAttach(veri, buf){                                                /* Excel'den kazançsız görünümü çıkarıp veri.xg olarak ekler. Başaramazsa nedenini döner; yükleme asla bundan etkilenmez */
+  var s;
+  try { delete veri.xg; } catch(e0){}
+  try {
+    if (!window.XV || !window.XL || !buf) return 'Excel görünümü hazırlanamadı (bu tarayıcı desteklemiyor).';
+    if (buf.byteLength > XGV_MAX) return 'Excel görünümü hazırlanamadı (dosya çok büyük).';
+    veri.xg = { v:1, t:Date.now(), m:xgvBuild(buf) };
+    s = JSON.stringify(veri);
+    if (s.length > XG_LIM){ delete veri.xg; return 'Excel görünümü ortak kayda sığmadığı için paylaşılmadı. Veri etkilenmedi.'; }
+  } catch(e){ try { delete veri.xg; } catch(e2){} return 'Excel görünümü paylaşılmadı: ' + (e && e.message ? e.message : 'okunamadı') + ' Veri etkilenmedi.'; }
+  return '';
+}
+function xgvShared(v){                                                        /* şube uygulaması: bu telefonun Excel görünümü = ortak kayıttaki model (xgvNorm'dan geçmiş veri.xg) */
+  var o = v ? v.xg : null, m = o && xgvOk(o.m) ? o.m : null;
+  if (BG.on) return;
+  if (!m){
+    if (XGV.sh){ XGV.m = null; XGV.nm = ''; XGV.t = 0; XGV.sh = false; XGV.api = null; XGV.pd = false; XGV.ask = false; XGV.msg = ''; XGV.sx = 0; XGV.sy = -1; XGV.s = 0; XGV.fitm = true; XGV.pz = null; XGV.tp = null; }
+    return;
+  }
+  if (XGV.sh && XGV.m && XGV.t === o.t) return;                               /* aynı yükleme zaten gösteriliyor */
+  XGV.m = m; XGV.nm = 'GİDİŞAT'; XGV.t = o.t; XGV.sh = true; XGV.ask = false;
+  XGV.pd = false; XGV.sx = 0; XGV.sy = -1; XGV.msg = ''; XGV.s = 0; XGV.fitm = true; XGV.pz = null; XGV.tp = null;     /* yeni yükleme: yine tamamı görünür */
+}
+function xgvLoad(){                                                           /* şube: ortak kayıttaki model; Bölge: yerel kayıt (hata olursa uygulama etkilenmez) */
+  var s, o = null, m;
+  XGV.m = null; XGV.nm = ''; XGV.t = 0; XGV.sh = false;
   try {
     LS.del('gk_xgz');                                                         /* 95. derlemedeki boyut seçimi artık saklanmaz: sayfa hep tamamı görünerek açılır */
+    if (!BG.on){                                                              /* şube uygulaması: tek kaynak ortak kayıt; eskiden yerelde kalan model (kazançlı olabilir) silinir */
+      LS.del('gk_xgv');
+      m = xgvNorm(V);
+      if (m){ XGV.m = m; XGV.nm = 'GİDİŞAT'; XGV.t = V.xg.t; XGV.sh = true; }
+      return;
+    }
     s = LS.get('gk_xgv');
     if (!s) return;
     try { o = JSON.parse(s); } catch(e){ o = null; }
-    if (o && o.v === 1 && xgvOk(o.m)){ XGV.m = o.m; XGV.nm = String(o.nm || ''); XGV.t = +o.t || 0; }
+    m = o && o.v === 1 ? xgvSan(o.m) : null;                                  /* eski kayıtta kazanç olabilir: aynı süzgeçten geçer ve temiz hâliyle yeniden yazılır */
+    if (m){ XGV.m = m; XGV.nm = String(o.nm || '').slice(0, 80); XGV.t = +o.t || 0; LS.set('gk_xgv', JSON.stringify({ v:1, nm:XGV.nm, t:XGV.t, m:m })); }
     else LS.del('gk_xgv');
   } catch(e2){ XGV.m = null; }
 }
@@ -12800,6 +12908,8 @@ function xgvBuild(buf){                                                       /*
   if (mp && z.has(mp)) mma = V2.lazy(vdRead(z, mp), sst);
   m = V2.build({ name:'GİDİŞAT', sheetXml:vdRead(z, gp), stylesXml:vdRead(z, 'xl/styles.xml'), themeXml:vdRead(z, 'xl/theme/theme1.xml'), sst:sst, other:function(n){ return n === 'MMA' ? mma : null; } });
   if (!xgvOk(m) || !m.cl.length) throw new Error('GİDİŞAT sayfası okunamadı (boş görünüyor).');
+  m = xgvSan(m);                                                              /* 100. sürüm: kazanç bölümü ve izin listesi dışı HİÇBİR yolla modele girmez */
+  if (!m) throw new Error('GİDİŞAT sayfasının düzeni beklenenden farklı; Excel görünümü oluşturulmadı.');
   return m;
 }
 function xgvMsg(t, ok){
@@ -12828,28 +12938,6 @@ function xgvFile(e){
     }, 40);
   };
   fr.readAsArrayBuffer(f);
-}
-
-/* ---------- 99. sürüm: uygulamadan yüklenen günlük Excel'den Excel görünümü de kendiliğinden tazelenir ----------
-   Müdür / yardımcı «Excel yükle» ile dosyayı yükleyip kabul edilince aynı dosya bu telefonda ayrıca GİDİŞAT modeline çevrilir (xgvBuild)
-   ve gk_xgv güncellenir. Yalnız yükleyen telefonda, yerelde olur; ağa hiçbir şey gitmez. Okunamazsa sessizce atlanır:
-   yükleme akışı ve eski görünüm etkilenmez. Öteki telefonlar dosyayı eskisi gibi bir kez kendisi seçer. */
-function xgvAuto(buf, nm){
-  var m;
-  try {
-    if (!buf || !window.XL || !window.XV || XGV.busy || buf.byteLength > XGV_MAX) return false;
-    m = xgvBuild(buf);
-  } catch(e){ return false; }
-  try {
-    XGV.m = m; XGV.nm = String(nm || '').slice(0, 80); XGV.t = Date.now(); XGV.ask = false;
-    LS.set('gk_xgv', JSON.stringify({ v:1, nm:XGV.nm, t:XGV.t, m:m }));
-    XGV.pd = false; XGV.sx = 0; XGV.sy = -1; XGV.msg = ''; XGV.s = 0; XGV.fitm = true;      /* yeni dosya: yine tamamı görünür */
-    xgvApplyG();                                                              /* Excel görünümü açıksa yeniden çizilir; kapalıysa ilk açılışta çizilir */
-  } catch(e2){ return false; }
-  return true;
-}
-function xgvAfter(p){                                                         /* yükleme bittikten sonra, ana akıştan ayrı (donma olmasın) */
-  window.setTimeout(function(){ xgvAuto(p.buf, p.nm); p.buf = null; }, 80);
 }
 
 /* ---------- ölçek: en küçük = Tümü (genişliğe sığar) · Okunur (isim + 3 sütun) · Büyük · en büyük (isim sütunu ekranın yarısını geçmesin) ---------- */
@@ -13069,6 +13157,7 @@ function xgvScr(){                                                            /*
 function xgvActs(){
   var x = XGV.c ? $('.xgv-a', XGV.c) : null;
   if (!x) return;
+  if (XGV.sh){ x.innerHTML = ''; return; }                                    /* şube: görünüm ortak kayıttan gelir, telefonda seçilecek/silinecek bir şey yok */
   x.innerHTML = XGV.ask
     ? '<span class="xgv-q">Bu telefondaki Excel görünümü silinsin mi?</span><button type="button" class="lnk" data-xg="del">Evet, sil</button><button type="button" class="lnk" data-xg="no">Vazgeç</button>'
     : '<button type="button" class="lnk" data-xg="pick">Yeni dosya seç</button><button type="button" class="lnk" data-xg="ask">Bu telefondan sil</button>';
@@ -13078,10 +13167,14 @@ function xgvPaint(){
   if (!c) return;
   XGV.pd = true; XGV.api = null; XGV.fit = ''; XGV.pz = null; XGV.sc = false;
   if (!m){
-    c.innerHTML = '<div class="xgv-e"><b>Excel görünümü</b>'
-      + '<span>SON_DURUM Excel dosyasını bir kez seç. GİDİŞAT sayfası Excel\'deki gibi (renkler, başlıklar, çizgiler, yeşil-sarı-kırmızı) burada görünür.</span>'
-      + '<span>Dosya yalnız bu telefonda okunur; hiçbir yere gönderilmez.' + (!BG.on && lgCanXl() ? ' Günlük Excel\'i uygulamadan yüklediğinde burası kendiliğinden yenilenir.' : '') + '</span>'
+    if (BG.on) c.innerHTML = '<div class="xgv-e"><b>Excel görünümü</b>'
+      + '<span>SON_DURUM Excel dosyasını bir kez seç. GİDİŞAT sayfası Excel\'deki gibi (renkler, başlıklar, çizgiler, yeşil-sarı-kırmızı) burada görünür. Kazanç bölümü gösterilmez.</span>'
+      + '<span>Dosya yalnız bu telefonda okunur; hiçbir yere gönderilmez.</span>'
       + '<button type="button" class="shb" data-xg="pick">Excel dosyasını seç</button><p class="shmsg" id="xgvMsg" role="status" aria-live="polite"></p></div>';
+    else c.innerHTML = '<div class="xgv-e"><b>Excel görünümü</b>'
+      + '<span>Günlük Excel uygulamaya yüklenince GİDİŞAT sayfası burada kendiliğinden görünür: Excel\'deki gibi renkler, başlıklar ve çizgilerle, isimler solda sabit. Kazanç bölümü gösterilmez.</span>'
+      + '<span>' + (lgCanXl() ? 'Henüz yüklenmedi. «Son Durum Yükle» ile bugünkü Excel\'i yüklediğinde herkeste açılır.' : 'Henüz yüklenmedi. Müdürün yüklediği günlük Excel\'den kendiliğinden gelir.') + '</span>'
+      + '<p class="shmsg" id="xgvMsg" role="status" aria-live="polite"></p></div>';
     xgvMsg(XGV.msg, XGV.ok);
     return;
   }
@@ -13089,7 +13182,7 @@ function xgvPaint(){
     + '<div class="seg xgv-z" role="group" aria-label="Boyut"><button type="button" data-xg="z" data-z="all">Tümü</button><button type="button" data-xg="z" data-z="read">Okunur</button><button type="button" data-xg="z" data-z="big">Büyük</button></div></div>'
     + '<div class="xgv-w" id="xgvHost"></div>'
     + '<div class="xgv-zp" role="group" aria-label="Büyüt ya da küçült"><button type="button" data-xg="zo" aria-label="Küçült">−</button><button type="button" class="xgv-zv" id="xgvPct" data-xg="zf" aria-label="Tümünü sığdır">100%</button><button type="button" data-xg="zi" aria-label="Büyüt">+</button></div>'
-    + '<p class="xgv-n" id="xgvNote">İki parmakla ya da + / − ile büyüt, küçült; yana kaydırınca isimler solda sabit kalır.</p>'
+    + '<p class="xgv-n" id="xgvNote">İki parmakla ya da + / − ile büyüt, küçült; yana kaydırınca isimler solda sabit kalır.' + (XGV.sh ? ' Kazanç bölümü bu görünümde yer almaz.' : '') + '</p>'
     + '<div class="xgv-a"></div><p class="shmsg" id="xgvMsg" role="status" aria-live="polite"></p>';
   host = $('#xgvHost', c);
   try {
@@ -18175,7 +18268,7 @@ function hubInit(){
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
 var FUN_BUILD = 99999;
-var FUN_VER = 27;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_VER = 28;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
