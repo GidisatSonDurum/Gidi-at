@@ -4733,6 +4733,97 @@ html.sade #prvBar{background:rgba(70,80,110,.9);font-weight:600;font-size:11px;b
 html.sade .pscore.good,html.sade .pscore.warn,html.sade .pscore.bad,html.sade .stscore.good,html.sade .stscore.warn,html.sade .stscore.bad{color:var(--c);text-shadow:none}
 html[data-theme="light"] .pscore.good,html[data-theme="light"] .pscore.warn,html[data-theme="light"] .pscore.bad,html[data-theme="light"] .stscore.good,html[data-theme="light"] .stscore.warn,html[data-theme="light"] .stscore.bad{text-shadow:none}
 .tg-lbl small.tg-min{margin-left:8px;font-size:calc(11.5px*var(--fz,1));font-weight:600;color:var(--ink2)}
+/* ===== KOMPAKT GİRİŞ — her şey tek ekranda =====
+   Giriş kartının gövdesi (Sorgu · Aktivasyon · Terminal · Aksesuar ve VAS) tek, 3 sütunlu ızgara olur.
+   Grup adı o grubun ilk hücresidir (altında grup toplamı); kutular yan yana akar, alta inmez.
+   Aksesuar ve VAS: iki «satış ekle» satırı (tutar · adet · Ekle); toplam kutuları başlıktaki ✎ ile açılır.
+   Veri, hesap, kayıt ve kutuların davranışı aynıdır; yalnız yerleşim değişir. */
+:root{--kgC:var(--cyRgb);--kgV:var(--viRgb);--kgG:52,240,160;--kgA:255,201,77}
+html[data-theme="light"]{--kgC:var(--La1Rgb);--kgV:var(--La2Rgb);--kgG:10,122,80;--kgA:176,108,0}
+html.sade{--kgG:var(--cyRgb);--kgA:var(--cyRgb)}
+html.sade[data-theme="light"]{--kgG:var(--La1Rgb);--kgA:var(--La1Rgb)}
+#listE .egrp{--ga:var(--kgC)}
+#listE .egrp.g1{--ga:var(--kgV)}
+#listE .egrp.g2{--ga:var(--kgG)}
+#listE .egrp.g3{--ga:var(--kgA)}
+
+#listE .ebody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px 8px 7px}
+#listE .ebody .egrp,#listE .ebody .egrid{display:contents}
+
+/* grup başlığı = grubun ilk hücresi */
+#listE .ebody .egh{grid-column:1;display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-width:0;margin:0;padding:3px 8px 4px;border-radius:11px;border-top:2px solid rgba(var(--ga),.8);background:rgba(var(--ga),.1);font-size:calc(12.5px*var(--fz,1));line-height:1.15;font-weight:850;color:var(--ink)}
+#listE .ebody .egh>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#listE .ebody .egh small{margin-top:2px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(10px*var(--fz,1));line-height:1.2;font-weight:650;color:var(--ink2)}
+
+/* sayaç kutusu: ad üstte, − değer + altta */
+#listE .ebody .et{width:auto;min-width:0;padding:0}
+#listE .ebody .eti{display:flex;flex-direction:column;height:100%;padding:2px 4px 3px;border-radius:11px;border-top:2px solid rgba(var(--ga),.55)}
+#listE .ebody .el{align-items:flex-start;margin:0 1px 0;white-space:normal;font-size:calc(10.5px*var(--fz,1));line-height:1.2}
+#listE .ebody .el .en{overflow:visible;text-overflow:clip}
+#listE .ebody .el .ex{flex:none;margin-left:4px;white-space:nowrap;font-size:calc(9.5px*var(--fz,1))}
+#listE .ebody .ec2{align-items:center;height:calc(30px*var(--fz,1));margin-top:auto}
+#listE .ebody .eb{width:30px;height:100%;border-radius:9px;font-size:calc(19px*var(--fz,1))}
+#listE .ebody .eb.m{width:27px}
+#listE .ebody .eb.p{width:38px}
+#listE .ebody .ev{margin:0 2px;height:100%;font-size:max(16px,calc(18px*var(--fz,1)));border-bottom-width:1.5px}
+#listE .ebody .et.tl .ev{height:100%;margin-left:2px}
+#listE .ebody .et:not(.has) .ev{color:var(--muted)}
+#listE .ebody .eu{margin-right:1px;font-size:calc(14px*var(--fz,1))}
+
+/* Aksesuar ve VAS */
+#listE .ebody .egrp.egx{display:block;grid-column:1/-1;margin-top:2px;padding-top:5px;border-top:1px solid var(--line)}
+#listE .ebody .egx .egrid{display:block;margin:0}
+#listE .ebody .egx .egh{flex-direction:row;align-items:center;justify-content:space-between;padding:0 1px 4px;border:0;border-radius:0;background:none;font-size:calc(13px*var(--fz,1))}
+#listE .ebody .egx .egh>span{flex:none}
+#listE .ebody .egx .egh small{flex:1 1 0;margin:0 0 0 8px;text-align:right;font-size:calc(11px*var(--fz,1))}
+#listE .ebody .eatg{flex:none;display:grid;place-items:center;width:34px;height:28px;margin-left:6px;border-radius:9px;color:var(--ink2);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#listE .ebody .eatg svg{width:15px;height:15px}
+#listE .ebody .eatg.on{color:var(--ink);background:rgba(var(--ga),.22);border-color:rgba(var(--ga),.6)}
+#listE .ebody .eatg:active{transform:scale(.94)}
+#listE .ebody .eatot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:2px}
+
+/* «Satış ekle» satırı: Ad · tutar · (adet) · Ekle */
+#listE .ebody .eadd{width:auto;padding:0;margin:0 0 4px}
+#listE .ebody .eaw{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;column-gap:5px;row-gap:3px;padding:3px 4px;border-radius:13px;background:rgba(var(--ga),.07);border:1px solid rgba(var(--ga),.3)}
+#listE .ebody .eaw.one{grid-template-columns:auto minmax(0,1fr) auto}
+#listE .ebody .eah{display:flex;align-items:center;min-width:0;margin:0;padding:0 3px 0 4px;font-size:calc(12px*var(--fz,1));line-height:1.1;font-weight:850;color:var(--ink)}
+#listE .ebody .eati,#listE .ebody .eats{display:flex;align-items:center;min-width:0;height:calc(36px*var(--fz,1));border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13)}
+#listE .ebody .eati{padding:0 7px 0 8px}
+#listE .ebody .eati .eu{flex:none;margin-right:3px}
+#listE .ebody .eati .ev{flex:1 1 0;min-width:0;margin:0;height:100%;padding:0;text-align:left;border-bottom:0;font-size:max(16px,calc(17px*var(--fz,1)))}
+#listE .ebody .eati .ev::placeholder{font-weight:650;color:var(--muted);opacity:1}
+#listE .ebody .eats .eb{height:calc(34px*var(--fz,1));border-color:transparent;background:transparent}
+#listE .ebody .eats .eb.m{width:26px}
+#listE .ebody .eats .eb.p{width:32px;margin-right:1px;border-color:rgba(var(--cyRgb),.5);background:linear-gradient(180deg,rgba(var(--cyRgb),.3),rgba(var(--viRgb),.22))}
+#listE .ebody .eats{position:relative}
+#listE .ebody .eats .ev{flex:none;width:26px;margin:0;height:100%;padding-top:8px;border-bottom:0;font-size:max(16px,calc(17px*var(--fz,1)))}
+#listE .ebody .eau{position:absolute;left:26px;width:26px;top:3px;text-align:center;font-style:normal;font-size:calc(8.5px*var(--fz,1));line-height:1;font-weight:700;letter-spacing:.02em;color:var(--muted);pointer-events:none}
+#listE .ebody .eab{width:auto;min-width:80px;height:calc(36px*var(--fz,1));margin:0;padding:0 8px;border-radius:10px;font-size:calc(14px*var(--fz,1))}
+#listE .ebody .eam{grid-column:1/-1;margin:2px 4px 1px;font-size:calc(12px*var(--fz,1))}
+#listE .ebody .eal{grid-column:1/-1;margin:1px 2px 0 4px;gap:6px;font-size:calc(11.5px*var(--fz,1))}
+#listE .ebody .eal button{min-height:30px;padding:0 12px;font-size:calc(12px*var(--fz,1))}
+
+/* açık temalarda alanlar: beyaz üstüne beyaz görünmesin */
+html[data-theme="light"] #listE .ebody .eati,html[data-theme="light"] #listE .ebody .eats{background:rgba(var(--LlineRgb),.05);border-color:rgba(var(--LlineRgb),.2)}
+html[data-theme="light"] #listE .ebody .eatg{background:rgba(var(--LlineRgb),.06);border-color:rgba(var(--LlineRgb),.22)}
+html[data-theme="light"] #listE .ebody .eatg.on{background:rgba(var(--ga),.18);border-color:rgba(var(--ga),.6)}
+html[data-theme="light"] #listE .ebody .eats .eb.p{color:rgb(var(--cyRgb));background:rgba(var(--cyRgb),.14);border-color:rgba(var(--cyRgb),.5)}
+
+/* kısa ekran (Safari çubukları açıkken ≈ 660 px): üstteki şube paneli yapışık kalırsa giriş alanına ≈ 370 px kalır;
+   panel sayfayla birlikte kayar, böylece tüm giriş alanı (≈ 490 px) tek ekranda görünür */
+@media (max-width:999px) and (max-height:780px){ body[data-tab="gir"] .sidew{position:static} }
+
+/* dar ekran (≤ 340 px): 2 sütun, Aksesuar satırı iki satıra bölünür */
+@media (max-width:340px){
+  #listE .ebody{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #listE .ebody .egh{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+  #listE .ebody .egh small{margin:0 0 0 8px;text-align:right}
+  #listE .ebody .eaw:not(.one){grid-template-columns:auto minmax(0,1fr) auto}
+  #listE .ebody .eaw:not(.one) .eati{grid-column:2/4}
+  #listE .ebody .eaw:not(.one) .eats{grid-column:1/3;justify-self:start}
+  #listE .ebody .eaw:not(.one) .eab{grid-column:3}
+  #listE .ebody .eatot{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -7392,11 +7483,12 @@ function buildCards(){
     btn.appendChild(coll);
     var body = el('div', 'ebody'); body.hidden = true;
     var inputs = {}, fields = {}, gsum = {};
-    GROUPS.forEach(function(g){
-      var gw = el('div', 'egrp'), h = el('div', 'egh', '<span>' + esc(g.n) + '</span><small></small>'), grid = el('div', 'egrid');
+    GROUPS.forEach(function(g, gi){
+      var gw = el('div', 'egrp g' + (gi % 4)), h = el('div', 'egh', '<span>' + esc(g.n) + '</span><small></small>'), grid = el('div', 'egrid');
       gsum[g.n] = $('small', h);
       g.f.forEach(function(a){ grid.appendChild(buildField(i, p, a, inputs, fields)); });
       eaBuild(i, grid, c, g, fields);                                        /* 88. sürüm: Aksesuar ve VAS «Satış ekle» */
+      kgFold(gw, h, grid);                                                   /* kompakt giriş: toplam kutuları ✎ ile açılan bölmeye alınır */
       gw.appendChild(h); gw.appendChild(grid); body.appendChild(gw);
     });
     root.appendChild(btn); root.appendChild(body); list.appendChild(root); phMark(root, p.adT, '');
@@ -12290,20 +12382,32 @@ function eaLoad(){
 }
 function eaSave(){ if (EA.day === E.day) jset(eaKey(), EA.log); }
 function eaTxt(x, d){ return '₺' + fTL2(x.a) + (d.ak ? ' · ' + fInt(x.n) + ' adet' : ''); }
-function eaBox(i, d, nm){
-  var one = !d.ak, ai = ' data-ch="' + d.id + '" data-p="' + i + '"';
-  return '<div class="eaw' + (one ? ' one' : '') + '"><div class="eah"><b>' + esc(d.t) + '</b><small>yazdığın toplama eklenir</small></div>'
-    + '<div class="egrid">'
-    + '<div class="et tl"><div class="eti"><span class="el"><span class="en">Satış tutarı</span></span><span class="ec2"><span class="eu" aria-hidden="true">₺</span>'
-    + '<input class="ev eat" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" data-ea="in"' + ai + ' value="" placeholder="0" aria-label="' + esc(nm + ' ' + d.lb + ' satış tutarı, lira') + '"></span></div></div>'
-    + (one ? '' : '<div class="et"><div class="eti"><span class="el"><span class="en">Satış adedi</span></span><span class="ec2">'
+function eaBox(i, d, nm){                                                    /* kompakt giriş: tek satır — Ad · tutar · (adet) · Ekle */
+  var one = !d.ak, ai = ' data-ch="' + d.id + '" data-p="' + i + '"', hd = d.lb.charAt(0).toUpperCase() + d.lb.slice(1);
+  return '<div class="eaw' + (one ? ' one' : '') + '"><span class="eah"><b>' + esc(hd) + '</b></span>'
+    + '<span class="eati"><span class="eu" aria-hidden="true">₺</span>'
+    + '<input class="ev eat" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" data-ea="in"' + ai + ' value="" placeholder="Tutar" aria-label="' + esc(nm + ' ' + d.lb + ' satış tutarı, lira') + '"></span>'
+    + (one ? '' : '<span class="eats">'
       + '<button type="button" class="eb m" data-ea="m"' + ai + ' aria-label="' + esc(nm + ' satış adedini azalt') + '">−</button>'
+      + '<i class="eau" aria-hidden="true">adet</i>'
       + '<input class="ev ean" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-ea="nin"' + ai + ' value="1" aria-label="' + esc(nm + ' ' + d.lb + ' satış adedi') + '">'
-      + '<button type="button" class="eb p" data-ea="p"' + ai + ' aria-label="' + esc(nm + ' satış adedini artır') + '">+</button></span></div></div>')
-    + '</div>'
+      + '<button type="button" class="eb p" data-ea="p"' + ai + ' aria-label="' + esc(nm + ' satış adedini artır') + '">+</button></span>')
     + '<button type="button" class="eab" data-ea="add"' + ai + '><span class="eabt">+ Ekle</span></button>'
     + '<p class="eam" role="status" aria-live="polite" hidden></p>'
     + '<div class="eal" hidden><span class="ealt"></span><button type="button" data-ea="undo"' + ai + '>Geri al</button></div></div>';
+}
+var KG_PEN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 13.4l.7-3 7.4-7.4a1.4 1.4 0 0 1 2 0l.3.3a1.4 1.4 0 0 1 0 2L5.6 12.7z"/><path d="M9.6 3.8l2.6 2.6"/></svg>';
+function kgFold(gw, h, grid){                                                /* kompakt giriş: «Satış ekle» satırları görünür kalır; toplam kutuları (Aksesuar, Aks. adet, VAS) başlıktaki ✎ ile açılır */
+  var tot, tg, n = 0;
+  if (!$('.eadd', grid)) return;
+  tot = el('div', 'eatot'); tg = el('button', 'eatg');
+  Array.prototype.slice.call(grid.children).forEach(function(x){ if (x.classList.contains('et')){ tot.appendChild(x); n++; } });
+  if (!n) return;
+  gw.classList.add('egx');
+  tot.hidden = true;
+  tg.type = 'button'; tg.setAttribute('aria-expanded', 'false'); tg.setAttribute('aria-label', 'Toplamları düzelt'); tg.innerHTML = KG_PEN;
+  tg.addEventListener('click', function(){ var on = tot.hidden; tot.hidden = !on; tg.setAttribute('aria-expanded', on ? 'true' : 'false'); tg.classList.toggle('on', on); });
+  h.appendChild(tg); grid.appendChild(tot);
 }
 function eaBuild(i, grid, c, g, fields){                                       /* kişi kartının grubuna satırları koyar: Aksesuar grubun başına, VAS kendi kutusunun önüne */
   var nm = V.kisiler[i].adT;
