@@ -4879,6 +4879,101 @@ html.sade .pgc{background:var(--fill2);border-color:transparent}
 html.yalin #viewKrt .bnote{display:none}
 .fxis .fxnote{margin:0 0 12px;line-height:1.5;color:var(--ink)}
 .fxis .fxnote b{color:var(--ink)}
+/* ===== İSTEK 2 (24 Aralık) — yeni Tablo, «Sadece kritik», MMA sekmesi, daha kompakt giriş =====
+   Hepsi Yalın düzen (html.yalin) açıkken geçerlidir; Ayarlar ▸ Görünüm ▸ «Yalın düzen» kapanınca eski yerleşim aynen döner.
+   Sınıf önekleri uygulamadaki mevcut adlarla çakışmasın diye: nt2 (Tablo), ik (Kritik), ig (Giriş). */
+
+/* 3) MMA üst sekmesi: «Satış Girişi · Gidişat · Kritik · MMA» (+ Bölge, + Hızlı erişim simgesi) */
+#tabYr{display:none}
+html.yalin #tabYr{display:block}
+html.yalin #tabKrt .tw{display:none}
+html.yalin #yrBdT{display:none!important}
+html.yalin #segYr{display:none}
+html.yalin #tabs .tab:not(.hubt){flex:1 1 auto}
+html.yalin #tabs .tab .tbd{top:-8px;right:-5px}
+@media (max-width:389px){html.yalin #tabs .tab:not(.hubt){padding-left:3px;padding-right:3px}}
+html.yalin #tabs:has(#tabTg:not([hidden])) .tab:not(.hubt){padding-left:3px;padding-right:3px;font-size:calc(11.4px*var(--fz,1))}
+html.yalin #tabs:has(#tabTg:not([hidden])) .tab.hubt{min-width:40px}
+
+/* 1) Yeni Tablo: tek sayfa, Şube en üstte, 14 kalem yan yana (yazı boyu genişliğe göre ayarlanır; --ef) */
+.nt2{--ef:12px;margin:0 -3px;font-size:var(--ef);-webkit-text-size-adjust:100%}
+.nt2.nt2s{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nt2:focus-visible{outline:2px solid var(--cy);outline-offset:2px;border-radius:8px}
+.nt2t{width:100%;border-collapse:separate;border-spacing:0;table-layout:auto;font-variant-numeric:tabular-nums}
+.nt2t th,.nt2t td{padding:0;text-align:center;white-space:nowrap}
+.nt2t thead th{padding:.1em .13em .38em;font-size:.68em;font-weight:760;line-height:1.1;color:var(--ink2);vertical-align:bottom}
+.nt2t thead tr.nt2-g th{padding:0 .08em .18em;font-size:.64em;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);vertical-align:bottom}
+.nt2t thead tr.nt2-g th.nt2-gh span{display:block;padding-bottom:.28em;border-bottom:1px solid var(--line2);overflow:hidden;text-overflow:ellipsis}
+.nt2t .nt2-n{text-align:left;padding:.2em .3em .2em .1em}
+.nt2t thead th.nt2-n{font-size:.7em;padding-left:.1em;padding-right:.3em}
+.nt2t .nt2-x{display:block;max-width:5.4em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.18}
+.nt2t .nt2-x b{font-size:.84em;font-weight:780;color:var(--ink);letter-spacing:-.005em;white-space:nowrap;overflow-wrap:normal}
+.nt2t .nt2-x small{font-size:.7em;font-weight:620;color:var(--ink2);white-space:nowrap}
+.nt2t td.nt2-c{height:2.5em;padding:.14em .02em;border-top:1px solid var(--line)}
+.nt2t tbody tr:first-child td.nt2-c,.nt2t tbody tr:first-child th{border-top:0}
+.nt2t td.nt2-c b{display:inline-block;min-width:1.4em;padding:.2em .1em;border-radius:.5em;font-size:1em;font-weight:820;line-height:1.2;color:var(--ink)}
+.nt2t td.nt2-z b{color:var(--muted);font-weight:620;opacity:.8}
+.nt2t td.nt2-ok b{background:rgba(18,170,110,.14);color:#0A8056}
+.nt2t td.nt2-wa b{background:rgba(240,130,40,.13);color:#B5500F}
+html:not([data-theme="light"]) .nt2t td.nt2-ok b{color:#4BE0A0}
+html:not([data-theme="light"]) .nt2t td.nt2-wa b{color:#FFB070}
+.nt2t tr.nt2-tot th,.nt2t tr.nt2-tot td{background:rgba(var(--cyRgb),.1);border-top:0}
+.nt2t tr.nt2-tot th{border-radius:.7em 0 0 .7em;padding-left:.4em}
+.nt2t tr.nt2-tot td:last-child{border-radius:0 .7em .7em 0}
+.nt2t tr.nt2-tot td.nt2-c b{font-weight:900}
+.nt2t tr.nt2-tot .nt2-x b{color:var(--cy);font-size:.92em}
+.nt2t tr.nt2-tot+tr th,.nt2t tr.nt2-tot+tr td{border-top:0}
+.nt2t tr.nt2-me .nt2-x b{color:var(--cy)}
+.nt2.nt2s .nt2t{width:max-content;min-width:100%}
+.nt2.nt2s .nt2t .nt2-n{position:sticky;left:0;z-index:2;background:var(--bg)}
+.nt2.nt2s .nt2t tr.nt2-tot .nt2-n{background:linear-gradient(rgba(var(--cyRgb),.1),rgba(var(--cyRgb),.1)),var(--bg)}
+.nt2lg{display:flex;flex-wrap:wrap;gap:3px 14px;margin:9px 3px 0;font-size:calc(11.5px*var(--fz,1));color:var(--ink2)}
+.nt2lg span{display:inline-flex;align-items:center;gap:5px}
+.nt2lg i{width:11px;height:11px;border-radius:4px;border:1.5px solid var(--line2);background:var(--card)}
+.nt2lg i.nt2-ok{background:rgba(18,170,110,.34);border-color:transparent}
+.nt2lg i.nt2-wa{background:rgba(240,130,40,.38);border-color:transparent}
+#tblE .nth{margin:2px 2px 8px}
+
+/* 2) Kritik Başlıklar: «Sadece kritik | Tümü» */
+html.yalin #viewKrt .ik-bar{display:flex;margin:2px 0 9px}
+html.yalin #viewKrt .ik-seg{display:inline-flex;gap:2px;max-width:100%;padding:3px;border-radius:13px;background:var(--fill);border:1px solid var(--line2)}
+html.yalin #viewKrt .ik-seg button{display:inline-flex;align-items:center;padding:6px 12px;border-radius:10px;font-size:calc(12.5px*var(--fz,1));font-weight:780;line-height:1.1;color:var(--ink2);white-space:nowrap}
+html.yalin #viewKrt .ik-seg button.on{color:#06101C;background:linear-gradient(90deg,var(--cy),var(--vi));box-shadow:0 0 14px rgba(var(--cyRgb),.35)}
+html[data-theme="light"].yalin #viewKrt .ik-seg button.on{color:#fff;background:linear-gradient(90deg,var(--La1),var(--La2));box-shadow:0 2px 10px rgba(var(--La1Rgb),.35)}
+html.sade.yalin #viewKrt .ik-seg{background:none;border-color:transparent}
+html.sade.yalin #viewKrt .ik-seg button.on{background:var(--cy);box-shadow:none}
+html.sade[data-theme="light"].yalin #viewKrt .ik-seg button.on{background:var(--La1)}
+html.yalin #viewKrt .ik-seg .ik-n{display:inline-block;min-width:16px;height:16px;margin-left:6px;padding:0 4px;border-radius:8px;background:#D8213E;color:#fff;font-size:calc(10px*var(--fz,1));font-style:normal;font-weight:850;line-height:16px;text-align:center}
+html.yalin #viewKrt .bc.ik-o{align-items:center;padding:0;min-height:0;background:none;border-color:transparent;box-shadow:none}
+html.yalin #viewKrt .bc.ik-o .ik-t{font-size:calc(14px*var(--fz,1));font-weight:800;line-height:1;color:var(--muted);opacity:.5}
+html.yalin #viewKrt .brow.ik-0 .bc{display:none}
+html.yalin #viewKrt .brow.ik-0 .bn{padding-top:4px;padding-bottom:4px}
+html.yalin #viewKrt .brow.ik-0 .ik-a{grid-column:2 / -1;display:flex;align-items:center;gap:6px;min-width:0;padding:0 6px;font-size:calc(12px*var(--fz,1));font-weight:720;color:#34F0A0}
+html.yalin #viewKrt .brow.ik-0 .ik-a svg{flex:none;width:15px;height:15px}
+html[data-theme="light"].yalin #viewKrt .brow.ik-0 .ik-a{color:#0A8056}
+html.yalin #viewKrt.ik-c .bleg span:first-child{display:none}
+
+/* 5) Daha kompakt giriş */
+#listE .ig-g{display:none}
+html.yalin #listE .pc.me .pcoll{display:none}
+html.yalin #listE .pc.me .ig-g{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 11px;margin-top:5px;min-width:0;text-align:left;font-size:calc(11.5px*var(--fz,1));line-height:1.3}
+.ig-l{flex:none;font-size:calc(9.5px*var(--fz,1));font-style:normal;font-weight:800;letter-spacing:.07em;color:var(--muted)}
+.ig-n{display:inline-flex;align-items:baseline;gap:4px;min-width:0;max-width:100%;font-size:1em;font-weight:650;color:var(--ink2);white-space:nowrap}
+.ig-n b{font-size:1em;font-weight:820;color:var(--ink)}
+.ig-n.wa b{color:#B5500F}
+html:not([data-theme="light"]) .ig-n.wa b{color:#FFB070}
+.ig-m{font-size:1em;font-weight:820;color:var(--ink2)}
+.ig-ok{display:inline-flex;align-items:center;gap:6px;font-size:calc(12px*var(--fz,1));font-weight:750;color:#34F0A0}
+.ig-ok svg{flex:none;width:14px;height:14px}
+html[data-theme="light"] .ig-ok{color:#0A8056}
+html.yalin #entryBar.ig-h{display:none}
+html.yalin #entryBar.ig-h+#listE .pc.me .pname::before{content:"Giriş yapan";display:block;margin-bottom:1px;font-size:.6em;font-weight:760;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+html.yalin #listE.ig-c>.pc.ro{display:none}
+html.yalin #listE .rolab[data-n]{align-items:center;margin:8px 0 0;padding:9px 12px;border-radius:14px;background:var(--fill2);border:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.yalin #listE .rolab[data-n] small{display:none}
+html.yalin #listE .rolab[data-n]::after{content:attr(data-n) "  ▾";margin-left:auto;padding-left:10px;font-size:calc(12.5px*var(--fz,1));font-weight:800;color:var(--ink2)}
+html.yalin #listE .rolab[data-n][aria-expanded="true"]::after{content:attr(data-n) "  ▴"}
+html.yalin #listE .rolab[data-n]:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -4897,7 +4992,8 @@ html.yalin #viewKrt .bnote{display:none}
         <button class="tab" id="tabGir" type="button" role="tab" aria-selected="true" aria-controls="viewGir"><span class="tq">Günlük </span>Satış Girişi</button>
         <button class="tab" id="tabGun" type="button" role="tab" aria-selected="false" aria-controls="viewGun" tabindex="-1" hidden>Günlük Gereken</button>
         <button class="tab" id="tabGid" type="button" role="tab" aria-selected="false" aria-controls="viewGid" tabindex="-1">Gidişat<span class="tbd" id="yrBdT" hidden></span></button>
-        <button class="tab crit" id="tabKrt" type="button" role="tab" aria-selected="false" aria-controls="viewKrt" tabindex="-1">Kritik Başlıklar</button>
+        <button class="tab crit" id="tabKrt" type="button" role="tab" aria-selected="false" aria-controls="viewKrt" tabindex="-1" aria-label="Kritik Başlıklar">Kritik<span class="tw"> Başlıklar</span></button>
+        <button class="tab" id="tabYr" type="button" role="tab" aria-selected="false" aria-controls="viewGid" tabindex="-1">MMA<span class="tbd" id="yrBdT2" hidden></span></button>
         <button class="tab" id="tabTg" type="button" role="tab" aria-selected="false" aria-controls="viewGid" tabindex="-1" hidden>Bölge</button>
         <button class="tab hubt" id="btnHub" type="button" aria-label="Hızlı erişim" aria-haspopup="dialog" hidden></button>
       </div>
@@ -7566,6 +7662,67 @@ function buildField(i, p, a, inputs, fields){
   inputs[a.k] = $('.ev', w); fields[a.k] = w;
   return w;
 }
+/* ================= DAHA KOMPAKT GİRİŞ (Yalın düzen) =================
+   Kişi kartında 14 kutuluk ızgara yerine yalnız bugün hâlâ GEREKEN kalemler (kutulardaki rakam AYNEN; «gerek» sözü başlıkta zaten var); hepsi tamamsa «Hepsi tamam».
+   «Giriş yapan» satırı karta katılır; diğer iletişim danışmanları (Tablo hepsini gösterir) tek satırda açılır/kapanır. */
+var IGO = { open:false };
+var IGL = [['sol', 'SOL'], ['rekont', 'Rekont'], ['sw', 'SW'], ['aktAdet', 'Akt. adet'], ['aktPuan', 'Akt. puan'], ['smart', 'SP'], ['akg', 'AKG'], ['egyg', 'EGYG'], ['iot', 'IOT'], ['terminal', 'Terminal'], ['aksesuar', 'Aksesuar']];
+function igNeed(c){                                                          /* bugün hâlâ GEREKEN kalemler, kutu sırasıyla; kutunun kendi durumuna uyar: hedef yok / ay hedefi tamam / bugünkü gereken karşılandı → listede yok */
+  var a = [], ay = PER === 'ay', i, k, t, s, fr, nd, rem, part, far, d;
+  for (i = 0; i < IGL.length; i++){
+    k = IGL[i][0]; t = k === 'sw' ? c.sw : c.tiles[k];
+    if (!t || !t.ts) continue;
+    if ((' ' + t.r.className + ' ').indexOf(' nt ') >= 0) continue;           /* hedef yok */
+    s = etVis(t.ts).replace(/\s+/g, ' ').replace(/^ | $/g, '').replace(/\s*gerek$/, '');
+    if (!s || s.indexOf('tamam') >= 0) continue;                              /* ay hedefi tamam */
+    far = s.indexOf('günde') >= 0; part = false;
+    nd = Math.round(needOf(c.i, k));
+    fr = parseFloat(t.fill.getAttribute('data-s')) || 0;
+    if (k === 'sw'){ d = calcP(c.i).sw; fr = far ? (d > 0 ? 1 : 0) : (nd > 0 ? Math.min(1, d / nd) : 1); }   /* SW kutusu yalnız gösterim; giriş «Switch&Data» alanında → onunla karşılaştırılır */
+    if (!ay){
+      if (fr >= 1) continue;                                                  /* bugünkü gereken karşılandı (çizgi dolu; «N günde 1» kutusunda bir kez yapılmış) */
+      if (fr > 0 && !far){                                                    /* kısmen girilmiş: KALAN miktar */
+        rem = Math.ceil(nd - nd * fr - 1e-9);
+        if (rem > 0) s = fNeed(k, rem);
+        part = true;
+      }
+    }
+    a.push('<span class="ig-n' + (part ? ' wa' : '') + '">' + hh(IGL[i][1]) + ' <b>' + hh(s) + '</b></span>');
+  }
+  return a;
+}
+function igStrip(c){
+  var s = c && c.ig, a, n, h;
+  if (!s || !yalin() || !c.root.classList.contains('me')) return;
+  a = igNeed(c); n = a.length;
+  if (!n){ s.innerHTML = '<span class="ig-ok">' + IC.check + 'Hepsi tamam</span>'; return; }
+  h = '<i class="ig-l">GEREKEN</i>' + a.slice(0, 6).join('');
+  if (n > 6) h += '<b class="ig-m">+' + (n - 6) + '</b>';
+  s.innerHTML = h;
+}
+function igSync(){                                                           /* kimlik / sıra değişince: giriş yapan satırı, diğer danışmanlar satırı, kutu özeti */
+  var list = $('#listE'), eb = $('#entryBar'), rl = E.rolab, me = E.me != null, n = 0, i, on = yalin() && me;
+  if (eb) eb.classList.toggle('ig-h', !!(on && $('#whoN', eb)));
+  if (list){
+    list.classList.toggle('ig-c', !!(on && !IGO.open));
+    for (i = 0; i < list.children.length; i++) if (list.children[i].classList.contains('ro')) n++;
+  }
+  if (rl){
+    if (on && rl.parentNode){
+      rl.setAttribute('role', 'button'); rl.tabIndex = 0; rl.setAttribute('aria-expanded', IGO.open ? 'true' : 'false'); rl.setAttribute('data-n', String(n));
+      if (!rl.igb){
+        rl.igb = 1;
+        rl.addEventListener('click', igToggle);
+        rl.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 32){ e.preventDefault(); igToggle(); } });
+      }
+    } else { rl.removeAttribute('role'); rl.removeAttribute('tabindex'); rl.removeAttribute('aria-expanded'); rl.removeAttribute('data-n'); }
+  }
+  if (E.cards) for (i = 0; i < E.cards.length; i++) igStrip(E.cards[i]);
+}
+function igToggle(){
+  if (!yalin() || E.me == null) return;
+  IGO.open = !IGO.open; igSync();
+}
 function buildCards(){
   var list = $('#listE'); list.innerHTML = ''; E.cards = [];
   E.rolab = el('p', 'rolab', '<span></span><small>veriler herkese açık</small>');
@@ -7576,6 +7733,7 @@ function buildCards(){
     buildGrid(c).forEach(function(r){ coll.appendChild(r); });
     btn.innerHTML = '<span class="phead"><span class="pname">' + esc(p.adT) + '</span><span class="lastt none"><i></i>Giriş yok</span>' + IC.chev + '</span>';
     btn.appendChild(coll);
+    c.ig = el('span', 'ig-g'); btn.appendChild(c.ig);
     var body = el('div', 'ebody'); body.hidden = true;
     var inputs = {}, fields = {}, gsum = {};
     GROUPS.forEach(function(g, gi){
@@ -7615,6 +7773,7 @@ function reorder(){
   }
   if (w) w.className = 'who' + (lgShown() ? '' : ' todo');
   funAfterBuild();
+  igSync();
   etBuild();
 }
 function setMe(i){
@@ -7634,6 +7793,7 @@ function refreshCard(p){
   c.gsum.Sorgu.textContent = 'sorgu adedi';
   GF.forEach(function(a){ c.fields[a.k].className = 'et' + (a.u === 'tl' ? ' tl' : '') + (o[a.k] ? ' has' : ''); });
   eaRefresh(p);
+  igStrip(c);
 }
 function refreshPanel(){
   var s = calcStore(), o = { post:0, prep:0, tfs:0, sol:0 }, an = 0, p;
@@ -8718,6 +8878,42 @@ function krRow(name, o){
   var g = score(o, K5);
   return { name:name, avg:fg(g), ok:earned(g.S, g.n), cells:K5.map(function(k){ var m = o.m[k]; return m.nt ? { nt:1 } : { h:m.hT, g:m.gT, pT:m.pT, st:stOf(k, m) }; }) };
 }
+/* ================= KRİTİK BAŞLIKLAR (Yalın düzen): «Sadece kritik | Tümü» =================
+   Varsayılan «Sadece kritik»: hedefin altındaki (sarı, kırmızı) kutular tam görünür; hedefte olanlar küçük ✓ olur; hiçbiri kritik olmayan satır tek satıra iner. «Tümü» eski görünümdür. */
+var IKR = { all:false };
+function ikKrt(v){
+  var ch = v.children, i, j, row, cs, c, k, nCrit = 0, all = IKR.all, bd, bar;
+  v.classList.remove('ik-c');
+  if (!yalin()) return;
+  v.classList.toggle('ik-c', !all);
+  for (i = 0; i < ch.length; i++){
+    row = ch[i];
+    if (!row.classList || !row.classList.contains('brow')) continue;
+    cs = row.querySelectorAll('.bc'); k = 0;
+    for (j = 0; j < cs.length; j++){ if (cs[j].classList.contains('bad') || cs[j].classList.contains('warn')) k++; }
+    nCrit += k;
+    if (all) continue;
+    for (j = 0; j < cs.length; j++){
+      c = cs[j];
+      if (c.classList.contains('good')){ c.className = 'bc ik-o'; c.innerHTML = '<span class="ik-t" role="img" aria-label="hedefte">✓</span>'; }
+    }
+    if (!k){ row.classList.add('ik-0'); row.insertAdjacentHTML('beforeend', '<span class="ik-a">' + IC.check + 'Tüm başlıklar hedefte</span>'); }
+  }
+  bd = $('.bhd', v);
+  bar = '<div class="ik-bar"><span class="ik-seg" role="tablist" aria-label="Gösterim">'
+    + '<button type="button" role="tab" class="' + (all ? '' : 'on') + '" aria-selected="' + (all ? 'false' : 'true') + '" data-ik="c">Sadece kritik' + (nCrit ? '<i class="ik-n">' + nCrit + '</i>' : '') + '</button>'
+    + '<button type="button" role="tab" class="' + (all ? 'on' : '') + '" aria-selected="' + (all ? 'true' : 'false') + '" data-ik="a">Tümü</button></span></div>';
+  if (bd) bd.insertAdjacentHTML('afterend', bar);
+  if (!v.ikb){
+    v.ikb = 1;
+    v.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[data-ik]') : null;
+      if (!b) return;
+      IKR.all = b.getAttribute('data-ik') === 'a';
+      try { buildKrt(); fitAll(); } catch(x){}                                 /* yeniden çizilen kutular hemen ölçülüp küçültülür (büyük rakamlar taşmasın) */
+    });
+  }
+}
 function buildKrt(){
   var v = $('#viewKrt'), b = M.bugun, dd = pad2(b.gun) + '.' + pad2(b.ayNo) + '.' + String(M.yil).slice(2), h, items, sube = krRow('Şube', V.sube);
   var cell = function(c){ return c.nt ? '<span class="bc"><span class="bl">hedef yok</span></span>'
@@ -8732,6 +8928,7 @@ function buildKrt(){
   items.forEach(function(it){ var r = krRow(V.kisiler[it.i].adT, V.kisiler[it.i]); h += '<div class="brow">' + nameCell(r, it.rank) + r.cells.map(cell).join('') + '</div>'; });
   h += '<div class="bleg"><span><i style="background:#34F0A0"></i>%100 ve üstü</span><span><i style="background:#FFC94D"></i>%90–99</span><span><i style="background:#FF5C7A"></i>%90 altı</span></div>';
   v.innerHTML = h;
+  ikKrt(v);
 }
 
 /* ---------- Günün özeti: tek mesaj, WhatsApp'a tek dokunuşla ---------- */
@@ -8795,7 +8992,7 @@ function syncSide(){
   var sw = $('#sidew'), sg = $('#segrow'), g1 = $('#gtS'), g2 = $('#gtP');
   if (!sw) return;
   sw.hidden = TAB === 'krt' || (TAB === 'gid' && GVIEW !== 'kart') || (TAB === 'gir' && EVIEW === 'tablo');
-  if (sg) sg.hidden = TAB !== 'gid';
+  if (sg) sg.hidden = TAB !== 'gid' || (yalin() && GVIEW === 'yorum');
   etSync();
   if (g1) g1.hidden = TAB !== 'gun';
   if (g2) g2.hidden = TAB !== 'gun';
@@ -8829,11 +9026,30 @@ function stickyAdjust(){
   if (g2 && sw && t) g2.style.top = (th + (sw.hidden ? 0 : sw.offsetHeight) - 3) + 'px';
   if (kh && t) kh.style.top = Math.max(0, th - 2) + 'px';
 }
+/* ================= MMA ÜST SEKMESİ (Yalın düzen): Kritik'ten sonra gelir; Gidişat ▸ MMA görünümünü açar ================= */
+function yrTabGo(){ if (TAB !== 'gid') setTab('gid'); setGView('yorum'); }
+function gidTabGo(){                                                         /* Gidişat sekmesine (dokunma ya da ok tuşu) geçerken, MMA / Bölge görünümü açık kalmışsa Kartlar/Tablo'ya dönülür */
+  if (yalin() && (GVIEW === 'yorum' || GVIEW === 'bolge')) setGView(xgvGv(LS.get('gk_gv')));
+}
+function tabYrKey(e, k){                                                     /* ok tuşları: Kritik ▸ MMA ve geri; Home / End */
+  var yy = $('#tabYr');
+  if (!yy || !yalin()) return false;
+  if (TAB === 'gid' && GVIEW === 'yorum'){
+    e.preventDefault();
+    if (k === 'ArrowLeft'){ setTab('krt'); $('#tabKrt').focus(); }
+    else if (k === 'Home'){ setTab('gir'); $('#tabGir').focus(); }
+    return true;
+  }
+  if ((TAB === 'krt' && k === 'ArrowRight') || k === 'End'){ e.preventDefault(); yrTabGo(); yy.focus(); return true; }
+  return false;
+}
 function tgTabSync(){                                                         /* 50. sürüm: «Bölge» sekmesi = Gidişat ▸ Bölge görünümü */
-  var tt = $('#tabTg'), g = $('#tabGid'), on = !!tt && !tt.hidden && TAB === 'gid' && GVIEW === 'bolge';
+  var tt = $('#tabTg'), g = $('#tabGid'), on = !!tt && !tt.hidden && TAB === 'gid' && GVIEW === 'bolge', yy = $('#tabYr'), yon = !!yy && yalin() && TAB === 'gid' && GVIEW === 'yorum';
+  if (yy){ yy.setAttribute('aria-selected', yon ? 'true' : 'false'); yy.tabIndex = yon ? 0 : -1; }
+  if (g && TAB === 'gid' && yon){ g.setAttribute('aria-selected', 'false'); g.tabIndex = -1; }
   if (!tt) return;
   tt.setAttribute('aria-selected', on ? 'true' : 'false'); tt.tabIndex = on ? 0 : -1;
-  if (g && TAB === 'gid'){ g.setAttribute('aria-selected', on ? 'false' : 'true'); g.tabIndex = on ? -1 : 0; }
+  if (g && TAB === 'gid' && !yon){ g.setAttribute('aria-selected', on ? 'false' : 'true'); g.tabIndex = on ? -1 : 0; }
 }
 function tgTabGo(){ if (!tgCan()) return; if (TAB !== 'gid') setTab('gid'); setGView('bolge'); }
 function setGView(v, first){
@@ -8884,6 +9100,7 @@ function etCell(h, k){                                                          
   else if (/^₺?0(,0)?( |$)/.test(v)) st = 'z';
   else if (rc.indexOf(' accent ') >= 0 && sub && sub.indexOf('tamam') < 0) st = 'wa';
   if (sub.indexOf('tamam') >= 0){ sub = 'tamam ✓'; if (!st || st === 'z') st = st || 'ok'; }
+  ETL = { v:v, sub:sub, st:st, fr:fr };
   u = fr >= 0 && isFinite(fr) ? '<u><s style="width:' + Math.round(Math.max(0, Math.min(1, fr)) * 100) + '%"></s></u>' : '';
   cls = 'ntc' + (st ? ' ' + st : '');
   return '<td><span class="' + cls + '"><b>' + hh(v) + '</b>' + (sub ? '<em>' + hh(sub) + '</em>' : '') + u + '</span></td>';
@@ -8894,6 +9111,7 @@ function etName(n){                                                             
 }
 function etOv(){                                                                  /* başlık satırlarının yüksekliği: alttakiler onların hemen altına yapışır */
   var w = $('#tblE'), t = w ? $('.ntb', w) : null, r1, r2;
+  if (yalin()){ try { et2Fit(); } catch(e){} return; }
   if (!t || !t.tHead) return;
   r1 = t.tHead.rows[0]; r2 = t.tHead.rows[1];
   if (r1 && r1.offsetHeight > 0) t.style.setProperty('--nt1', r1.offsetHeight + 'px');
@@ -8904,7 +9122,61 @@ function etRow(h, name, cls, sub){
   for (i = 0; i < ET_COLS.length; i++) r += etCell(h, ET_COLS[i][0]);
   return r + '</tr>';
 }
+/* ================= YENİ TABLO (Yalın düzen): tek sayfa, Şube en üstte, 14 kalemin hepsi ekrana sığar =================
+   Rakamlar yine kartlardaki kutuların yazısından AYNEN okunur (etCell → ETL); burada yalnız rakam ve durum rengi gösterilir. */
+var ETL = null;
+var ET2_G = [['Ana kalemler', 4], ['Aktivasyon', 2], ['Cihaz ve hizmet', 5], ['Diğer', 1], ['Sorgu', 2]];
+var ET2_H = { sol:['SOL'], rekont:['Rekont'], post:['Post', 'top.'], prep:['Prep', 'top.'], aktAdet:['Adet'], aktPuan:['Puan'], smart:['SP'], akg:['AKG'], egyg:['EGYG'], iot:['IOT'], terminal:['Term.'], aksesuar:['Aksesuar', '₺'], tfs:['TFŞ'], sorSol:['SOL'] };
+function et2Num(k, v){                                                       /* «₺20.340 44 adet» → «20.340» (₺ işareti başlıkta) */
+  v = String(v == null ? '' : v).replace(/^\s+|\s+$/g, '');
+  if (k === 'aksesuar') v = v.replace(/^₺\s*/, '').replace(/\s.*$/, '');
+  return v;
+}
+function et2Name(n){                                                         /* «Ad Soyad» → üstte ilk ad, altında kalanı; sığmazsa … ile kısalır (tam ad Giriş sekmesinde) */
+  var t = String(n == null ? '' : n).replace(/\s+/g, ' ').replace(/^ | $/g, ''), i = t.indexOf(' ');
+  return i > 0 ? '<span class="nt2-x"><b>' + hh(t.slice(0, i)) + '</b></span><span class="nt2-x"><small>' + hh(t.slice(i + 1)) + '</small></span>' : '<span class="nt2-x"><b>' + hh(t) + '</b></span>';
+}
+function et2Row(h, name, cls, sub){
+  var r = '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row" class="nt2-n">' + (sub ? '<span class="nt2-x"><b>' + hh(name) + '</b></span><span class="nt2-x"><small>' + hh(sub) + '</small></span>' : et2Name(name)) + '</th>', i, k, d;
+  for (i = 0; i < ET_COLS.length; i++){
+    k = ET_COLS[i][0]; ETL = null; etCell(h, k); d = ETL || { v:'', st:'' };
+    r += '<td class="nt2-c' + (d.st ? ' nt2-' + d.st : '') + '"><b>' + hh(et2Num(k, d.v)) + '</b></td>';
+  }
+  return r + '</tr>';
+}
+function et2Fit(){                                                           /* yazı boyu, tablo tam genişliğe sığacak şekilde ayarlanır; en küçük boyutta bile sığmazsa yana kaydırma (ad sütunu sabit) */
+  var w = $('#tblE'), p = w ? $('.nt2', w) : null, t, av, nat, fs, fz = 1, mn, k;
+  if (!p || !p.clientWidth) return;
+  t = $('.nt2t', p);
+  if (!t) return;
+  try { fz = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fz')) || parseFloat(getComputedStyle(document.body).getPropertyValue('--fz')) || 1; } catch(e){ fz = 1; }
+  p.classList.remove('nt2s'); t.style.width = 'auto'; p.style.setProperty('--ef', '12px');
+  av = p.clientWidth; nat = t.getBoundingClientRect().width;
+  fs = nat > 0 ? 12 * av / nat : 12;
+  fs = Math.min(fs, 14.5); mn = 9 * fz;
+  if (fs < mn){ fs = mn; p.classList.add('nt2s'); }
+  p.style.setProperty('--ef', (Math.floor(fs * 20) / 20) + 'px');
+  t.style.width = '';
+  for (k = 0; k < 8 && !p.classList.contains('nt2s') && t.getBoundingClientRect().width > av + 0.5; k++){ fs *= 0.97; p.style.setProperty('--ef', (Math.floor(fs * 20) / 20) + 'px'); }
+}
+function etBuild2(){
+  var w = $('#tblE'), cs, i, c, body = '', n = 0, g = '<tr class="nt2-g"><th class="nt2-n"></th>', hd = '<tr class="nt2-h"><th scope="col" class="nt2-n">Danışman</th>', d = $('#eDate'), x = 0, sc;
+  if (!w || w.hidden || !E.pn || !E.cards || !E.cards.length) return;
+  cs = $$('#listE > .pc');
+  for (i = 0; i < cs.length; i++){ c = E.cards[+cs[i].getAttribute('data-i')]; if (c){ n++; body += et2Row(c, V.kisiler[c.i].adT, c.i === E.me ? 'nt2-me' : ''); } }
+  for (i = 0; i < ET2_G.length; i++) g += '<th colspan="' + ET2_G[i][1] + '" class="nt2-gh"><span>' + hh(ET2_G[i][0]) + '</span></th>';
+  for (i = 0; i < ET_COLS.length; i++) hd += '<th scope="col" title="' + hh(ET_COLS[i][1]) + '">' + ET2_H[ET_COLS[i][0]].map(function(s){ return hh(s); }).join('<br>') + '</th>';
+  sc = $('.nt2', w); if (sc) x = sc.scrollLeft;
+  w.innerHTML = '<div class="nth"><b>Günlük Satış Girişi</b><span>' + hh(d ? d.textContent : '') + '</span></div>'
+    + '<div class="nt2" role="region" aria-label="Günlük Satış Girişi tablosu" tabindex="0"><table class="nt2t"><thead>' + g + '</tr>' + hd + '</tr></thead><tbody>' + et2Row(E.pn, 'Şube', 'nt2-tot', n + ' kişi') + body + '</tbody></table></div>'
+    + '<div class="nt2lg" aria-hidden="true"><span><i class="nt2-ok"></i>tamam</span><span><i class="nt2-wa"></i>eksik</span><span><i class="nt2-z"></i>hiç yok</span></div>'
+    + '<p class="etnt">Rakamlar Giriş sekmesindeki kutularla aynıdır.</p>';
+  et2Fit();
+  sc = $('.nt2', w); if (sc && x) sc.scrollLeft = x;
+}
+try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ try { et2Fit(); } catch(e){} }); } catch(e){}
 function etBuild(){
+  if (yalin()){ etBuild2(); return; }
   var w = $('#tblE'), cs, i, c, body = '', n = 0, g = '<tr class="ng"><th class="ntn" aria-hidden="true"></th>', head = '<tr class="nh"><th scope="col" class="ntn">Danışman</th>', sc, x, y, d = $('#eDate');
   if (!w || w.hidden || !E.pn || !E.cards || !E.cards.length) return;
   cs = $$('#listE > .pc');
@@ -8968,14 +9240,17 @@ function startTab(){
   var t = LS.get('gk_tab'); return funStartTab(TABS.indexOf(t) >= 0 ? t : 'gir');
 }
 function initTabs(){
-  TABALL.forEach(function(x){ $(TABID[x][0]).addEventListener('click', function(){ setTab(x); }); });
+  TABALL.forEach(function(x){ $(TABID[x][0]).addEventListener('click', function(){ if (x === 'gid') gidTabGo(); setTab(x); }); });
+  if ($('#tabYr')) $('#tabYr').addEventListener('click', yrTabGo);
   document.addEventListener('keydown', function(e){ if ((e.key === 'Escape' || e.keyCode === 27) && $('#mkov')) gInfoClose(); });
   initEView();
   $('#tabs').addEventListener('keydown', function(e){
     var k = e.key; if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
+    if (tabYrKey(e, k)) return;
     e.preventDefault();
     var i = TABS.indexOf(TAB);
     i = k === 'Home' ? 0 : (k === 'End' ? TABS.length - 1 : (k === 'ArrowRight' ? Math.min(i + 1, TABS.length - 1) : Math.max(i - 1, 0)));
+    if (TABS[i] === 'gid') gidTabGo();
     setTab(TABS[i]); $(TABID[TABS[i]][0]).focus();
   });
   $('#segKart').addEventListener('click', function(){ setGView('kart'); });
@@ -9084,7 +9359,7 @@ function initEntry(){
 function buildHeader(){
   var nm = subeAdi();
   $('#h1').textContent = M.ay + ' ' + M.yil;
-  $('#donem').textContent = nm ? nm + ' · ' + M.gun + '/' + M.toplam + '. gün' : M.gun + '/' + M.toplam + '. gün' + (M.src === 'excel' || M.src === 'ortak' ? ' · Excel ' + fmtStamp(M.stamp) : ' · Örnek veri');
+  $('#donem').textContent = nm ? nm + ' · ' + M.gun + '/' + M.toplam + '. gün' : M.gun + '/' + M.toplam + '. gün' + (M.src === 'excel' || M.src === 'ortak' ? ' · Veri Girişi ' + fmtStamp(M.stamp) : ' · Örnek veri');
   document.title = nm ? nm + ' Gidişat' : 'Şube Gidişat';
   var dy = $('#days'); dy.innerHTML = ''; dy.setAttribute('aria-label', 'Ayın ' + M.gun + '. günü, toplam ' + M.toplam + ' gün');
   for (var i = 1; i <= M.toplam; i++){
@@ -11389,6 +11664,7 @@ function identBar(){                                                        /* k
   if (identStatic() !== !!n){ b.innerHTML = barHTML(barOpts()); bindBar(); return; }   /* çubuğun türü değişmeli (bağlanma / bağlantıyı kaldırma) */
   if (n) n.textContent = lgShown() || '—';
   if (w) w.className = 'who' + (lgShown() ? '' : ' todo');
+  try { igSync(); } catch(e){}
 }
 
 /* ----- pencere ----- */
@@ -20201,8 +20477,9 @@ function yrOpen(pk){                                                          /*
 }
 /* okunmamış yorum sayısı: Gidişat sekmesinde ve «MMA» düğmesinde kırmızı rozet */
 function yrBadge(){
-  var n = V && V.yr ? yrUnseen(yrList(V)).length : 0, t = $('#yrBdT'), s = $('#yrBdS'), b = $('#segYr');
+  var n = V && V.yr ? yrUnseen(yrList(V)).length : 0, t = $('#yrBdT'), s = $('#yrBdS'), b = $('#segYr'), t2 = $('#yrBdT2');
   if (t){ t.hidden = !n; t.textContent = n ? yrNum(n) : ''; }
+  if (t2){ t2.hidden = !n; t2.textContent = n ? yrNum(n) : ''; }
   if (s){ s.hidden = !n; s.textContent = n ? yrNum(n) : ''; }
   if (b) b.setAttribute('aria-label', 'MMA' + (n ? ', ' + n + ' yeni' : ''));
 }

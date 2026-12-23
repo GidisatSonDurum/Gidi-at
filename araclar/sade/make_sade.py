@@ -2,6 +2,7 @@
 # index_2.html -> onizleme-sade.html  (yalnız önizleme: canlı uygulama değişmez)
 # İçerik: Sade görünüm + Adil sıralama (üst sınır %100, hak edilen madalya, kalem sayacı) + Kompakt giriş (kompakt.py / kompakt.css)
 #         + Yalın düzen (oneri.py / oneri.css: Hızlı erişimde Kampanyalar karosu, üst sekmeler, kartta geride kalanlar, Kritik açıklaması (i) içinde)
+#         + İstek 2 (istek2.py / istek2.css: yeni Tablo, Sadece kritik, MMA sekmesi, Veri Girişi yazısı, daha kompakt giriş)
 # Kullanım: make_sade.py <repo klasörü>
 import sys, os, re
 sys.dont_write_bytecode = True
@@ -12,7 +13,8 @@ here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here)
 import kompakt
 import oneri
-css = open(os.path.join(here, 'sade.css'), encoding='utf-8').read().strip() + '\n' + open(os.path.join(here, 'adil.css'), encoding='utf-8').read().strip() + '\n' + kompakt.css() + '\n' + oneri.css()
+import istek2
+css = open(os.path.join(here, 'sade.css'), encoding='utf-8').read().strip() + '\n' + open(os.path.join(here, 'adil.css'), encoding='utf-8').read().strip() + '\n' + kompakt.css() + '\n' + oneri.css() + '\n' + istek2.css()
 out = src
 
 def subN(old, new, what, cnt=1):
@@ -208,6 +210,9 @@ out = kompakt.patch(out)
 
 # 10) YALIN DÜZEN: Hızlı erişim (Kampanyalar karosu, boş karo, Bölge grupları), üst sekmeler, kartta geride kalanlar, Kritik açıklaması — kod oneri.py'de
 out = oneri.patch(out)
+
+# 11) İSTEK 2: yeni Tablo (tek sayfa, Şube en üstte), Kritik «Sadece kritik», MMA üst sekmesi, «Veri Girişi» yazısı, daha kompakt giriş — kod istek2.py'de
+out = istek2.patch(out)
 
 # 7) Bu dosyanın ne olduğunu belli et
 out = out.replace("<!DOCTYPE html>\n", "<!DOCTYPE html>\n<!-- ÖNİZLEME: index_2.html'den make_sade.py ile üretilir; hiçbir yerden bağlantı verilmez. Canlı uygulama değildir. -->\n", 1)
