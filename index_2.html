@@ -4626,6 +4626,20 @@ html.mbot body.kpm .xgv-zp{bottom:calc(var(--bh,0px) + 14px)}
 .seg.x4.sq2 button{padding-left:7px!important;padding-right:7px!important}
 .seg.x4.sq3 button{padding-left:4px!important;padding-right:4px!important;font-size:calc(11px*var(--fz,1))!important}
 
+/* 29. sürüm: taşma güvencesi. Uzun isim, büyük rakam, dar ekran ve büyük yazıda yazı komşu kutunun üstüne binmez.
+   Ölçüp küçültme fitAll() ile fitShrink() içindedir; aşağıdakiler yalnız son çare kurallarıdır. */
+.pname,.bn .bt b,.nm b,.nm i{overflow-wrap:anywhere}
+.t>.tl.tle,.txn.tle{text-overflow:ellipsis}
+.t.noti>.ti{display:none}
+.kvs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kv{gap:8px}
+.kv span{white-space:normal;min-width:0;overflow-wrap:anywhere}
+.kv b{flex:none}
+.shh .wt h2,.hb-top .ch-ti b{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.idrow,.idrow b{word-break:normal}
+.shd li{overflow-wrap:anywhere}
+.brk{-webkit-hyphens:auto;hyphens:auto}
+
 /* 22. sürüm: önizleme şeridi */
 #prvBar{position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:4px 12px;border-radius:999px;background:rgba(200,60,20,.92);color:#fff;font:700 11.5px/1.3 -apple-system,system-ui,sans-serif;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 </style>
@@ -7855,6 +7869,7 @@ function accSet(a, on){
   a.className = 'acc' + (on ? ' open' : '');
   if (h) h.setAttribute('aria-expanded', on ? 'true' : 'false');
   if (b) b.hidden = !on;
+  if (on) fitSoon();                                                              /* yeni görünen bölümün yazıları ölçülür */
 }
 function accOpen(a){                                                              /* başlığı aç; aynı anda tek başlık açık kalır */
   accSet(a, true); SH_ACC = a.getAttribute('data-acc') || '';
@@ -8254,28 +8269,86 @@ function applyDeferred(){
 var FIT_T = 0;
 function fitLv(e){ var c = ' ' + e.className + ' '; return c.indexOf(' x3 ') >= 0 ? 3 : (c.indexOf(' x2 ') >= 0 ? 2 : (c.indexOf(' x1 ') >= 0 ? 1 : 0)); }
 function fitSet(e, n){ e.className = e.className.replace(/(^|\s)x[123](?=\s|$)/g, '').replace(/\s+$/, '') + (n ? ' x' + n : ''); }
+function fitAvail(e){                                                   /* etiket için kullanılabilir genişlik: sağ üstte durum işareti (tik/ok) varsa onun soluna kadar */
+  var t = e.parentNode, ti = t && t.querySelector ? t.querySelector(':scope > .ti') : null, w = e.clientWidth, a, b;
+  if (!ti || getComputedStyle(ti).display === 'none') return w;
+  a = e.getBoundingClientRect(); b = ti.getBoundingClientRect();
+  return Math.max(0, Math.min(w, b.left - a.left - 1.5));
+}
 function fitW(e, row, kd){                                              /* gereken genişlik, kullanılabilir genişlikten büyük mü? */
-  if (kd === 'l'){ var g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().width > e.clientWidth + 0.5; }
+  if (kd === 'l'){ var g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().width > fitAvail(e) + 0.5; }
   return row.scrollWidth > row.clientWidth + 0.5;
 }
+function fitMore(e, row, kd){                                           /* kademeler yetmedi: etiketlerde durum işareti gizlenir (renk zaten durumu söyler), sayılar sürekli ölçekle küçülür */
+  var t = e.parentNode, have, need, fs;
+  if (kd === 'l'){
+    var g, nw, av;
+    if (t && t.classList && t.querySelector(':scope > .ti') && fitW(e, row, kd)) t.classList.add('noti');
+    if (fitW(e, row, kd)){                                               /* yine sığmıyor: yazı en çok %22 küçülür, o da yetmezse üç nokta */
+      g = document.createRange(); g.selectNodeContents(e); nw = g.getBoundingClientRect().width; av = fitAvail(e);
+      if (av > 0 && nw > 0) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * Math.max(0.78, av / nw) * 0.98).toFixed(2) + 'px';
+      if (fitW(e, row, kd)) e.classList.add('tle');
+    }
+    return;
+  }
+  have = row.clientWidth; need = row.scrollWidth;
+  if (!(have > 0) || need <= have + 0.5) return;
+  fs = parseFloat(getComputedStyle(e).fontSize);
+  e.style.fontSize = (fs * Math.max(0.68, have / need) * 0.97).toFixed(2) + 'px';
+}
 function fitOne(e){
-  var c = ' ' + e.className + ' ', kd = c.indexOf(' txv ') >= 0 ? 'v' : (c.indexOf(' txs ') >= 0 ? 's' : (c.indexOf(' ts ') >= 0 ? 't' : (c.indexOf(' tl ') >= 0 ? 'l' : 'd')));
+  var c = ' ' + e.className + ' ', kd = c.indexOf(' txv ') >= 0 ? 'v' : (c.indexOf(' txs ') >= 0 ? 's' : (c.indexOf(' ts ') >= 0 ? 't' : ((c.indexOf(' tl ') >= 0 || c.indexOf(' txn ') >= 0) ? 'l' : 'd')));
   var row = (kd === 'd' && e.parentNode && (' ' + e.parentNode.className + ' ').indexOf(' tvr ') >= 0) ? e.parentNode : e;
   var tu = row !== e ? row.querySelector('.tu') : null, b = e.getAttribute('data-fb'), max = kd === 'd' ? 3 : (kd === 't' ? (c.indexOf(' mk ') >= 0 ? 2 : 1) : ((kd === 's' || kd === 'v') ? 3 : 2)), n, i, cu = [], sv = [];
   if (!row.offsetWidth || !e.offsetWidth) return;                       /* gizli sekme: ölçülemez, sonra yeniden denenir */
+  e.style.fontSize = ''; e.classList.remove('tle'); if (kd === 'l' && e.parentNode && e.parentNode.classList) e.parentNode.classList.remove('noti');   /* yeniden ölçüm: önceki ölçek, üç nokta ve gizlenen işaret sıfırlanır */
   if (b === null){ b = fitLv(e); e.setAttribute('data-fb', String(b)); } else b = +b;
   if (e.getAttribute('data-final') !== null) cu.push(e);
   Array.prototype.forEach.call(e.querySelectorAll('.cu[data-final]'), function(x){ cu.push(x); });
   for (i = 0; i < cu.length; i++){ sv.push(cu[i].textContent); cu[i].textContent = cu[i].getAttribute('data-final'); }
   if (tu) tu.hidden = !tu.textContent;
   for (n = b; n <= max; n++){ fitSet(e, n); if (!fitW(e, row, kd)) break; }
-  if (n > max){ fitSet(e, max); if (tu) tu.hidden = true; }
+  if (n > max){ fitSet(e, max); if (tu) tu.hidden = true; fitMore(e, row, kd); }
   for (i = 0; i < cu.length; i++) cu[i].textContent = sv[i];
 }
+/* isim ve küçük sayı kutuları: en uzun kelime kutudan genişse yazı en fazla %26 küçülür; yine sığmazsa CSS overflow-wrap:anywhere harften böler.
+   Ölçüm sırasında kelime bölme kapatılır (yoksa taşma hiç görünmez). Hepsi tek okuma turunda ölçülür. */
+var FIT_NAMES = '.pname, .bn .bt b, .nm b, .nm i, .th span.nm';
+var FIT_NUMS = '.bc .bl, .bc .bp';
+var FIT_CELLS = '.tc b, .tbg b';
+var FIT_BOX = '#tabs .tab, .brow .bh, .cav:not(.big)';
+function txtW(e){                                                       /* öğenin yalnız kendi yazı düğümlerinin genişliği (içindeki simge/rozet sayılmaz) */
+  var n = e.firstChild, g = document.createRange(), l = 1e9, r = -1e9, q;
+  for (; n; n = n.nextSibling){
+    if (n.nodeType !== 3 || !/\S/.test(n.nodeValue)) continue;
+    g.selectNodeContents(n); q = g.getBoundingClientRect();
+    if (q.width){ if (q.left < l) l = q.left; if (q.right > r) r = q.right; }
+  }
+  return r > l ? r - l : 0;
+}
+function fitShrink(sel, minR, par, rng){                                /* par: kutu, öğenin kendisi değil üst öğesidir (ortalanmış öğe içeriği kadar genişler); rng: yalnız yazı genişliği, kutunun iç genişliğiyle kıyaslanır */
+  var els = document.querySelectorAll(sel), a = [], m = [], i, e, w, s, cs;
+  for (i = 0; i < els.length; i++){ e = els[i]; e.style.fontSize = ''; e.style.overflowWrap = 'normal'; e.classList.remove('brk'); a.push(e); }
+  for (i = 0; i < a.length; i++){
+    e = a[i];
+    if (rng){
+      cs = getComputedStyle(e);
+      w = e.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) - 2; s = txtW(e);
+    } else { w = par && e.parentNode ? e.parentNode.clientWidth - 2 : e.clientWidth; s = e.scrollWidth; }
+    m.push(w > 0 && s > w + 0.5 ? [w / s, parseFloat(getComputedStyle(e).fontSize)] : null);
+  }
+  for (i = 0; i < a.length; i++){
+    e = a[i]; e.style.overflowWrap = '';
+    if (m[i]){ e.style.fontSize = (m[i][1] * Math.max(minR, m[i][0]) * 0.985).toFixed(2) + 'px'; if (m[i][0] < minR) e.classList.add('brk'); }
+  }
+}
 function fitAll(){
-  Array.prototype.forEach.call(document.querySelectorAll('.t .tl, .t .tv, .tx .txv, .tx .txs, .dt .ts'), fitOne);
+  Array.prototype.forEach.call(document.querySelectorAll('.t .tl, .t .tv, .tx .txn, .tx .txv, .tx .txs, .t .ts'), fitOne);
+  try { fitShrink(FIT_NAMES, 0.74); fitShrink(FIT_NUMS, 0.72); fitShrink(FIT_CELLS, 0.72, true); fitShrink(FIT_BOX, 0.72, false, true); if (document.querySelector('#tabs .tab[style*="font-size"]')) movePill(true); } catch(e){}   /* sekme yazısı küçüldüyse seçili sekme hapı yeniden hizalanır */
 }
 function fitSoon(){ clearTimeout(FIT_T); FIT_T = setTimeout(fitAll, 90); }
+var FIT_W = window.innerWidth;                                          /* yalnız GENİŞLİK değişince yeniden ölç (adres çubuğunun inip çıkması yüksekliği değiştirir, ölçümü gerektirmez) */
+window.addEventListener('resize', function(){ if (window.innerWidth !== FIT_W){ FIT_W = window.innerWidth; fitSoon(); } });
 
 /* ================= yeni arayüz: Gidişat tablosu · Kritik Başlıklar · Günün özeti ================= */
 function gcd(a, b){ return b ? gcd(b, a % b) : a; }
@@ -8311,6 +8384,7 @@ function tbCell(o, k){
   var st, v, s, ic, c, pc;
   if (k === 'aks'){ var e = o.extras.aks; st = e.st; pc = e.c.charAt(0) === '%'; v = e.c.replace(/^%/, ''); s = Math.min(1, (parseFloat(e.c.replace('%', '').replace(',', '.')) || 0) / 100); ic = e.ic; }
   else { c = o.cells[k]; st = c.st; pc = c.v.charAt(0) === '%'; v = c.v.replace(/^%/, ''); s = c.s == null ? 0 : c.s; ic = c.ic; }
+  if (/^\d\.\d{3}$/.test(v)) v = v.replace('.', '');                     /* 1.250 → 1250: tablo hücresinde bir karakter az, yazı bir kademe büyük */
   return '<span class="tc ' + st + '" style="--s:' + s + '"><i class="fl"></i>' + (ic ? '<span class="ci">' + ic + '</span>' : '') + '<b class="' + (v.length >= 5 ? 'l5' : (v.length === 4 ? 'l4' : (v.length === 3 ? 'l3' : ''))) + '">' + hh(v) + '</b><u class="tpc">' + (pc ? '%' : '') + '</u></span>';
 }
 function tbX(o, k){
@@ -8489,7 +8563,7 @@ function setGView(v, first){
   if (v === 'bolge') tgShow();
   tgTabSync(); movePill();
   if (!first && TAB === 'gid'){ window.scrollTo(0, 0); if (v === 'kart') playIn($('#viewGid')); }
-  fxSoon();
+  fxSoon(); fitSoon();
 }
 /* ---------- Satış Girişi: «Giriş | Tablo» alt sekmeleri ----------
    Tablo: satırlar iletişim danışmanları (Giriş'teki kart sırasıyla), sütunlar Giriş'teki tüm kalemler; en altta «Şube toplamı».
@@ -18138,8 +18212,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 107;
-var FUN_VER = 28;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 108;
+var FUN_VER = 29;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
