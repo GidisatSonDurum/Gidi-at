@@ -1,0 +1,41 @@
+/* ===== YALIN DÜZEN (html.yalin) — beş sadeleştirme önerisi =====
+   Ayarlar ▸ Görünüm ▸ «Yalın düzen» anahtarı html'e «yalin» sınıfı verir. Sınıf kalkınca eski yerleşim aynen döner.
+   1 Hızlı erişim: üç kampanya bölümü tek «Kampanyalar» karosu (Bölge'de iki grup)   2 personelde içi boş karolar görünmez
+   3 Üst sekmeler: «Satış Girişi · Gidişat · Kritik Başlıklar» + Hızlı erişim simgesi   4 Kişi kartı: kapalıyken yalnız geride kalan kalemler
+   5 Kritik Başlıklar: açıklama (i) simgesinin içinde.
+   Veri, hesap ve kayıtlar değişmez; yalnız yerleşim. */
+
+/* 3) üst sekmeler: «Günlük» kalkar, Hızlı erişim simge olur */
+.tab.hubt .hbi{display:none}
+html.yalin .tab .tq{display:none}
+html.yalin .tab.hubt{flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-width:46px;padding-left:0;padding-right:0}
+html.yalin .tab.hubt[hidden]{display:none}
+html.yalin .tab.hubt .hbt{display:none}
+html.yalin .tab.hubt .hbi{display:flex}
+html.yalin .tab.hubt .hbi svg{width:19px;height:19px}
+@media (min-width:390px){html.yalin .tabrow .tab:not(.hubt){font-size:calc(13px*var(--fz,1))}}
+
+/* 1) Hızlı erişim: grup başlığı ve Kampanyalar sayfasındaki tür seçici */
+.hb-gh{margin:14px 4px 7px;font-size:calc(11.5px*var(--fz,1));font-weight:800;letter-spacing:.07em;color:var(--ink2)}
+.hb-gh:first-child{margin-top:2px}
+.hb-vt .hb-seg.kmp{display:flex;flex:1 1 auto;min-width:0}
+.hb-seg.kmp button{flex:1 1 0;min-width:max-content;padding:0 6px;overflow:hidden;text-overflow:ellipsis;text-align:center}
+
+/* 4) Kişi kartı: kapalıyken yalnız geride kalan kalemler; açılınca şimdiki tam ızgara ve ayrıntılar */
+.pgeri{display:none}
+html.yalin #list .pgeri{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;margin-top:6px;min-width:0;text-align:left}
+html.yalin #list .pc:not(.open) .pcoll{display:none}
+html.yalin #list .pc.open .pgeri{display:none}
+.pgx{display:none!important}
+.pgl{flex:none;margin-right:2px;font-size:calc(10px*var(--fz,1));font-style:normal;font-weight:800;letter-spacing:.07em;color:var(--ink2)}
+.pgc{display:inline-flex;align-items:baseline;gap:4px;min-width:0;max-width:100%;padding:3px 7px 4px;border-radius:9px;background:var(--cw);border:1px solid var(--fb);font-size:calc(12px*var(--fz,1));line-height:1.2;font-weight:700;color:var(--ink);white-space:nowrap}
+.pgc b{font-weight:850;color:var(--c)}
+.pgm{font-size:calc(11.5px*var(--fz,1));font-weight:800;color:var(--ink2)}
+.pgok{display:inline-flex;align-items:center;gap:6px;color:var(--c);font-size:calc(12.5px*var(--fz,1));font-weight:750}
+.pgok svg{flex:none;width:15px;height:15px}
+html.sade .pgc{background:var(--fill2);border-color:transparent}
+
+/* 5) Kritik Başlıklar: üç satırlık açıklama (i) içinde okunur */
+html.yalin #viewKrt .bnote{display:none}
+.fxis .fxnote{margin:0 0 12px;line-height:1.5;color:var(--ink)}
+.fxis .fxnote b{color:var(--ink)}

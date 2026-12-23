@@ -24,7 +24,7 @@ html.sade[data-theme="light"]{--kgG:var(--La1Rgb);--kgA:var(--La1Rgb)}
 #listE .ebody .et{width:auto;min-width:0;padding:0}
 #listE .ebody .eti{display:flex;flex-direction:column;height:100%;padding:2px 4px 3px;border-radius:11px;border-top:2px solid rgba(var(--ga),.55)}
 #listE .ebody .el{align-items:flex-start;margin:0 1px 0;white-space:normal;font-size:calc(10.5px*var(--fz,1));line-height:1.2}
-#listE .ebody .el .en{overflow:visible;text-overflow:clip}
+#listE .ebody .el .en{overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 #listE .ebody .el .ex{flex:none;margin-left:4px;white-space:nowrap;font-size:calc(9.5px*var(--fz,1))}
 #listE .ebody .ec2{align-items:center;height:calc(30px*var(--fz,1));margin-top:auto}
 #listE .ebody .eb{width:30px;height:100%;border-radius:9px;font-size:calc(19px*var(--fz,1))}

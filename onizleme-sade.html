@@ -59,7 +59,7 @@ var PRV = (function(){ var s = String(location.search), m = /[?&]onizle=(m|p)(?=
   var t = 'gece';
   try { var p = JSON.parse(window.localStorage.getItem('gk_pref') || 'null'); if (p && typeof p.tema === 'string') t = p.tema; } catch(e){}
   window.__gkTema(t);
-  try { var sq = JSON.parse(window.localStorage.getItem('gk_pref') || 'null'); if (!sq || sq.sd !== false) D.classList.add('sade'); } catch(e){ D.classList.add('sade'); }
+  try { var sq = JSON.parse(window.localStorage.getItem('gk_pref') || 'null'); if (!sq || sq.sd !== false) D.classList.add('sade'); if (!sq || sq.yd !== false) D.classList.add('yalin'); } catch(e){ D.classList.add('sade'); D.classList.add('yalin'); }
 })();
 </script>
 <style>
@@ -4773,7 +4773,7 @@ html.sade[data-theme="light"]{--kgG:var(--La1Rgb);--kgA:var(--La1Rgb)}
 #listE .ebody .et{width:auto;min-width:0;padding:0}
 #listE .ebody .eti{display:flex;flex-direction:column;height:100%;padding:2px 4px 3px;border-radius:11px;border-top:2px solid rgba(var(--ga),.55)}
 #listE .ebody .el{align-items:flex-start;margin:0 1px 0;white-space:normal;font-size:calc(10.5px*var(--fz,1));line-height:1.2}
-#listE .ebody .el .en{overflow:visible;text-overflow:clip}
+#listE .ebody .el .en{overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 #listE .ebody .el .ex{flex:none;margin-left:4px;white-space:nowrap;font-size:calc(9.5px*var(--fz,1))}
 #listE .ebody .ec2{align-items:center;height:calc(30px*var(--fz,1));margin-top:auto}
 #listE .ebody .eb{width:30px;height:100%;border-radius:9px;font-size:calc(19px*var(--fz,1))}
@@ -4838,6 +4838,47 @@ html[data-theme="light"] #listE .ebody .eats .eb.p{color:rgb(var(--cyRgb));backg
   #listE .ebody .eaw:not(.one) .eab{grid-column:3}
   #listE .ebody .eatot{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* ===== YALIN DÜZEN (html.yalin) — beş sadeleştirme önerisi =====
+   Ayarlar ▸ Görünüm ▸ «Yalın düzen» anahtarı html'e «yalin» sınıfı verir. Sınıf kalkınca eski yerleşim aynen döner.
+   1 Hızlı erişim: üç kampanya bölümü tek «Kampanyalar» karosu (Bölge'de iki grup)   2 personelde içi boş karolar görünmez
+   3 Üst sekmeler: «Satış Girişi · Gidişat · Kritik Başlıklar» + Hızlı erişim simgesi   4 Kişi kartı: kapalıyken yalnız geride kalan kalemler
+   5 Kritik Başlıklar: açıklama (i) simgesinin içinde.
+   Veri, hesap ve kayıtlar değişmez; yalnız yerleşim. */
+
+/* 3) üst sekmeler: «Günlük» kalkar, Hızlı erişim simge olur */
+.tab.hubt .hbi{display:none}
+html.yalin .tab .tq{display:none}
+html.yalin .tab.hubt{flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-width:46px;padding-left:0;padding-right:0}
+html.yalin .tab.hubt[hidden]{display:none}
+html.yalin .tab.hubt .hbt{display:none}
+html.yalin .tab.hubt .hbi{display:flex}
+html.yalin .tab.hubt .hbi svg{width:19px;height:19px}
+@media (min-width:390px){html.yalin .tabrow .tab:not(.hubt){font-size:calc(13px*var(--fz,1))}}
+
+/* 1) Hızlı erişim: grup başlığı ve Kampanyalar sayfasındaki tür seçici */
+.hb-gh{margin:14px 4px 7px;font-size:calc(11.5px*var(--fz,1));font-weight:800;letter-spacing:.07em;color:var(--ink2)}
+.hb-gh:first-child{margin-top:2px}
+.hb-vt .hb-seg.kmp{display:flex;flex:1 1 auto;min-width:0}
+.hb-seg.kmp button{flex:1 1 0;min-width:max-content;padding:0 6px;overflow:hidden;text-overflow:ellipsis;text-align:center}
+
+/* 4) Kişi kartı: kapalıyken yalnız geride kalan kalemler; açılınca şimdiki tam ızgara ve ayrıntılar */
+.pgeri{display:none}
+html.yalin #list .pgeri{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;margin-top:6px;min-width:0;text-align:left}
+html.yalin #list .pc:not(.open) .pcoll{display:none}
+html.yalin #list .pc.open .pgeri{display:none}
+.pgx{display:none!important}
+.pgl{flex:none;margin-right:2px;font-size:calc(10px*var(--fz,1));font-style:normal;font-weight:800;letter-spacing:.07em;color:var(--ink2)}
+.pgc{display:inline-flex;align-items:baseline;gap:4px;min-width:0;max-width:100%;padding:3px 7px 4px;border-radius:9px;background:var(--cw);border:1px solid var(--fb);font-size:calc(12px*var(--fz,1));line-height:1.2;font-weight:700;color:var(--ink);white-space:nowrap}
+.pgc b{font-weight:850;color:var(--c)}
+.pgm{font-size:calc(11.5px*var(--fz,1));font-weight:800;color:var(--ink2)}
+.pgok{display:inline-flex;align-items:center;gap:6px;color:var(--c);font-size:calc(12.5px*var(--fz,1));font-weight:750}
+.pgok svg{flex:none;width:15px;height:15px}
+html.sade .pgc{background:var(--fill2);border-color:transparent}
+
+/* 5) Kritik Başlıklar: üç satırlık açıklama (i) içinde okunur */
+html.yalin #viewKrt .bnote{display:none}
+.fxis .fxnote{margin:0 0 12px;line-height:1.5;color:var(--ink)}
+.fxis .fxnote b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -6997,11 +7038,50 @@ function detailBody(o){
 
 /* ---------- kartlar ---------- */
 var CARDS = [];
+/* YALIN DÜZEN: kişi kartı kapalıyken yalnız geride kalan (kırmızı, sonra sarı) en çok 3 kalem; hepsi hedefteyse tek satır */
+function gerideHTML(o){
+  var a = [], ks = ROWA.concat(ROWB, ['aksesuar']), i, k, m, s, n = 0, ch = function(x){ return '<span class="pgc ' + x.s + '">' + esc(x.l) + ' <b>' + esc(x.v) + '</b></span>'; };
+  for (i = 0; i < ks.length; i++){
+    k = ks[i];
+    if (k === 'pterm') continue;
+    if (k === 'mma'){
+      m = o.mm;
+      if (m && m.ok){ n++; if (m.s === 'bad' || m.s === 'warn') a.push({ s:m.s, l:'MMA', v:m.o, f:m.sc }); }
+      continue;
+    }
+    m = o.m[k];
+    if (!m || m.nt) continue;
+    s = stOf(k, m); n++;
+    if (s === 'bad' || s === 'warn') a.push({ s:s, l:GR[k].lb, v:m.pT, f:Math.min(1, Math.max(0, pv(k, m) / 100)) });
+  }
+  a.sort(function(x, y){ return (x.s === y.s ? 0 : (x.s === 'bad' ? -1 : 1)) || x.f - y.f; });
+  if (!n) return '<span class="pgeri"><i class="pgl">HEDEF GİRİLMEMİŞ</i></span>';
+  if (!a.length) return '<span class="pgeri"><span class="pgok good">' + IC.check + 'Tüm kalemler hedefte</span></span>';
+  return '<span class="pgeri" data-t="' + a.length + '"><i class="pgl">GERİDE</i>' + a.slice(0, 3).map(ch).join('') + '<b class="pgm' + (a.length > 3 ? '' : ' pgx') + '">+' + Math.max(0, a.length - 3) + '</b></span>';
+}
+function gerideWrap(cs, mo, vis){                                           /* satır ikinci satıra taştı mı: son görünen öğe ilk kutunun altında mı */
+  var l = mo.classList.contains('pgx') ? cs[vis - 1] : mo, f = cs[0].getBoundingClientRect();
+  return l.getBoundingClientRect().top > f.bottom - 2;
+}
+function gerideFit(){                                                        /* «geride» satırı tek satıra sığar; sığmayan kalemler «+n» sayısına katılır */
+  var rows = document.querySelectorAll('#list .pgeri'), i, j, r, cs, mo, tot, vis;
+  for (i = 0; i < rows.length; i++){
+    r = rows[i]; mo = r.querySelector('.pgm'); cs = r.querySelectorAll('.pgc');
+    if (!mo || !cs.length || !r.offsetWidth) continue;                       /* kart açıkken satır gizli: kapanınca yeniden sığdırılır */
+    tot = +r.getAttribute('data-t') || cs.length; vis = cs.length;
+    for (j = 0; j < cs.length; j++) cs[j].classList.remove('pgx');
+    mo.textContent = '+' + Math.max(0, tot - vis); mo.classList.toggle('pgx', tot <= vis);
+    while (vis > 1 && gerideWrap(cs, mo, vis)){
+      vis--; cs[vis].classList.add('pgx'); mo.textContent = '+' + (tot - vis); mo.classList.remove('pgx');
+    }
+  }
+}
+try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ try { gerideFit(); } catch(e){} }); } catch(e){}
 function buildCard(o, idx, store){
   var root = el('div', 'pc stg' + (store ? ' sc' : ''));
   root.setAttribute('data-i', store ? 's' : idx);
   var marq = el('div', 'marq'); marq.setAttribute('aria-hidden', 'true');
-  var btn = el('button', 'pbtn', '<span class="phead"><span class="bdg"></span><span class="pname">' + esc(store ? 'Şube toplamı' : o.adT) + '</span><span class="psc"><span class="pscore cu"></span><span class="plab">Genel' + fxInfoSpan() + '</span></span>' + IC.chev + '</span><span class="pcoll">' + tilesHTML(o, false) + '</span>');
+  var btn = el('button', 'pbtn', '<span class="phead"><span class="bdg"></span><span class="pname">' + esc(store ? 'Şube toplamı' : o.adT) + '</span><span class="psc"><span class="pscore cu"></span><span class="plab">Genel' + fxInfoSpan() + '</span></span>' + IC.chev + '</span>' + gerideHTML(o) + '<span class="pcoll">' + tilesHTML(o, false) + '</span>');
   btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'pb-' + (store ? 's' : idx));
   var body = detailBody(o); body.id = 'pb-' + (store ? 's' : idx); body.hidden = true;
   root.appendChild(marq); root.appendChild(btn); root.appendChild(body);
@@ -7018,6 +7098,7 @@ function setOpen(c, open){
   c.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   c.body.hidden = !open;
   if (open) playIn(c.body);
+  if (yalin() && c.root.closest && c.root.closest('#list')){ if (open) playIn($('.pcoll', c.btn)); fitSoon(); }   /* yalın düzen: kutular yeni görünür, doluluk ve yazı ölçüsü yeniden kurulur; kapanınca «geride» satırı yeniden sığar */
   $('#btnAll').textContent = allOpen() ? 'Tümünü kapat' : 'Tümünü aç';
 }
 function buildList(){
@@ -8551,6 +8632,7 @@ function fitShrink(sel, minR, par, rng){                                /* par: 
 }
 function fitAll(){
   Array.prototype.forEach.call(document.querySelectorAll('.t .tl, .t .tv, .tx .txn, .tx .txv, .tx .txs, .t .ts'), fitOne);
+  try { gerideFit(); } catch(e){}                                              /* yalın düzen: «geride» satırı tek satıra sığar */
   try { fitShrink(FIT_NAMES, 0.74); fitShrink(FIT_NUMS, 0.72); fitShrink(FIT_CELLS, 0.72, true); fitShrink(FIT_BOX, 0.72, false, true); if (document.querySelector('#tabs .tab[style*="font-size"]')) movePill(true); } catch(e){}   /* sekme yazısı küçüldüyse seçili sekme hapı yeniden hizalanır */
 }
 function fitSoon(){ clearTimeout(FIT_T); FIT_T = setTimeout(fitAll, 90); }
@@ -9123,7 +9205,7 @@ function mbApply(){
 var PREF_KEY = 'gk_pref';
 var TEMALAR = [{"k":"gece","n":"Gece","dark":true,"sw":["#070A18","#3CD7FF","#8B7BFF"]},{"k":"okyanus","n":"Okyanus","dark":true,"sw":["#05193A","#56CCFF","#6F93FF"]},{"k":"mor","n":"Mor","dark":true,"sw":["#150B2E","#C79BFF","#FF7ADB"]},{"k":"gun","n":"Gün","dark":false,"sw":["#EDF1F8","#0A74B8","#6A4DE0"]},{"k":"nane","n":"Nane","dark":false,"sw":["#E3F3EA","#1769C8","#4B5BD8"]},{"k":"seftali","n":"Şeftali","dark":false,"sw":["#FBEBE0","#5B3FD0","#B23BA8"]},{"k":"orman","n":"Orman","dark":true,"sw":["#071912","#4FE3A8","#C3F25C"]},{"k":"kor","n":"Kor","dark":true,"sw":["#180B07","#FF9A4D","#FF7C9C"]},{"k":"grafit","n":"Grafit","dark":true,"sw":["#0C0D0E","#8CC8FF","#B9A9FF"]},{"k":"altin","n":"Altın","dark":true,"sw":["#171108","#FFC93C","#FF9F5A"]},{"k":"gul","n":"Gül","dark":false,"sw":["#FBE9EE","#B3164E","#6B3AC4"]},{"k":"limon","n":"Limon","dark":false,"sw":["#F6F2D2","#0B6A82","#456E0C"]}];
 IC.chk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-var PF = { tema:'gece', bil:true, ses:true, tit:true, ntfy:false, push:false, pushT:0, pushTp:'', pushV:0, hrk:'sakin', yz:'n', sk:'rahat', ac:'son', sp:'can', rk:false, yk:false, qs:false, qa:23, qb:7, ust:false, kut:false, soz:false, ozg:false, mfx:false, sd:true, adil:true, em:'', rc:'', rcb:true, mdb:true, mk:'ust' };
+var PF = { tema:'gece', bil:true, ses:true, tit:true, ntfy:false, push:false, pushT:0, pushTp:'', pushV:0, hrk:'sakin', yz:'n', sk:'rahat', ac:'son', sp:'can', rk:false, yk:false, qs:false, qa:23, qb:7, ust:false, kut:false, soz:false, ozg:false, mfx:false, sd:true, adil:true, yd:true, em:'', rc:'', rcb:true, mdb:true, mk:'ust' };
 function sadeForce(){ PF.kut = false; PF.soz = false; PF.ozg = false; PF.mfx = false; PF.hrk = 'sakin'; }
 function prefLoad(){ prefLoad0(); if (PF.sd) sadeForce(); }
 function prefLoad0(){
@@ -15779,14 +15861,14 @@ function hubProbe(t, done){
   var s = hubSt(t.id), ks = hubLists(), n = 1 + ks.length + (BG.on ? 1 : 0), gen = HUB.gen;
   function fin(){ n--; if (n === 0) done(); }
   xhr('GET', t.url('/vd/t.json'), null, function(st, j){
-    if (gen === HUB.gen){ s.vd.got = true; if (st === 200) s.vd.pt = typeof j === 'number' && isFinite(j) ? j : 0; }
+    if (gen === HUB.gen){ s.vd.got = true; s.vd.pk = st === 200; if (st === 200) s.vd.pt = typeof j === 'number' && isFinite(j) ? j : 0; }
     fin();
   });
   ks.forEach(function(k){
     xhr('GET', t.url('/yl/' + k + '.json?shallow=true'), null, function(st, j){
       var a;
       if (gen === HUB.gen){
-        s[k].got = true;
+        s[k].got = true; s[k].pk = st === 200;
         if (st === 200){ a = hubKeys(j); s[k].n = a.length; s[k].kl = a.slice(0, HB_LIST); s[k].ks = s[k].kl.join(','); }
       }
       fin();
@@ -16411,8 +16493,62 @@ function ozGo(){
   hubSheetClose(true); HUB.tid = o.tid; HUB.page = 'sec'; HUB.sec = o.k; hubEnsure(false); hubRender();
 }
 function ozTile(){ return '<button type="button" class="hb-tile" data-hb="oz"><span class="hb-ti">📊</span><span class="hb-tx"><b>Yayın özeti</b><i>Şube şube son yayınlar ve kimin okuduğu</i></span><span class="hb-go">' + IC.hchev + '</span></button>'; }
+/* ================= YALIN DÜZEN (Hızlı erişim) =================
+   Yarışmalar (sy) + Çalışan (tk) + Müşteri (mk) kampanyaları tek «Kampanyalar» karosunda toplanır; veri, yayın ve bildirim yine üç ayrı bölümdür. */
+var KMP_K = ['sy', 'tk', 'mk'], KMP_N = { sy:'Yarışmalar', tk:'Çalışan', mk:'Müşteri' };
+function yalin(){ try { return !!PF.yd; } catch(e){ return false; } }
+function kmpIs(k){ return k === 'sy' || k === 'tk' || k === 'mk'; }
+function hubEmpty(ks, ts){                                                   /* bölümlerin hepsi başarıyla yoklandı ve hiçbir şubede içerik yok mu (ağ hatası «boş» sayılmaz) */
+  var i, j, s, L, k;
+  if (!ts.length) return false;
+  for (j = 0; j < ks.length; j++){
+    k = ks[j];
+    for (i = 0; i < ts.length; i++){
+      s = hubSt(ts[i].id);
+      if (k === 'vd'){ if (!s.vd.got || !s.vd.pk || (typeof s.vd.pt === 'number' && s.vd.pt > 0)) return false; }
+      else { L = s[k]; if (!L.got || !L.pk || L.n > 0 || L.kl.length) return false; }
+    }
+  }
+  return true;
+}
+function kmpTile(ts){
+  var i, j, k, s, n = 0, last = 0, got = 0, x, any = false, pick = '', sub;
+  if (lgRole() === 'p' && hubEmpty(KMP_K, ts)) return '';                    /* personelde üçü de boşsa karo görünmez */
+  for (j = 0; j < ts.length; j++){
+    s = hubSt(ts[j].id);
+    for (i = 0; i < KMP_K.length; i++){
+      k = KMP_K[i];
+      if (s[k].got) got++;
+      n += s[k].n;
+      if (s[k].kl.length){ x = hubIdT(s[k].kl[0]); if (x > last) last = x; }
+      if (hubIsNew(ts[j].id, k)){ any = true; if (!pick) pick = k; }
+    }
+  }
+  for (i = 0; i < KMP_K.length && !pick; i++) for (j = 0; j < ts.length; j++) if (hubSt(ts[j].id)[KMP_K[i]].n > 0 || hubSt(ts[j].id)[KMP_K[i]].kl.length){ pick = KMP_K[i]; break; }
+  if (!pick) pick = KMP_K[0];                                                /* yeni olan, yoksa içeriği olan ilk tür açılır */
+  sub = got < ts.length * KMP_K.length ? 'Yükleniyor…' : (n ? n + ' yayın · son: ' + hubWhen(last) : 'Henüz yayın yok');
+  return '<button type="button" class="hb-tile" data-hb="sec" data-k="' + pick + '"><span class="hb-ti">' + HB_IC.tk + '</span><span class="hb-tx"><b>Kampanyalar</b><i>' + esc(sub) + '</i></span>'
+    + (any ? '<span class="hb-nw">Yeni</span>' : '') + '<span class="hb-go">' + IC.hchev + '</span></button>';
+}
+function kmpSeg(t){                                                          /* Kampanyalar sayfasının üstündeki tür seçici: Yarışmalar | Çalışan | Müşteri */
+  var i, k, on, nw, h = '<div class="hb-vt"><span class="hb-seg kmp" role="tablist" aria-label="Kampanya türü">';
+  for (i = 0; i < KMP_K.length; i++){
+    k = KMP_K[i]; on = k === HUB.sec; nw = !on && hubIsNew(t.id, k);
+    h += '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" class="' + (on ? 'on' : '') + '" data-hb="kmp" data-k="' + k + '">' + KMP_N[k] + (nw ? '<i class="hb-sdot" aria-label="yeni var"></i>' : '') + '</button>';
+  }
+  return h + '</span></div>';
+}
+function hubKmp(k){                                                          /* tür değişti: şube aynı kalır, sayfa yeni türün yayınlarını gösterir */
+  var id = HUB.tid, nk;
+  if (!kmpIs(k) || k === HUB.sec || !hubTgt(id)) return;
+  hubNote('', true);
+  HUB.sec = k; HUB.vi = 0; PL.q = '';
+  nk = hubNewKinds(id, k);
+  HUB.sd = !!(nk.s && !nk.p);
+  hubPickTid(id, true);
+}
 function hubHome(ts){
-  var h = '', g = '', i, k, any, j;
+  var h = '', g = '', gt = '', i, k, any, j, kd = false, ky;
   if (!ts.length) return '<p class="hb-em">' + (BG.on ? 'Önce bir şubenin bağlantısını ekle.' : 'Önce mağazaya bağlan (Ayarlar).') + '</p>';
   if (hubXlOn()) h += '<div class="hb-xl"><b class="hb-xlt">Son Durum Yükle</b><div id="xlSlotH"></div></div>';
   if (hubRowOn('sq', ts)) g += sqHubTile();
@@ -16420,15 +16556,22 @@ function hubHome(ts){
   if (hubRowOn('sg', ts)) g += sgHubTile();
   if (hubRowOn('cs', ts)) g += csHubTile();
   if (hubRowOn('fb', ts)) g += fbHubTile();
+  gt = g; g = '';                                                              /* yalın düzen (Bölge): «takip ve raporlar» ile «yayınlar» ayrı gruplar */
   if (BG.on && FEAT_GV) g += ozTile();
   for (i = 0; i < HB_SEC.length; i++){
     k = HB_SEC[i].k; any = false;
     if (!hubRowOn(k, ts)) continue;
+    if (yalin()){
+      if (kmpIs(k)){ if (kd) continue; kd = true; ky = kmpTile(ts); if (ky) g += ky; continue; }          /* yarışma + çalışan + müşteri kampanyaları tek karo */
+      if (lgRole() === 'p' && hubEmpty(k === 'pf' && plSee('mf') ? ['pf', 'mf'] : [k], ts)) continue;   /* personelde içi boş karo görünmez */
+    }
     for (j = 0; j < ts.length; j++) if (hubIsNew(ts[j].id, k)){ any = true; break; }
     g += '<button type="button" class="hb-tile" data-hb="sec" data-k="' + k + '"><span class="hb-ti">' + HB_IC[k] + '</span><span class="hb-tx"><b>' + esc(HB_SEC[i].n) + '</b><i>' + esc(hubTileSub(k, ts)) + '</i></span>'
       + (any ? '<span class="hb-nw">Yeni</span>' : '') + '<span class="hb-go">' + IC.hchev + '</span></button>';
   }
-  if (!h && !g) h = '<p class="hb-em">' + (hubLoaded(ts) ? 'Şimdilik gösterilecek bir şey yok.' : 'Yükleniyor…') + '</p>';
+  if (!h && !g && !gt) h = '<p class="hb-em">' + (hubLoaded(ts) ? 'Şimdilik gösterilecek bir şey yok.' : 'Yükleniyor…') + '</p>';
+  if (yalin() && BG.on && gt && g) return h + '<p class="hb-gh">TAKİP VE RAPORLAR</p><div class="hb-grid">' + gt + '</div><p class="hb-gh">YAYINLAR</p><div class="hb-grid">' + g + '</div>';
+  g = gt + g;
   return h + (g ? '<div class="hb-grid">' + g + '</div>' : '');                    /* 90. sürüm: kutular iki sütun (hb-grid) */
 }
 function hubXlOn(){ return !BG.on && !!E.xlHost && lgCanXl(); }                     /* 32. sürüm: «Son Durum Yükle» Hızlı erişim'de (müdür, müdür yardımcısı) */
@@ -16487,11 +16630,11 @@ function hubRender(){
     tg.hidden = true; act.hidden = true;
     h = BG.on ? fbView(ts) : '<p class="hb-em">Bu bölümü yalnız Bölge görür.</p>';
   } else {
-    sp = hubSec(HUB.sec); title = sp.n; sub = t.name;
+    sp = hubSec(HUB.sec); title = yalin() && kmpIs(HUB.sec) ? 'Kampanyalar' : sp.n; sub = t.name;
     tg.hidden = ts.length < 2; if (!tg.hidden) tg.innerHTML = hubChips(ts);
     act.hidden = sp.pl ? !plCanPub(HUB.sec) : !hubCanPub(); act.textContent = HUB.sec === 'vd' || sp.pl ? 'Excel yükle' : (HUB.sd ? 'Durum ekle' : 'Yayınla');
     act.setAttribute('aria-label', HUB.sec === 'vd' ? 'Vardiya Excel\'i yükle' : (sp.pl ? sp.n + ' Excel\'ini yükle' : (HUB.sd ? 'Yeni son durum ekle' : 'Yeni yayın ekle')));
-    h = HUB.sec === 'vd' ? hubVdView(t) : (sp.pl ? plView(t, HUB.sec) : hubPubView(t, HUB.sec));
+    h = (yalin() && kmpIs(HUB.sec) ? kmpSeg(t) : '') + (HUB.sec === 'vd' ? hubVdView(t) : (sp.pl ? plView(t, HUB.sec) : hubPubView(t, HUB.sec)));
   }
   $('#hubTitle').textContent = title; $('#hubSub').textContent = sub;
   qe = document.activeElement; if (qe && qe.id === 'plQ'){ try { qf = [qe.selectionStart, qe.selectionEnd]; } catch(e){ qf = [0, 0]; } }
@@ -18343,6 +18486,7 @@ function hubClick(e){
   else if (a === 'zi' || a === 'zo') hubZoom(a === 'zi' ? 1 : -1);
   else if (a === 'vtab') hubVTab(parseInt(b.getAttribute('data-i'), 10));
   else if (a === 'sdtab'){ HUB.sd = b.getAttribute('data-v') === '1'; hubRender(); }
+  else if (a === 'kmp') hubKmp(b.getAttribute('data-k'));
   else if (a === 'aym' || a === 'ayp'){ if (HUB.comp && HUB.comp.ay && !HUB.comp.busy){ HUB.comp.ay = hubAyShift(HUB.comp.ay, a === 'aym' ? -1 : 1); $('#hbAy').textContent = hubAyStr(HUB.comp.ay); } }
   else if (a === 'send') hubSend();
   else if (a === 'vdok') hubVdGo();
@@ -18432,7 +18576,7 @@ function hubInit(){
   var b = $('#btnHub');
   if (!b || HUB.inited) return;
   HUB.inited = true;
-  b.innerHTML = 'Hızlı Erişim<i class="hdot" id="hubDot" hidden></i>';
+  b.innerHTML = '<span class="hbi" aria-hidden="true">' + IC.hub + '</span><span class="hbt">Hızlı Erişim</span><i class="hdot" id="hubDot" hidden></i>';
   b.addEventListener('click', hubOpen);
   window.addEventListener('online', function(){ hubTick(); });
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) hubTick(); });
@@ -18452,7 +18596,7 @@ var FUN_URLCALM = calm;                                                      /* 
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
 var FZ = { k:0.92, n:1, b:1.14 }, FZT = { k:0.96, n:1, b:1.04 };            /* FZT: sabit genişlikli sayı kutuları (daha az büyür/küçülür) */
 var FUN_SEG = { hrk:['sakin', 'normal', 'cosku'], yz:['k', 'n', 'b'], sk:['rahat', 'siki'], ac:['son', 'gir', 'gun', 'gid', 'krt'], sp:['can', 'kasa'], mk:['ust', 'alt'] };
-var FUN_BOOL = ['rk', 'yk', 'qs', 'ust', 'soz', 'ozg', 'kut', 'mfx', 'sd', 'adil'];
+var FUN_BOOL = ['rk', 'yk', 'qs', 'ust', 'soz', 'ozg', 'kut', 'mfx', 'sd', 'adil', 'yd'];
 var FUN_EMO = ['😀', '😎', '🦊', '🐯', '🦁', '🐼', '🐸', '🦄', '🚀', '⚡', '🔥', '⭐', '🌈', '🎯', '💎', '👑', '🍀', '🎸', '⚽', '🏆'];
 var FUN_RC = ['#FF6B8F', '#FF9A4D', '#FFC93C', '#4FE3A8', '#3CD7FF', '#6F93FF', '#B9A9FF', '#FF7ADB'];
 var FUN_COL = ['#FF6B8F', '#FFC93C', '#4FE3A8', '#3CD7FF', '#B9A9FF', '#FF9A4D'];
@@ -18555,6 +18699,7 @@ function funApply(){
   c.toggle('yk', !!PF.yk);
   c.toggle('mfx', !!PF.mfx);                                                 /* madalya efektleri */
   c.toggle('sade', !!PF.sd);                                                 /* sade görünüm */
+  c.toggle('yalin', !!PF.yd);                                                /* yalın düzen */
   document.documentElement.style.setProperty('--fz', String(FZ[PF.yz] || 1));
   document.documentElement.style.setProperty('--fzt', String(FZT[PF.yz] || 1));
   try { mbApply(); } catch(e){}                                                /* Menü konumu */
@@ -18581,6 +18726,13 @@ function funSw(k){                                                           /* 
     prefSave();
     if (BG.on){ try { window.location.reload(); } catch(e){} }
     else { try { buildViews(); } catch(e){ try { window.location.reload(); } catch(e2){} } }
+  }
+  if (k === 'yd'){                                                           /* yalın düzen: yalnız yerleşim; açık Hızlı erişim yeniden çizilir */
+    prefSave(); funApply();
+    try { if (HUB.open) hubRender(); } catch(e){}
+    try { stickyAdjust(); } catch(e){}
+    try { movePill(true); } catch(e){}
+    fitSoon();
   }
   if (k === 'kut' && !PF.kut && FUN_CONF.cv) funConfStop();
 }
@@ -19809,6 +19961,7 @@ function funLookHTML(){                                                         
     + funRow('Menü konumu', funSeg('mk', [['ust', 'Üstte'], ['alt', 'Altta']], 'Menü konumu'), 'Başlık, düğmeler, Kartlar | Tablo satırı ve sekmeler ekranın altında durur. Yalnız telefon dik dururken; yatayda menü üstte kalır.')
     + '</div><div class="swlist">'
     + swRow('sd', 'Sade görünüm', 'Süsleri, parlamaları ve renk dolgularını kaldırır; hareketi sakinleştirir.')
+    + swRow('yd', 'Yalın düzen', 'Hızlı erişimde kampanyalar tek karo, üst sekmeler üç yazı ve bir simge, kartlarda yalnız geride kalan kalemler, Kritik Başlıklar açıklaması (i) içinde.')
     + swRow('adil', 'Adil sıralama', 'Genel %’de her başlık en fazla %100 sayılır. Madalya ve ödül yalnız Genel %90 ve üstüne verilir; kartta kaç başlığın hedefte olduğu yazar.')
     + swRow('rk', 'Renk körlüğü uyumlu renkler', 'Yeşil ve kırmızı yerine mavi, sarı ve turuncu kullanılır.')
     + swRow('yk', 'Yüksek kontrast', 'Yazılar ve çizgiler daha belirgin olur.') + '</div>';
@@ -20315,7 +20468,7 @@ function lgInit(){                                                            /*
 }
 function lgSess(){ return !!LG.sess; }
 function lgRole(){ return BG.on ? 'b' : (LG.sess ? LG.sess.r : (PRV || '')); }
-function lgCanXl(){ return !LG.sess || LG.sess.r !== 'p'; }                  /* günlük Excel'i müdür, yardımcı ve Bölge yükler; personel yükleyemez (oturumsuz eski bağlantı eskisi gibi) */
+function lgCanXl(){ return PRV ? PRV !== 'p' : (!LG.sess || LG.sess.r !== 'p'); }                  /* günlük Excel'i müdür, yardımcı ve Bölge yükler; personel yükleyemez (oturumsuz eski bağlantı eskisi gibi) */
 function xlRole(){                                                           /* «Excel yükle» düğmesi personelde gizli ve kapalı */
   var h = E.xlHost, f, sb, ok = lgCanXl();
   if (!h) return;
@@ -27696,10 +27849,18 @@ function fxInfoEl(){
   document.body.appendChild(w);
   return w;
 }
+function fxKritikNote(s, from){                                                /* yalın düzen: Kritik Başlıklar'daki üç satırlık açıklama (i) penceresinin başında okunur */
+  var n = from && from.closest ? from.closest('#viewKrt') : null, p, h;
+  if (!yalin() || !n) return;
+  p = $('.bnote', n); h = $('.shh', s);
+  if (!p || !h) return;
+  h.insertAdjacentHTML('afterend', '<p class="shs fxnote">' + p.innerHTML + '</p>');
+}
 function fxInfoOpen(from){
   var w = fxInfoEl(), s = w.querySelector('.sheet');
   FX.from = from || document.activeElement; FX.info = true;
   s.innerHTML = fxInfoHTML();
+  fxKritikNote(s, FX.from);
   w.hidden = false;
   try { s.focus(); } catch(e){}
 }

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # index_2.html -> onizleme-sade.html  (yalnız önizleme: canlı uygulama değişmez)
 # İçerik: Sade görünüm + Adil sıralama (üst sınır %100, hak edilen madalya, kalem sayacı) + Kompakt giriş (kompakt.py / kompakt.css)
+#         + Yalın düzen (oneri.py / oneri.css: Hızlı erişimde Kampanyalar karosu, üst sekmeler, kartta geride kalanlar, Kritik açıklaması (i) içinde)
 # Kullanım: make_sade.py <repo klasörü>
 import sys, os, re
 sys.dont_write_bytecode = True
@@ -10,7 +11,8 @@ src = open(os.path.join(repo, 'index_2.html'), encoding='utf-8').read()
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here)
 import kompakt
-css = open(os.path.join(here, 'sade.css'), encoding='utf-8').read().strip() + '\n' + open(os.path.join(here, 'adil.css'), encoding='utf-8').read().strip() + '\n' + kompakt.css()
+import oneri
+css = open(os.path.join(here, 'sade.css'), encoding='utf-8').read().strip() + '\n' + open(os.path.join(here, 'adil.css'), encoding='utf-8').read().strip() + '\n' + kompakt.css() + '\n' + oneri.css()
 out = src
 
 def subN(old, new, what, cnt=1):
@@ -203,6 +205,9 @@ sub1("    + swRow('sd', 'Sade görünüm', 'Süsleri, parlamaları ve renk dolgu
 
 # 9) KOMPAKT GİRİŞ: Günlük satış girişi tek ekranda (3 sütun; Aksesuar ve VAS tek satır) — kod kompakt.py'de
 out = kompakt.patch(out)
+
+# 10) YALIN DÜZEN: Hızlı erişim (Kampanyalar karosu, boş karo, Bölge grupları), üst sekmeler, kartta geride kalanlar, Kritik açıklaması — kod oneri.py'de
+out = oneri.patch(out)
 
 # 7) Bu dosyanın ne olduğunu belli et
 out = out.replace("<!DOCTYPE html>\n", "<!DOCTYPE html>\n<!-- ÖNİZLEME: index_2.html'den make_sade.py ile üretilir; hiçbir yerden bağlantı verilmez. Canlı uygulama değildir. -->\n", 1)
