@@ -26,11 +26,9 @@ html.yalin .tab.hubt .hbi svg{width:19px;height:19px}
 html.yalin #list .pgeri{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;margin-top:6px;min-width:0;text-align:left}
 html.yalin #list .pc:not(.open) .pcoll{display:none}
 html.yalin #list .pc.open .pgeri{display:none}
-.pgx{display:none!important}
 .pgl{flex:none;margin-right:2px;font-size:calc(10px*var(--fz,1));font-style:normal;font-weight:800;letter-spacing:.07em;color:var(--ink2)}
 .pgc{display:inline-flex;align-items:baseline;gap:4px;min-width:0;max-width:100%;padding:3px 7px 4px;border-radius:9px;background:var(--cw);border:1px solid var(--fb);font-size:calc(12px*var(--fz,1));line-height:1.2;font-weight:700;color:var(--ink);white-space:nowrap}
 .pgc b{font-weight:850;color:var(--c)}
-.pgm{font-size:calc(11.5px*var(--fz,1));font-weight:800;color:var(--ink2)}
 .pgok{display:inline-flex;align-items:center;gap:6px;color:var(--c);font-size:calc(12.5px*var(--fz,1));font-weight:750}
 .pgok svg{flex:none;width:15px;height:15px}
 html.sade .pgc{background:var(--fill2);border-color:transparent}

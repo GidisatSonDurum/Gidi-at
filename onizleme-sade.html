@@ -1018,7 +1018,8 @@ body.wide .hicons{margin-left:10px}
 }
 
 /* çentikli telefonlar: yatayda içerik çentiğin altına girmesin */
-body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+:root{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+body{padding-left:var(--sal);padding-right:var(--sar)}
 
 /* yatay tablo — kademe 1: içerik 800 px altı (çentikli telefonlar yatayda ~730-790) */
 body.wn1.wide .tc b{font-size:calc(9px*var(--fz,1))}
@@ -3215,6 +3216,9 @@ body.kpm .sqc.kx .sqg{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;marg
 body.kpm .sqc.kx .sqb{display:flex;justify-content:space-between;align-items:baseline;gap:6px;min-height:0;padding:5px 0;border:0;border-bottom:1px solid var(--line2);border-radius:0;background:none;box-shadow:none}
 body.kpm .sqc.kx .sqb small{font-size:calc(11px*var(--fz,1));line-height:1.2;opacity:.8}
 body.kpm .sqc.kx .sqb b{margin-top:0;font-size:calc(13.5px*var(--fz,1));white-space:nowrap}
+body.kpm .sqc.kx .sqb.sqrk{grid-column:1 / -1}                                /* «118 sorgu ile 2. sırada» gibi uzun yazılı kutular tam satır; yazı sığmazsa alt satıra iner, komşu kutuya binmez */
+body.kpm .sqc.kx .sqb.sqrk small,body.kpm .sqc.kx .sqb.sqrk b{min-width:0}
+body.kpm .sqc.kx .sqb.sqrk b{white-space:normal;text-align:right;overflow-wrap:anywhere}
 body.kpm .sqc.kx .sqdt{display:block}
 body.kpm .sqc.kx .sqtg.go{display:block}
 /* ---- 30. sürüm: tek sohbet düğmesi HER ekranda başlıkta (sağ alttaki yüzen düğme kalktı). Bölge sohbeti düğmesi gizli: sohbetin içindeki «Şube | Bölge» anahtarı ---- */
@@ -4866,11 +4870,9 @@ html.yalin .tab.hubt .hbi svg{width:19px;height:19px}
 html.yalin #list .pgeri{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;margin-top:6px;min-width:0;text-align:left}
 html.yalin #list .pc:not(.open) .pcoll{display:none}
 html.yalin #list .pc.open .pgeri{display:none}
-.pgx{display:none!important}
 .pgl{flex:none;margin-right:2px;font-size:calc(10px*var(--fz,1));font-style:normal;font-weight:800;letter-spacing:.07em;color:var(--ink2)}
 .pgc{display:inline-flex;align-items:baseline;gap:4px;min-width:0;max-width:100%;padding:3px 7px 4px;border-radius:9px;background:var(--cw);border:1px solid var(--fb);font-size:calc(12px*var(--fz,1));line-height:1.2;font-weight:700;color:var(--ink);white-space:nowrap}
 .pgc b{font-weight:850;color:var(--c)}
-.pgm{font-size:calc(11.5px*var(--fz,1));font-weight:800;color:var(--ink2)}
 .pgok{display:inline-flex;align-items:center;gap:6px;color:var(--c);font-size:calc(12.5px*var(--fz,1));font-weight:750}
 .pgok svg{flex:none;width:15px;height:15px}
 html.sade .pgc{background:var(--fill2);border-color:transparent}
@@ -4974,6 +4976,104 @@ html.yalin #listE .rolab[data-n] small{display:none}
 html.yalin #listE .rolab[data-n]::after{content:attr(data-n) "  ▾";margin-left:auto;padding-left:10px;font-size:calc(12.5px*var(--fz,1));font-weight:800;color:var(--ink2)}
 html.yalin #listE .rolab[data-n][aria-expanded="true"]::after{content:attr(data-n) "  ▴"}
 html.yalin #listE .rolab[data-n]:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+
+/* ===== 25 Aralık: başlık çerçeveleri, Kartlar, Tablo, Giriş ===== */
+
+/* 7) Başlıklar her temada çerçeveli (Sade görünüm çerçeveleri kaldırmıştı): üst sekmeler ve seçenek şeritleri.
+   Etkin olan dolu, diğerleri çerçeveli; çerçeve rengi temanın çizgi renginden gelir (açık ve koyu temalarda da görünür). */
+html.sade{--tfr:rgba(var(--lineRgb),.55);--tfb:rgba(var(--lineRgb),.05)}
+html.sade .tabs{padding:2px 0;gap:5px}
+html.sade #tabs .tab:not([aria-selected="true"]){background:var(--tfb);box-shadow:inset 0 0 0 1.5px var(--tfr)}
+html.sade .tabpill{top:2px;bottom:2px}
+html.sade .seg{padding:0;gap:5px}
+html.sade .seg button:not(.on){background:var(--tfb);box-shadow:inset 0 0 0 1.5px var(--tfr)}
+html.sade.yalin #viewKrt .ik-seg{padding:0;gap:5px}
+html.sade.yalin #viewKrt .ik-seg button:not(.on){background:var(--tfb);box-shadow:inset 0 0 0 1.5px var(--tfr)}
+
+/* Excel görünümü: boyut düğmeleri kalktı; alttaki 84 px boşluk onlar içindi */
+html.yalin .xgv{padding-bottom:26px}
+
+/* 4) Kartlar: «geride» satırında kalemlerin hepsi görünür; sığmayanlar alt satıra geçer */
+html.yalin #list .pgeri{gap:3px 4px;margin-top:5px}
+html.yalin #list .pgc{padding:2px 6px 3px;border-radius:8px;font-size:calc(11.5px*var(--fz,1))}
+
+/* 5) Kartlar: açılan kartta hedefler iki satır — [durum] ad ▬▬▬ yüzde / hedef · gerçekleşen · tahmin */
+html.yalin #list .pbody{padding:0 11px 6px}
+html.yalin #list .pbody .mrow{display:grid;grid-template-columns:auto minmax(0,36%) minmax(0,1fr) minmax(calc(56px*var(--fz,1)),auto);column-gap:7px;row-gap:2px;align-items:center;padding:6px 0 7px}
+html.yalin #list .pbody .mrow .mtop,html.yalin #list .pbody .mrow .mnums{display:contents}
+html.yalin #list .pbody .mrow .st{grid-column:1;grid-row:1}
+html.yalin #list .pbody .mrow .st .stt{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.yalin #list .pbody .mrow .st .d{width:15px;height:15px;margin:0}
+html.yalin #list .pbody .mrow .st .d svg{width:10px;height:10px}
+html.yalin #list .pbody .mrow .mname{grid-column:2;grid-row:1;min-width:0;font-size:calc(13.5px*var(--fz,1));line-height:1.18;overflow-wrap:anywhere}
+html.yalin #list .pbody .mrow .bar{grid-column:3;grid-row:1;height:6px;margin:0}
+html.yalin #list .pbody .mrow .bar .t100{top:-2px;bottom:-2px}
+html.yalin #list .pbody .mrow .mtop .r{grid-column:4;grid-row:1;justify-content:flex-end}
+html.yalin #list .pbody .mrow .mpct{font-size:calc(15px*var(--fz,1));text-shadow:none;white-space:nowrap}
+html.yalin #list .pbody .mrow .nn{grid-column:2 / -1;grid-row:2;justify-content:flex-start;margin:0;font-size:calc(11.5px*var(--fz,1))}
+html.yalin #list .pbody .mrow .nn>span{margin:0 11px 0 0}
+html.yalin #list .pbody .psec{padding:10px 0 2px}
+html.yalin #list .pbody .kv{padding:6px 0;font-size:calc(13px*var(--fz,1))}
+
+/* 6) Tablo: her satır baştan sona (ad dahil) çizgili, dönüşümlü zeminli; grupların sınırı çizgili; kendi satırım vurgulu */
+.nt2t{--z:rgba(var(--lineRgb),.085)}
+.nt2t th.nt2-n{border-top:1px solid var(--line2)}
+.nt2t td.nt2-c{border-top-color:var(--line2)}
+.nt2t tbody tr:first-child th,.nt2t tbody tr:first-child td,.nt2t tr.nt2-tot+tr th,.nt2t tr.nt2-tot+tr td{border-top:0}
+.nt2t .nt2-gs{border-left:1px solid var(--line2)}
+.nt2t thead tr.nt2-g th.nt2-gh{border-left:0}
+.nt2t tbody tr.nt2-p:nth-of-type(odd)>*{background:var(--z)}
+.nt2t tbody tr.nt2-p:nth-of-type(odd)>th{border-radius:.7em 0 0 .7em}
+.nt2t tbody tr.nt2-p:nth-of-type(odd)>td:last-child{border-radius:0 .7em .7em 0}
+.nt2t tbody tr.nt2-p.nt2-me>*{background:rgba(var(--cyRgb),.12)}
+.nt2t tbody tr.nt2-p.nt2-me>th{border-radius:.7em 0 0 .7em;box-shadow:inset 3px 0 0 var(--cy)}
+.nt2t tbody tr.nt2-p.nt2-me>td:last-child{border-radius:0 .7em .7em 0}
+.nt2t th.nt2-n{padding-left:.5em}
+.nt2t thead th.nt2-n{padding-left:.5em}
+.nt2.nt2s .nt2t tbody tr.nt2-p:nth-of-type(odd)>th.nt2-n{background:linear-gradient(var(--z),var(--z)),var(--bg)}
+.nt2.nt2s .nt2t tbody tr.nt2-p.nt2-me>th.nt2-n{background:linear-gradient(rgba(var(--cyRgb),.12),rgba(var(--cyRgb),.12)),var(--bg)}
+
+/* 10) Aksesuar ve VAS: tek satır — satırın başındaki «Aksesuar | VAS» seçimi hangi kutunun görüneceğini belirler */
+.eaty{display:none}
+html.yalin #listE .egx:not([data-eat="vas"]) .eadd.ea-vas,html.yalin #listE .egx[data-eat="vas"] .eadd.ea-aks{display:none}
+html.yalin #listE .egx .eah>b{display:none}
+html.yalin #listE .egx .eaty{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:rgba(var(--lineRgb),.09)}
+html.yalin #listE .egx .eaty button{display:inline-flex;align-items:center;justify-content:center;height:calc(28px*var(--fz,1));padding:0 7px;border-radius:8px;font-size:calc(11.5px*var(--fz,1));font-weight:800;line-height:1;color:var(--ink2);white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html.yalin #listE .egx .eaty button.on{color:#06101C;background:var(--cy)}
+html[data-theme="light"].yalin #listE .egx .eaty button.on{color:#fff;background:var(--La1)}
+.eaty .n{display:none}
+@media (max-width:439px){.eaty .w{display:none}.eaty .n{display:inline}}
+html.yalin #listE .ebody .egrp.egx{margin-top:1px;padding-top:4px}
+html.yalin #listE .ebody .egx .egh{padding:0 1px 3px;font-size:calc(12.5px*var(--fz,1))}
+html.yalin #listE .ebody .egx .egh small{font-size:calc(10.5px*var(--fz,1))}
+html.yalin #listE .ebody .eatg{width:30px;height:24px;margin-left:5px}
+html.yalin #listE .ebody .eadd{margin:0}
+html.yalin #listE .ebody .eaw{column-gap:4px;padding:3px}
+html.yalin #listE .ebody .eah{padding:0}
+html.yalin #listE .ebody .eati,html.yalin #listE .ebody .eats{height:calc(34px*var(--fz,1))}
+html.yalin #listE .ebody .eats .eb{height:calc(32px*var(--fz,1))}
+html.yalin #listE .ebody .eab{min-width:calc(54px*var(--fz,1));height:calc(34px*var(--fz,1));padding:0 7px;font-size:calc(13.5px*var(--fz,1))}
+html.yalin #listE .ebody .eats .eb.m{width:24px}
+html.yalin #listE .ebody .eats .eb.p{width:30px}
+html.yalin #listE .ebody .eats .ev{width:24px}
+html.yalin #listE .ebody .eats .eau{left:24px;right:31px;width:auto;font-size:calc(8px*var(--fz,1));letter-spacing:0;overflow:hidden}   /* «adet» etiketi − ile + arasındaki boşluğa yayılır: büyük yazıda + düğmesinin altına girmez */
+/* iki kutulu satır esnek: ad · tutar · adet · Ekle sığdığı kadar tek satırda kalır (≥ 375 px); dar ekran ve büyük yazıda Ekle alt satıra iner */
+html.yalin #listE .ebody .eaw:not(.one){display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+html.yalin #listE .ebody .eaw:not(.one)>.eah{flex:0 0 auto}
+html.yalin #listE .ebody .eaw:not(.one)>.eati{flex:1 1 calc(88px*var(--fz,1))}
+html.yalin #listE .ebody .eaw:not(.one)>.eats{flex:0 0 auto}
+html.yalin #listE .ebody .eaw:not(.one)>.eab{flex:1 1 calc(56px*var(--fz,1))}
+html.yalin #listE .ebody .eaw:not(.one)>.eam,html.yalin #listE .ebody .eaw:not(.one)>.eal{flex:0 0 100%;margin-left:4px;margin-right:4px}
+
+/* 11) Giriş: kutular biraz daha alçak */
+html.yalin #listE .ebody{gap:4px;padding:6px 8px 6px}
+html.yalin #listE .ebody .eti{padding:1px 4px 2px}
+html.yalin #listE .ebody .el{margin:0 1px;line-height:1.15}
+html.yalin #listE .ebody .ec2{height:calc(28px*var(--fz,1))}
+html.yalin #listE .ebody .eb{width:28px;font-size:calc(18px*var(--fz,1))}
+html.yalin #listE .ebody .eb.m{width:26px}
+html.yalin #listE .ebody .eb.p{width:36px}
+html.yalin #listE .ebody .egh{padding:2px 8px 3px}
 </style>
 </head>
 <body>
@@ -7134,7 +7234,7 @@ function detailBody(o){
 
 /* ---------- kartlar ---------- */
 var CARDS = [];
-/* YALIN DÜZEN: kişi kartı kapalıyken yalnız geride kalan (kırmızı, sonra sarı) en çok 3 kalem; hepsi hedefteyse tek satır */
+/* YALIN DÜZEN: kişi kartı kapalıyken geride kalan (kırmızı, sonra sarı) kalemlerin HEPSİ görünür (sığmayanlar alt satıra geçer); hepsi hedefteyse tek satır */
 function gerideHTML(o){
   var a = [], ks = ROWA.concat(ROWB, ['aksesuar']), i, k, m, s, n = 0, ch = function(x){ return '<span class="pgc ' + x.s + '">' + esc(x.l) + ' <b>' + esc(x.v) + '</b></span>'; };
   for (i = 0; i < ks.length; i++){
@@ -7153,26 +7253,8 @@ function gerideHTML(o){
   a.sort(function(x, y){ return (x.s === y.s ? 0 : (x.s === 'bad' ? -1 : 1)) || x.f - y.f; });
   if (!n) return '<span class="pgeri"><i class="pgl">HEDEF GİRİLMEMİŞ</i></span>';
   if (!a.length) return '<span class="pgeri"><span class="pgok good">' + IC.check + 'Tüm kalemler hedefte</span></span>';
-  return '<span class="pgeri" data-t="' + a.length + '"><i class="pgl">GERİDE</i>' + a.slice(0, 3).map(ch).join('') + '<b class="pgm' + (a.length > 3 ? '' : ' pgx') + '">+' + Math.max(0, a.length - 3) + '</b></span>';
+  return '<span class="pgeri"><i class="pgl">GERİDE</i>' + a.map(ch).join('') + '</span>';
 }
-function gerideWrap(cs, mo, vis){                                           /* satır ikinci satıra taştı mı: son görünen öğe ilk kutunun altında mı */
-  var l = mo.classList.contains('pgx') ? cs[vis - 1] : mo, f = cs[0].getBoundingClientRect();
-  return l.getBoundingClientRect().top > f.bottom - 2;
-}
-function gerideFit(){                                                        /* «geride» satırı tek satıra sığar; sığmayan kalemler «+n» sayısına katılır */
-  var rows = document.querySelectorAll('#list .pgeri'), i, j, r, cs, mo, tot, vis;
-  for (i = 0; i < rows.length; i++){
-    r = rows[i]; mo = r.querySelector('.pgm'); cs = r.querySelectorAll('.pgc');
-    if (!mo || !cs.length || !r.offsetWidth) continue;                       /* kart açıkken satır gizli: kapanınca yeniden sığdırılır */
-    tot = +r.getAttribute('data-t') || cs.length; vis = cs.length;
-    for (j = 0; j < cs.length; j++) cs[j].classList.remove('pgx');
-    mo.textContent = '+' + Math.max(0, tot - vis); mo.classList.toggle('pgx', tot <= vis);
-    while (vis > 1 && gerideWrap(cs, mo, vis)){
-      vis--; cs[vis].classList.add('pgx'); mo.textContent = '+' + (tot - vis); mo.classList.remove('pgx');
-    }
-  }
-}
-try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ try { gerideFit(); } catch(e){} }); } catch(e){}
 function buildCard(o, idx, store){
   var root = el('div', 'pc stg' + (store ? ' sc' : ''));
   root.setAttribute('data-i', store ? 's' : idx);
@@ -7194,7 +7276,7 @@ function setOpen(c, open){
   c.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   c.body.hidden = !open;
   if (open) playIn(c.body);
-  if (yalin() && c.root.closest && c.root.closest('#list')){ if (open) playIn($('.pcoll', c.btn)); fitSoon(); }   /* yalın düzen: kutular yeni görünür, doluluk ve yazı ölçüsü yeniden kurulur; kapanınca «geride» satırı yeniden sığar */
+  if (yalin() && c.root.closest && c.root.closest('#list')){ if (open) playIn($('.pcoll', c.btn)); fitSoon(); }   /* yalın düzen: kutular yeni görünür, doluluk ve yazı ölçüsü yeniden kurulur */
   $('#btnAll').textContent = allOpen() ? 'Tümünü kapat' : 'Tümünü aç';
 }
 function buildList(){
@@ -7723,6 +7805,30 @@ function igToggle(){
   if (!yalin() || E.me == null) return;
   IGO.open = !IGO.open; igSync();
 }
+/* Aksesuar ve VAS tek satır: satırın başındaki «Aksesuar | VAS» seçimi hangi «Satış ekle» kutusunun görüneceğini belirler.
+   İki kutu da (tutar · adet · Ekle · Geri al) aynen durur; yalnız biri gösterilir. */
+function igAv(gw, grid){
+  var ws = [], i, t, h;
+  if (!gw.classList.contains('egx')) return;
+  for (i = 0; i < grid.children.length; i++) if (grid.children[i].classList.contains('eadd')) ws.push(grid.children[i]);
+  if (ws.length < 2) return;
+  gw.setAttribute('data-eat', 'aks');
+  for (i = 0; i < ws.length; i++){
+    t = ws[i].classList.contains('ea-vas') ? 'vas' : 'aks'; h = $('.eah', ws[i]);
+    if (h) h.insertAdjacentHTML('beforeend', '<span class="eaty" role="group" aria-label="Satış türü">'
+      + '<button type="button" data-eat="aks" aria-pressed="' + (t === 'aks') + '"' + (t === 'aks' ? ' class="on"' : '') + '><span class="w">Aksesuar</span><span class="n">Aks.</span></button>'
+      + '<button type="button" data-eat="vas" aria-pressed="' + (t === 'vas') + '"' + (t === 'vas' ? ' class="on"' : '') + '>VAS</button></span>');
+  }
+}
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('button[data-eat]') : null, g, w;
+  if (!b) return;
+  g = b.closest ? b.closest('.egx') : null;
+  if (!g) return;
+  g.setAttribute('data-eat', b.getAttribute('data-eat'));
+  w = $('.eadd.ea-' + b.getAttribute('data-eat') + ' .eat', g);
+  try { if (w) w.focus(); } catch(x){}
+}, false);
 function buildCards(){
   var list = $('#listE'); list.innerHTML = ''; E.cards = [];
   E.rolab = el('p', 'rolab', '<span></span><small>veriler herkese açık</small>');
@@ -7742,6 +7848,7 @@ function buildCards(){
       g.f.forEach(function(a){ grid.appendChild(buildField(i, p, a, inputs, fields)); });
       eaBuild(i, grid, c, g, fields);                                        /* 88. sürüm: Aksesuar ve VAS «Satış ekle» */
       kgFold(gw, h, grid);                                                   /* kompakt giriş: toplam kutuları ✎ ile açılan bölmeye alınır */
+      igAv(gw, grid);                                                        /* yalın düzen: Aksesuar ve VAS tek satır */
       gw.appendChild(h); gw.appendChild(grid); body.appendChild(gw);
     });
     root.appendChild(btn); root.appendChild(body); list.appendChild(root); phMark(root, p.adT, '');
@@ -8792,7 +8899,6 @@ function fitShrink(sel, minR, par, rng){                                /* par: 
 }
 function fitAll(){
   Array.prototype.forEach.call(document.querySelectorAll('.t .tl, .t .tv, .tx .txn, .tx .txv, .tx .txs, .t .ts'), fitOne);
-  try { gerideFit(); } catch(e){}                                              /* yalın düzen: «geride» satırı tek satıra sığar */
   try { fitShrink(FIT_NAMES, 0.74); fitShrink(FIT_NUMS, 0.72); fitShrink(FIT_CELLS, 0.72, true); fitShrink(FIT_BOX, 0.72, false, true); if (document.querySelector('#tabs .tab[style*="font-size"]')) movePill(true); } catch(e){}   /* sekme yazısı küçüldüyse seçili sekme hapı yeniden hizalanır */
 }
 function fitSoon(){ clearTimeout(FIT_T); FIT_T = setTimeout(fitAll, 90); }
@@ -8962,7 +9068,32 @@ function fitTbl(){
   b.classList.toggle('wn2', on && w > 0 && w < 726);
 }
 /* ---------- yatay çevirince: sekmeler başlık satırına, tabloda adet/tutar sütunları da gelir ---------- */
+/* ================= YATAY KENAR PAYI (çentikli iPhone) =================
+   iPhone'da sayfa yatayda çoğu kez çentik payı kadar içeriden zaten başlar (iOS 26 Safari), ama env(safe-area-inset-*) yine aynı payı bildirir; gövdeye bir kez daha eklenince
+   içerik iki kat içeriden başlıyordu. Ekranın uzun kenarı ile sayfa genişliği arasındaki fark bildirilen payları zaten karşılıyorsa pay 0 yapılır (sayfa zaten çentiğin dışında başlıyor).
+   Eski iPhone'larda sayfa kenardan kenara açılır, fark 0 çıkar, pay aynen uygulanır. */
+var SIN = { p:null, k:'' };
+function sideInset(){
+  var p = SIN.p, rt = document.documentElement, cs, l, r, iw = window.innerWidth, ih = window.innerHeight, sw = 0, skip, k;
+  if (!document.body) return;
+  if (!p){
+    p = SIN.p = document.createElement('div');
+    p.setAttribute('aria-hidden', 'true');
+    p.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)';
+    document.body.appendChild(p);
+  }
+  cs = window.getComputedStyle(p); l = parseFloat(cs.paddingLeft) || 0; r = parseFloat(cs.paddingRight) || 0;
+  try { sw = Math.max(window.screen.width || 0, window.screen.height || 0); } catch(e){ sw = 0; }
+  skip = iw > ih && l + r > 0 && sw > 0 && /iPhone|iPad|iPod/.test(navigator.userAgent || '') && sw - iw + 1 >= l + r;
+  k = skip ? '0' : '';
+  if (k === SIN.k) return;
+  SIN.k = k;
+  if (skip){ rt.style.setProperty('--sal', '0px'); rt.style.setProperty('--sar', '0px'); }
+  else { rt.style.removeProperty('--sal'); rt.style.removeProperty('--sar'); }
+  try { movePill(true); } catch(e){}                                           /* kenar payı değişince sekmelerin genişliği de değişir: etkin sekmenin zemini yeniden konumlanır */
+}
 function layoutWide(){
+  try { sideInset(); } catch(e){}
   kpLayout();
   try { mbApply(); } catch(e){}                                                /* Menü konumu: dikey telefon ⇄ yatay / geniş ekran */
   var iw = window.innerWidth, w = iw > window.innerHeight && window.innerHeight < 520 && iw < 1000, ti = w && iw >= 800, b = document.body;   /* ti: sekmeler başlık satırında (800 px'ten darda başlık + 4 düğme + sekmeler sığmaz) */
@@ -9126,6 +9257,7 @@ function etRow(h, name, cls, sub){
    Rakamlar yine kartlardaki kutuların yazısından AYNEN okunur (etCell → ETL); burada yalnız rakam ve durum rengi gösterilir. */
 var ETL = null;
 var ET2_G = [['Ana kalemler', 4], ['Aktivasyon', 2], ['Cihaz ve hizmet', 5], ['Diğer', 1], ['Sorgu', 2]];
+var ET2_GS = {}; (function(){ var n = 0, i; for (i = 0; i < ET2_G.length; i++){ ET2_GS[n] = 1; n += ET2_G[i][1]; } })();   /* her grubun ilk sütunu: sol çizgi */
 var ET2_H = { sol:['SOL'], rekont:['Rekont'], post:['Post', 'top.'], prep:['Prep', 'top.'], aktAdet:['Adet'], aktPuan:['Puan'], smart:['SP'], akg:['AKG'], egyg:['EGYG'], iot:['IOT'], terminal:['Term.'], aksesuar:['Aksesuar', '₺'], tfs:['TFŞ'], sorSol:['SOL'] };
 function et2Num(k, v){                                                       /* «₺20.340 44 adet» → «20.340» (₺ işareti başlıkta) */
   v = String(v == null ? '' : v).replace(/^\s+|\s+$/g, '');
@@ -9140,7 +9272,7 @@ function et2Row(h, name, cls, sub){
   var r = '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row" class="nt2-n">' + (sub ? '<span class="nt2-x"><b>' + hh(name) + '</b></span><span class="nt2-x"><small>' + hh(sub) + '</small></span>' : et2Name(name)) + '</th>', i, k, d;
   for (i = 0; i < ET_COLS.length; i++){
     k = ET_COLS[i][0]; ETL = null; etCell(h, k); d = ETL || { v:'', st:'' };
-    r += '<td class="nt2-c' + (d.st ? ' nt2-' + d.st : '') + '"><b>' + hh(et2Num(k, d.v)) + '</b></td>';
+    r += '<td class="nt2-c' + (ET2_GS[i] ? ' nt2-gs' : '') + (d.st ? ' nt2-' + d.st : '') + '"><b>' + hh(et2Num(k, d.v)) + '</b></td>';
   }
   return r + '</tr>';
 }
@@ -9163,9 +9295,9 @@ function etBuild2(){
   var w = $('#tblE'), cs, i, c, body = '', n = 0, g = '<tr class="nt2-g"><th class="nt2-n"></th>', hd = '<tr class="nt2-h"><th scope="col" class="nt2-n">Danışman</th>', d = $('#eDate'), x = 0, sc;
   if (!w || w.hidden || !E.pn || !E.cards || !E.cards.length) return;
   cs = $$('#listE > .pc');
-  for (i = 0; i < cs.length; i++){ c = E.cards[+cs[i].getAttribute('data-i')]; if (c){ n++; body += et2Row(c, V.kisiler[c.i].adT, c.i === E.me ? 'nt2-me' : ''); } }
+  for (i = 0; i < cs.length; i++){ c = E.cards[+cs[i].getAttribute('data-i')]; if (c){ n++; body += et2Row(c, V.kisiler[c.i].adT, 'nt2-p' + (c.i === E.me ? ' nt2-me' : '')); } }
   for (i = 0; i < ET2_G.length; i++) g += '<th colspan="' + ET2_G[i][1] + '" class="nt2-gh"><span>' + hh(ET2_G[i][0]) + '</span></th>';
-  for (i = 0; i < ET_COLS.length; i++) hd += '<th scope="col" title="' + hh(ET_COLS[i][1]) + '">' + ET2_H[ET_COLS[i][0]].map(function(s){ return hh(s); }).join('<br>') + '</th>';
+  for (i = 0; i < ET_COLS.length; i++) hd += '<th scope="col"' + (ET2_GS[i] ? ' class="nt2-gs"' : '') + ' title="' + hh(ET_COLS[i][1]) + '">' + ET2_H[ET_COLS[i][0]].map(function(s){ return hh(s); }).join('<br>') + '</th>';
   sc = $('.nt2', w); if (sc) x = sc.scrollLeft;
   w.innerHTML = '<div class="nth"><b>Günlük Satış Girişi</b><span>' + hh(d ? d.textContent : '') + '</span></div>'
     + '<div class="nt2" role="region" aria-label="Günlük Satış Girişi tablosu" tabindex="0"><table class="nt2t"><thead>' + g + '</tr>' + hd + '</tr></thead><tbody>' + et2Row(E.pn, 'Şube', 'nt2-tot', n + ' kişi') + body + '</tbody></table></div>'
@@ -12846,7 +12978,7 @@ function eaBuild(i, grid, c, g, fields){                                       /
   EA_DEF.forEach(function(d){
     var w;
     if (!eaHas(g, d)) return;
-    w = el('div', 'eadd'); w.innerHTML = eaBox(i, d, nm);
+    w = el('div', 'eadd ea-' + d.id); w.innerHTML = eaBox(i, d, nm);
     if (d.first || !fields[d.k]) grid.insertBefore(w, grid.firstChild); else grid.insertBefore(w, fields[d.k]);
     if (!c.ea) c.ea = {};
     c.ea[d.id] = { w:w, t:$('.eat', w), n:d.ak ? $('.ean', w) : null, btn:$('.eab', w), bt:$('.eabt', w), msg:$('.eam', w), last:$('.eal', w), lt:$('.ealt', w), tm:0, mt:0 };
@@ -13585,12 +13717,12 @@ function xgvInUi(n){                                                          /*
 function xgvInSheet(n){ return !!(XGV.api && n && XGV.api.el.contains(n)); }
 function xgvDist(t){ var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; return Math.sqrt(dx * dx + dy * dy); }
 function xgvMid(t){ return { x:(t[0].clientX + t[1].clientX) / 2, y:(t[0].clientY + t[1].clientY) / 2 }; }
-function xgvPzStart(cx, cy, d){
+function xgvPzStart(cx, cy, d, src){
   var a = XGV.api, r, p;
   if (!a || !XGV.m || XGV.pz || !a.scale) return;
   r = a.el.getBoundingClientRect();
   p = xgvAt(cx, cy);
-  XGV.pz = { d0:d > 8 ? d : 8, s0:a.scale, k:1, kw:1, ux:p.ux, uy:p.uy, mx:p.x, my:p.y, x0:r.left - a.el.scrollLeft, y0:r.top, rl:r.left, rr:r.right, rt:r.top, rb:r.bottom, pv:(XGV.c ? $('#xgvPct', XGV.c) : null) };
+  XGV.pz = { src:src || 't', d0:d > 8 ? d : 8, s0:a.scale, k:1, kw:1, ux:p.ux, uy:p.uy, mx:p.x, my:p.y, x0:r.left - a.el.scrollLeft, y0:r.top, rl:r.left, rr:r.right, rt:r.top, rb:r.bottom, pv:(XGV.c ? $('#xgvPct', XGV.c) : null) };
   a.el.classList.add('xvpz');
   a.view.style.transformOrigin = '0 0'; a.view.style.willChange = 'transform';
 }
@@ -13622,6 +13754,30 @@ function xgvDbl(x, y){                                                        /*
     xgvPlace(lim.rd, p.ux, p.uy, c.x, c.y);
   } else xgvPreset('all');
 }
+function xgvGs(e){                                                           /* iPhone: WebKit'in kendi iki parmak olayları; dokunma olayları gelmese ya da iptal edilse de büyütme çalışır */
+  var ty = e.type, p = XGV.pz, g = XGV.gz, cx, cy, c;
+  try {
+    if (!XGV.api || !XGV.m) return;
+    if (ty === 'gesturestart'){
+      if (!XGV.root || !XGV.root.contains(e.target) || xgvInUi(e.target)){ XGV.gz = null; return; }
+      if (e.cancelable) e.preventDefault();
+      XGV.gz = { b:1 };
+      return;
+    }
+    if (!g) return;
+    if (e.cancelable) e.preventDefault();
+    if (ty === 'gestureend'){ XGV.gz = null; if (p && p.src === 'g') xgvPzEnd(); return; }
+    if (p && p.src === 't') return;                                           /* dokunma olayları zaten yönetiyor */
+    cx = e.clientX; cy = e.clientY;
+    if (!(isFinite(cx) && isFinite(cy)) || (!cx && !cy)){ c = XGV.mid || xgvCenter(); cx = c.x; cy = c.y; }
+    if (!p){
+      xgvPzStart(cx, cy, 100, 'g'); p = XGV.pz;
+      if (!p) return;
+      g.b = e.scale > 0 ? e.scale : 1;
+    }
+    xgvPzMove((e.scale > 0 ? e.scale : 1) / g.b, cx, cy);
+  } catch(x){}
+}
 function xgvTs(e){
   var t = e.touches, m;
   try {
@@ -13629,7 +13785,7 @@ function xgvTs(e){
     if (t.length === 2 && !xgvInUi(t[0].target) && !xgvInUi(t[1].target)){
       if (e.cancelable) e.preventDefault();
       xgvPzEnd();
-      m = xgvMid(t); xgvPzStart(m.x, m.y, xgvDist(t));
+      m = xgvMid(t); XGV.mid = m; xgvPzStart(m.x, m.y, xgvDist(t), 't');
       XGV.tp = null;
     } else if (t.length === 1) XGV.tp = { x:t[0].clientX, y:t[0].clientY, t:Date.now(), ui:!xgvInSheet(e.target), mv:false };
     else XGV.tp = null;
@@ -13640,7 +13796,7 @@ function xgvTm(e){
   try {
     if (p && t.length >= 2){
       if (e.cancelable) e.preventDefault();
-      m = xgvMid(t); xgvPzMove(xgvDist(t) / p.d0, m.x, m.y);
+      if (p.src === 't'){ m = xgvMid(t); xgvPzMove(xgvDist(t) / p.d0, m.x, m.y); }
     } else if (XGV.tp && t.length === 1 && Math.abs(t[0].clientX - XGV.tp.x) + Math.abs(t[0].clientY - XGV.tp.y) > 14) XGV.tp.mv = true;
   } catch(x){}
 }
@@ -13648,7 +13804,7 @@ function xgvTe(e){
   var t = e.touches, c = e.changedTouches, p = XGV.tp, now = Date.now();
   try {
     XGV.tt = now;
-    if (XGV.pz && t.length < 2){ xgvPzEnd(); XGV.tp = null; XGV.lt = 0; return; }
+    if (XGV.pz && (XGV.pz.src === 'g' ? t.length === 0 : t.length < 2)){ xgvPzEnd(); XGV.tp = null; XGV.lt = 0; return; }
     if (t.length === 0 && c && c.length === 1 && p && !p.mv && !p.ui && now - p.t < 320){
       if (XGV.lt && now - XGV.lt < 340 && Math.abs(c[0].clientX - XGV.lx) + Math.abs(c[0].clientY - XGV.ly) < 44){ XGV.lt = 0; xgvDbl(c[0].clientX, c[0].clientY); }
       else { XGV.lt = now; XGV.lx = c[0].clientX; XGV.ly = c[0].clientY; }
@@ -13656,7 +13812,7 @@ function xgvTe(e){
     XGV.tp = null;
   } catch(x){}
 }
-function xgvTc(){ try { xgvPzEnd(); } catch(x){} XGV.tp = null; XGV.lt = 0; }
+function xgvTc(){ try { if (!XGV.pz || XGV.pz.src !== 'g') xgvPzEnd(); } catch(x){} XGV.tp = null; XGV.lt = 0; }
 function xgvDbk(e){                                                           /* fare ile çift tıklama (dokunmatikte yukarıdaki yol çalışır) */
   try { if (Date.now() - XGV.tt < 700 || !xgvInSheet(e.target)) return; xgvDbl(e.clientX, e.clientY); } catch(x){}
 }
@@ -13715,10 +13871,9 @@ function xgvPaint(){
     return;
   }
   c.innerHTML = '<div class="xgv-bar"><div class="xgv-t"><b>GİDİŞAT sayfası</b><span>Yüklendi: ' + esc(fmtStamp(XGV.t || Date.now())) + '</span></div>'
-    + '<div class="seg xgv-z" role="group" aria-label="Boyut"><button type="button" data-xg="z" data-z="all">Tümü</button><button type="button" data-xg="z" data-z="read">Okunur</button><button type="button" data-xg="z" data-z="big">Büyük</button></div></div>'
+    + '</div>'
     + '<div class="xgv-w" id="xgvHost"></div>'
-    + '<div class="xgv-zp" role="group" aria-label="Büyüt ya da küçült"><button type="button" data-xg="zo" aria-label="Küçült">−</button><button type="button" class="xgv-zv" id="xgvPct" data-xg="zf" aria-label="Tümünü sığdır">100%</button><button type="button" data-xg="zi" aria-label="Büyüt">+</button></div>'
-    + '<p class="xgv-n" id="xgvNote">İki parmakla ya da + / − ile büyüt, küçült; yana kaydırınca isimler solda sabit kalır.' + (XGV.sh ? ' Kazanç bölümü bu görünümde yer almaz.' : '') + '</p>'
+    + '<p class="xgv-n" id="xgvNote">İki parmakla büyüt, küçült; yana kaydırınca isimler solda sabit kalır.' + (XGV.sh ? ' Kazanç bölümü bu görünümde yer almaz.' : '') + '</p>'
     + '<div class="xgv-a"></div><p class="shmsg" id="xgvMsg" role="status" aria-live="polite"></p>';
   host = $('#xgvHost', c);
   try {
@@ -13766,6 +13921,9 @@ function xgvEl(){
     s.addEventListener('touchmove', xgvTm, { passive:false });
     s.addEventListener('touchend', xgvTe, { passive:true });
     s.addEventListener('touchcancel', xgvTc, { passive:true });
+    s.addEventListener('gesturestart', xgvGs, { passive:false });
+    s.addEventListener('gesturechange', xgvGs, { passive:false });
+    s.addEventListener('gestureend', xgvGs, { passive:false });
     s.addEventListener('wheel', xgvWheel, { passive:false });
     s.addEventListener('dblclick', xgvDbk);
     s.addEventListener('keydown', xgvKey);
@@ -18866,7 +19024,7 @@ function hubInit(){
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
 var FUN_BUILD = 99999;
-var FUN_VER = 29;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_VER = 30;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -28666,8 +28824,8 @@ function sqMetrics(tip, o){
   h += sqBx(t ? 'Mevcut sorguda cihaz satışı' : 'Mevcut sorguda SOL satışı', sqN(o.st), '');
   h += sqBx(t ? 'Hedef sorguda tahmini cihaz satışı' : 'Hedef sorguda tahmini SOL satışı', sqN(o.ts), '');
   h += sqBx(t ? 'Tahmini cihaz satış kaybı' : 'Tahmini SOL satış farkı', t ? sqN(sf) : sqSg(sf), '', sfc + ' sp');
-  h += sqBx('Şirket içi sorgu sıralaması', sqRk(o.rS, o.nS), '');
-  h += sqBx('Şirket içi satışa dönüş sıralaması', sqRk(o.rD, o.nD), '');
+  h += sqBx('Şirket içi sorgu sıralaması', sqRk(o.rS, o.nS), '', 'sqrk');
+  h += sqBx('Şirket içi satışa dönüş sıralaması', sqRk(o.rD, o.nD), '', 'sqrk');
   return '<div class="sqg">' + h + '</div>';
 }
 /* ================= 24. sürüm — Sorgu Takip kompakt (telefon, dikey) =================

@@ -78,7 +78,7 @@ function hubKmp(k){                                                          /* 
 """
 
 # Yardımcı işlevler (Gidişat kartı: geride kalan kalemler)
-KART_HELPERS = r"""/* YALIN DÜZEN: kişi kartı kapalıyken yalnız geride kalan (kırmızı, sonra sarı) en çok 3 kalem; hepsi hedefteyse tek satır */
+KART_HELPERS = r"""/* YALIN DÜZEN: kişi kartı kapalıyken geride kalan (kırmızı, sonra sarı) kalemlerin HEPSİ görünür (sığmayanlar alt satıra geçer); hepsi hedefteyse tek satır */
 function gerideHTML(o){
   var a = [], ks = ROWA.concat(ROWB, ['aksesuar']), i, k, m, s, n = 0, ch = function(x){ return '<span class="pgc ' + x.s + '">' + esc(x.l) + ' <b>' + esc(x.v) + '</b></span>'; };
   for (i = 0; i < ks.length; i++){
@@ -97,26 +97,8 @@ function gerideHTML(o){
   a.sort(function(x, y){ return (x.s === y.s ? 0 : (x.s === 'bad' ? -1 : 1)) || x.f - y.f; });
   if (!n) return '<span class="pgeri"><i class="pgl">HEDEF GİRİLMEMİŞ</i></span>';
   if (!a.length) return '<span class="pgeri"><span class="pgok good">' + IC.check + 'Tüm kalemler hedefte</span></span>';
-  return '<span class="pgeri" data-t="' + a.length + '"><i class="pgl">GERİDE</i>' + a.slice(0, 3).map(ch).join('') + '<b class="pgm' + (a.length > 3 ? '' : ' pgx') + '">+' + Math.max(0, a.length - 3) + '</b></span>';
+  return '<span class="pgeri"><i class="pgl">GERİDE</i>' + a.map(ch).join('') + '</span>';
 }
-function gerideWrap(cs, mo, vis){                                           /* satır ikinci satıra taştı mı: son görünen öğe ilk kutunun altında mı */
-  var l = mo.classList.contains('pgx') ? cs[vis - 1] : mo, f = cs[0].getBoundingClientRect();
-  return l.getBoundingClientRect().top > f.bottom - 2;
-}
-function gerideFit(){                                                        /* «geride» satırı tek satıra sığar; sığmayan kalemler «+n» sayısına katılır */
-  var rows = document.querySelectorAll('#list .pgeri'), i, j, r, cs, mo, tot, vis;
-  for (i = 0; i < rows.length; i++){
-    r = rows[i]; mo = r.querySelector('.pgm'); cs = r.querySelectorAll('.pgc');
-    if (!mo || !cs.length || !r.offsetWidth) continue;                       /* kart açıkken satır gizli: kapanınca yeniden sığdırılır */
-    tot = +r.getAttribute('data-t') || cs.length; vis = cs.length;
-    for (j = 0; j < cs.length; j++) cs[j].classList.remove('pgx');
-    mo.textContent = '+' + Math.max(0, tot - vis); mo.classList.toggle('pgx', tot <= vis);
-    while (vis > 1 && gerideWrap(cs, mo, vis)){
-      vis--; cs[vis].classList.add('pgx'); mo.textContent = '+' + (tot - vis); mo.classList.remove('pgx');
-    }
-  }
-}
-try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ try { gerideFit(); } catch(e){} }); } catch(e){}
 """
 
 # Kritik Başlıklar: açıklama (i) penceresinin başında
@@ -218,13 +200,9 @@ def patch(src):
          'buildCard gövde')
     sub1("  c.body.hidden = !open;\n  if (open) playIn(c.body);\n  $('#btnAll').textContent",
          "  c.body.hidden = !open;\n  if (open) playIn(c.body);\n"
-         "  if (yalin() && c.root.closest && c.root.closest('#list')){ if (open) playIn($('.pcoll', c.btn)); fitSoon(); }   /* yalın düzen: kutular yeni görünür, doluluk ve yazı ölçüsü yeniden kurulur; kapanınca «geride» satırı yeniden sığar */\n"
+         "  if (yalin() && c.root.closest && c.root.closest('#list')){ if (open) playIn($('.pcoll', c.btn)); fitSoon(); }   /* yalın düzen: kutular yeni görünür, doluluk ve yazı ölçüsü yeniden kurulur */\n"
          "  $('#btnAll').textContent",
          'setOpen')
-    sub1("function fitAll(){\n  Array.prototype.forEach.call(document.querySelectorAll('.t .tl, .t .tv, .tx .txn, .tx .txv, .tx .txs, .t .ts'), fitOne);\n",
-         "function fitAll(){\n  Array.prototype.forEach.call(document.querySelectorAll('.t .tl, .t .tv, .tx .txn, .tx .txv, .tx .txs, .t .ts'), fitOne);\n"
-         "  try { gerideFit(); } catch(e){}                                              /* yalın düzen: «geride» satırı tek satıra sığar */\n",
-         'fitAll')
 
     # 5) Kritik Başlıklar: (i) penceresi
     sub1("function fxInfoOpen(from){\n  var w = fxInfoEl(), s = w.querySelector('.sheet');\n  FX.from = from || document.activeElement; FX.info = true;\n  s.innerHTML = fxInfoHTML();\n",

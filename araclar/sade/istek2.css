@@ -93,3 +93,101 @@ html.yalin #listE .rolab[data-n] small{display:none}
 html.yalin #listE .rolab[data-n]::after{content:attr(data-n) "  ▾";margin-left:auto;padding-left:10px;font-size:calc(12.5px*var(--fz,1));font-weight:800;color:var(--ink2)}
 html.yalin #listE .rolab[data-n][aria-expanded="true"]::after{content:attr(data-n) "  ▴"}
 html.yalin #listE .rolab[data-n]:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+
+/* ===== 25 Aralık: başlık çerçeveleri, Kartlar, Tablo, Giriş ===== */
+
+/* 7) Başlıklar her temada çerçeveli (Sade görünüm çerçeveleri kaldırmıştı): üst sekmeler ve seçenek şeritleri.
+   Etkin olan dolu, diğerleri çerçeveli; çerçeve rengi temanın çizgi renginden gelir (açık ve koyu temalarda da görünür). */
+html.sade{--tfr:rgba(var(--lineRgb),.55);--tfb:rgba(var(--lineRgb),.05)}
+html.sade .tabs{padding:2px 0;gap:5px}
+html.sade #tabs .tab:not([aria-selected="true"]){background:var(--tfb);box-shadow:inset 0 0 0 1.5px var(--tfr)}
+html.sade .tabpill{top:2px;bottom:2px}
+html.sade .seg{padding:0;gap:5px}
+html.sade .seg button:not(.on){background:var(--tfb);box-shadow:inset 0 0 0 1.5px var(--tfr)}
+html.sade.yalin #viewKrt .ik-seg{padding:0;gap:5px}
+html.sade.yalin #viewKrt .ik-seg button:not(.on){background:var(--tfb);box-shadow:inset 0 0 0 1.5px var(--tfr)}
+
+/* Excel görünümü: boyut düğmeleri kalktı; alttaki 84 px boşluk onlar içindi */
+html.yalin .xgv{padding-bottom:26px}
+
+/* 4) Kartlar: «geride» satırında kalemlerin hepsi görünür; sığmayanlar alt satıra geçer */
+html.yalin #list .pgeri{gap:3px 4px;margin-top:5px}
+html.yalin #list .pgc{padding:2px 6px 3px;border-radius:8px;font-size:calc(11.5px*var(--fz,1))}
+
+/* 5) Kartlar: açılan kartta hedefler iki satır — [durum] ad ▬▬▬ yüzde / hedef · gerçekleşen · tahmin */
+html.yalin #list .pbody{padding:0 11px 6px}
+html.yalin #list .pbody .mrow{display:grid;grid-template-columns:auto minmax(0,36%) minmax(0,1fr) minmax(calc(56px*var(--fz,1)),auto);column-gap:7px;row-gap:2px;align-items:center;padding:6px 0 7px}
+html.yalin #list .pbody .mrow .mtop,html.yalin #list .pbody .mrow .mnums{display:contents}
+html.yalin #list .pbody .mrow .st{grid-column:1;grid-row:1}
+html.yalin #list .pbody .mrow .st .stt{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.yalin #list .pbody .mrow .st .d{width:15px;height:15px;margin:0}
+html.yalin #list .pbody .mrow .st .d svg{width:10px;height:10px}
+html.yalin #list .pbody .mrow .mname{grid-column:2;grid-row:1;min-width:0;font-size:calc(13.5px*var(--fz,1));line-height:1.18;overflow-wrap:anywhere}
+html.yalin #list .pbody .mrow .bar{grid-column:3;grid-row:1;height:6px;margin:0}
+html.yalin #list .pbody .mrow .bar .t100{top:-2px;bottom:-2px}
+html.yalin #list .pbody .mrow .mtop .r{grid-column:4;grid-row:1;justify-content:flex-end}
+html.yalin #list .pbody .mrow .mpct{font-size:calc(15px*var(--fz,1));text-shadow:none;white-space:nowrap}
+html.yalin #list .pbody .mrow .nn{grid-column:2 / -1;grid-row:2;justify-content:flex-start;margin:0;font-size:calc(11.5px*var(--fz,1))}
+html.yalin #list .pbody .mrow .nn>span{margin:0 11px 0 0}
+html.yalin #list .pbody .psec{padding:10px 0 2px}
+html.yalin #list .pbody .kv{padding:6px 0;font-size:calc(13px*var(--fz,1))}
+
+/* 6) Tablo: her satır baştan sona (ad dahil) çizgili, dönüşümlü zeminli; grupların sınırı çizgili; kendi satırım vurgulu */
+.nt2t{--z:rgba(var(--lineRgb),.085)}
+.nt2t th.nt2-n{border-top:1px solid var(--line2)}
+.nt2t td.nt2-c{border-top-color:var(--line2)}
+.nt2t tbody tr:first-child th,.nt2t tbody tr:first-child td,.nt2t tr.nt2-tot+tr th,.nt2t tr.nt2-tot+tr td{border-top:0}
+.nt2t .nt2-gs{border-left:1px solid var(--line2)}
+.nt2t thead tr.nt2-g th.nt2-gh{border-left:0}
+.nt2t tbody tr.nt2-p:nth-of-type(odd)>*{background:var(--z)}
+.nt2t tbody tr.nt2-p:nth-of-type(odd)>th{border-radius:.7em 0 0 .7em}
+.nt2t tbody tr.nt2-p:nth-of-type(odd)>td:last-child{border-radius:0 .7em .7em 0}
+.nt2t tbody tr.nt2-p.nt2-me>*{background:rgba(var(--cyRgb),.12)}
+.nt2t tbody tr.nt2-p.nt2-me>th{border-radius:.7em 0 0 .7em;box-shadow:inset 3px 0 0 var(--cy)}
+.nt2t tbody tr.nt2-p.nt2-me>td:last-child{border-radius:0 .7em .7em 0}
+.nt2t th.nt2-n{padding-left:.5em}
+.nt2t thead th.nt2-n{padding-left:.5em}
+.nt2.nt2s .nt2t tbody tr.nt2-p:nth-of-type(odd)>th.nt2-n{background:linear-gradient(var(--z),var(--z)),var(--bg)}
+.nt2.nt2s .nt2t tbody tr.nt2-p.nt2-me>th.nt2-n{background:linear-gradient(rgba(var(--cyRgb),.12),rgba(var(--cyRgb),.12)),var(--bg)}
+
+/* 10) Aksesuar ve VAS: tek satır — satırın başındaki «Aksesuar | VAS» seçimi hangi kutunun görüneceğini belirler */
+.eaty{display:none}
+html.yalin #listE .egx:not([data-eat="vas"]) .eadd.ea-vas,html.yalin #listE .egx[data-eat="vas"] .eadd.ea-aks{display:none}
+html.yalin #listE .egx .eah>b{display:none}
+html.yalin #listE .egx .eaty{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:rgba(var(--lineRgb),.09)}
+html.yalin #listE .egx .eaty button{display:inline-flex;align-items:center;justify-content:center;height:calc(28px*var(--fz,1));padding:0 7px;border-radius:8px;font-size:calc(11.5px*var(--fz,1));font-weight:800;line-height:1;color:var(--ink2);white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html.yalin #listE .egx .eaty button.on{color:#06101C;background:var(--cy)}
+html[data-theme="light"].yalin #listE .egx .eaty button.on{color:#fff;background:var(--La1)}
+.eaty .n{display:none}
+@media (max-width:439px){.eaty .w{display:none}.eaty .n{display:inline}}
+html.yalin #listE .ebody .egrp.egx{margin-top:1px;padding-top:4px}
+html.yalin #listE .ebody .egx .egh{padding:0 1px 3px;font-size:calc(12.5px*var(--fz,1))}
+html.yalin #listE .ebody .egx .egh small{font-size:calc(10.5px*var(--fz,1))}
+html.yalin #listE .ebody .eatg{width:30px;height:24px;margin-left:5px}
+html.yalin #listE .ebody .eadd{margin:0}
+html.yalin #listE .ebody .eaw{column-gap:4px;padding:3px}
+html.yalin #listE .ebody .eah{padding:0}
+html.yalin #listE .ebody .eati,html.yalin #listE .ebody .eats{height:calc(34px*var(--fz,1))}
+html.yalin #listE .ebody .eats .eb{height:calc(32px*var(--fz,1))}
+html.yalin #listE .ebody .eab{min-width:calc(54px*var(--fz,1));height:calc(34px*var(--fz,1));padding:0 7px;font-size:calc(13.5px*var(--fz,1))}
+html.yalin #listE .ebody .eats .eb.m{width:24px}
+html.yalin #listE .ebody .eats .eb.p{width:30px}
+html.yalin #listE .ebody .eats .ev{width:24px}
+html.yalin #listE .ebody .eats .eau{left:24px;right:31px;width:auto;font-size:calc(8px*var(--fz,1));letter-spacing:0;overflow:hidden}   /* «adet» etiketi − ile + arasındaki boşluğa yayılır: büyük yazıda + düğmesinin altına girmez */
+/* iki kutulu satır esnek: ad · tutar · adet · Ekle sığdığı kadar tek satırda kalır (≥ 375 px); dar ekran ve büyük yazıda Ekle alt satıra iner */
+html.yalin #listE .ebody .eaw:not(.one){display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+html.yalin #listE .ebody .eaw:not(.one)>.eah{flex:0 0 auto}
+html.yalin #listE .ebody .eaw:not(.one)>.eati{flex:1 1 calc(88px*var(--fz,1))}
+html.yalin #listE .ebody .eaw:not(.one)>.eats{flex:0 0 auto}
+html.yalin #listE .ebody .eaw:not(.one)>.eab{flex:1 1 calc(56px*var(--fz,1))}
+html.yalin #listE .ebody .eaw:not(.one)>.eam,html.yalin #listE .ebody .eaw:not(.one)>.eal{flex:0 0 100%;margin-left:4px;margin-right:4px}
+
+/* 11) Giriş: kutular biraz daha alçak */
+html.yalin #listE .ebody{gap:4px;padding:6px 8px 6px}
+html.yalin #listE .ebody .eti{padding:1px 4px 2px}
+html.yalin #listE .ebody .el{margin:0 1px;line-height:1.15}
+html.yalin #listE .ebody .ec2{height:calc(28px*var(--fz,1))}
+html.yalin #listE .ebody .eb{width:28px;font-size:calc(18px*var(--fz,1))}
+html.yalin #listE .ebody .eb.m{width:26px}
+html.yalin #listE .ebody .eb.p{width:36px}
+html.yalin #listE .ebody .egh{padding:2px 8px 3px}

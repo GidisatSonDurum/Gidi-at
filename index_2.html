@@ -3213,6 +3213,9 @@ body.kpm .sqc.kx .sqg{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;marg
 body.kpm .sqc.kx .sqb{display:flex;justify-content:space-between;align-items:baseline;gap:6px;min-height:0;padding:5px 0;border:0;border-bottom:1px solid var(--line2);border-radius:0;background:none;box-shadow:none}
 body.kpm .sqc.kx .sqb small{font-size:calc(11px*var(--fz,1));line-height:1.2;opacity:.8}
 body.kpm .sqc.kx .sqb b{margin-top:0;font-size:calc(13.5px*var(--fz,1));white-space:nowrap}
+body.kpm .sqc.kx .sqb.sqrk{grid-column:1 / -1}                                /* «118 sorgu ile 2. sırada» gibi uzun yazılı kutular tam satır; yazı sığmazsa alt satıra iner, komşu kutuya binmez */
+body.kpm .sqc.kx .sqb.sqrk small,body.kpm .sqc.kx .sqb.sqrk b{min-width:0}
+body.kpm .sqc.kx .sqb.sqrk b{white-space:normal;text-align:right;overflow-wrap:anywhere}
 body.kpm .sqc.kx .sqdt{display:block}
 body.kpm .sqc.kx .sqtg.go{display:block}
 /* ---- 30. sürüm: tek sohbet düğmesi HER ekranda başlıkta (sağ alttaki yüzen düğme kalktı). Bölge sohbeti düğmesi gizli: sohbetin içindeki «Şube | Bölge» anahtarı ---- */
@@ -18212,8 +18215,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 108;
-var FUN_VER = 29;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 109;
+var FUN_VER = 30;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -27980,8 +27983,8 @@ function sqMetrics(tip, o){
   h += sqBx(t ? 'Mevcut sorguda cihaz satışı' : 'Mevcut sorguda SOL satışı', sqN(o.st), '');
   h += sqBx(t ? 'Hedef sorguda tahmini cihaz satışı' : 'Hedef sorguda tahmini SOL satışı', sqN(o.ts), '');
   h += sqBx(t ? 'Tahmini cihaz satış kaybı' : 'Tahmini SOL satış farkı', t ? sqN(sf) : sqSg(sf), '', sfc + ' sp');
-  h += sqBx('Şirket içi sorgu sıralaması', sqRk(o.rS, o.nS), '');
-  h += sqBx('Şirket içi satışa dönüş sıralaması', sqRk(o.rD, o.nD), '');
+  h += sqBx('Şirket içi sorgu sıralaması', sqRk(o.rS, o.nS), '', 'sqrk');
+  h += sqBx('Şirket içi satışa dönüş sıralaması', sqRk(o.rD, o.nD), '', 'sqrk');
   return '<div class="sqg">' + h + '</div>';
 }
 /* ================= 24. sürüm — Sorgu Takip kompakt (telefon, dikey) =================

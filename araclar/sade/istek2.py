@@ -24,6 +24,7 @@ TABLO_HELPERS = r"""/* ================= YENİ TABLO (Yalın düzen): tek sayfa,
    Rakamlar yine kartlardaki kutuların yazısından AYNEN okunur (etCell → ETL); burada yalnız rakam ve durum rengi gösterilir. */
 var ETL = null;
 var ET2_G = [['Ana kalemler', 4], ['Aktivasyon', 2], ['Cihaz ve hizmet', 5], ['Diğer', 1], ['Sorgu', 2]];
+var ET2_GS = {}; (function(){ var n = 0, i; for (i = 0; i < ET2_G.length; i++){ ET2_GS[n] = 1; n += ET2_G[i][1]; } })();   /* her grubun ilk sütunu: sol çizgi */
 var ET2_H = { sol:['SOL'], rekont:['Rekont'], post:['Post', 'top.'], prep:['Prep', 'top.'], aktAdet:['Adet'], aktPuan:['Puan'], smart:['SP'], akg:['AKG'], egyg:['EGYG'], iot:['IOT'], terminal:['Term.'], aksesuar:['Aksesuar', '₺'], tfs:['TFŞ'], sorSol:['SOL'] };
 function et2Num(k, v){                                                       /* «₺20.340 44 adet» → «20.340» (₺ işareti başlıkta) */
   v = String(v == null ? '' : v).replace(/^\s+|\s+$/g, '');
@@ -38,7 +39,7 @@ function et2Row(h, name, cls, sub){
   var r = '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row" class="nt2-n">' + (sub ? '<span class="nt2-x"><b>' + hh(name) + '</b></span><span class="nt2-x"><small>' + hh(sub) + '</small></span>' : et2Name(name)) + '</th>', i, k, d;
   for (i = 0; i < ET_COLS.length; i++){
     k = ET_COLS[i][0]; ETL = null; etCell(h, k); d = ETL || { v:'', st:'' };
-    r += '<td class="nt2-c' + (d.st ? ' nt2-' + d.st : '') + '"><b>' + hh(et2Num(k, d.v)) + '</b></td>';
+    r += '<td class="nt2-c' + (ET2_GS[i] ? ' nt2-gs' : '') + (d.st ? ' nt2-' + d.st : '') + '"><b>' + hh(et2Num(k, d.v)) + '</b></td>';
   }
   return r + '</tr>';
 }
@@ -61,9 +62,9 @@ function etBuild2(){
   var w = $('#tblE'), cs, i, c, body = '', n = 0, g = '<tr class="nt2-g"><th class="nt2-n"></th>', hd = '<tr class="nt2-h"><th scope="col" class="nt2-n">Danışman</th>', d = $('#eDate'), x = 0, sc;
   if (!w || w.hidden || !E.pn || !E.cards || !E.cards.length) return;
   cs = $$('#listE > .pc');
-  for (i = 0; i < cs.length; i++){ c = E.cards[+cs[i].getAttribute('data-i')]; if (c){ n++; body += et2Row(c, V.kisiler[c.i].adT, c.i === E.me ? 'nt2-me' : ''); } }
+  for (i = 0; i < cs.length; i++){ c = E.cards[+cs[i].getAttribute('data-i')]; if (c){ n++; body += et2Row(c, V.kisiler[c.i].adT, 'nt2-p' + (c.i === E.me ? ' nt2-me' : '')); } }
   for (i = 0; i < ET2_G.length; i++) g += '<th colspan="' + ET2_G[i][1] + '" class="nt2-gh"><span>' + hh(ET2_G[i][0]) + '</span></th>';
-  for (i = 0; i < ET_COLS.length; i++) hd += '<th scope="col" title="' + hh(ET_COLS[i][1]) + '">' + ET2_H[ET_COLS[i][0]].map(function(s){ return hh(s); }).join('<br>') + '</th>';
+  for (i = 0; i < ET_COLS.length; i++) hd += '<th scope="col"' + (ET2_GS[i] ? ' class="nt2-gs"' : '') + ' title="' + hh(ET_COLS[i][1]) + '">' + ET2_H[ET_COLS[i][0]].map(function(s){ return hh(s); }).join('<br>') + '</th>';
   sc = $('.nt2', w); if (sc) x = sc.scrollLeft;
   w.innerHTML = '<div class="nth"><b>Günlük Satış Girişi</b><span>' + hh(d ? d.textContent : '') + '</span></div>'
     + '<div class="nt2" role="region" aria-label="Günlük Satış Girişi tablosu" tabindex="0"><table class="nt2t"><thead>' + g + '</tr>' + hd + '</tr></thead><tbody>' + et2Row(E.pn, 'Şube', 'nt2-tot', n + ' kişi') + body + '</tbody></table></div>'
@@ -196,6 +197,83 @@ function igToggle(){
   if (!yalin() || E.me == null) return;
   IGO.open = !IGO.open; igSync();
 }
+/* Aksesuar ve VAS tek satır: satırın başındaki «Aksesuar | VAS» seçimi hangi «Satış ekle» kutusunun görüneceğini belirler.
+   İki kutu da (tutar · adet · Ekle · Geri al) aynen durur; yalnız biri gösterilir. */
+function igAv(gw, grid){
+  var ws = [], i, t, h;
+  if (!gw.classList.contains('egx')) return;
+  for (i = 0; i < grid.children.length; i++) if (grid.children[i].classList.contains('eadd')) ws.push(grid.children[i]);
+  if (ws.length < 2) return;
+  gw.setAttribute('data-eat', 'aks');
+  for (i = 0; i < ws.length; i++){
+    t = ws[i].classList.contains('ea-vas') ? 'vas' : 'aks'; h = $('.eah', ws[i]);
+    if (h) h.insertAdjacentHTML('beforeend', '<span class="eaty" role="group" aria-label="Satış türü">'
+      + '<button type="button" data-eat="aks" aria-pressed="' + (t === 'aks') + '"' + (t === 'aks' ? ' class="on"' : '') + '><span class="w">Aksesuar</span><span class="n">Aks.</span></button>'
+      + '<button type="button" data-eat="vas" aria-pressed="' + (t === 'vas') + '"' + (t === 'vas' ? ' class="on"' : '') + '>VAS</button></span>');
+  }
+}
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('button[data-eat]') : null, g, w;
+  if (!b) return;
+  g = b.closest ? b.closest('.egx') : null;
+  if (!g) return;
+  g.setAttribute('data-eat', b.getAttribute('data-eat'));
+  w = $('.eadd.ea-' + b.getAttribute('data-eat') + ' .eat', g);
+  try { if (w) w.focus(); } catch(x){}
+}, false);
+"""
+
+# 6) Yatay kenar payı (çentikli iPhone) ve Excel görünümü: düğmeler kalkar, iki parmakla büyütme iPhone'da da çalışır
+SIDE_HELPERS = r"""/* ================= YATAY KENAR PAYI (çentikli iPhone) =================
+   iPhone'da sayfa yatayda çoğu kez çentik payı kadar içeriden zaten başlar (iOS 26 Safari), ama env(safe-area-inset-*) yine aynı payı bildirir; gövdeye bir kez daha eklenince
+   içerik iki kat içeriden başlıyordu. Ekranın uzun kenarı ile sayfa genişliği arasındaki fark bildirilen payları zaten karşılıyorsa pay 0 yapılır (sayfa zaten çentiğin dışında başlıyor).
+   Eski iPhone'larda sayfa kenardan kenara açılır, fark 0 çıkar, pay aynen uygulanır. */
+var SIN = { p:null, k:'' };
+function sideInset(){
+  var p = SIN.p, rt = document.documentElement, cs, l, r, iw = window.innerWidth, ih = window.innerHeight, sw = 0, skip, k;
+  if (!document.body) return;
+  if (!p){
+    p = SIN.p = document.createElement('div');
+    p.setAttribute('aria-hidden', 'true');
+    p.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)';
+    document.body.appendChild(p);
+  }
+  cs = window.getComputedStyle(p); l = parseFloat(cs.paddingLeft) || 0; r = parseFloat(cs.paddingRight) || 0;
+  try { sw = Math.max(window.screen.width || 0, window.screen.height || 0); } catch(e){ sw = 0; }
+  skip = iw > ih && l + r > 0 && sw > 0 && /iPhone|iPad|iPod/.test(navigator.userAgent || '') && sw - iw + 1 >= l + r;
+  k = skip ? '0' : '';
+  if (k === SIN.k) return;
+  SIN.k = k;
+  if (skip){ rt.style.setProperty('--sal', '0px'); rt.style.setProperty('--sar', '0px'); }
+  else { rt.style.removeProperty('--sal'); rt.style.removeProperty('--sar'); }
+  try { movePill(true); } catch(e){}                                           /* kenar payı değişince sekmelerin genişliği de değişir: etkin sekmenin zemini yeniden konumlanır */
+}
+"""
+
+XGV_GS = r"""function xgvGs(e){                                                           /* iPhone: WebKit'in kendi iki parmak olayları; dokunma olayları gelmese ya da iptal edilse de büyütme çalışır */
+  var ty = e.type, p = XGV.pz, g = XGV.gz, cx, cy, c;
+  try {
+    if (!XGV.api || !XGV.m) return;
+    if (ty === 'gesturestart'){
+      if (!XGV.root || !XGV.root.contains(e.target) || xgvInUi(e.target)){ XGV.gz = null; return; }
+      if (e.cancelable) e.preventDefault();
+      XGV.gz = { b:1 };
+      return;
+    }
+    if (!g) return;
+    if (e.cancelable) e.preventDefault();
+    if (ty === 'gestureend'){ XGV.gz = null; if (p && p.src === 'g') xgvPzEnd(); return; }
+    if (p && p.src === 't') return;                                           /* dokunma olayları zaten yönetiyor */
+    cx = e.clientX; cy = e.clientY;
+    if (!(isFinite(cx) && isFinite(cy)) || (!cx && !cy)){ c = XGV.mid || xgvCenter(); cx = c.x; cy = c.y; }
+    if (!p){
+      xgvPzStart(cx, cy, 100, 'g'); p = XGV.pz;
+      if (!p) return;
+      g.b = e.scale > 0 ? e.scale : 1;
+    }
+    xgvPzMove((e.scale > 0 ? e.scale : 1) / g.b, cx, cy);
+  } catch(x){}
+}
 """
 
 
@@ -270,12 +348,43 @@ def patch(src):
     sub1("  eaRefresh(p);\n}\nfunction refreshPanel(){",
          "  eaRefresh(p);\n  igStrip(c);\n}\nfunction refreshPanel(){",
          'refreshCard özeti')
+    sub1("    w = el('div', 'eadd'); w.innerHTML = eaBox(i, d, nm);\n",
+         "    w = el('div', 'eadd ea-' + d.id); w.innerHTML = eaBox(i, d, nm);\n",
+         'eaBuild sınıfı')
+    sub1("      kgFold(gw, h, grid);                                                   /* kompakt giriş: toplam kutuları ✎ ile açılan bölmeye alınır */\n",
+         "      kgFold(gw, h, grid);                                                   /* kompakt giriş: toplam kutuları ✎ ile açılan bölmeye alınır */\n      igAv(gw, grid);                                                        /* yalın düzen: Aksesuar ve VAS tek satır */\n",
+         'igAv çağrısı')
     sub1("  funAfterBuild();\n  etBuild();\n}\nfunction setMe(i){",
          "  funAfterBuild();\n  igSync();\n  etBuild();\n}\nfunction setMe(i){",
          'reorder igSync')
     sub1("  if (n) n.textContent = lgShown() || '—';\n  if (w) w.className = 'who' + (lgShown() ? '' : ' todo');\n}\n",
          "  if (n) n.textContent = lgShown() || '—';\n  if (w) w.className = 'who' + (lgShown() ? '' : ' todo');\n  try { igSync(); } catch(e){}\n}\n",
          'identBar igSync')
+
+    # 6) Yatay kenar payı + Excel görünümü
+    sub1("body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}",
+         ":root{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}\nbody{padding-left:var(--sal);padding-right:var(--sar)}",
+         'gövde yan payı')
+    sub1("function layoutWide(){\n  kpLayout();\n",
+         SIDE_HELPERS + "function layoutWide(){\n  try { sideInset(); } catch(e){}\n  kpLayout();\n",
+         'layoutWide yan payı')
+    sub1("    + '<div class=\"seg xgv-z\" role=\"group\" aria-label=\"Boyut\"><button type=\"button\" data-xg=\"z\" data-z=\"all\">Tümü</button><button type=\"button\" data-xg=\"z\" data-z=\"read\">Okunur</button><button type=\"button\" data-xg=\"z\" data-z=\"big\">Büyük</button></div></div>'\n",
+         "    + '</div>'\n", 'Excel: Tümü/Okunur/Büyük kalktı')
+    sub1("    + '<div class=\"xgv-zp\" role=\"group\" aria-label=\"Büyüt ya da küçült\"><button type=\"button\" data-xg=\"zo\" aria-label=\"Küçült\">−</button><button type=\"button\" class=\"xgv-zv\" id=\"xgvPct\" data-xg=\"zf\" aria-label=\"Tümünü sığdır\">100%</button><button type=\"button\" data-xg=\"zi\" aria-label=\"Büyüt\">+</button></div>'\n",
+         "", 'Excel: − % + kalktı')
+    sub1("İki parmakla ya da + / − ile büyüt, küçült;", "İki parmakla büyüt, küçült;", 'Excel notu')
+    sub1("function xgvPzStart(cx, cy, d){\n", "function xgvPzStart(cx, cy, d, src){\n", 'xgvPzStart src')
+    sub1("  XGV.pz = { d0:d > 8 ? d : 8,", "  XGV.pz = { src:src || 't', d0:d > 8 ? d : 8,", 'xgvPzStart nesne')
+    sub1("function xgvTs(e){\n", XGV_GS + "function xgvTs(e){\n", 'xgvGs')
+    sub1("      m = xgvMid(t); xgvPzStart(m.x, m.y, xgvDist(t));\n", "      m = xgvMid(t); XGV.mid = m; xgvPzStart(m.x, m.y, xgvDist(t), 't');\n", 'xgvTs orta nokta')
+    sub1("      m = xgvMid(t); xgvPzMove(xgvDist(t) / p.d0, m.x, m.y);\n", "      if (p.src === 't'){ m = xgvMid(t); xgvPzMove(xgvDist(t) / p.d0, m.x, m.y); }\n", 'xgvTm kaynak')
+    sub1("    if (XGV.pz && t.length < 2){ xgvPzEnd(); XGV.tp = null; XGV.lt = 0; return; }\n",
+         "    if (XGV.pz && (XGV.pz.src === 'g' ? t.length === 0 : t.length < 2)){ xgvPzEnd(); XGV.tp = null; XGV.lt = 0; return; }\n", 'xgvTe kaynak')
+    sub1("function xgvTc(){ try { xgvPzEnd(); } catch(x){} XGV.tp = null; XGV.lt = 0; }",
+         "function xgvTc(){ try { if (!XGV.pz || XGV.pz.src !== 'g') xgvPzEnd(); } catch(x){} XGV.tp = null; XGV.lt = 0; }", 'xgvTc kaynak')
+    sub1("    s.addEventListener('touchcancel', xgvTc, { passive:true });\n",
+         "    s.addEventListener('touchcancel', xgvTc, { passive:true });\n    s.addEventListener('gesturestart', xgvGs, { passive:false });\n    s.addEventListener('gesturechange', xgvGs, { passive:false });\n    s.addEventListener('gestureend', xgvGs, { passive:false });\n",
+         'Excel gesture dinleyicileri')
     return out
 
 
