@@ -4594,6 +4594,9 @@ html[data-theme="light"]{--cqchip:#FFFFFF}
 /* ----- Gidişat «Excel» görünümü (Bölge #viewBG · şube #viewGid) ----- */
 .xgv{display:none;padding:2px 0 84px;touch-action:pan-x pan-y;overflow-anchor:none}
 #viewBG.xgvon>.xgv{display:block}
+.xgv-bz{position:relative;display:flex;gap:6px;padding:2px 0 9px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.xgv-bz::-webkit-scrollbar{display:none}
+.xgv-bz .bgchip{flex:none}
 #viewBG.xgvon>:not(.bgctl):not(.xgv){display:none!important}
 #viewGid.xgvon>.xgv{display:block}
 #viewGid.xgvon>:not(.xgv){display:none!important}
@@ -12885,11 +12888,11 @@ function wsModel(btn){                                                          
   m = { w:w, who:pn ? 'p' : 's', slug:slug, k:it.k, nm:bgName(slug), pn:pn, key:wsKey(w, slug, pk), day:BG.day, tiles:[], has:true };
   if (w === 'b'){
     if (m.who === 's'){
-      b = s.bb; m.tiles = wsTilesB(card.firstChild ? card.firstChild.querySelector('.pcoll') : null);
+      b = s.bb; m.tiles = wsTilesB(card.firstChild ? card.firstChild._ws : null);
       m.has = !!s.ozA && !!b; m.cnt = s.ozK || ''; m.last = s.ozS || '';
       m.title = m.nm + ' · Bugün'; m.sub = m.has ? (b ? '%' + b.p + ' tamam · ' : '') + m.cnt + (m.last ? ' · son giriş ' + m.last : '') : 'Bugün henüz giriş yok';
     } else {
-      b = s.bbp ? s.bbp[pk] : null; m.tiles = wsTilesB(card.querySelector('.pcoll'));
+      b = s.bbp ? s.bbp[pk] : null; m.tiles = wsTilesB(card.firstChild ? card.firstChild._ws : null);
       m.has = !!b && m.tiles.length > 0; m.last = wsTxt(card.querySelector('.lastt')).replace(/^Son giriş\s*/i, '').replace(/^Giriş yok$/i, '');
       m.title = pn + ' · Bugün'; m.sub = m.nm + (m.last ? ' · son giriş ' + m.last : ' · giriş yok');
     }
@@ -13554,7 +13557,7 @@ function bgBuildG(ref){
   tgb.type = 'button'; tgb.id = 'tgOpenB'; tgb.setAttribute('aria-label', 'Tüm Bölge Geneli: sıralama, ilk ' + TG_TOP + ' ödül'); tgb.addEventListener('click', tgBgOpen);
   $('.seg', seg).parentNode.insertBefore(tgb, $('#bgAll', seg));      /* 50. sürüm: Kartlar | Tablo satırında */
   var lg = bgLeague(); if (lg) root.appendChild(lg);      /* 38. sürüm: Şube Ligi */
-  if (FEAT_GV) root.appendChild(gvBzBtn());                 /* 43. sürüm: Görevler */
+  /* 37. sürüm: Bölge'den görev gönderme kaldırıldı (şube tarafındaki eski görevler aynen kalır) */
   root.appendChild(host); root.appendChild(tb); root.appendChild(pc); root.appendChild(pt);
   if (BG.lv === 'per') bgBuildP(ref);
   bgApply(true);
@@ -13631,7 +13634,7 @@ var XGV_IC = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-
 var XGV_MAX = 40 * 1048576;
 var XGV_STEP = 1.3;
 
-function xgvView(v){ return v === 'kart' ? 'kart' : (v === 'excel' && XGV.m ? 'excel' : 'tablo'); }
+function xgvView(v){ return v === 'kart' ? 'kart' : (v === 'excel' ? 'excel' : 'tablo'); }
 function xgvGv(v){ return v === 'tablo' ? 'tablo' : (v === 'excel' && XGV.m ? 'excel' : 'kart'); }   /* şube uygulaması: son görünüm (Excel yalnız bu telefonda dosya seçilmişse) */
 function xgvIs(){ return BG.on ? BG.view === 'excel' : GVIEW === 'excel'; }                            /* Excel görünümü şu an açık mı */
 function xgvOk(m){
@@ -14059,6 +14062,11 @@ function xgvPaint(){
   var c = XGV.c, m = XGV.m, host;
   if (!c) return;
   XGV.pd = true; XGV.api = null; XGV.fit = ''; XGV.pz = null; XGV.sc = false;
+  if (!m && BG.on && XGV.bz && XGV.bz !== '*tel'){                            /* 37. sürüm: seçilen şubenin Excel'i henüz yok */
+    var st = BG.st[XGV.bz];
+    c.innerHTML = '<div class="xgv-e"><b>' + esc(bgName(XGV.bz)) + '</b><span>' + (st && st.got ? (st.err ? 'Veri alınamadı. İnternet bağlantısını kontrol edin.' : 'Bu şube Excel görünümünü henüz yüklemedi. Şube güncel Excel\'i yükleyince burada görünür.') : 'Yükleniyor…') + '</span></div>';
+    return;
+  }
   if (!m){
     if (BG.on) c.innerHTML = '<div class="xgv-e"><b>Excel görünümü</b>'
       + '<span>SON_DURUM Excel dosyasını bir kez seç. GİDİŞAT sayfası Excel\'deki gibi (renkler, başlıklar, çizgiler, yeşil-sarı-kırmızı) burada görünür. Kazanç bölümü gösterilmez.</span>'
@@ -14071,7 +14079,7 @@ function xgvPaint(){
     xgvMsg(XGV.msg, XGV.ok);
     return;
   }
-  c.innerHTML = '<div class="xgv-bar"><div class="xgv-t"><b>GİDİŞAT sayfası</b><span>Yüklendi: ' + esc(fmtStamp(XGV.t || Date.now())) + '</span></div>'
+  c.innerHTML = '<div class="xgv-bar"><div class="xgv-t"><b>' + (BG.on && XGV.bz !== '*tel' ? esc(bgName(XGV.bz)) + ' · ' : '') + 'GİDİŞAT sayfası</b><span>Yüklendi: ' + esc(fmtStamp(XGV.t || Date.now())) + '</span></div>'
     + '</div>'
     + '<div class="xgv-w" id="xgvHost"></div>'
     + '<p class="xgv-n" id="xgvNote">İki parmakla büyüt, küçült; yana kaydırınca isimler solda sabit kalır.' + (XGV.sh ? ' Kazanç bölümü bu görünümde yer almaz.' : '') + '</p>'
@@ -14139,8 +14147,49 @@ function xgvEl(){
   try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ XGV.fit = ''; xgvFit(); }); } catch(e2){}
   return s;
 }
+/* ----- 37. sürüm: Bölge ▸ Gidişatlar ▸ Excel — şube seçilir, o şubenin ortak kayda yüklediği GİDİŞAT sayfası gösterilir (veri.xg; aynı süzgeçten geçer).
+   «Kendi dosyam»: eskisi gibi bu telefonda seçilen Excel. ----- */
+function xgvBzPick(){
+  var sl = XGV.bz || LS.get('gk_xgb') || '', i, st;
+  if (BG.pf !== '*' && BG.pf !== XGV.bzpf) sl = BG.pf;                       /* İletişim Danışmanı görünümünde şube seçildiyse Excel de o şube */
+  XGV.bzpf = BG.pf;
+  if (sl === '*tel') return sl;
+  for (i = 0; i < BG.list.length; i++) if (BG.list[i].s === sl) return sl;
+  for (i = 0; i < BG.list.length; i++){ st = BG.st[BG.list[i].s]; if (st && st.v && st.v.xg) return BG.list[i].s; }
+  return BG.list.length ? BG.list[0].s : '*tel';
+}
+function xgvBzSync(){
+  var bar = XGV.bzel, sl = xgvBzPick(), st = sl === '*tel' ? null : BG.st[sl], v = st ? st.v : null, m = null, t = 0, key, h = '', i, it, on, b;
+  if (!bar){
+    bar = XGV.bzel = el('div', 'xgv-bz'); bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Excel: şube seçimi');
+    bar.addEventListener('click', function(e){
+      var n = e.target; while (n && n !== bar && !n.getAttribute('data-xb')) n = n.parentNode;
+      if (!n || n === bar) return;
+      XGV.bz = n.getAttribute('data-xb'); LS.set('gk_xgb', XGV.bz); XGV.bzpf = BG.pf;
+      xgvBzSync(); xgvShow();
+    });
+    XGV.root.insertBefore(bar, XGV.root.firstChild);
+  }
+  XGV.bz = sl;
+  if (v && v.xg){ if (!st.xgm || st.xgm.src !== v.xg){ m = xgvNorm(v); st.xgm = { src:v.xg, m:m }; } m = st.xgm.m; t = m ? v.xg.t : 0; }
+  key = sl + '|' + (sl === '*tel' ? 'tel' : (m ? t : (st && st.got ? 'yok' : 'bekle')));
+  if (key !== XGV.bzk){
+    XGV.bzk = key; XGV.api = null; XGV.pd = false; XGV.ask = false; XGV.msg = ''; XGV.sx = 0; XGV.sy = -1; XGV.s = 0; XGV.fitm = true; XGV.pz = null; XGV.tp = null;
+    if (sl === '*tel') xgvLoad();
+    else { XGV.m = m; XGV.t = t; XGV.nm = 'GİDİŞAT'; XGV.sh = true; }
+  }
+  for (i = 0; i <= BG.list.length; i++){
+    it = BG.list[i]; on = (it ? it.s : '*tel') === sl;
+    h += '<button type="button" role="tab" class="bgchip' + (on ? ' on' : '') + '" aria-selected="' + (on ? 'true' : 'false') + '" data-xb="' + esc(it ? it.s : '*tel') + '">' + esc(it ? bgName(it.s) : 'Kendi dosyam') + '</button>';
+  }
+  if (bar._h !== h){
+    bar._h = h; bar.innerHTML = h;
+    b = $('.on', bar); if (b && bar.clientWidth) bar.scrollLeft = Math.max(0, b.offsetLeft - Math.round((bar.clientWidth - b.offsetWidth) / 2));
+  }
+}
 function xgvShow(){
   var s = xgvEl();
+  if (BG.on) xgvBzSync();
   if (!XGV.pd) xgvPaint(); else xgvFit();
   return s;
 }
@@ -14302,7 +14351,7 @@ function bgGrid(host, h, cs, p, m, dg, o, an){
   refreshGrid(h, cs, p, m, dg, o, an);
 }
 function bgCardB(it, s, n){
-  var people = bgPeople(s), tot = bgTotals(people), nm = bgName(it.s), key = 'b:' + it.s, root = el('section', 'pc ec bgb stg bnc'), btn = el('button', 'pbtn'),
+  var people = bgPeople(s), tot = bgTotals(people), nm = bgName(it.s), key = 'b:' + it.s, root = el('section', 'pc ec bgb stg'), btn = el('button', 'pbtn'),
       coll = el('span', 'pcoll'), body = el('div', 'bgbody'), c = {}, act = 0, last = -1, who = -1, order, sub, cnt;
   root.setAttribute('data-i', it.s);
   people.forEach(function(q){
@@ -14318,10 +14367,9 @@ function bgCardB(it, s, n){
   btn.innerHTML = '<span class="phead"><span class="pname"><span class="wsnr"><b class="bgn">' + esc(nm) + '</b>' + wsBtn('b', it.s, '', '', nm + ' bugün: WhatsApp ile gönder') + '</span><span class="bgsub">' + sub + '</span></span>' + IC.chev + '</span>';
   bgGrid(coll, c, tot.s, null, V.sube.m, V.sube.dg, tot.o, tot.an);
   s.oz = gkRead(c); s.ozA = act; s.ozN = NP; s.ozK = cnt; s.ozS = last >= 0 ? sonTxt(last) : '';        /* gün sonu özeti: kutuların yazısı */
-  s.bb = bbSkin(c);                                                                                   /* 85. sürüm: sade kutular (s.oz'a dokunmaz) */
-  bbHead(btn, s.bb);
   btn.appendChild(coll);
-  btn.appendChild(bbEks(s.bb));
+  /* 37. sürüm: ekranda eski kutular. WhatsApp resmi sade kutuları okuduğu için onlar ekrana eklenmeyen ayrı bir kopyada hazırlanır. */
+  (function(){ var w = el('span', 'pcoll'), wc = {}; bgGrid(w, wc, tot.s, null, V.sube.m, V.sube.dg, tot.o, tot.an); s.bb = bbSkin(wc); btn._ws = w; })();
   body.id = 'pb-bb' + n; body.hidden = true;
   order = people.slice().sort(function(a, b){
     if (a.has !== b.has) return a.has ? -1 : 1;
@@ -14331,7 +14379,8 @@ function bgCardB(it, s, n){
   order.forEach(function(q){
     var pr = el('section', 'pc ec ro stg bgp' + (q.has ? '' : ' bgp0')), ph = el('div', 'pbtn'), pc = {}, pcoll;
     ph.innerHTML = '<span class="phead"><span class="pname">' + esc(q.pe.adT) + wsBtn('b', it.s, q.pe.adT, RID[q.p], q.pe.adT + ' bugün: WhatsApp ile gönder') + '</span><span class="lastt' + (q.son == null ? ' none' : '') + '"><i></i>' + (q.son == null ? 'Giriş yok' : 'Son giriş ' + sonTxt(q.son)) + '</span></span>';
-    if (q.has){ pcoll = el('span', 'pcoll'); bgGrid(pcoll, pc, calc(q.vals), q.p, q.pe.m, q.pe.dg, q.vals, q.vals.aksadet || 0); s.bbp[RID[q.p]] = bbSkin(pc); ph.appendChild(pcoll); }
+    if (q.has){ pcoll = el('span', 'pcoll'); bgGrid(pcoll, pc, calc(q.vals), q.p, q.pe.m, q.pe.dg, q.vals, q.vals.aksadet || 0); ph.appendChild(pcoll);
+      (function(){ var w = el('span', 'pcoll'), wc = {}; bgGrid(w, wc, calc(q.vals), q.p, q.pe.m, q.pe.dg, q.vals, q.vals.aksadet || 0); s.bbp[RID[q.p]] = bbSkin(wc); ph._ws = w; })(); }
     pr.appendChild(ph); body.appendChild(pr); phMark(pr, q.pe.adT, it.s);
   });
   root.appendChild(btn); root.appendChild(body);
@@ -14570,15 +14619,13 @@ function bbView(root, head, miss){
   (function(){ var bt = sg.getElementsByTagName('button'), n, w; for (n = 0; n < bt.length; n++){ w = bt[n].getAttribute('data-bv'); bt[n].className = w === v ? 'on' : ''; bt[n].setAttribute('aria-selected', w === v ? 'true' : 'false'); } })();
   head.appendChild(sg);
   for (i = 0; i < BB.items.length; i++) if (BB.items[i].d){ has = true; break; }
-  head.insertAdjacentHTML('afterend', bbBan(miss) + (has ? bbCtl() : ''));                  /* gösterilecek kart yoksa sıralama / «Sadece eksikler» / açıklama da yok */
+  head.insertAdjacentHTML('afterend', bbBan(miss));
   for (i = 0; i < BG.list.length; i++){ s = BG.st[BG.list[i].s]; if (s && s.oz){ for (j = 0; j < s.oz.length; j++) if (ks.indexOf(s.oz[j].k) < 0){ ks.push(s.oz[j].k); cols.push(s.oz[j].l); } } }
   h += bbTableHTML(ks, cols);
   tb = el('section', 'bbtw', h); tb.setAttribute('aria-label', 'Bugünkü girişler tablosu');
   root.appendChild(tb);
   root.setAttribute('data-bv', v);
-  root.setAttribute('data-eks', BB.eks ? '1' : '0');
   bbHatBtn();
-  bbArrange();
   sg.addEventListener('click', function(e){
     var b = e.target; while (b && b !== sg && !b.getAttribute('data-bv')) b = b.parentNode;
     if (!b || b === sg) return;
@@ -14615,7 +14662,7 @@ function bgBuildB(){
       BB.items.push({ e:c, i:i, d:false, avg:1, done:0, last:-1 });
     }
   });
-  h = el('div', 'bgday', '<div class="bnt"><b>' + esc(di.wd) + ' ' + esc(di.dd) + '.' + esc(q[0].slice(2)) + '</b>' + bbSum(cnt) + '</div>');
+  h = el('div', 'bgday', '<div class="bnt"><b>' + esc(di.wd) + ' ' + esc(di.dd) + '.' + esc(q[0].slice(2)) + '</b><span class="bnsm">' + ent + '/' + BG.list.length + ' şubede giriş var</span></div>');
   h.setAttribute('data-ent', String(ent)); h.setAttribute('title', ent + '/' + BG.list.length + ' şubede giriş var');
   root.insertBefore(h, root.firstChild);
   bbView(root, h, miss);
@@ -19372,8 +19419,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 115;
-var FUN_VER = 36;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 116;
+var FUN_VER = 37;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
