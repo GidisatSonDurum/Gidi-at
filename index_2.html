@@ -5169,6 +5169,122 @@ body.kpm #pnseg .seg{padding:2px;border-radius:11px}
 body.kpm #pnseg .seg button{padding:4px 11px;font-size:calc(12px*var(--fz,1))}
 body.wide #pnseg{display:block}
 body.wide #pnseg[hidden]{display:none}
+/* 40. sürüm: Bölge sınavı (kampanya kartında satır + tam ekran katman) */
+.sn-row{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 12px 10px;border-top:1px solid var(--line2)}
+.sn-bz{flex:1 1 auto;min-width:0;font-size:calc(13px*var(--fz,1));font-weight:750;color:var(--ink2);overflow-wrap:anywhere}
+.sn-b{flex:1 1 120px;display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;padding:8px 12px;border-radius:13px;background:var(--fill);border:1px solid var(--line2);color:var(--ink);font:inherit;font-size:calc(13.5px*var(--fz,1));font-weight:800;line-height:1.25;text-align:center;overflow-wrap:anywhere;cursor:pointer}
+.sn-b.p{background:linear-gradient(135deg,var(--cy),var(--vi));border-color:transparent;color:var(--onacc)}
+.sn-b.er{border-color:rgba(255,92,122,.55);color:#FF9DB0}
+.sn-b.g{min-height:38px;background:none}
+.sn-b[disabled]{opacity:.45;cursor:default}
+html[data-theme="light"] .sn-b.er{border-color:rgba(179,36,63,.5);color:#B3243F}
+.sn-v{position:absolute;left:0;right:0;top:0;bottom:0;z-index:5;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+.sn-v[hidden]{display:none}
+.sn-w{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%;max-width:640px;margin:0 auto}
+.sn-top{flex:none;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 9px 6px;border-bottom:1px solid var(--line2);background:var(--topbg)}
+html:not(.mbot) #hub.pn .sn-top{padding-top:8px}
+.sn-bk{flex:none;display:grid;place-items:center;width:40px;height:42px;padding:0;color:var(--ink)}
+.sn-bk svg{width:22px;height:22px}
+.sn-ti{flex:1 1 auto;min-width:0}
+.sn-ti b{display:block;font-size:calc(16px*var(--fz,1));font-weight:850;letter-spacing:-.01em;line-height:1.25;overflow-wrap:anywhere}
+.sn-ti span{display:block;margin-top:1px;font-size:calc(12px*var(--fz,1));color:var(--ink2);overflow-wrap:anywhere}
+.sn-tm{flex:none;display:flex;align-items:center;height:30px;margin-left:8px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--fill);font-size:calc(13px*var(--fz,1));font-weight:850;color:var(--ink);font-variant-numeric:tabular-nums}
+.sn-msg{flex:none;margin:8px 12px 0;padding:10px 13px;border-radius:12px;font-size:calc(14px*var(--fz,1));line-height:1.4;background:var(--fill);border:1px solid var(--line2);overflow-wrap:anywhere}
+.sn-msg.ok{color:#34F0A0;border-color:rgba(52,240,160,.4)}
+.sn-msg.er{color:#FF9DB0;border-color:rgba(255,157,176,.4)}
+html[data-theme="light"] .sn-msg.ok{color:#0A8056}
+html[data-theme="light"] .sn-msg.er{color:#B3243F}
+.sn-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 16px}
+.sn-body:focus{outline:none}
+.sn-foot{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line2);background:var(--topbg)}
+#hub.pn .sn-foot{padding-bottom:10px}
+.sn-cf{flex:1 0 100%;font-size:calc(13px*var(--fz,1));font-weight:750;line-height:1.35;color:#FFC94D;overflow-wrap:anywhere}
+html[data-theme="light"] .sn-cf{color:#9C6500}
+/* gözden geçir */
+.sn-src{margin:0 2px 8px;font-size:calc(12.5px*var(--fz,1));font-weight:800;color:var(--ink2);overflow-wrap:anywhere}
+.sn-warn{margin:0 0 10px;padding:10px 12px;border-radius:15px;background:rgba(255,201,77,.09);border:1px solid rgba(255,201,77,.46);font-size:calc(13px*var(--fz,1));line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+.sn-warn p+p{margin-top:6px}
+html[data-theme="light"] .sn-warn{background:rgba(156,101,0,.08);border-color:rgba(156,101,0,.4)}
+.sn-qi{margin:0 0 10px;padding:11px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line2)}
+.sn-qh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 4px}
+.sn-qn{font-size:calc(11px*var(--fz,1));font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--cy)}
+.sn-qk{padding:1px 9px;border-radius:999px;border:1px solid var(--line2);background:var(--fill);font-size:calc(11.5px*var(--fz,1));font-weight:800;color:var(--ink2);overflow-wrap:anywhere}
+.sn-qt{margin:2px 0 8px;font-size:calc(15px*var(--fz,1));font-weight:850;line-height:1.35;overflow-wrap:anywhere}
+.sn-o{display:flex;align-items:center;gap:10px;min-width:0;min-height:40px;margin:0 0 6px;padding:5px 10px;border-radius:13px;background:var(--fill);border:1px solid var(--line);color:var(--ink);font-size:calc(14px*var(--fz,1));font-weight:700}
+.sn-o.ok{border-color:rgba(52,240,160,.55);background:rgba(52,240,160,.09)}
+.sn-lt{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--fill);border:1px solid var(--line2);font-size:calc(13px*var(--fz,1));font-weight:850;color:var(--ink2)}
+.sn-ot{flex:1 1 auto;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+.sn-ck{flex:none;font-weight:900;color:#34F0A0}
+html[data-theme="light"] .sn-ck{color:#0A8056}
+html[data-theme="light"] .sn-o.ok{border-color:rgba(10,128,86,.5);background:rgba(10,128,86,.08)}
+.sn-ex,.sn-sd{margin:6px 0 0;font-size:calc(12.5px*var(--fz,1));line-height:1.4;color:var(--ink2);overflow-wrap:anywhere}
+.sn-ex b,.sn-sd b{font-weight:800;color:var(--ink)}
+.sn-qa{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.sn-qa .sn-b{flex:0 1 auto;min-height:38px;padding:6px 12px}
+.sn-ask{flex:1 0 100%;font-size:calc(13px*var(--fz,1));font-weight:750;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.sn-tl{margin:12px 0 0;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line2)}
+.sn-tl h4{margin:0 0 4px;font-size:calc(14px*var(--fz,1));font-weight:850;line-height:1.3;color:var(--ink)}
+.sn-tl p{margin:0 0 8px;font-size:calc(12.5px*var(--fz,1));line-height:1.4;color:var(--ink2);overflow-wrap:anywhere}
+.sn-tl .sn-b{margin:2px 0 6px}
+.sn-ta{min-height:96px}
+/* kişi seç */
+.sn-h{margin:0 2px 8px;font-size:calc(14px*var(--fz,1));font-weight:850;color:var(--ink)}
+.sn-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.sn-ch{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:40px;padding:6px 14px;border-radius:20px;background:var(--fill);border:1px solid var(--line2);color:var(--ink2);font:inherit;font-size:calc(13.5px*var(--fz,1));font-weight:800;line-height:1.25;text-align:left;cursor:pointer}
+.sn-ch.on{background:linear-gradient(135deg,var(--cy),var(--vi));border-color:transparent;color:var(--onacc)}
+.sn-cn{min-width:0;overflow-wrap:anywhere}
+.sn-bd{flex:none;padding:1px 8px;border-radius:999px;border:1px solid currentColor;font-size:calc(11.5px*var(--fz,1));font-weight:850;white-space:nowrap;color:#34F0A0}
+.sn-bd.w{color:#FFC94D}
+.sn-ch.on .sn-bd,html[data-theme="light"] .sn-ch.on .sn-bd{color:var(--onacc)}
+html[data-theme="light"] .sn-bd{color:#0A8056}
+html[data-theme="light"] .sn-bd.w{color:#9C6500}
+.sn-n{margin:2px 4px 10px;font-size:calc(12.5px*var(--fz,1));line-height:1.4;color:var(--ink2);overflow-wrap:anywhere}
+/* soru */
+.sn-meta{display:flex;justify-content:space-between;gap:8px;margin:2px 4px 5px;font-size:calc(13px*var(--fz,1));font-weight:850}
+.sn-bl{font-weight:700;color:var(--muted)}
+.sn-track{height:7px;margin:0 4px 10px;border-radius:99px;background:var(--fill);overflow:hidden}
+.sn-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.sn-qc{margin:0 0 10px;padding:13px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line2)}
+.sn-ql{display:block;font-size:calc(11px*var(--fz,1));font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--cy)}
+.sn-q{margin-top:4px;font-size:calc(17px*var(--fz,1));font-weight:850;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}
+button.sn-o{width:100%;min-height:46px;margin:0 0 7px;padding:6px 12px;gap:12px;border-radius:15px;background:var(--card);border:1px solid var(--line2);font:inherit;font-size:calc(15px*var(--fz,1));font-weight:750;text-align:left;cursor:pointer}
+button.sn-o.sel{border-color:var(--cy);background:linear-gradient(180deg,rgba(var(--cyRgb),.16),rgba(var(--viRgb),.08)),var(--card);box-shadow:0 0 16px -7px rgba(var(--cyRgb),.7)}
+button.sn-o.sel .sn-lt{background:var(--cy);border-color:transparent;color:var(--onacc)}
+/* sonuç */
+.sn-score{--c:#34F0A0;display:flex;align-items:center;gap:16px;margin:2px 0 8px;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line2)}
+.sn-score.w{--c:#FFC94D}
+.sn-score.r{--c:#FF5C7A}
+html[data-theme="light"] .sn-score{--c:#0A8056}
+html[data-theme="light"] .sn-score.w{--c:#9C6500}
+html[data-theme="light"] .sn-score.r{--c:#B3243F}
+.sn-ring{position:relative;flex:none;width:84px;height:84px}
+.sn-ring svg{position:absolute;left:0;top:0;width:84px;height:84px}
+.sn-ring circle.bg{stroke:var(--line2)}
+.sn-ring circle.fg{stroke:var(--c)}
+.sn-ring b{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:calc(25px*var(--fz,1));font-weight:850;letter-spacing:-.02em}
+.sn-ring b small{margin:6px 0 0 1px;font-size:calc(13px*var(--fz,1));font-weight:800;color:var(--ink2)}
+.sn-st{min-width:0;display:flex;flex-direction:column}
+.sn-pc{font-size:calc(21px*var(--fz,1));font-weight:850;line-height:1.15;color:var(--c)}
+.sn-du{margin-top:3px;font-size:calc(12.5px*var(--fz,1));color:var(--ink2);overflow-wrap:anywhere}
+.sn-cmp{margin-top:3px;font-size:calc(12.5px*var(--fz,1));font-weight:800;color:#34F0A0;overflow-wrap:anywhere}
+.sn-cmp.dn{color:#FF9DB0}
+html[data-theme="light"] .sn-cmp{color:#0A8056}
+html[data-theme="light"] .sn-cmp.dn{color:#B3243F}
+.sn-h2{margin:8px 4px 5px;font-size:calc(13px*var(--fz,1));font-weight:800;color:var(--ink2)}
+.sn-wr{margin:0 0 7px;padding:10px 12px;border-radius:15px;background:var(--card);border:1px solid var(--line2)}
+.sn-wq{font-size:calc(13.5px*var(--fz,1));font-weight:850;line-height:1.35;overflow-wrap:anywhere}
+.sn-vr,.sn-dr{display:block;width:fit-content;max-width:100%;margin-top:6px;padding:3px 10px;border-radius:12px;border:1px solid currentColor;font-size:calc(12.5px*var(--fz,1));font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.sn-vr{color:#FF9DB0}
+.sn-dr{color:#34F0A0}
+html[data-theme="light"] .sn-vr{color:#B3243F}
+html[data-theme="light"] .sn-dr{color:#0A8056}
+.sn-we{margin-top:6px;font-size:calc(12.5px*var(--fz,1));line-height:1.35;color:var(--ink2);overflow-wrap:anywhere}
+.sn-fn{margin:8px 4px 0;font-size:calc(11.5px*var(--fz,1));line-height:1.4;color:var(--muted)}
+/* hazırlanıyor */
+.sn-bsy{display:flex;flex-direction:column;align-items:center;gap:14px;padding:46px 20px;text-align:center;color:var(--ink2);font-size:calc(14.5px*var(--fz,1));line-height:1.45;overflow-wrap:anywhere}
+.sn-spn{display:block;width:30px;height:30px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--cy)}
+.anim .sn-spn{animation:snspin .9s linear infinite}
+@keyframes snspin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -17250,7 +17366,7 @@ function hubPubView(t, k){
        : (it.a ? '<span class="hb-pth f">' + (/\.html$/i.test(it.an || '') ? IC.mail + '<em>Mail</em>' : IC.clip + '<em>' + esc(hubExt(it.an)) + '</em>') + '</span>' : '');
     h += '<div class="hb-pc' + (nw ? ' nw' : '') + '"><button type="button" class="hb-po" data-hb="pub" data-id="' + it.id + '">' + th
       + '<span class="hb-px"><b>' + esc(hubPubTi(it)) + '</b>' + (it.s ? '<span class="hb-pn">' + esc(it.s) + '</span>' : '') + '<i>' + (sd && i === 0 ? '<u class="cur">Güncel</u> ' : '') + (nw ? '<u>Yeni</u> ' : '') + esc(it.n) + ' · ' + esc(hubWhen(it.t)) + '</i></span></button>'
-      + (hubCanRm(it) ? '<button type="button" class="hb-rm" data-hb="rm" data-id="' + it.id + '" aria-label="' + (sd ? 'Son durumu kaldır: ' : 'Yayını kaldır: ') + esc(hubPubTi(it)) + '">' + IC.xx + '</button>' : '') + yoLine(t, it) + '</div>';
+      + (hubCanRm(it) ? '<button type="button" class="hb-rm" data-hb="rm" data-id="' + it.id + '" aria-label="' + (sd ? 'Son durumu kaldır: ' : 'Yayını kaldır: ') + esc(hubPubTi(it)) + '">' + IC.xx + '</button>' : '') + yoLine(t, it) + snuRow(t, it, k) + '</div>';
   }
   yoFetch(t);
   if (sd) h += '<p class="hb-hint">Son ' + HB_SDKEEP + ' durum saklanır; eskileri kendiliğinden silinir.</p>';
@@ -17883,6 +17999,7 @@ function hubSend(){
     }
     hubSheetClose(true);
     hubNote(ts.length > 1 ? what + ' ' + ts.length + ' şubeye gitti.' : what, true);
+    snuAuto(c, title, note, s, ts);
   }
   function step(){
     var tx = ts[n++];
@@ -19509,6 +19626,7 @@ function hubRmDo(){
     if (st >= 200 && st < 300){
       if (r.a) hubBlobDel(t, r.a, r.big);
       xhr('PUT', t.url('/yo/' + r.id + '.json?print=silent'), 'null', function(){});
+      if (kmpIs(r.k)) snuDel(r.tid, r.id);
       if (r.k === 'pf'){ var M = hubSt(r.tid).mf; (M.items || []).forEach(function(x){ xhr('PUT', t.url('/yl/mf/' + x.id + '.json?print=silent'), 'null', function(){}); if (x.a) hubBlobDel(t, x.a); }); M.items = []; M.kl = []; M.n = 0; M.ks = ''; PL.tab = 'pf'; }
       hubSheetClose(true); hubLoad(r.tid, r.k); hubNote('Yayın kaldırıldı.', true);
     } else {
@@ -19580,6 +19698,7 @@ function hubClick(e){
   while (b && b !== root && !(b.getAttribute && b.getAttribute('data-hb'))) b = b.parentNode;
   a = b && b !== root ? b.getAttribute('data-hb') : '';
   if (!a) return;
+  if (a.charAt(0) === 's' && a.charAt(1) === 'n'){ snuClick(a, b); return; }
   if (a === 'back') hubBack();
   else if (a === 'act') hubAct();
   else if (a === 'sec') hubOpenSec(b.getAttribute('data-k'));
@@ -19621,6 +19740,7 @@ function hubAct(){
 }
 function hubBack(){
   var s = $('#hubSheet');
+  if (SNU.on){ snuBack(); return; }
   if (s && !s.hidden){ hubSheetClose(false); return; }
   if (HUB.page === 'sec' && OZ.sel && OZ.back){ OZ.back = false; HUB.page = 'oz'; HUB.sec = ''; hubRender(); return; }
   if (HUB.page === 'sec' && HUB.direct){ hubClose(); return; }                 /* Kampanyalar sekmesinden açıldıysa geri oku doğrudan kapatır */
@@ -19646,6 +19766,7 @@ function hubBuild(){
   document.body.appendChild(c);
   c.addEventListener('click', hubClick);
   c.addEventListener('input', plInput);
+  c.addEventListener('input', snuInput);
   $('#hbPl').addEventListener('change', function(){ var f = this.files && this.files[0]; this.value = ''; if (f) plPick(f); });
   cxBind(HBE);
   $('#hbXl').addEventListener('change', function(){ var f = this.files && this.files[0]; this.value = ''; if (f) hubVdPick(f); });
@@ -19663,6 +19784,7 @@ function hubOpen(){
 }
 function hubClose(){
   var c = $('#hub');
+  snuClose(true);
   HUB.open = false; HUB.direct = false;
   if (HUB.page === 'web'){ HUB.page = 'home'; HUB.sec = ''; HUB.rk = ''; if ($('#hubBody')) $('#hubBody').innerHTML = ''; }    /* açık sayfa (iframe) kapanınca durur */
   if (c){ hubSheetClose(true); hubXlStash(); c.hidden = true; }
@@ -19701,8 +19823,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 118;
-var FUN_VER = 39;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 119;
+var FUN_VER = 40;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -32499,6 +32621,1038 @@ function init(){
   apvSync();
   pkBoot();
 }
+/*SN-CORE-BEGIN*/
+/* ===== Sınav çekirdeği (ücretsiz, cihaz içi): metin çıkarma, bilgi bulma, soru üretme ===== */
+var SN_ENT = {
+  nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'",
+  ccedil: 'ç', Ccedil: 'Ç', uuml: 'ü', Uuml: 'Ü', ouml: 'ö', Ouml: 'Ö',
+  scedil: 'ş', Scedil: 'Ş', gbreve: 'ğ', Gbreve: 'Ğ', inodot: 'ı', imath: 'ı', Idot: 'İ',
+  acirc: 'â', Acirc: 'Â', icirc: 'î', Icirc: 'Î', ucirc: 'û', Ucirc: 'Û', ocirc: 'ô', Ocirc: 'Ô',
+  rsquo: "'", lsquo: "'", sbquo: "'", ldquo: '"', rdquo: '"', bdquo: '"',
+  ndash: '–', mdash: '—', hellip: '…', bull: '•', middot: '·', euro: '€', trade: '™',
+  copy: '©', reg: '®', laquo: '«', raquo: '»', times: '×', deg: '°'
+};
+
+function snEntity(m, k) {
+  var c;
+  if (k.charAt(0) === '#') {
+    c = (k.charAt(1) === 'x' || k.charAt(1) === 'X') ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10);
+    if (!(c > 0 && c < 0x110000)) return ' ';
+    if (c > 0xFFFF) { c -= 0x10000; return String.fromCharCode(0xD800 + (c >> 10), 0xDC00 + (c & 1023)); }
+    return String.fromCharCode(c);
+  }
+  return SN_ENT.hasOwnProperty(k) ? SN_ENT[k] : ' ';
+}
+
+/* Mail HTML'i (ya da düz metin) → satır satır düz metin. Boş satır yok, tablo hücreleri " | ", liste "• " */
+function snPlain(h) {
+  if (typeof h !== 'string' || !h) return '';
+  var s = h.replace(/\r\n?/g, '\n');
+  s = s.replace(/<!--[\s\S]*?-->/g, ' ');
+  s = s.replace(/<!\[[^\]]*\]>/g, ' ');
+  s = s.replace(/<(head|style|script|title|xml|template)\b[\s\S]*?<\/\1\s*>/gi, ' ');
+  s = s.replace(/<(div|span|p|td|th|tr|table|a)\b[^>]*display\s*:\s*none[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
+  s = s.replace(/<br\b[^>]*>/gi, '\n');
+  s = s.replace(/<li\b[^>]*>/gi, '\n• ');
+  s = s.replace(/<\/(td|th)\s*>/gi, ' | ');
+  s = s.replace(/<\/?(p|div|tr|table|tbody|thead|tfoot|ul|ol|li|h[1-6]|blockquote|section|article|header|footer|pre|center|form|dl|dt|dd)\b[^>]*>/gi, '\n');
+  s = s.replace(/<[^>]*>/g, '');
+  s = s.replace(/&(#x?[0-9a-f]+|[a-z][a-z0-9]*);/gi, snEntity);
+  s = s.replace(/[\u00a0\u2007\u202f\t]/g, ' ')
+       .replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g, '')
+       .replace(/[\u2018\u2019\u201a\u201b\u02bc\u00b4`]/g, "'")
+       .replace(/[\u201c\u201d\u201e\u201f]/g, '"');
+  var L = s.split('\n'), out = [], i, t;
+  for (i = 0; i < L.length; i++) {
+    t = L[i].replace(/ {2,}/g, ' ').replace(/^[ |]+/, '').replace(/[ |]+$/, '');
+    if (t) out.push(t);
+  }
+  return out.join('\n');
+}
+
+/* ---------- Net bilgileri bulma: tarih, aralık, tutar, yüzde, süre, kota, adet ---------- */
+var SN_AY = ['ocak', 'şubat', 'mart', 'nisan', 'mayıs', 'haziran', 'temmuz', 'ağustos', 'eylül', 'ekim', 'kasım', 'aralık'];
+var SN_AYAD = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+var SN_EKR = '(?:ından|inden|ında|inde|unda|ünde|lığı|liği|luğu|lüğü|lığa|liğe|ına|ine|una|üne|ını|ini|unu|ünü|lık|lik|luk|lük|dır|dir|dur|dür|tır|tir|tur|tür|dan|den|tan|ten|ın|in|un|ün|da|de|ta|te|ya|ye|ı|i|u|ü|a|e)?(?![a-zçğıöşü])';
+var SN_AYR = '(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)';
+var SN_NUM = '((?:\\d{1,3}(?:\\.\\d{3})+|\\d+)(?:,\\d{1,2})?)';
+var SN_APOS = "(?:['\u2019][a-zçğıöşü]+)?";
+
+function snLow(s) { return String(s).replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase(); }
+function snNum(t) { return parseFloat(String(t).replace(/\./g, '').replace(',', '.')); }
+function snDim(m, y) { return [31, (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; }
+function snDateOk(d, m, y) {
+  if (!(m >= 1 && m <= 12 && d >= 1)) return false;
+  if (y && (y < 2000 || y > 2100)) return false;
+  return d <= snDim(m, y || 2024);
+}
+function snOkStart(s, i) { return i <= 0 || !/[0-9A-Za-zçğıöşüÇĞİÖŞÜâîû.,\/]/.test(s.charAt(i - 1)); }
+
+function snScan(re, low, fn) {
+  var m;
+  re.lastIndex = 0;
+  while ((m = re.exec(low))) {
+    if (m[0].length === 0) { re.lastIndex++; continue; }
+    if (snOkStart(low, m.index)) fn(m, m.index, m.index + m[0].length);
+  }
+}
+
+function snFacts(s) {
+  if (typeof s !== 'string' || !s) return [];
+  var low = snLow(s), C = [], singles = [], k, a, b, g, res = [], last = -1;
+
+  /* tarih: 15.03.2027 / 15/03/2027 */
+  snScan(/(\d{1,2})([.\/-])(\d{1,2})\2(\d{4})(?!\d)/g, low, function (m, i, j) {
+    if (snDateOk(+m[1], +m[3], +m[4])) singles.push({ ty: 'tarih', i: i, j: j, d: +m[1], m: +m[3], y: +m[4], st: 'num' });
+  });
+  /* tarih: 5 Mart 2027 */
+  snScan(new RegExp('(\\d{1,2})\\s+' + SN_AYR + '(?:\\s+(\\d{4})(?!\\d))?' + SN_APOS + '(?![a-zçğıöşü])', 'g'), low, function (m, i, j) {
+    var mo = SN_AY.indexOf(m[2]) + 1;
+    if (snDateOk(+m[1], mo, +m[3] || 0)) singles.push({ ty: 'tarih', i: i, j: j, d: +m[1], m: mo, y: +m[3] || 0, st: 'txt' });
+  });
+  singles.sort(function (x, y) { return x.i - y.i; });
+  for (k = 0; k < singles.length; k++) C.push(singles[k]);
+  /* aralık: iki tarih arası "-", "–", "ile" */
+  for (k = 0; k + 1 < singles.length; k++) {
+    a = singles[k]; b = singles[k + 1];
+    if (a.j <= b.i && /^\s*(?:[-\u2013\u2014]|ile)\s*$/.test(low.slice(a.j, b.i))) {
+      C.push({ ty: 'aralik', i: a.i, j: b.j, st: a.st,
+        a: { d: a.d, m: a.m, y: a.y || b.y }, b: { d: b.d, m: b.m, y: b.y || a.y } });
+      k++;
+    }
+  }
+  /* aralık: 1 - 31 Ocak 2027 (ortak ay) */
+  snScan(new RegExp('(\\d{1,2})\\s*[-\u2013\u2014]\\s*(\\d{1,2})\\s+' + SN_AYR + '(?:\\s+(\\d{4})(?!\\d))?' + SN_APOS + '(?![a-zçğıöşü])', 'g'), low, function (m, i, j) {
+    var mo = SN_AY.indexOf(m[3]) + 1, y = +m[4] || 0;
+    if (snDateOk(+m[1], mo, y) && snDateOk(+m[2], mo, y) && +m[1] < +m[2]) {
+      C.push({ ty: 'aralik', i: i, j: j, st: 'txt', a: { d: +m[1], m: mo, y: y }, b: { d: +m[2], m: mo, y: y } });
+    }
+  });
+
+  /* tutar */
+  snScan(new RegExp(SN_NUM + '\\s*(?:tl|\u20ba|lira[a-zçğıöşü]*)' + SN_APOS + '(?![a-zçğıöşü])', 'g'), low, function (m, i, j) {
+    C.push({ ty: 'para', i: i, j: j, n: snNum(m[1]), u: 'TL' });
+  });
+  snScan(new RegExp('\u20ba\\s*' + SN_NUM + '(?![\\d])', 'g'), low, function (m, i, j) {
+    C.push({ ty: 'para', i: i, j: j, n: snNum(m[1]), u: 'TL' });
+  });
+  /* yüzde */
+  snScan(new RegExp('%\\s?' + SN_NUM + SN_APOS + '(?![a-zçğıöşü])', 'g'), low, function (m, i, j) {
+    C.push({ ty: 'yuzde', i: i, j: j, n: snNum(m[1]), u: '%' });
+  });
+  snScan(new RegExp(SN_NUM + '\\s?%' + SN_APOS + '(?![a-zçğıöşü])', 'g'), low, function (m, i, j) {
+    C.push({ ty: 'yuzde', i: i, j: j, n: snNum(m[1]), u: '%' });
+  });
+  snScan(new RegExp('y\u00fczde\\s+' + SN_NUM + SN_APOS + '(?![a-zçğıöşü])', 'g'), low, function (m, i, j) {
+    C.push({ ty: 'yuzde', i: i, j: j, n: snNum(m[1]), u: '%' });
+  });
+  /* süre */
+  snScan(new RegExp('(\\d{1,3})\\s*(ay|gün|yıl|hafta|saat|dakika|dk)' + SN_EKR, 'g'), low, function (m, i, j) {
+    var u = m[2] === 'dk' ? 'dakika' : m[2];
+    C.push({ ty: 'sure', i: i, j: j, n: +m[1], u: u });
+  });
+  /* kota */
+  snScan(new RegExp(SN_NUM + '\\s*(gb|mb|sms|dakika|dk)' + SN_EKR, 'g'), low, function (m, i, j) {
+    var n = snNum(m[1]), u = m[2];
+    if (u === 'dakika' || u === 'dk') { if (n < 100) return; u = 'dk'; } else u = u.toUpperCase();
+    C.push({ ty: 'kota', i: i, j: j, n: n, u: u });
+  });
+  /* adet */
+  snScan(new RegExp('(\\d{1,3}(?:\\.\\d{3})+|\\d{1,5})\\s*(adet|kişi|hat|şube|müşteri|puan|kez|defa|sefer|ürün|cihaz|personel|çalışan|mağaza|paket|abone)' + SN_EKR, 'g'), low, function (m, i, j) {
+    C.push({ ty: 'adet', i: i, j: j, n: snNum(m[1]), u: m[2] });
+  });
+
+  C.sort(function (x, y) { return x.i - y.i || (y.j - y.i) - (x.j - x.i); });
+  for (k = 0; k < C.length; k++) {
+    g = C[k];
+    if (g.i < last) continue;
+    g.raw = s.slice(g.i, g.j);
+    res.push(g);
+    last = g.j;
+  }
+  return res;
+}
+
+/* ---------- Metni cümle birimlerine ayırma ---------- */
+var SN_SKIP = [
+  /^(konu|gönderen|gönderilen|kime|bilgi|cc|bcc|from|to|sent|subject|date|önem|ekler?|attachments?)\s*:/,
+  /^(sayın|değerli|merhaba|selam|iyi çalışmalar|saygılarımla|saygılarımızla|teşekkürler|teşekkür ederiz|kolay gelsin|bilgilerinize|esenlikler|sevgiler)\b/,
+  /©|tüm hakları saklıdır|all rights reserved/,
+  /bu e-?posta|e-?posta mesajı|yanlışlıkla|gizlidir|gizli bilgi|abonelikten|çıkmak için|yazdırmadan önce|sorumluluk reddi|disclaimer/,
+  /https?:\/\/|www\.|[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,}/,
+  /^(tel|telefon|gsm|faks|fax|dahili|cep)\b|\b(tel|telefon|gsm|faks)\s*:/,
+  /^sayfa\s*\d+/
+];
+var SN_KEY = ['kampanya', 'hedef', 'prim', 'ödül', 'taahhüt', 'geçerli', 'süre', 'tarih', 'fiyat', 'ücret', 'bedel', 'indirim', 'hediye', 'puan', 'şart', 'koşul', 'başvuru', 'iptal', 'son gün', 'ödeme', 'katılım', 'sonuç', 'yarışma', 'kota', 'paket', 'tarife', 'müşteri'];
+var SN_KONU = { tarih: 'Tarih', aralik: 'Geçerlilik tarihi', para: 'Tutar', yuzde: 'Oran', sure: 'Süre', kota: 'Paket içeriği', adet: 'Adet ve hedef' };
+
+function snSentences(t) {
+  var out = [], re = /[.!?]+(?=\s)/g, m, st = 0, pre, nx;
+  while ((m = re.exec(t))) {
+    pre = t.slice(st, m.index).split(' ').pop();
+    nx = t.charAt(m.index + m[0].length + 1);
+    if (pre.length <= 2 || !/[A-ZÇĞİÖŞÜ0-9"'«(]/.test(nx)) continue;
+    out.push(t.slice(st, m.index + m[0].length).trim());
+    st = m.index + m[0].length;
+  }
+  out.push(t.slice(st).trim());
+  return out.filter(function (x) { return x; });
+}
+
+function snUnits(text) {
+  var L = String(text || '').replace(/\r\n?/g, '\n').split('\n'), out = [], seen = {}, i, j, k, t, low, P, p, skip;
+  for (i = 0; i < L.length; i++) {
+    t = L[i].replace(/\s+/g, ' ').replace(/^\s*(?:[\u2022\u00b7\u25aa\u25cf\u25cb\u25a0\u25ba\u00bb*]|[-\u2013\u2014](?=\s)|\d{1,2}[.)](?=\s))\s*/, '').trim();
+    if (t.length < 12) continue;
+    low = snLow(t); skip = false;
+    for (k = 0; k < SN_SKIP.length; k++) if (SN_SKIP[k].test(low)) { skip = true; break; }
+    if (skip) continue;
+    P = snSentences(t);
+    for (j = 0; j < P.length; j++) {
+      p = P[j];
+      if (p.length < 12 || seen[p]) continue;
+      seen[p] = 1; out.push(p);
+    }
+  }
+  return out;
+}
+
+/* ---------- Gösterim biçimleri (şıklar bilgi bulucudan aynen geri okunur) ---------- */
+function snP2(n) { return n < 10 ? '0' + n : '' + n; }
+function snFmtNum(n) {
+  var neg = n < 0, a = Math.abs(n), ip = Math.floor(a + 1e-9), fr = Math.round((a - ip) * 100), s;
+  if (fr === 100) { ip++; fr = 0; }
+  s = String(ip).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  if (fr) s += ',' + (fr < 10 ? '0' : '') + fr;
+  return (neg ? '-' : '') + s;
+}
+function snFmtDate(o, st) {
+  return st === 'num' ? snP2(o.d) + '.' + snP2(o.m) + '.' + o.y : o.d + ' ' + SN_AYAD[o.m - 1] + (o.y ? ' ' + o.y : '');
+}
+function snFmtRange(a, b, st) {
+  if (st === 'num') return snFmtDate(a, 'num') + ' \u2013 ' + snFmtDate(b, 'num');
+  if (a.m === b.m && a.y === b.y) return a.d + ' \u2013 ' + b.d + ' ' + SN_AYAD[a.m - 1] + (b.y ? ' ' + b.y : '');
+  return a.d + ' ' + SN_AYAD[a.m - 1] + (a.y && a.y !== b.y ? ' ' + a.y : '') + ' \u2013 ' + b.d + ' ' + SN_AYAD[b.m - 1] + (b.y ? ' ' + b.y : '');
+}
+function snShow(f) {
+  switch (f.ty) {
+    case 'tarih': return snFmtDate(f, f.st);
+    case 'aralik': return snFmtRange(f.a, f.b, f.st);
+    case 'para': return snFmtNum(f.n) + ' TL';
+    case 'yuzde': return '%' + snFmtNum(f.n);
+    case 'sure': return f.n + ' ' + f.u;
+    default: return snFmtNum(f.n) + ' ' + f.u;
+  }
+}
+
+/* ---------- Seçenek (çeldirici) üretimi ---------- */
+var SN_SURE = { ay: [3, 6, 9, 12, 18, 24, 36, 48], 'gün': [1, 2, 3, 5, 7, 10, 14, 15, 20, 21, 30, 45, 60, 90], 'yıl': [1, 2, 3, 4, 5, 10], hafta: [1, 2, 3, 4, 6, 8], saat: [1, 2, 3, 4, 6, 8, 12, 24, 48, 72], dakika: [5, 10, 15, 20, 30, 45, 60, 90, 120] };
+var SN_YUZDE = [5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 100, 110, 120, 125, 130, 150, 200];
+var SN_KOTA = { GB: [1, 2, 3, 5, 8, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100, 150, 200], MB: [100, 250, 500, 750, 1000, 1500, 2000, 3000, 5000], dk: [100, 200, 250, 300, 500, 750, 1000, 1500, 2000, 3000, 5000], SMS: [100, 200, 250, 300, 500, 750, 1000, 1500, 2000, 3000, 5000] };
+
+function snRng(seed) {
+  var a = seed >>> 0;
+  return function () {
+    var t;
+    a = (a + 0x6D2B79F5) >>> 0; t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function snHash(s) {
+  var h = 2166136261, i;
+  for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function snShuf(a, rnd) {
+  var b = a.slice(), i, j, t;
+  for (i = b.length - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); t = b[i]; b[i] = b[j]; b[j] = t; }
+  return b;
+}
+function snByNear(vals, n) {
+  var a = [], i;
+  for (i = 0; i < vals.length; i++) if (vals[i] > 0 && vals[i] !== n && a.indexOf(vals[i]) < 0) a.push(vals[i]);
+  a.sort(function (x, y) { return Math.abs(Math.log(x / n)) - Math.abs(Math.log(y / n)); });
+  return a;
+}
+function snNice(n) {
+  return n < 20 ? 1 : n < 100 ? 5 : n < 200 ? 10 : n < 1000 ? 50 : n < 10000 ? 100 : 1000;
+}
+function snMult(n) {
+  var M = [0.5, 0.6, 0.75, 0.8, 0.9, 1.1, 1.2, 1.25, 1.5, 2, 2.5, 3], st = snNice(n), fr = n - Math.floor(n), out = [], i, v;
+  if (n <= 10 && !fr) { for (i = -3; i <= 5; i++) out.push(n + i); return snByNear(out, n); }
+  for (i = 0; i < M.length; i++) {
+    v = Math.round(n * M[i] / st) * st;
+    if (fr) v += (fr >= 0.5 ? fr - 1 : fr);
+    out.push(Math.round(v * 100) / 100);
+  }
+  return snByNear(out, n);
+}
+function snDayMs(o) { return Date.UTC(o.y || 2027, o.m - 1, o.d); }
+function snShiftD(o, k) { var t = new Date(snDayMs(o) + k * 86400000); return { d: t.getUTCDate(), m: t.getUTCMonth() + 1, y: o.y ? t.getUTCFullYear() : 0 }; }
+function snShiftM(o, k) {
+  var t = (o.y || 2027) * 12 + (o.m - 1) + k, y = Math.floor(t / 12), m = t % 12 + 1;
+  return { d: Math.min(o.d, snDim(m, y)), m: m, y: o.y ? y : 0 };
+}
+function snDateCands(f) {
+  var out = [], A = f.ty === 'aralik' ? f.a : f, B = f.b, K = [-30, -14, -7, 7, 14, 30], KM = [-1, 1, 2], i, a, b, w;
+  function put(x, y, wt) {
+    if (!snDateOk(x.d, x.m, x.y) || (y && !snDateOk(y.d, y.m, y.y))) return;
+    if (y && snDayMs(y) <= snDayMs(x)) return;
+    out.push({ w: wt, s: y ? snFmtRange(x, y, f.st) : snFmtDate(x, f.st) });
+  }
+  if (f.ty === 'tarih') {
+    K = [-30, -14, -7, -3, 3, 7, 14, 30];
+    for (i = 0; i < K.length; i++) put(snShiftD(A, K[i]), null, Math.abs(K[i]));
+    for (i = 0; i < KM.length; i++) put(snShiftM(A, KM[i]), null, Math.abs(KM[i]) * 30);
+  } else {
+    for (i = 0; i < K.length; i++) put(snShiftD(A, K[i]), snShiftD(B, K[i]), Math.abs(K[i]));
+    for (i = 0; i < KM.length; i++) put(snShiftM(A, KM[i]), snShiftM(B, KM[i]), Math.abs(KM[i]) * 30);
+    K = [-7, 7, 14];
+    for (i = 0; i < K.length; i++) put(A, snShiftD(B, K[i]), Math.abs(K[i]) + 3);
+  }
+  out.sort(function (x, y) { return x.w - y.w; });
+  return out.map(function (x) { return x.s; });
+}
+function snSynth(f) {
+  var n = f.n, a, i, extra;
+  if (f.ty === 'tarih' || f.ty === 'aralik') return snDateCands(f);
+  if (f.ty === 'sure') { a = snByNear(SN_SURE[f.u] || [], n); extra = [n - 2, n - 1, n + 1, n + 2, n * 2, Math.ceil(n / 2)]; }
+  else if (f.ty === 'yuzde') { a = snByNear(SN_YUZDE, n); extra = [n - 10, n + 10, n - 5, n + 5]; }
+  else if (f.ty === 'kota') { a = snByNear(SN_KOTA[f.u] || [], n); extra = [n * 2, n / 2, n * 3]; }
+  else a = snMult(n);
+  if (extra && a.length < 6) a = a.concat(snByNear(extra, n));
+  for (i = 0; i < a.length; i++) a[i] = snShow({ ty: f.ty, n: a[i], u: f.u, st: f.st });
+  return a;
+}
+function snNearby(f, g) {
+  if (f.ty === 'tarih') return Math.abs(snDayMs(g) - snDayMs(f)) <= 120 * 86400000;
+  if (f.ty === 'aralik') return Math.abs(snDayMs(g.a) - snDayMs(f.a)) <= 120 * 86400000;
+  return Math.max(g.n / f.n, f.n / g.n) <= 10;
+}
+function snDis(f, pool, bad, rnd) {
+  var out = [], P = [], i, g, s, S;
+  function take(arr) {
+    var k;
+    for (k = 0; k < arr.length && out.length < 3; k++) if (bad.indexOf(arr[k]) < 0 && out.indexOf(arr[k]) < 0) out.push(arr[k]);
+  }
+  for (i = 0; i < pool.length; i++) {
+    g = pool[i];
+    if (g.ty !== f.ty || (g.u && f.u && g.u !== f.u)) continue;
+    if (!snNearby(f, g)) continue;
+    s = snShow(g);
+    if (P.indexOf(s) < 0) P.push(s);
+  }
+  take(snShuf(P, rnd).slice(0, 2));
+  S = snSynth(f);
+  take(snShuf(S.slice(0, 8), rnd));
+  take(S.slice(8));
+  return out;
+}
+
+/* ---------- Soru kurma ---------- */
+function snKv(t, facts) {
+  var m = /^([^:|]{2,48}?)\s*:\s*(.+)$/.exec(t), off, f, rest;
+  if (!m || m[1].split(' ').length > 6 || facts.length !== 1) return null;
+  off = t.length - m[2].length;
+  f = facts[0];
+  if (f.i < off) return null;
+  rest = (t.slice(off, f.i) + t.slice(f.j)).replace(/[\s.,;:()\-\u2013\u2014]+/g, '');
+  if (rest.length > 12) return null;
+  return { f: f, label: m[1].replace(/\s+/g, ' ').replace(/[*_]+/g, '').trim() };
+}
+function snCrop(t, f) {
+  var a = 0, b = t.length, pre = '', suf = '', x;
+  if (t.length > 220) {
+    a = Math.max(0, f.i - 100); b = Math.min(t.length, f.j + 100);
+    if (a > 0) { x = t.indexOf(' ', a); a = x < 0 || x > f.i ? a : x + 1; pre = '\u2026 '; }
+    if (b < t.length) { x = t.lastIndexOf(' ', b); b = x < f.j ? b : x; suf = ' \u2026'; }
+  }
+  return { a: a, b: b, pre: pre, suf: suf };
+}
+function snBuild(c, t, pool, rnd) {
+  var f = c.f, correct = snShow(f), bad = [correct], i, g, dis, opts, stem, cr, src;
+  for (i = 0; i < c.facts.length; i++) {
+    g = c.facts[i];
+    if (g !== f && g.ty === f.ty && (!g.u || !f.u || g.u === f.u)) bad.push(snShow(g));
+  }
+  dis = snDis(f, pool, bad, rnd);
+  if (dis.length < 3) return null;
+  cr = snCrop(t, f);
+  src = t.slice(cr.a, cr.b);
+  if (c.form === 'kv') stem = '\u00ab' + c.label + '\u00bb nedir?';
+  else stem = cr.pre + t.slice(cr.a, f.i) + '_____' + t.slice(f.j, cr.b) + cr.suf;
+  if (c.form !== 'kv' && stem.indexOf(correct) >= 0) return null;
+  opts = snShuf([correct].concat(dis), rnd);
+  return { k: c.form === 'kv' ? c.label.slice(0, 40) : SN_KONU[f.ty], q: stem, o: opts, d: opts.indexOf(correct),
+    e: 'Doğru cevap: ' + correct + '.', s: src, y: f.ty, f: c.form === 'kv' ? 'kv' : 'cz' };
+}
+
+function snMake(src, opt) {
+  src = src || {}; opt = opt || {};
+  var max = opt.max > 0 ? Math.min(opt.max | 0, 12) : 10, seed = opt.seed | 0,
+    text = String(src.note || '') + '\n' + String(src.text || ''),
+    units = snUnits(text), rnd = snRng(snHash(text) ^ Math.imul(seed + 1, 0x9E3779B1)),
+    cand = [], pool = [], used = {}, cnt = {}, pick = [], ex, i, j, fs, kv, base, c, q, pass, stems = {};
+  for (i = 0; i < units.length; i++) {
+    fs = snFacts(units[i]).filter(function (f) { return f.ty === 'tarih' || f.ty === 'aralik' || f.n > 0; });
+    units[i] = { t: units[i], facts: fs };
+    for (j = 0; j < fs.length; j++) pool.push(fs[j]);
+  }
+  for (i = 0; i < units.length; i++) {
+    fs = units[i].facts;
+    if (!fs.length || fs.length > 4) continue;
+    base = 1 + Math.min(3, SN_KEY.filter(function (k) { return snLow(units[i].t).indexOf(k) >= 0; }).length);
+    kv = snKv(units[i].t, fs);
+    if (kv) cand.push({ ui: i, f: kv.f, facts: fs, form: 'kv', label: kv.label, sc: base + 2 });
+    for (j = 0; j < fs.length; j++) cand.push({ ui: i, f: fs[j], facts: fs, form: 'cz', sc: base });
+  }
+  cand.sort(function (a, b) { return b.sc - a.sc || a.ui - b.ui; });
+  for (pass = 0; pass < 2 && pick.length < max; pass++) {
+    for (i = 0; i < cand.length && pick.length < max; i++) {
+      c = cand[i];
+      if (c.done) continue;
+      if (used[c.ui]) continue;
+      if (pass === 0 && (cnt[c.f.ty] || 0) >= 3) continue;
+      q = snBuild(c, units[c.ui].t, pool, rnd);
+      c.done = true;
+      if (!q || stems[q.q]) continue;
+      stems[q.q] = 1; used[c.ui] = 1; cnt[c.f.ty] = (cnt[c.f.ty] || 0) + 1;
+      pick.push({ ui: c.ui, q: q });
+    }
+  }
+  pick.sort(function (a, b) { return a.ui - b.ui; });
+  ex = { v: 1, m: 'oto', r: seed, u: '', k: pick.map(function (p) { return p.q; }) };
+  if (!ex.k.length) ex.u = 'Metinde sınav sorusuna dönüşecek net bilgi (tarih, süre, tutar, yüzde, adet) bulunamadı.';
+  else if (ex.k.length < 5) ex.u = 'Metinden yalnızca ' + ex.k.length + ' soru çıkarılabildi.';
+  return ex;
+}
+
+/* ---------- Dışarıdan gelen sınavı (Firebase ya da yapıştırılan) doğrulama ---------- */
+var SN_TY = ['tarih', 'aralik', 'para', 'yuzde', 'sure', 'kota', 'adet'];
+
+function snClean(s, max) {
+  if (typeof s === 'number') s = String(s);
+  if (typeof s !== 'string') return '';
+  s = s.replace(/<\/?[a-zA-Z][^>]*>/g, '')
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b-\u200f\u2028\u2029\u202a-\u202e\u2060-\u2064\ufeff]/g, '')
+    .replace(/\s+/g, ' ').trim();
+  return s.length > max ? s.slice(0, max).trim() : s;
+}
+function snPick(o, names) {
+  var i;
+  for (i = 0; i < names.length; i++) if (o[names[i]] !== undefined && o[names[i]] !== null) return o[names[i]];
+  return undefined;
+}
+function snAns(v, opts) {
+  var t, m, i;
+  if (typeof v === 'number') return v % 1 === 0 && v >= 0 && v < 4 ? v : -1;
+  if (typeof v !== 'string') return -1;
+  t = v.trim();
+  if (/^[0-3]$/.test(t)) return +t;
+  m = /^([A-Da-d])(?:[\)\.\:\s]|$)/.exec(t);
+  if (m) return 'abcd'.indexOf(m[1].toLowerCase());
+  t = snClean(t, 160);
+  for (i = 0; i < opts.length; i++) if (opts[i] === t) return i;
+  return -1;
+}
+function snQ(q) {
+  var raw, o = [], i, s, seen = {}, d, out, y, f;
+  if (!q || typeof q !== 'object') return null;
+  raw = snPick(q, ['o', 'siklar', 'şıklar', 'secenekler', 'seçenekler']);
+  if (!raw || !raw.length || raw.length !== 4) return null;
+  for (i = 0; i < 4; i++) {
+    s = snClean(raw[i], 160);
+    if (typeof raw[i] === 'string' && s.charAt(1) !== '' && 'ABCD'.charAt(i) === s.charAt(0).toUpperCase() && /^[A-Da-d]\s*[\)\.\:]\s+\S/.test(s)) s = s.replace(/^[A-Da-d]\s*[\)\.\:]\s+/, '');
+    if (!s || seen[snLow(s)]) return null;
+    seen[snLow(s)] = 1; o.push(s);
+  }
+  s = snClean(snPick(q, ['q', 'soru']), 300);
+  if (s.length < 3) return null;
+  d = snAns(snPick(q, ['d', 'dogru', 'doğru', 'cevap']), o);
+  if (d < 0 || d > 3) return null;
+  y = snPick(q, ['y']); f = snPick(q, ['f']);
+  out = { k: snClean(snPick(q, ['k', 'konu']), 40), q: s, o: o, d: d,
+    e: snClean(snPick(q, ['e', 'aciklama', 'açıklama']), 400), s: snClean(snPick(q, ['s', 'dayanak', 'kaynak']), 300) };
+  if (SN_TY.indexOf(y) >= 0) out.y = y;
+  if (f === 'kv' || f === 'cz') out.f = f;
+  return out;
+}
+function snValid(x) {
+  var arr, out = [], i, q, ex;
+  if (Array.isArray(x)) x = { k: x };
+  if (!x || typeof x !== 'object') return null;
+  arr = snPick(x, ['k', 'sorular']);
+  if (!Array.isArray(arr)) return null;
+  for (i = 0; i < arr.length && out.length < 12; i++) {
+    q = snQ(arr[i]);
+    if (q) out.push(q);
+  }
+  if (!out.length) return null;
+  ex = { v: 1, t: snClean(x.t, 120), m: x.m === 'ai' ? 'ai' : 'oto', r: typeof x.r === 'number' && x.r % 1 === 0 ? x.r : 0,
+    u: snClean(snPick(x, ['u', 'uyari', 'uyarı']), 300), k: out };
+  return ex;
+}
+
+/* ---------- Yapıştırılan yapay zekâ yanıtından sınavı çıkarma ---------- */
+function snSpan(s, a, b) {
+  var i = s.indexOf(a), j = s.lastIndexOf(b);
+  return i >= 0 && j > i ? s.slice(i, j + 1) : '';
+}
+function snTry(s) {
+  var v, fixed;
+  if (!s) return null;
+  try { v = snValid(JSON.parse(s)); if (v) return v; } catch (e) { }
+  fixed = s.replace(/[\u201C\u201D\u201E\u201F]/g, '"').replace(/,\s*([}\]])/g, '$1');
+  try { return snValid(JSON.parse(fixed)); } catch (e2) { return null; }
+}
+function snParse(text) {
+  var s, c = [], m, re = /```[a-zA-Z]*\s*([\s\S]*?)```/g, i, j, parts, v;
+  if (typeof text !== 'string') return null;
+  s = text.replace(/^\uFEFF/, '').trim();
+  if (!s) return null;
+  while ((m = re.exec(s))) c.push(m[1]);
+  c.push(s);
+  for (i = 0; i < c.length; i++) {
+    parts = [snSpan(c[i], '{', '}'), snSpan(c[i], '[', ']')];
+    for (j = 0; j < parts.length; j++) {
+      v = snTry(parts[j]);
+      if (v) { v.m = 'ai'; return v; }
+    }
+  }
+  return null;
+}
+
+/* ---------- Claude / Gemini'ye yapıştırılacak istem ---------- */
+var SN_KIND = { sy: 'Şengüller Yarışması', tk: 'Turkcell Çalışan Kampanyası', mk: 'Müşteri Kampanyası' };
+function snPrompt(src) {
+  var body, cut, head;
+  src = src || {};
+  body = String(src.text || '').replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+  cut = body.length > 13500;
+  if (cut) body = body.slice(0, 13500).trim() + '\n[metin kısaltıldı]';
+  head = [
+    'Aşağıdaki kampanya metninden, perakende mağaza çalışanlarına yönelik 10 soruluk çoktan seçmeli bir sınav hazırla.',
+    '',
+    'Kurallar:',
+    '- 10 soru yaz. Metin yetmiyorsa daha az yaz, soru uydurma.',
+    '- Yalnızca metinde yazan bilgilere dayan; metinde olmayan hiçbir bilgiyi uydurma.',
+    '- Her sorunun 4 şıkkı olsun, yalnızca biri doğru olsun. Yanlış şıklar inandırıcı ama açıkça yanlış olsun. Şıkların başına A), B) gibi harf ekleme.',
+    '- Sorular kolaydan zora karışık olsun: bir kısmı doğrudan bilgi (tarih, süre, tutar, oran, adet), bir kısmı yorum gerektiren durum soruları (örnek: müşteri şunu istiyor, hangisi doğru yönlendirmedir?).',
+    '- Her soru için kısa bir açıklama yaz. Dayanak olarak metinden en çok 15 kelimelik bir parçayı aynen al.',
+    '- Doğru şıkkın yeri dengeli dağılsın.',
+    '',
+    'Çıktı: yalnızca tek bir JSON, bir kod bloğu içinde. Başka metin yazma. Biçim:',
+    '{"u":"","k":[{"k":"konu","q":"soru","o":["birinci şık","ikinci şık","üçüncü şık","dördüncü şık"],"d":0,"e":"açıklama","s":"metinden alıntı"}]}',
+    '"d" doğru şıkkın sırasıdır: 0 = birinci, 1 = ikinci, 2 = üçüncü, 3 = dördüncü şık.',
+    '',
+    'Kampanya: ' + (String(src.title || '').trim() || 'Kampanya'),
+    'Tür: ' + (SN_KIND[src.kind] || 'Kampanya')
+  ];
+  if (String(src.note || '').trim()) head.push('Not: ' + String(src.note).trim());
+  head.push('', 'Metin:', body);
+  return head.join('\n');
+}
+/*SN-CORE-END*/
+/*SNU-BEGIN*/
+/* ===== 40. sürüm: Bölge sınavı — kampanya kartından sınav hazırlama, çözme, sonuç =====
+   Yalnız Bölge ekranında; Şengüller Yarışması, Turkcell Çalışan ve Müşteri kampanyası yayınlarında («Son durum» kaydında yok).
+   Sınav ÜCRETSİZ ve cihaz içinde hazırlanır (kampanya metninden kural tabanlı; çekirdek yukarıda: snMake, snParse, snPrompt …).
+   İsteğe bağlı: hazır istemi Claude / Gemini uygulamasına kopyala-yapıştır ile daha iyi sorular alınır; hiçbir yapay zekâ servisine bu uygulama bağlanmaz.
+   Kayıt: g/<kod>/yp/<yayın kimliği>q = { t: sunucu saati, d: sınav (JSON metni), y: 'application/x-sinav+json' }  (şube başına ayrı sınav; yp kuralı zaten izin verir, kural değişmedi)
+   SONUÇLAR Firebase'e HİÇ gitmez: bu telefonda gk_sn (son 400 sonuç). gk_snx: bu telefonun sınavı var bildiği yayınlar. */
+var SNU_TY = 'application/x-sinav+json', SNU_AUTO = 3, SNU_KEEP = 400, SNU_TXT = 60000, SNU_MAXD = 14000000;
+var SNU = { on:false, sc:'', tid:'', id:'', k:'', it:null, ti:'', ex:null, ok:false, src:null, warn:'', bad:false, berr:'', bm:'', run:null, res:null, who:null, nm:'', ro:[], ask:-1, rg:false, out:false,
+  kn:null, pend:{}, exm:{}, iv:0, mt:0, gen:0, from:'', ps:'', tx:'' };
+
+function snuKey(tid, id){ return tid + ':' + id; }
+function snuKn(){
+  var m = SNU.kn;
+  if (!m || typeof m !== 'object' || m instanceof Array){ m = jget('gk_snx', {}); if (!m || typeof m !== 'object' || m instanceof Array) m = {}; SNU.kn = m; }
+  return m;
+}
+function snuKnSet(tid, id, on){
+  var m = snuKn(), ks, i;
+  if (on) m[snuKey(tid, id)] = 1; else delete m[snuKey(tid, id)];
+  ks = Object.keys(m); if (ks.length > 600) for (i = 0; i < ks.length - 500; i++) delete m[ks[i]];
+  jset('gk_snx', m);
+}
+function snuCan(k, id){ return !!BG.on && kmpIs(k) && !hubIsSd(id); }
+function snuSoft(){ if (HUB.open && HUB.page === 'sec') hubRender(); }
+function snuP2(n){ return n < 10 ? '0' + n : String(n); }
+function snuClip(s){ s = String(s || ''); return s.length > SNU_TXT ? s.slice(0, SNU_TXT) : s; }
+
+/* ----- katmanın iskeleti (hubBuild içinde #hub'a eklenir) ----- */
+function snuMarkup(){
+  return '<div class="sn-v" id="snV" data-sc="" hidden role="region" aria-label="Sınav"><div class="sn-w"><div class="sn-top"><button type="button" class="sn-bk" data-hb="snback" aria-label="Geri">' + IC.back + '</button>'
+    + '<div class="sn-ti"><b id="snT"></b><span id="snTs"></span></div><span class="sn-tm" id="snTm" hidden>00:00</span></div>'
+    + '<div class="sn-msg" id="snMsg" role="status" aria-live="polite" hidden></div>'
+    + '<div class="sn-body" id="snB" tabindex="0"></div><div class="sn-foot" id="snF"></div></div></div>';
+}
+
+function snuEnsure(){                                                              /* katman ilk açılışta kurulur (mağaza uygulamasında hiç oluşmaz) */
+  var h = $('#hub'), d;
+  if ($('#snV')) return true;
+  if (!h) return false;
+  d = el('div'); d.innerHTML = snuMarkup();
+  h.appendChild(d.firstChild);
+  return !!$('#snV');
+}
+
+/* ----- kampanya kartındaki satır ----- */
+function snuRow(t, it, k){
+  var key, id;
+  if (!snuCan(k, it.id)) return '';
+  id = esc(it.id); key = snuKey(t.id, it.id);
+  if (SNU.pend[key]) return '<div class="sn-row"><span class="sn-bz">Sınav hazırlanıyor…</span></div>';
+  if (snuKn()[key]) return '<div class="sn-row"><button type="button" class="sn-b p" data-hb="sngo" data-id="' + id + '">📝 Sınavı başlat</button><button type="button" class="sn-b" data-hb="snrv" data-id="' + id + '">Gözden geçir</button></div>';
+  return '<div class="sn-row"><button type="button" class="sn-b p" data-hb="snmk" data-id="' + id + '">📝 Sınav hazırla</button></div>';
+}
+
+/* ----- sınavın kaynağı: yayının eki (mail ya da düz metin) ve açıklaması ----- */
+function snuMailText(d){
+  var doc, b, f, l, s;
+  try { doc = mlParseHtml(mlUtf8(mlB64(d)).replace(/<img\b[^>]*>/gi, ' ')); } catch(e){ return ''; }          /* gömülü resimler metin değil: ayrıştırmadan önce atılır */
+  b = doc && doc.body;
+  if (!b) return '';
+  f = b.firstElementChild; s = f ? String(f.getAttribute('style') || '').toLowerCase() : '';
+  if (f && s.indexOf('#eef1f7') >= 0 && s.indexOf('#d6dbe8') >= 0) b.removeChild(f);                  /* mail başlığı (konu, gönderen, tarih) sınav konusu değil */
+  l = b.lastElementChild; s = l ? String(l.getAttribute('style') || '').toLowerCase() : '';
+  if (l && s.indexOf('#f6f7fa') >= 0 && s.indexOf('#e1e4ee') >= 0) b.removeChild(l);                  /* «Mailin ekleri…» notu */
+  return snuClip(snPlain(b.innerHTML));
+}
+function snuTextOf(d, y){
+  y = String(y || '').toLowerCase();
+  if (typeof d !== 'string' || !d || d.length > SNU_MAXD) return '';
+  try {
+    if (y === 'text/html' && mlIs(d)) return snuMailText(d);
+    if (y.indexOf('text/plain') === 0) return snuClip(mlUtf8(mlB64(d)));
+  } catch(e){}
+  return '';
+}
+function snuSource(t, it, k, cb){                                                  /* cb(src): { title, kind, note, text, warn, bad } */
+  var src = { title:SNU.ti, kind:k, note:it.s || '', text:'', warn:'', bad:false }, nt = 'Bu yayının ekinden metin okunamadı (fotoğraf, PDF ya da Excel olabilir). Kampanya metnini aşağıya yapıştırırsan sınavı ondan hazırlarım.';
+  if (!it.a){ cb(src); return; }
+  if (it.at !== 'f'){ src.warn = nt; cb(src); return; }
+  cxBlobGet({ url:function(p){ return t.url('/yp/' + p.slice(3)); } }, it.a, function(st, j){
+    if (!j){ src.bad = true; src.warn = st === 404 ? 'Yayının eki artık yok. Kampanya metnini aşağıya yapıştırırsan sınavı ondan hazırlarım.' : 'Yayının eki okunamadı. İnternet bağlantını kontrol edip tekrar dene.'; cb(src); return; }
+    src.text = snuTextOf(j.d, j.y);
+    if (!src.text) src.warn = nt;
+    cb(src);
+  });
+}
+function snuBuild(src, seed){
+  var ex;
+  try { ex = snMake(src, { seed:seed }); } catch(e){ ex = { v:1, m:'oto', r:seed, u:'Sınav hazırlanamadı.', k:[] }; }
+  ex.t = SNU.ti;
+  return ex;
+}
+
+/* ----- Firebase: sınavı oku / yaz / sil ----- */
+function snuFetch(t, id, cb){                                                      /* cb(ex | null, durum) */
+  var key = snuKey(t.id, id);
+  if (SNU.exm[key]){ cb(SNU.exm[key], 200); return; }
+  xhr('GET', t.url('/yp/' + id + 'q.json'), null, function(st, j){
+    var ex = null;
+    if (st === 200 && j && typeof j.d === 'string' && j.d.length < 400000){
+      try { ex = snValid(JSON.parse(j.d)); } catch(e){ ex = null; }
+      if (ex && !ex.k.length) ex = null;
+    }
+    if (ex) SNU.exm[key] = ex;
+    cb(ex, st);
+  }, 20000);
+}
+function snuPut(tid, id, ex, cb, d){
+  var t = hubTgt(tid), key = snuKey(tid, id);
+  if (!t){ cb(false, 0); return; }
+  d = d || JSON.stringify(ex);
+  xhr('PUT', t.url('/yp/' + id + 'q.json?print=silent'), '{"t":{".sv":"timestamp"},"d":' + JSON.stringify(d) + ',"y":"' + SNU_TY + '"}', function(st){
+    var ok = st >= 200 && st < 300;
+    if (ok){ SNU.exm[key] = ex; snuKnSet(tid, id, true); }
+    cb(ok, st);
+  }, 30000);
+}
+function snuDel(tid, id){
+  var t = hubTgt(tid);
+  delete SNU.exm[snuKey(tid, id)]; snuKnSet(tid, id, false);
+  if (t) xhr('PUT', t.url('/yp/' + id + 'q.json?print=silent'), 'null', function(){});
+}
+function snuForget(tid, id){ delete SNU.exm[snuKey(tid, id)]; snuKnSet(tid, id, false); }
+function snuErr(st){ return st === 400 || st === 401 || st === 403 ? 'Veritabanı yazma izni vermedi (Firebase kuralları). Ayrıntı için bana yaz.' : 'İnternet bağlantını kontrol edip tekrar dene.'; }
+
+/* ----- yayınlanınca otomatik sınav (Bölge, her şube için aynı sınav) ----- */
+function snuNoteAdd(txt){
+  var m = $('#hubMsg');
+  if (m && !m.hidden && /\bok\b/.test(m.className) && m.textContent.indexOf(txt) < 0){ m.textContent += ' ' + txt; return; }
+  hubNote(txt, true);
+}
+function snuAuto(c, title, note, s, ts){
+  var go = [], i, id = c && c.id, k = c && c.k;
+  if (!BG.on || !c || c.sd || !id || !kmpIs(k)) return;
+  for (i = 0; i < ts.length; i++) if (c.done && c.done[ts[i].id]){ go.push(ts[i]); SNU.pend[snuKey(ts[i].id, id)] = true; }
+  if (!go.length) return;
+  snuSoft();
+  setTimeout(function(){                                                           /* yayın ekranı kapansın, sonra hazırla (büyük mailde bir an sürebilir) */
+    var src = { title:title, kind:k, note:note || '', text:'' }, ex = null, d, n = 0, left = go.length, j, T;
+    function fin(){ for (j = 0; j < go.length; j++) delete SNU.pend[snuKey(go[j].id, id)]; snuSoft(); }
+    try {
+      if (s && s.kind === 'f') src.text = snuTextOf(s.d, s.y);
+      ex = snMake(src, { seed:0 });
+    } catch(e){ ex = null; }
+    if (!ex || !ex.k || ex.k.length < SNU_AUTO){ fin(); snuNoteAdd('Sınav hazırlanamadı: metinden yeterli soru çıkmadı. Kartta «Sınav hazırla»dan metni yapıştırabilirsin.'); return; }
+    ex.t = title; d = JSON.stringify(ex);
+    function one(tx){
+      snuPut(tx.id, id, ex, function(ok){
+        if (ok) n++;
+        delete SNU.pend[snuKey(tx.id, id)];
+        if (--left > 0) return;
+        fin();
+        snuNoteAdd(n === go.length ? 'Sınav da hazırlandı.' : 'Sınav bazı şubelere yazılamadı; kartlardan «Sınav hazırla»ya dokun.');
+      }, d);
+    }
+    for (j = 0; j < go.length; j++){ T = go[j]; one(T); }
+  }, 40);
+}
+
+/* ----- yerel sonuçlar (yalnız bu telefonda) ----- */
+function snuHist(){ var a = jget('gk_sn', []); return a instanceof Array ? a : []; }
+function snuNorm(s){ return snLow(String(s || '').replace(/\s+/g, ' ').trim()); }
+function snuLast(key, name){
+  var a = snuHist(), i, n = snuNorm(name);
+  for (i = a.length - 1; i >= 0; i--) if (a[i] && a[i].c === key && snuNorm(a[i].p) === n) return a[i];
+  return null;
+}
+function snuLog(rec){ var a = snuHist(); a.push(rec); if (a.length > SNU_KEEP) a = a.slice(a.length - SNU_KEEP); jset('gk_sn', a); }
+
+/* ----- katman ----- */
+function snuMsg(txt, ok){
+  var m = $('#snMsg');
+  clearTimeout(SNU.mt);
+  if (!m) return;
+  m.className = 'sn-msg' + (ok ? ' ok' : ' er'); m.textContent = txt || ''; m.hidden = !txt;
+  if (txt) SNU.mt = setTimeout(function(){ m.hidden = true; }, 9000);
+}
+function snuBusy(txt){ SNU.bm = txt; SNU.berr = ''; SNU.sc = 'busy'; snuDraw(); }
+function snuToolsHtml(){
+  return '<div class="sn-tl"><h4>Yapay zekâ ile daha iyi sorular (ücretsiz)</h4>'
+    + '<p>İstemi kopyala, Claude ya da Gemini uygulamasına yapıştır, gelen yanıtın tamamını aşağıya yapıştırıp «Uygula»ya dokun. Yorum gerektiren durum soruları da çıkar.</p>'
+    + '<button type="button" class="sn-b" data-hb="sncp">İstemi kopyala</button>'
+    + '<label class="hb-lb" for="snPs">Yapay zekânın yanıtı</label><textarea id="snPs" class="hb-in sn-ta" rows="4" placeholder="Yanıtı buraya yapıştır" autocomplete="off">' + esc(SNU.ps) + '</textarea>'
+    + '<button type="button" class="sn-b" data-hb="snapply">Uygula</button></div>'
+    + '<div class="sn-tl"><h4>Metni kendin yapıştır</h4><p>Mailden ya da PDF\'ten kopyaladığın kampanya metnini yapıştır; sınavı ondan hazırlayayım.</p>'
+    + '<label class="hb-lb" for="snTx">Kampanya metni</label><textarea id="snTx" class="hb-in sn-ta" rows="4" placeholder="Metni buraya yapıştır" autocomplete="off">' + esc(SNU.tx) + '</textarea>'
+    + '<button type="button" class="sn-b" data-hb="sntx">Bu metinden hazırla</button></div>';
+}
+function snuRevHtml(){
+  var ex = SNU.ex, n = ex ? ex.k.length : 0, ai = !!ex && ex.m === 'ai', h = '', w = [], i, j, q;
+  h += '<p class="sn-src">' + (ex ? (ai ? 'Kaynak: Claude/Gemini yanıtı (yapıştırıldı)' : 'Kaynak: otomatik hazırlandı (kampanya metninden)') : 'Henüz sınav yok') + '</p>';
+  if (SNU.warn) w.push(SNU.warn);
+  if (ex && ex.u) w.push(ex.u);
+  if (w.length){ h += '<div class="sn-warn" role="note">'; for (i = 0; i < w.length; i++) h += '<p>' + esc(w[i]) + '</p>'; h += '</div>'; }
+  for (i = 0; i < n; i++){
+    q = ex.k[i];
+    h += '<div class="sn-qi" data-i="' + i + '"><div class="sn-qh"><span class="sn-qn">Soru ' + (i + 1) + '</span>' + (q.k ? '<span class="sn-qk">' + esc(q.k) + '</span>' : '') + '</div><p class="sn-qt">' + esc(q.q) + '</p>';
+    for (j = 0; j < 4; j++) h += '<div class="sn-o' + (j === q.d ? ' ok' : '') + '"><span class="sn-lt">' + 'ABCD'.charAt(j) + '</span><span class="sn-ot">' + esc(q.o[j]) + '</span>' + (j === q.d ? '<span class="sn-ck" aria-label="Doğru şık">✓</span>' : '') + '</div>';
+    if (snuWhy(q)) h += '<p class="sn-ex"><b>Açıklama:</b> ' + esc(snuWhy(q)) + '</p>';
+    if (q.s) h += '<p class="sn-sd"><b>Dayanak:</b> ' + esc(q.s) + '</p>';
+    h += '<div class="sn-qa">' + (SNU.ask === i
+      ? '<span class="sn-ask">Bu soru silinsin mi? Emin misin?</span><button type="button" class="sn-b er" data-hb="sndelok" data-i="' + i + '">Evet, sil</button><button type="button" class="sn-b" data-hb="sndelno">Vazgeç</button>'
+      : '<button type="button" class="sn-b g" data-hb="sndel" data-i="' + i + '">Soruyu sil</button>') + '</div></div>';
+  }
+  return h + snuToolsHtml();
+}
+function snuRevFoot(){
+  var n = SNU.ex ? SNU.ex.k.length : 0, f = '';
+  if (SNU.bad && !n) return '<button type="button" class="sn-b p" data-hb="snretry">Tekrar dene</button>';
+  if (SNU.rg) return '<span class="sn-cf">Yapay zekâ sınavı silinip otomatik hazırlanacak. Emin misin?</span><button type="button" class="sn-b er" data-hb="snregenok">Evet, yeniden hazırla</button><button type="button" class="sn-b" data-hb="snregenno">Vazgeç</button>';
+  if (n) f += '<button type="button" class="sn-b p" data-hb="snto">Sınavı başlat</button>';
+  if (n && !SNU.ok && !SNU.pend[snuKey(SNU.tid, SNU.id)]) f += '<button type="button" class="sn-b" data-hb="snsave">Kaydet</button>';
+  if (n) f += '<button type="button" class="sn-b" data-hb="snregen">Yeniden hazırla</button>';
+  return f;
+}
+function snuWhy(q){ var e = String(q.e || ''); return e && !/^Doğru cevap\s*:/i.test(e) ? e : ''; }       /* «Doğru cevap: …» zaten ✓ ile görünüyor, tekrarlanmaz */
+function snuRoster(){ var t = hubTgt(SNU.tid), r = t ? yoRoster(t) : []; return r; }
+function snuCanGo(){ return SNU.who !== null && (SNU.who >= 0 ? !!SNU.ro[SNU.who] : String(SNU.nm).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').length > 0); }
+function snuStartHtml(){
+  var n = SNU.ex.k.length, key = snuKey(SNU.tid, SNU.id), h, i, nm, p, pc;
+  SNU.ro = snuRoster();
+  h = '<p class="sn-h">Kim çözecek?</p><div class="sn-chips" role="group" aria-label="Kişi">';
+  for (i = 0; i < SNU.ro.length; i++){
+    nm = SNU.ro[i][1]; p = snuLast(key, nm); pc = p && p.n > 0 ? Math.round(p.s / p.n * 100) : 0;
+    h += '<button type="button" class="sn-ch' + (SNU.who === i ? ' on' : '') + '" data-hb="snwho" data-i="' + i + '" aria-pressed="' + (SNU.who === i) + '"><span class="sn-cn">' + esc(nm) + '</span>'
+      + (p ? '<span class="sn-bd' + (pc >= 80 ? '' : ' w') + '">' + (pc >= 80 ? '✓ ' : '') + p.s + '/' + p.n + '</span>' : '') + '</button>';
+  }
+  h += '<button type="button" class="sn-ch' + (SNU.who === -1 ? ' on' : '') + '" data-hb="snwho" data-i="-1" aria-pressed="' + (SNU.who === -1) + '"><span class="sn-cn">+ Başka kişi</span></button></div>';
+  if (SNU.who === -1) h += '<label class="hb-lb" for="snNm">Adı</label><input type="text" id="snNm" class="hb-in" maxlength="40" autocomplete="off" value="' + esc(SNU.nm) + '">';
+  h += '<p class="sn-n">' + n + ' soru · süre tutulur · telefonu kişiye ver, sonuç bu telefonda kalır.</p>';
+  return h;
+}
+function snuStartFoot(){ var ok = snuCanGo(); return '<button type="button" class="sn-b p" data-hb="snstart"' + (ok ? '' : ' disabled') + ' aria-disabled="' + (ok ? 'false' : 'true') + '">Başla</button>'; }
+function snuBlanks(){ var r = SNU.run, i, c = 0; for (i = 0; i < r.q.length; i++) if (r.q[i].a < 0) c++; return c; }
+function snuQHtml(){
+  var r = SNU.run, q = r.q[r.cur], e = SNU.ex.k[q.i], j, h, pct = Math.round((r.cur + 1) / r.q.length * 100);
+  h = '<div class="sn-meta"><span class="sn-pg">Soru ' + (r.cur + 1) + ' / ' + r.q.length + '</span><span class="sn-bl">Boş: ' + snuBlanks() + '</span></div>'
+    + '<div class="sn-track" aria-hidden="true"><i style="width:' + pct + '%"></i></div>'
+    + '<div class="sn-qc"><span class="sn-ql">Soru ' + (r.cur + 1) + '</span><p class="sn-q">' + esc(e.q) + '</p></div><div class="sn-os" role="group" aria-label="Şıklar">';
+  for (j = 0; j < 4; j++) h += '<button type="button" class="sn-o' + (q.a === j ? ' sel' : '') + '" data-hb="snopt" data-i="' + j + '" aria-pressed="' + (q.a === j) + '"><span class="sn-lt">' + 'ABCD'.charAt(j) + '</span><span class="sn-ot">' + esc(e.o[q.p[j]]) + '</span></button>';
+  return h + '</div>';
+}
+function snuQFoot(){
+  var r = SNU.run, last = r.cur >= r.q.length - 1, b = snuBlanks(), f = '';
+  if (SNU.out) return '<span class="sn-cf">Sınavdan çıkılsın mı? Cevapların kaydedilmez.</span><button type="button" class="sn-b er" data-hb="snexit">Evet, çık</button><button type="button" class="sn-b" data-hb="snstay">Devam et</button>';
+  if (r.cf && b) f += '<span class="sn-cf">' + b + ' soru boş kaldı. Yine de bitirilsin mi?</span>';
+  f += '<button type="button" class="sn-b" data-hb="snprev"' + (r.cur ? '' : ' disabled') + '>‹ Önceki</button>';
+  if (last) f += '<button type="button" class="sn-b p" data-hb="snfin">' + (r.cf && b ? 'Evet, bitir' : 'Bitir') + '</button>';
+  else f += '<button type="button" class="sn-b p" data-hb="snnext">Sonraki ›</button>';
+  return f;
+}
+function snuDur(s){ var m = Math.floor(s / 60); return (m ? m + ' dk ' : '') + (s % 60) + ' sn'; }
+function snuResHtml(){
+  var R = SNU.res, ex = SNU.ex, pct = Math.round(R.s / R.n * 100), cls = pct >= 80 ? 'g' : (pct >= 50 ? 'w' : 'r'), h, i, w, e, df, cm = '';
+  if (R.prev && R.prev.n === R.n){ df = R.s - R.prev.s; cm = '<span class="sn-cmp' + (df < 0 ? ' dn' : '') + '">Önceki sınav ' + R.prev.s + '/' + R.prev.n + ' · ' + (df > 0 ? '+' + df : (df < 0 ? String(df) : 'aynı')) + '</span>'; }
+  else if (R.prev) cm = '<span class="sn-cmp">Önceki sınav ' + R.prev.s + '/' + R.prev.n + '</span>';
+  h = '<div class="sn-score ' + cls + '"><div class="sn-ring" role="img" aria-label="' + R.s + ' / ' + R.n + ' doğru"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="42" fill="none" stroke-width="10"/></svg>'
+    + '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fg" cx="50" cy="50" r="42" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + (pct * 2.6389).toFixed(1) + ' 263.9" transform="rotate(-90 50 50)"/></svg><b>' + R.s + '<small>/' + R.n + '</small></b></div>'
+    + '<div class="sn-st"><span class="sn-pc">%' + pct + ' doğru</span><span class="sn-du">' + esc(R.who) + ' · ' + snuDur(R.d) + (R.redo ? ' · tekrar turu' : '') + '</span>' + cm + '</div></div>';
+  if (R.wr.length){
+    h += '<p class="sn-h2">Yanlış yapılanlar (' + R.wr.length + ')</p>';
+    for (i = 0; i < R.wr.length; i++){
+      w = R.wr[i]; e = ex.k[w.i];
+      h += '<div class="sn-wr"><p class="sn-wq">' + esc(e.q) + '</p><span class="sn-vr">Verdiği: ' + (w.a >= 0 ? esc(e.o[w.a]) : '(boş bıraktı)') + '</span><span class="sn-dr">Doğrusu: ' + esc(e.o[e.d]) + '</span>' + (snuWhy(e) || e.s ? '<p class="sn-we">' + esc(snuWhy(e) || 'Metinde: ' + e.s) + '</p>' : '') + '</div>';
+    }
+  }
+  return h + '<p class="sn-fn">Sonuçlar yalnız bu telefonda tutulur.</p>';
+}
+function snuResFoot(){
+  var R = SNU.res;
+  return (R.wr.length ? '<button type="button" class="sn-b p" data-hb="snredo">Yanlışları tekrar sor</button>' : '') + '<button type="button" class="sn-b" data-hb="sncopy">Sonucu kopyala</button><button type="button" class="sn-b' + (R.wr.length ? '' : ' p') + '" data-hb="snclose">Kapat</button>';
+}
+function snuDraw(keep){
+  var v = $('#snV'), b = $('#snB'), f = $('#snF'), sc = SNU.sc, h = '', ft = '', ti = SNU.ti, sub = '', tm = false, top = 0, ps, tx;
+  if (!v || !b || !f) return;
+  if ((ps = $('#snPs'))) SNU.ps = ps.value;
+  if ((tx = $('#snTx'))) SNU.tx = tx.value;
+  top = b.scrollTop;
+  if (sc === 'busy'){
+    sub = 'Sınav';
+    h = '<div class="sn-bsy">' + (SNU.berr ? '' : '<i class="sn-spn" aria-hidden="true"></i>') + '<p>' + esc(SNU.berr || SNU.bm || 'Sınav hazırlanıyor…') + '</p></div>';
+    if (SNU.berr) ft = '<button type="button" class="sn-b p" data-hb="snclose">Kapat</button>';
+  } else if (sc === 'rev'){
+    sub = SNU.ex && SNU.ex.k.length ? SNU.ex.k.length + ' soru · ' + (SNU.ex.m === 'ai' ? 'yapay zekâ' : 'otomatik') : 'Sınav';
+    h = snuRevHtml(); ft = snuRevFoot();
+  } else if (sc === 'start'){
+    sub = 'Sınavı başlat'; h = snuStartHtml(); ft = snuStartFoot();
+  } else if (sc === 'q'){
+    sub = SNU.run.redo ? 'Yanlışları tekrar · ' + SNU.who0 : SNU.who0 + ' · sınavda'; tm = true; h = snuQHtml(); ft = snuQFoot();
+  } else if (sc === 'res'){
+    sub = 'Sınav sonucu'; h = snuResHtml(); ft = snuResFoot();
+  }
+  $('#snT').textContent = ti; $('#snTs').textContent = sub; $('#snTm').hidden = !tm;
+  b.innerHTML = h; f.innerHTML = ft; f.hidden = !ft;
+  v.setAttribute('data-sc', sc); v.hidden = false;
+  b.scrollTop = keep ? top : 0;
+  $('#snV .sn-bk').setAttribute('aria-label', sc === 'q' ? 'Sınavdan çık' : 'Geri');
+  if (tm) snuTick();
+}
+function snuTick(){
+  var r = SNU.run, m = $('#snTm'), s;
+  if (!r || SNU.sc !== 'q' || !m) return;
+  s = Math.max(0, Math.floor((Date.now() - r.t0) / 1000));
+  m.textContent = snuP2(Math.floor(s / 60)) + ':' + snuP2(s % 60);
+}
+function snuClose(quiet){
+  var v = $('#snV');
+  SNU.gen++; clearInterval(SNU.iv); SNU.iv = 0; clearTimeout(SNU.mt);
+  SNU.on = false; SNU.sc = ''; SNU.run = null; SNU.res = null; SNU.ex = null; SNU.src = null; SNU.it = null; SNU.out = false; SNU.rg = false; SNU.ask = -1; SNU.who = null; SNU.nm = ''; SNU.ps = ''; SNU.tx = '';
+  if (v){ v.hidden = true; v.setAttribute('data-sc', ''); }
+  if (!quiet){ snuSoft(); try { $('#hubBody').focus(); } catch(e){} }
+}
+
+/* ----- açma ve akış ----- */
+function snuOpen(a, id){
+  var t = hubCur(), it = t ? hubItem(id) : null, k = HUB.sec, gen;
+  if (SNU.on || !t || !it || !snuCan(k, id) || !snuEnsure()) return;
+  SNU.gen++; gen = SNU.gen;
+  SNU.on = true; SNU.tid = t.id; SNU.id = id; SNU.k = k; SNU.it = it; SNU.ti = hubPubTi(it);
+  SNU.ex = null; SNU.ok = false; SNU.src = null; SNU.warn = ''; SNU.bad = false; SNU.run = null; SNU.res = null; SNU.who = null; SNU.nm = ''; SNU.who0 = ''; SNU.ask = -1; SNU.rg = false; SNU.out = false; SNU.from = ''; SNU.ps = ''; SNU.tx = '';
+  snuBusy(a === 'snmk' ? 'Sınav hazırlanıyor…' : 'Sınav yükleniyor…');
+  try { $('#snV .sn-bk').focus(); } catch(e){}
+  snuFetch(t, id, function(ex, st){
+    if (gen !== SNU.gen) return;
+    if (ex){ SNU.ex = ex; SNU.ok = true; snuKnSet(t.id, id, true); snuSoft(); if (a === 'sngo') snuToStart('go'); else snuShow('rev'); return; }
+    if (st !== 200){ SNU.berr = 'Sınav okunamadı. ' + snuErr(st); snuDraw(); return; }
+    snuKnSet(t.id, id, false); snuSoft();
+    snuMake(0);
+  });
+}
+function snuShow(sc){ SNU.sc = sc; snuDraw(); }
+function snuMake(seed){                                                            /* kaynağı oku, sorulara çevir, kaydet */
+  var t = hubTgt(SNU.tid), gen = SNU.gen, key = snuKey(SNU.tid, SNU.id), id = SNU.id;
+  if (!t) return;
+  SNU.pend[key] = true; snuSoft(); snuBusy('Sınav hazırlanıyor…');
+  snuSource(t, SNU.it, SNU.k, function(src){
+    var ex;
+    if (gen !== SNU.gen){ delete SNU.pend[key]; snuSoft(); return; }
+    SNU.src = src; SNU.warn = src.warn || ''; SNU.bad = !!src.bad;
+    if (src.bad){ delete SNU.pend[key]; SNU.ex = null; snuSoft(); snuShow('rev'); return; }
+    ex = snuBuild(src, seed); SNU.ex = ex;
+    if (!ex.k.length){ delete SNU.pend[key]; snuSoft(); snuShow('rev'); return; }
+    snuPut(SNU.tid, id, ex, function(ok, st){
+      delete SNU.pend[key]; snuSoft();
+      if (gen !== SNU.gen) return;
+      SNU.ok = ok; snuShow('rev');
+      if (!ok) snuMsg('Sınav hazırlandı ama kaydedilemedi. ' + snuErr(st), false);
+    });
+  });
+}
+function snuSave(msg){
+  var gen = SNU.gen, ex = SNU.ex, key = snuKey(SNU.tid, SNU.id);
+  if (!ex || !ex.k.length) return;
+  SNU.ok = false; SNU.pend[key] = true; snuSoft();
+  snuPut(SNU.tid, SNU.id, ex, function(ok, st){
+    delete SNU.pend[key]; snuSoft();
+    if (gen !== SNU.gen || SNU.ex !== ex) return;
+    SNU.ok = ok;
+    if (SNU.sc === 'rev') snuDraw(true);
+    if (ok){ if (msg) snuMsg(msg, true); }
+    else snuMsg('Sınav kaydedilemedi. ' + snuErr(st), false);
+  });
+}
+function snuToStart(from){
+  if (!SNU.ex || !SNU.ex.k.length) return;
+  SNU.who = null; SNU.nm = ''; SNU.from = from || 'rev'; snuShow('start');
+}
+function snuRun(idx, redo){
+  var q = [], i;
+  for (i = 0; i < idx.length; i++) q.push({ i:idx[i], p:snShuf([0, 1, 2, 3], Math.random), a:-1 });
+  SNU.run = { q:q, cur:0, t0:Date.now(), redo:!!redo, cf:false }; SNU.out = false;
+  clearInterval(SNU.iv); SNU.iv = setInterval(snuTick, 1000);
+  SNU.res = redo ? SNU.res : null;
+  snuShow('q');
+}
+function snuStartGo(){
+  var nm, i, all = [];
+  if (!snuCanGo()) return;
+  nm = SNU.who >= 0 ? SNU.ro[SNU.who][1] : String(SNU.nm).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 40);
+  SNU.who0 = nm;
+  for (i = 0; i < SNU.ex.k.length; i++) all.push(i);
+  snuRun(all, false);
+}
+function snuFinish(){
+  var r = SNU.run, ex = SNU.ex, s = 0, wr = [], i, q, d, key = snuKey(SNU.tid, SNU.id), prev = null;
+  for (i = 0; i < r.q.length; i++){
+    q = r.q[i];
+    if (q.a >= 0 && q.p[q.a] === ex.k[q.i].d) s++; else wr.push({ i:q.i, a:q.a >= 0 ? q.p[q.a] : -1 });
+  }
+  d = Math.max(1, Math.round((Date.now() - r.t0) / 1000));
+  clearInterval(SNU.iv); SNU.iv = 0;
+  if (!r.redo){ prev = snuLast(key, SNU.who0); snuLog({ c:key, t:Date.now(), p:SNU.who0, s:s, n:r.q.length, d:d }); }
+  SNU.res = { s:s, n:r.q.length, wr:wr, d:d, redo:r.redo, who:SNU.who0, prev:prev };
+  SNU.out = false; snuShow('res');
+}
+function snuRegen(){
+  var t = hubTgt(SNU.tid), gen = SNU.gen, seed = ((SNU.ex && SNU.ex.r) | 0) + 1;
+  function go(){
+    var ex = snuBuild(SNU.src, seed);
+    if (!ex.k.length){ SNU.sc = 'rev'; snuDraw(true); snuMsg('Bu metinden başka soru çıkarılamadı.', false); return; }
+    SNU.ex = ex; SNU.warn = SNU.src.warn || ''; snuSave('Sınav yeniden hazırlandı.'); snuShow('rev');
+  }
+  if (!t) return;
+  SNU.rg = false;
+  if (SNU.src && !SNU.src.bad){ go(); return; }
+  snuBusy('Sınav hazırlanıyor…');
+  snuSource(t, SNU.it, SNU.k, function(src){
+    if (gen !== SNU.gen) return;
+    SNU.src = src;
+    if (src.bad){ SNU.warn = src.warn; SNU.bad = true; snuShow('rev'); snuMsg(src.warn, false); return; }
+    go();
+  });
+}
+function snuApply(){
+  var ta = $('#snPs'), ex;
+  ex = snParse(ta ? ta.value : '');
+  if (!ex){ snuMsg('Yanıt okunamadı: içinde geçerli bir sınav (JSON) bulunamadı. Yapay zekâya «yalnızca JSON ver» deyip yanıtın tamamını yapıştır.', false); return; }
+  ex.t = SNU.ti; ex.r = SNU.ex ? (SNU.ex.r | 0) : 0;
+  SNU.ex = ex; SNU.ps = ''; SNU.ok = false; SNU.rg = false; SNU.ask = -1;
+  snuSave('Yapay zekâ sınavı uygulandı (' + ex.k.length + ' soru).'); snuShow('rev');
+}
+function snuText(){
+  var ta = $('#snTx'), tx = ta ? String(ta.value || '') : '', src, ex;
+  if (tx.replace(/\s+/g, ' ').length < 20){ snuMsg('Önce kampanya metnini yapıştır.', false); return; }
+  src = { title:SNU.ti, kind:SNU.k, note:SNU.it ? SNU.it.s || '' : '', text:snuClip(tx), warn:'', bad:false };
+  ex = snuBuild(src, 0);
+  if (!ex.k.length){ snuMsg('Bu metinde sınav sorusuna dönüşecek net bilgi (tarih, süre, tutar, yüzde, adet) bulunamadı.', false); return; }
+  SNU.src = src; SNU.warn = ''; SNU.bad = false; SNU.ex = ex; SNU.tx = ''; SNU.ok = false; SNU.rg = false; SNU.ask = -1;
+  snuSave('Sınav hazırlandı (' + ex.k.length + ' soru).'); snuShow('rev');
+}
+function snuCopyPrompt(){
+  var s = SNU.src, txt = s ? s.text : '';
+  function go(src){
+    var p = snPrompt({ title:SNU.ti, kind:SNU.k, note:SNU.it ? SNU.it.s || '' : '', text:src && src.text ? src.text : '[Metin yok. Bu istemle birlikte kampanyanın fotoğrafını ya da PDF dosyasını da gönder; soruları ondan hazırla.]' });
+    copyText(p, function(ok){ snuMsg(ok ? 'İstem kopyalandı. Şimdi Claude ya da Gemini uygulamasına yapıştır; gelen yanıtı aşağıdaki kutuya yapıştırıp «Uygula»ya dokun.' : 'Kopyalanamadı. İnternet adresini Safari\'de aç ya da metni elle kopyala.', ok); });
+  }
+  if (s || txt){ go(s); return; }
+  snuSource(hubTgt(SNU.tid), SNU.it, SNU.k, function(src){ SNU.src = src; go(src); });
+}
+function snuCopyRes(){
+  var R = SNU.res, ex = SNU.ex, i, w, e, t = ['Sınav sonucu — ' + SNU.ti, 'Kişi: ' + R.who, 'Puan: ' + R.s + '/' + R.n + ' (%' + Math.round(R.s / R.n * 100) + ')', 'Süre: ' + snuDur(R.d)];
+  for (i = 0; i < R.wr.length; i++){ w = R.wr[i]; e = ex.k[w.i]; t.push('', (i + 1) + ') ' + e.q, 'Verdiği: ' + (w.a >= 0 ? e.o[w.a] : '(boş)'), 'Doğrusu: ' + e.o[e.d]); }
+  copyText(t.join('\n'), function(ok){ snuMsg(ok ? 'Sonuç kopyalandı.' : 'Kopyalanamadı.', ok); });
+}
+function snuBack(){
+  var sc = SNU.sc;
+  if (sc === 'q'){ SNU.out = !SNU.out; snuDraw(true); return; }
+  if (sc === 'start' && SNU.from === 'rev'){ snuShow('rev'); return; }
+  snuClose(false);
+}
+function snuInput(e){
+  var t = e.target, b;
+  if (!t || t.id !== 'snNm' || !SNU.on) return;
+  SNU.nm = t.value;
+  b = $('#snV [data-hb="snstart"]');
+  if (b){ b.disabled = !snuCanGo(); b.setAttribute('aria-disabled', snuCanGo() ? 'false' : 'true'); }
+}
+function snuClick(a, b){
+  var id = b.getAttribute('data-id'), i = parseInt(b.getAttribute('data-i'), 10), r = SNU.run, q;
+  if (a === 'snmk' || a === 'sngo' || a === 'snrv'){ snuOpen(a, id); return; }
+  if (!SNU.on) return;
+  if (a === 'snback') snuBack();
+  else if (a === 'snclose') snuClose(false);
+  else if (a === 'snto') snuToStart('rev');
+  else if (a === 'snregen'){ if (SNU.ex && SNU.ex.m === 'ai'){ SNU.rg = true; snuDraw(true); } else snuRegen(); }
+  else if (a === 'snregenok') snuRegen();
+  else if (a === 'snregenno'){ SNU.rg = false; snuDraw(true); }
+  else if (a === 'snretry') snuMake(0);
+  else if (a === 'snsave') snuSave('Sınav kaydedildi.');
+  else if (a === 'sndel'){ SNU.ask = i; snuDraw(true); }
+  else if (a === 'sndelno'){ SNU.ask = -1; snuDraw(true); }
+  else if (a === 'sndelok'){
+    if (!SNU.ex || !(i >= 0 && i < SNU.ex.k.length)) return;
+    SNU.ex.k.splice(i, 1); SNU.ask = -1;
+    if (!SNU.ex.k.length){ snuDel(SNU.tid, SNU.id); SNU.ok = false; SNU.ex.u = 'Hiç soru kalmadı. Aşağıdan yeniden hazırlayabilirsin.'; snuSoft(); snuDraw(true); return; }
+    snuDraw(true); snuSave('Soru silindi.');
+  }
+  else if (a === 'sncp') snuCopyPrompt();
+  else if (a === 'snapply') snuApply();
+  else if (a === 'sntx') snuText();
+  else if (a === 'snwho'){ SNU.who = i; snuDraw(true); if (i === -1){ try { $('#snNm').focus(); } catch(e){} } }
+  else if (a === 'snstart') snuStartGo();
+  else if (r && a === 'snopt' && i >= 0 && i < 4){ q = r.q[r.cur]; q.a = i; r.cf = false; snuDraw(true); }
+  else if (r && a === 'snprev'){ if (r.cur > 0){ r.cur--; r.cf = false; snuDraw(false); } }
+  else if (r && a === 'snnext'){ if (r.cur < r.q.length - 1){ r.cur++; r.cf = false; snuDraw(false); } }
+  else if (r && a === 'snfin'){ if (snuBlanks() > 0 && !r.cf){ r.cf = true; snuDraw(true); } else snuFinish(); }
+  else if (a === 'snexit') snuClose(false);
+  else if (a === 'snstay'){ SNU.out = false; snuDraw(true); }
+  else if (a === 'snredo'){
+    var idx = [], j;
+    if (!SNU.res) return;
+    for (j = 0; j < SNU.res.wr.length; j++) idx.push(SNU.res.wr[j].i);
+    if (idx.length) snuRun(idx, true);
+  }
+  else if (a === 'sncopy') snuCopyRes();
+}
+/*SNU-END*/
 init();
 })();
 </script>
