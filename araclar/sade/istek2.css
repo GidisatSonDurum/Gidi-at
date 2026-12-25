@@ -191,3 +191,13 @@ html.yalin #listE .ebody .eb{width:28px;font-size:calc(18px*var(--fz,1))}
 html.yalin #listE .ebody .eb.m{width:26px}
 html.yalin #listE .ebody .eb.p{width:36px}
 html.yalin #listE .ebody .egh{padding:2px 8px 3px}
+
+/* 12) 25 Aralık: «günlük yapılması gerekenler» geri geldi — Tablo'da her rakamın altında, Giriş kartında eksiksiz liste */
+.nt2t td.nt2-c{height:3em;padding:.1em .02em .08em}
+.nt2t td.nt2-c i.nt2-nd{display:block;margin:.1em auto 0;font-size:.7em;font-style:normal;font-weight:760;line-height:1.05;letter-spacing:-.01em;color:var(--ink2);white-space:nowrap}
+.nt2t td.nt2-c i.nt2-nd.nt2-dn{color:#0A8056}
+html:not([data-theme="light"]) .nt2t td.nt2-c i.nt2-nd.nt2-dn{color:#4BE0A0}
+.nt2t tr.nt2-tot td.nt2-c i.nt2-nd{font-weight:820}
+.nt2lg+.etnt b{font-weight:760;color:var(--ink2)}
+html.yalin #listE .pc.me .ig-g{gap:2px 11px}
+.ig-l{align-self:center}

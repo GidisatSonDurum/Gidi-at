@@ -21,7 +21,7 @@ def css():
 
 # 1) Yeni Tablo
 TABLO_HELPERS = r"""/* ================= YENİ TABLO (Yalın düzen): tek sayfa, Şube en üstte, 14 kalemin hepsi ekrana sığar =================
-   Rakamlar yine kartlardaki kutuların yazısından AYNEN okunur (etCell → ETL); burada yalnız rakam ve durum rengi gösterilir. */
+   Rakamlar yine kartlardaki kutuların yazısından AYNEN okunur (etCell → ETL): büyük rakam yapılan, altındaki küçük yazı kutunun «gerek» şeridinin kısası (/3 · 8g/3 · ✓). */
 var ETL = null;
 var ET2_G = [['Ana kalemler', 4], ['Aktivasyon', 2], ['Cihaz ve hizmet', 5], ['Diğer', 1], ['Sorgu', 2]];
 var ET2_GS = {}; (function(){ var n = 0, i; for (i = 0; i < ET2_G.length; i++){ ET2_GS[n] = 1; n += ET2_G[i][1]; } })();   /* her grubun ilk sütunu: sol çizgi */
@@ -31,15 +31,34 @@ function et2Num(k, v){                                                       /* 
   if (k === 'aksesuar') v = v.replace(/^₺\s*/, '').replace(/\s.*$/, '');
   return v;
 }
+function et2Short(v){                                                        /* «₺18.877» → «18.877» (₺ başlıkta); 100.000 ve üstü «452K», 1.000.000 ve üstü «10,8M» */
+  var n;
+  v = String(v == null ? '' : v).replace(/^\s*₺\s*/, '').replace(/^\s+|\s+$/g, '');
+  n = parseInt(v.replace(/\./g, ''), 10);
+  if (/^[\d.]+$/.test(v) && n >= 1000000) return (Math.round(n / 100000) / 10).toFixed(1).replace('.', ',') + 'M';
+  if (/^[\d.]+$/.test(v) && n >= 100000) return Math.round(n / 1000) + 'K';
+  return v;
+}
+function et2Need(d){                                                         /* kutunun «gerek» şeridi → kısa: «3 gerek» → «/3» · «8 günde 3» → «8g/3» · ay hedefi tamam → «✓» · hedef yok → «–» */
+  var s = String(d && d.sub != null ? d.sub : '').replace(/\s+/g, ' ').replace(/^ | $/g, ''), m;
+  if (!s) return '';
+  if (s.indexOf('hedef yok') >= 0) return '\u2013';
+  if (s.indexOf('tamam') >= 0) return '\u2713';
+  m = /^(\d+) günde (.+?)(?: gerek)?$/.exec(s);
+  if (m) return m[1] + 'g/' + et2Short(m[2]);
+  m = /^(.+?) gerek$/.exec(s);
+  if (m) return '/' + et2Short(m[1]);
+  return s;
+}
 function et2Name(n){                                                         /* «Ad Soyad» → üstte ilk ad, altında kalanı; sığmazsa … ile kısalır (tam ad Giriş sekmesinde) */
   var t = String(n == null ? '' : n).replace(/\s+/g, ' ').replace(/^ | $/g, ''), i = t.indexOf(' ');
   return i > 0 ? '<span class="nt2-x"><b>' + hh(t.slice(0, i)) + '</b></span><span class="nt2-x"><small>' + hh(t.slice(i + 1)) + '</small></span>' : '<span class="nt2-x"><b>' + hh(t) + '</b></span>';
 }
 function et2Row(h, name, cls, sub){
-  var r = '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row" class="nt2-n">' + (sub ? '<span class="nt2-x"><b>' + hh(name) + '</b></span><span class="nt2-x"><small>' + hh(sub) + '</small></span>' : et2Name(name)) + '</th>', i, k, d;
+  var r = '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row" class="nt2-n">' + (sub ? '<span class="nt2-x"><b>' + hh(name) + '</b></span><span class="nt2-x"><small>' + hh(sub) + '</small></span>' : et2Name(name)) + '</th>', i, k, d, nd;
   for (i = 0; i < ET_COLS.length; i++){
-    k = ET_COLS[i][0]; ETL = null; etCell(h, k); d = ETL || { v:'', st:'' };
-    r += '<td class="nt2-c' + (ET2_GS[i] ? ' nt2-gs' : '') + (d.st ? ' nt2-' + d.st : '') + '"><b>' + hh(et2Num(k, d.v)) + '</b></td>';
+    k = ET_COLS[i][0]; ETL = null; etCell(h, k); d = ETL || { v:'', st:'' }; nd = et2Need(d);
+    r += '<td class="nt2-c' + (ET2_GS[i] ? ' nt2-gs' : '') + (d.st ? ' nt2-' + d.st : '') + '"><b>' + hh(et2Num(k, d.v)) + '</b><i class="nt2-nd' + (nd === '\u2713' ? ' nt2-dn' : '') + '">' + hh(nd || '\u00a0') + '</i></td>';
   }
   return r + '</tr>';
 }
@@ -69,7 +88,7 @@ function etBuild2(){
   w.innerHTML = '<div class="nth"><b>Günlük Satış Girişi</b><span>' + hh(d ? d.textContent : '') + '</span></div>'
     + '<div class="nt2" role="region" aria-label="Günlük Satış Girişi tablosu" tabindex="0"><table class="nt2t"><thead>' + g + '</tr>' + hd + '</tr></thead><tbody>' + et2Row(E.pn, 'Şube', 'nt2-tot', n + ' kişi') + body + '</tbody></table></div>'
     + '<div class="nt2lg" aria-hidden="true"><span><i class="nt2-ok"></i>tamam</span><span><i class="nt2-wa"></i>eksik</span><span><i class="nt2-z"></i>hiç yok</span></div>'
-    + '<p class="etnt">Rakamlar Giriş sekmesindeki kutularla aynıdır.</p>';
+    + '<p class="etnt">Büyük rakam yapılan, altındaki küçük yazı <b>' + (PER === 'ay' ? 'ay sonuna kadar gereken' : 'bugün gereken') + '</b> (8g/3 = 8 günde 3 · ✓ ay hedefi tamam). Rakamlar Giriş sekmesindeki kutularla aynıdır.</p>';
   et2Fit();
   sc = $('.nt2', w); if (sc && x) sc.scrollLeft = x;
 }
@@ -170,8 +189,7 @@ function igStrip(c){
   if (!s || !yalin() || !c.root.classList.contains('me')) return;
   a = igNeed(c); n = a.length;
   if (!n){ s.innerHTML = '<span class="ig-ok">' + IC.check + 'Hepsi tamam</span>'; return; }
-  h = '<i class="ig-l">GEREKEN</i>' + a.slice(0, 6).join('');
-  if (n > 6) h += '<b class="ig-m">+' + (n - 6) + '</b>';
+  h = '<i class="ig-l">' + (PER === 'ay' ? 'AY SONUNA GEREKEN' : 'BUGÜN GEREKEN') + '</i>' + a.join('');         /* hepsi görünür; sığmayan alt satıra geçer */
   s.innerHTML = h;
 }
 function igSync(){                                                           /* kimlik / sıra değişince: giriş yapan satırı, diğer danışmanlar satırı, kutu özeti */
