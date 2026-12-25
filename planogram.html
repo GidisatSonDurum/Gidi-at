@@ -19,6 +19,8 @@ header{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding
 nav{display:flex;gap:5px;margin-top:8px}
 nav button{flex:1;padding:8px 2px;border:0;border-radius:8px;background:#ffffff1f;color:#fff;font-size:12.5px;font-weight:600}
 nav button.on{background:var(--acc);color:#1b1b1b}
+@media(max-width:379px){nav button{font-size:11.5px}}
+@media(max-width:339px){nav button{font-size:10.5px}}
 main{max-width:760px;margin:0 auto;padding:12px}
 .card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0000000f}
 .card h2{font-size:15px;margin:0 0 8px}
@@ -488,6 +490,10 @@ let TBLV={};try{TBLV=JSON.parse(LS.get('plano_tbl')||'{}')||{}}catch(e){TBLV={}}
 const ovFor=c=>Object.assign({},TBL_FIX[c]||{},TBLV[c]||{});
 function tblState(x){const T=tblInfo(X,x.s),f=TBL_FIX[x.s.c]||{},l=TBLV[x.s.c]||{};const def={rect:f.rect!=null?!!f.rect:T.rect,round:f.round!=null?!!f.round:T.round};return {T,def,cur:{rect:l.rect!=null?!!l.rect:def.rect,round:l.round!=null?!!l.round:def.round},changed:l.rect!=null||l.round!=null}}
 const recalc=x=>{x.secs=sectionsFor(X,x.s,ovFor(x.s.c))};
+/* Tek mağaza kipi: planogram.html?tek=<mağaza kodu>. Gidişat uygulamasının Hızlı erişiminde herkes yalnız KENDİ mağazasını görür:
+   mağaza listesi, geri düğmesi, paylaşma bağlantısı, başka mağazaların cihaz durumları ve yükleme paneli kapalıdır.
+   Bu yalnız görünümü daraltır; bağlantısız (parametresiz) sayfa eskisi gibi herkese açıktır. */
+const TEK=(()=>{const v=new URLSearchParams(location.search).get('tek');return v&&/^\d{5}\.\d{5}$/.test(v)?v:''})();
 const UI={tab:'m',code:null,sy:'',q:'',cf:'all',cq:'',df:'wait'};
 const AREAS={ay:'Ayın Yıldızı',apple:'Apple marka alanı',sam:'Samsung marka alanı',saat:'Akıllı saat alanı',firsat:'Fırsat alanı',masa:'Cihaz masası',kids:'Kids Tech',prz:'Prizma ekranlı masa'};
 /* ---- veri ---- */
@@ -549,6 +555,7 @@ return (lx?'<button class="store last" data-go="'+lx.s.c+'"><div class="s">Son b
 '<div id="lst">'+listHtml()+'</div>'+
 '<div class="foot">Bu sayfa herkese açıktır. Her mağazanın kendi listesi telefonunuzda işaretlenir.</div>';
 }
+function viewNone(){return '<div class="card"><h2>Mağazanız planogram dosyasında yok</h2><p class="sm" style="margin:0">Bu cihazın mağaza kodu ('+esc(TEK)+') dosyada bulunamadı. Bölge ile görüşün.</p></div>'}
 /* ---- Mağaza detayı ---- */
 function rowHtml(sc,it,c){
 const k=ikey(sc,it),w=isWait(it),on=!!c[k];
@@ -581,7 +588,7 @@ h+=x.secs.map(sc=>secHtml(x,sc,c)).join('');
 const have=new Set(x.secs.map(z=>(z.id==='yuv'||z.id==='yuv2')?'masa':z.id));
 const miss=Object.keys(AREAS).filter(k=>!have.has(k)).map(k=>AREAS[k]);
 if(miss.length&&x.secs.length)h+='<div class="card sm mut">Dosyada bu mağaza için işaretli olmayan alanlar: '+miss.map(esc).join(', ')+'.</div>';
-h+='<div class="card"><button class="btn" data-share="1">Bu mağazanın bağlantısını paylaş</button><button class="btn s" data-go2="k">Kuralları oku</button><button class="btn s" data-reset="1">İşaretleri sıfırla</button></div>';
+h+='<div class="card">'+(TEK?'':'<button class="btn" data-share="1">Bu mağazanın bağlantısını paylaş</button>')+'<button class="btn s" data-go2="k">Kuralları oku</button><button class="btn s" data-reset="1">İşaretleri sıfırla</button></div>';
 return h;
 }
 function updProg(){
@@ -614,10 +621,10 @@ return '<div class="card"><h2>Eklenen / çıkarılan modeller ('+n+')</h2><p cla
 const rule=b=>{for(const s of RULES.sections)for(const i of s.items)if(i.b===b)return i.t;return ''};
 const DF=[['wait','Stok bekleyen'],['ord','Yolda'],['rej','Reddedilen'],['na','Durum belirtilmemiş']];
 function auditHtml(){
-const rows=[];for(const x of LIST){const it=[];for(const sc of x.secs)for(const i of sc.items)if(i.st&&i.st.k===UI.df)it.push({sc:sc.title,n:i.n,t:i.st.t});if(it.length)rows.push({x,it})}
+const rows=[];for(const x of (TEK?LIST.filter(z=>z.s.c===TEK):LIST)){const it=[];for(const sc of x.secs)for(const i of sc.items)if(i.st&&i.st.k===UI.df)it.push({sc:sc.title,n:i.n,t:i.st.t});if(it.length)rows.push({x,it})}
 rows.sort((a,b)=>b.it.length-a.it.length||trc(a.x.name,b.x.name));
 if(!rows.length)return '<div class="empty">Bu durumda cihaz yok.</div>';
-return '<div class="sm mut" style="margin-bottom:6px">'+rows.length+' mağaza · '+rows.reduce((a,r)=>a+r.it.length,0)+' cihaz</div>'+rows.map(r=>'<details class="dsr"><summary><span>'+esc(r.x.name)+'</span><span class="mut">'+r.it.length+'</span></summary><ul>'+r.it.map(i=>'<li>'+esc(i.n)+'<div class="cn">'+esc(i.sc)+' · '+esc(i.t)+'</div></li>').join('')+'</ul><button class="btn s" data-go="'+r.x.s.c+'">Mağazayı aç</button></details>').join('');
+return '<div class="sm mut" style="margin-bottom:6px">'+(TEK?'':rows.length+' mağaza · ')+rows.reduce((a,r)=>a+r.it.length,0)+' cihaz</div>'+rows.map(r=>'<details class="dsr"><summary><span>'+esc(r.x.name)+'</span><span class="mut">'+r.it.length+'</span></summary><ul>'+r.it.map(i=>'<li>'+esc(i.n)+'<div class="cn">'+esc(i.sc)+' · '+esc(i.t)+'</div></li>').join('')+'</ul><button class="btn s" data-go="'+r.x.s.c+'">Mağazayı aç</button></details>').join('');
 }
 function viewAudit(){
 const stk=P.stock;
@@ -629,7 +636,7 @@ h+='</div><div class="card"><h2>Canlı cihaz durumları</h2><p class="sm mut" st
 '<div><span class="bdg ord">Sipariş yüklendi</span><span>Yükleme yapıldı ve Sevk edildi de aynı anlamda: cihaz yolda. Parantezdeki tarih dosyadaki gündür.</span></div>'+
 '<div><span class="bdg rej">Reddedildi</span><span>Dosyada «REDDEDİLEN» yazıyor.</span></div>'+
 '<div><span class="bdg na">Durum belirtilmemiş</span><span>Dosyadaki hücre hata (#N/A) veriyor.</span></div></div></div>';
-h+='<div class="card"><h2>Mağaza bazında cihaz durumları</h2><div class="chips wrap">'+DF.map(d=>'<button class="chip'+(UI.df===d[0]?' on':'')+'" data-df="'+d[0]+'">'+d[1]+'</button>').join('')+'</div><div id="al">'+auditHtml()+'</div></div>';
+h+='<div class="card"><h2>'+(TEK?'Mağazanızın cihaz durumları':'Mağaza bazında cihaz durumları')+'</h2><div class="chips wrap">'+DF.map(d=>'<button class="chip'+(UI.df===d[0]?' on':'')+'" data-df="'+d[0]+'">'+d[1]+'</button>').join('')+'</div><div id="al">'+auditHtml()+'</div></div>';
 return h;
 }
 /* ---- çizim ---- */
@@ -637,18 +644,20 @@ function render(){
 const el=$('#app');
 if(!LIST.length){el.innerHTML='<div class="card empty">Yükleniyor…</div>';return}
 const inStore=UI.tab==='m'&&UI.code;const x=inStore?BYC[UI.code]:null;
-$('#bk').style.display=x?'':'none';$('#nv').style.display=x?'none':'';
+$('#bk').style.display=x&&!TEK?'':'none';$('#nv').style.display=x&&!TEK?'none':'';
+if(TEK)$('#nv button[data-t="m"]').textContent='Mağazam';
 $('#ttl').innerHTML=x?esc(x.name)+'<small>'+esc(x.sy)+'</small>':'Aralık Planogramı · Şengüller<small id="stamp">'+stampTxt()+'</small>';
 const dl=deadline();const e=$('#dl');e.className='dl'+(dl.c?' '+dl.c:'');e.textContent=dl.t;
 document.querySelectorAll('#nv button').forEach(b=>b.className=b.dataset.t===UI.tab?'on':'');
-el.innerHTML=x?viewStore(x):UI.tab==='k'?viewRules():UI.tab==='d'?viewChanges():UI.tab==='x'?viewAudit():viewHome();
+el.innerHTML=x?viewStore(x):UI.tab==='k'?viewRules():UI.tab==='d'?viewChanges():UI.tab==='x'?viewAudit():TEK?viewNone():viewHome();
 document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
 }
-function stampTxt(){const d=STAMP?new Date(STAMP):null;return LIST.length+' mağaza'+(d?' · güncelleme '+pad2(d.getDate())+'.'+pad2(d.getMonth()+1)+' '+pad2(d.getHours())+':'+pad2(d.getMinutes()):'')}
+function stampTxt(){const d=STAMP?new Date(STAMP):null;const u=d?'güncelleme '+pad2(d.getDate())+'.'+pad2(d.getMonth()+1)+' '+pad2(d.getHours())+':'+pad2(d.getMinutes()):'';return TEK?u:LIST.length+' mağaza'+(u?' · '+u:'')}
 function route(){
 const h=location.hash.replace(/^#/,'').split('/');const t=h[0];
 UI.tab=['m','k','d','x'].includes(t)?t:'m';UI.code=(UI.tab==='m'&&h[1]&&BYC[h[1]])?h[1]:null;
-if(UI.code)LS.set('plano_last',UI.code);
+if(TEK&&UI.tab==='m')UI.code=BYC[TEK]?TEK:null;
+if(UI.code&&!TEK)LS.set('plano_last',UI.code);
 render();scrollTo(0,0);
 }
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
@@ -685,7 +694,7 @@ addEventListener('hashchange',route);
 /* ===== Firebase (REST) ===== */
 const HOST='capitol-a361b-default-rtdb.europe-west1.firebasedatabase.app';
 const KEY='xwzels2pvrcc9bsr2mbmhis4cs41v0hr';
-const OWNER=new URLSearchParams(location.search).get('a')==='1';
+const OWNER=!TEK&&new URLSearchParams(location.search).get('a')==='1';
 const vurl=k=>'https://'+HOST+'/g/'+k+'/v.json';
 async function fget(k){const r=await fetch(vurl(k),{cache:'no-store'});if(!r.ok)throw {code:r.status};return r.json()}
 async function fput(k,o){const r=await fetch(vurl(k),{method:'PUT',body:JSON.stringify(o)});if(!r.ok)throw {code:r.status}}

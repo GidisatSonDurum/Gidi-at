@@ -43,18 +43,6 @@ h2{margin:22px 2px 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-
   <p class="warn"><b>Bu sayfanın linki mağaza kodları taşır; kimseyle paylaşma.</b></p>
 
   <div id="app" hidden>
-    <h2>Görünüm</h2>
-    <div class="seg" role="group" aria-label="Görünüm">
-      <button type="button" id="lkSade" aria-pressed="true">Yeni<small>sade · adil sıralama · kompakt giriş · yalın düzen</small></button>
-      <button type="button" id="lkEski" aria-pressed="false">Mevcut<small>şimdiki uygulama</small></button>
-    </div>
-    <p class="note" id="lkNot">«Yeni» görünümde Ayarlar ▸ Görünüm bölümünde «Sade görünüm», «Adil sıralama» ve «Yalın düzen» ayrı anahtarlardır; birini kapatıp açarak farkı görebilirsin. Günlük Satış Girişi de kompakt: Aksesuar ve VAS tek satırda, giriş alanı tek ekrana sığar.<br><br><b>Yalın düzen:</b> Hızlı erişimde üç kampanya tek «Kampanyalar» karosunda (Bölge'de iki grup); personelde içi boş karolar görünmez; üst sekmeler «Satış Girişi · Gidişat · Kritik · MMA» ve bir simge; kişi kartı kapalıyken yalnız geride kalan kalemleri gösterir; Kritik Başlıklar açıklaması (i) içinde.<br><br><b>Son eklenenler (hepsi «Yalın düzen» anahtarıyla kapanır):</b> Satış Girişi ▸ Tablo tek sayfaya sığar, Şube en üstte; Kritik varsayılan «Sadece kritik» (hedefte olanlar küçük ✓, «Tümü» ile eski görünüm); MMA, Kritik'ten sonra kendi sekmesi; ana ekran üst yazısında «Excel» yerine «Veri Girişi»; kişi kartında kutular yerine «GEREKEN» satırı, giriş yapan karta katıldı, diğer danışmanlar tek satırda açılır. «Mevcut»a geçip karşılaştırabilirsin.</p>
-
-    <div id="bolgeW">
-      <h2>Bölge</h2>
-      <div class="card"><a class="btn main big" id="bolge" href="#">Bölge uygulaması · tüm şubeler</a></div>
-    </div>
-
     <h2>Şubeler</h2>
     <div class="card" id="list"></div>
   </div>
@@ -64,37 +52,31 @@ h2{margin:22px 2px 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-
 <script>
 (function(){
   var NAMES = {"uskudar-extra":"Üsküdar Extra","istinyepark":"İstinyePark","akasya":"Akasya","uskudar-carsi":"Üsküdar Çarşı","umraniye-carsi":"Ümraniye Çarşı","capitol":"Capitol","sariyer":"Sarıyer","ozdilek":"Özdilek","ifm":"İFM"};
-  var list = [], look = 'sade';
-  var m = /(?:^|[#&])k=([^&]+)/.exec(String(location.hash));
-  if (m){
-    var raw = m[1]; try { raw = decodeURIComponent(raw); } catch(e){}
+  var list = [];
+  function store(v){ try { if (v === undefined) return window.localStorage.getItem('gk_onz') || ''; window.localStorage.setItem('gk_onz', v); } catch(e){ return ''; } return ''; }
+  var m = /(?:^|[#&])k=([^&]+)/.exec(String(location.hash)), raw = m ? m[1] : store();
+  if (raw){
+    try { raw = decodeURIComponent(raw); } catch(e){}
     raw.split(',').forEach(function(x){
       var i;
       if (/^[a-z0-9-]{1,40}\.[a-z0-9]{20,64}$/.test(x)){ i = x.indexOf('.'); list.push({ s:x.slice(0, i), k:x.slice(i + 1) }); }
     });
+    if (m && list.length) store(raw);                                   /* kodlar yalnız bu telefonda kalır; link kısalsa da liste açılır */
   }
   function $(id){ return document.getElementById(id); }
-  function file(){ return look === 'sade' ? 'onizleme-sade.html' : 'index_2.html'; }
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function draw(){
     var h = '';
     list.forEach(function(x){
       var q = '?gk=' + x.k + '&s=' + x.s;
       h += '<div class="row"><span class="nm">' + esc(NAMES[x.s] || x.s) + '</span>'
-        + '<a class="btn" href="' + file() + q + '&onizle=m">Müdür</a>'
-        + '<a class="btn" href="' + file() + q + '&onizle=p">Personel</a></div>';
+        + '<a class="btn" href="index_2.html' + q + '&onizle=m">Müdür</a>'
+        + '<a class="btn" href="index_2.html' + q + '&onizle=p">Personel</a></div>';
     });
     $('list').innerHTML = h;
-    $('bolge').setAttribute('href', file() + '?bolge=' + list.map(function(x){ return x.s + '.' + x.k; }).join(',') + '&s=bolge');
-    $('bolgeW').hidden = look !== 'sade';
-    $('lkNot').hidden = look !== 'sade';
-    $('lkSade').setAttribute('aria-pressed', look === 'sade' ? 'true' : 'false');
-    $('lkEski').setAttribute('aria-pressed', look === 'sade' ? 'false' : 'true');
   }
   if (!list.length){ $('empty').hidden = false; return; }
   $('app').hidden = false;
-  $('lkSade').addEventListener('click', function(){ look = 'sade'; draw(); });
-  $('lkEski').addEventListener('click', function(){ look = 'eski'; draw(); });
   draw();
 })();
 </script>
