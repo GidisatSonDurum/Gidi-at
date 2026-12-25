@@ -3500,6 +3500,44 @@ html[data-theme="light"] .eal button{border-color:var(--line2);background:#fff}
 .gv-open .chev{margin-left:auto;width:18px;height:18px;flex:none}
 #gvov{position:fixed;left:0;top:0;right:0;bottom:0;z-index:64;display:flex;flex-direction:column;background:var(--bg)}
 #gvov[hidden]{display:none}
+#pnov{position:fixed;left:0;top:0;right:0;bottom:0;z-index:64;display:flex;flex-direction:column;background:var(--bg)}
+#pnov[hidden]{display:none}
+.pn-w{max-width:620px;margin:0 auto;padding-top:8px}
+.pn-w.wide{max-width:1240px}
+.pn-ch{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+@media (max-width:359px){.pn-ch{gap:4px}.pn-ch .bgchip{padding:8px 9px;font-size:calc(12px*var(--fz,1))}}
+#pnov .tgov-x{text-align:center;padding:0}
+.pn-cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin:8px 0}
+.pn-c{min-width:0;padding:10px 6px;border-radius:14px;border:1px solid var(--line2);background:var(--card);text-align:center}
+.pn-c b{display:block;font-size:calc(22px*var(--fz,1));font-weight:850;color:var(--ink);font-variant-numeric:tabular-nums}
+.pn-c span{display:block;font-size:calc(11.5px*var(--fz,1));color:var(--ink2);line-height:1.25}
+.pn-c.good b,.pn-r em.good,.pn-t td.good{color:var(--good,#1FA463)}
+.pn-c.bad b,.pn-r em.bad,.pn-t td.bad{color:var(--bad,#FF5D7A)}
+.pn-c.warn b,.pn-r em.warn{color:var(--warn,#E59A12)}
+.pn-w h4{margin:16px 2px 6px;font-size:calc(13px*var(--fz,1));font-weight:800;color:var(--ink2)}
+.pn-r{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 6px;padding:8px 10px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font:inherit;text-align:left;color:var(--ink)}
+.pn-go{cursor:pointer}
+.pn-rl{flex:1 1 auto;min-width:0}
+.pn-rl b{display:block;font-size:calc(14px*var(--fz,1));font-weight:750;overflow-wrap:anywhere}
+.pn-rl span{display:block;font-size:calc(11.5px*var(--fz,1));color:var(--ink2);overflow-wrap:anywhere}
+.pn-r em{flex:0 1 auto;max-width:45%;text-align:right;font-style:normal;font-size:calc(12px*var(--fz,1));font-weight:750;color:var(--ink2)}
+.pn-sel{width:100%;min-width:0;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;font-size:calc(14px*var(--fz,1));font-weight:700}
+.pn-btn{display:block;width:100%;min-height:46px;margin:6px 0;padding:6px 10px;border:0;border-radius:12px;background:var(--cy);color:#041018;font:inherit;font-weight:800;font-size:calc(14px*var(--fz,1));cursor:pointer}
+.pn-btn:disabled{opacity:.55;cursor:default}
+.pn-pb{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.pn-h,.pn-e{margin:8px 2px;font-size:calc(12.5px*var(--fz,1));color:var(--ink2);line-height:1.4}
+.pn-warn{margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,185,56,.45);background:rgba(255,185,56,.12);color:var(--ink);font-size:calc(13px*var(--fz,1))}
+.pn-bar{margin:0 0 8px}
+.pn-bar>div{display:flex;justify-content:space-between;gap:8px;font-size:calc(12.5px*var(--fz,1));color:var(--ink)}
+.pn-bar span{color:var(--ink2);white-space:nowrap}
+.pn-bar i{display:block;height:7px;margin-top:3px;border-radius:4px;background:var(--fill);overflow:hidden}
+.pn-bar s{display:block;height:100%;border-radius:4px;background:var(--cy)}
+.pn-g{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.pn-tw{overflow:auto;max-height:62vh;border:1px solid var(--line2);border-radius:14px;background:var(--card)}
+.pn-t{width:100%;border-collapse:collapse;font-size:calc(12.5px*var(--fz,1));color:var(--ink)}
+.pn-t th,.pn-t td{padding:7px 8px;border-bottom:1px solid var(--line2);text-align:left}
+.pn-t thead th{position:sticky;top:0;background:var(--card);color:var(--ink2);font-size:calc(11.5px*var(--fz,1))}
+.pn-oku{max-width:620px}
 .gv-wrap{max-width:760px;margin:0 auto}
 .gv-new{margin:10px 0 14px}
 #gvIn{display:block;width:100%;box-sizing:border-box;min-height:84px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--fill);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
@@ -7407,7 +7445,7 @@ var WDAY = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'C
 var MAXN = 999, MAXT = 999999.99;
 var HOST_RE = /^[a-z0-9][a-z0-9-]*(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/;
 var DEFAULT_DB = 'https://capitol-a361b-default-rtdb.europe-west1.firebasedatabase.app';                                                         /* derlemede yazılır: bu adrese bağlı mağazaların link ve kodu kısa olur, adres ekranda gösterilmez */
-var RULES = "{\n  \"rules\": {\n    \".read\": false,\n    \".write\": false,\n    \"g\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"ping\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"v\": {\n          \".validate\": \"newData.hasChildren(['t','j'])\",\n          \"t\": {\n            \".validate\": \"newData.isNumber()\"\n          },\n          \"j\": {\n            \".validate\": \"newData.isString() && newData.val().length < 400000\"\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"d\": {\n          \"$gun\": {\n            \".validate\": \"$gun.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)\",\n            \"$kisi\": {\n              \".validate\": \"$kisi.matches(/^([0-9]|1[01])$/)\",\n              \"$alan\": {\n                \".validate\": \"$alan.matches(/^[a-z]{2,10}$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999999\"\n              }\n            }\n          }\n        },\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as'])) && (!newData.hasChild('q') || newData.hasChildren(['qn','qm']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && newData.val() == 1\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 9000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"q\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"qn\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"qm\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 100\"\n            },\n            \"fw\": {\n              \".validate\": \"newData.isNumber() && newData.val() == 1\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"vd\": {\n          \".validate\": \"newData.hasChildren(['t','j','u'])\",\n          \"t\": {\n            \".validate\": \"newData.isNumber() && newData.val() == now\"\n          },\n          \"j\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length < 300000\"\n          },\n          \"u\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"yl\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(sy|tk|mk|pf|mf)$/)\",\n            \".indexOn\": [\n              \"t\"\n            ],\n            \"$id\": {\n              \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','b']) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() == now\"\n              },\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n              },\n              \"b\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n              },\n              \"s\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 300\"\n              },\n              \"a\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n              },\n              \"at\": {\n                \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n              },\n              \"an\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n              },\n              \"as\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n              },\n              \"th\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          }\n        },\n        \"yp\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 2800000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"lg\": {\n          \"cfg\": {\n            \"req\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 0 || newData.val() == 1)\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          },\n          \"p\": {\n            \"$pid\": {\n              \".validate\": \"$pid.matches(/^[0-9a-f]{20}$/) && newData.hasChildren(['n','f','r','t'])\",\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length <= 60\"\n              },\n              \"f\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^5[0-9]{9}$/)\"\n              },\n              \"r\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[myp]$/)\"\n              },\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"e\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"cs\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"tk\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-f]{64}$/)\"\n              },\n              \"dv\": {\n                \"$dev\": {\n                  \".validate\": \"$dev.matches(/^[0-9a-z]{16}$/) && newData.hasChildren(['t','u'])\",\n                  \"t\": {\n                    \".validate\": \"newData.isNumber() && newData.val() == now\"\n                  },\n                  \"u\": {\n                    \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20\"\n                  },\n                  \"$x\": {\n                    \".validate\": false\n                  }\n                }\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"cp\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m','w'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 120\"\n            },\n            \"w\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rx\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^[0-9a-z]{10,40}-(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','e','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"e\": {\n              \".validate\": \"newData.isString() && newData.val().length <= 16\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"fb\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','k','m'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"k\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^(o|s|t)$/)\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 600\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"gv\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','m','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 300\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"gy\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"f\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 30 && newData.val().length <= 60000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"yo\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/)\",\n            \"$r\": {\n              \".validate\": \"$r.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','n'])\",\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() == now\"\n              },\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"q\": {\n      \"$tk\": {\n        \".read\": \"$tk.length == 64\",\n        \".write\": \"$tk.length == 64\",\n        \".validate\": \"$tk.matches(/^[0-9a-f]{64}$/) && newData.hasChildren(['k','p','x','t'])\",\n        \"k\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[a-z0-9]{20,64}$/)\"\n        },\n        \"p\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)\"\n        },\n        \"s\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[a-z0-9-]{1,40}$/)\"\n        },\n        \"x\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"t\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"n\": {\n      \"$ph\": {\n        \".read\": \"$ph.length == 64\",\n        \".write\": \"$ph.length == 64\",\n        \".validate\": \"$ph.matches(/^[0-9a-f]{64}$/) && newData.hasChildren(['b','t'])\",\n        \"b\": {\n          \".validate\": \"newData.isNumber() && (newData.val() == 0 || newData.val() == 1)\"\n        },\n        \"t\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"rc\": {\n      \"$rk\": {\n        \".read\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \".write\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as'])) && (!newData.hasChild('q') || newData.hasChildren(['qn','qm']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 1 || newData.val() == 2)\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 9000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"q\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"qn\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"qm\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 100\"\n            },\n            \"fw\": {\n              \".validate\": \"newData.isNumber() && newData.val() == 1\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"cp\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m','w'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 120\"\n            },\n            \"w\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rx\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^[0-9a-z]{10,40}-(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','e','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"e\": {\n              \".validate\": \"newData.isString() && newData.val().length <= 16\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"gs\": {\n          \"$s\": {\n            \".validate\": \"$s.matches(/^[a-z0-9-]{1,40}$/) && newData.hasChildren(['t','s','j'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"s\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"j\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length <= 20000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"gc\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"rk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sq\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9]{5}[.][0-9]{5}$/)\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"kz\": {\n      \"$id\": {\n        \".read\": \"$id.length == 32\",\n        \".write\": \"$id.length == 32\",\n        \"t\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"j\": {\n          \".validate\": \"newData.isString() && newData.val().length < 600000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }\n  }\n}";
+var RULES = "{\n  \"rules\": {\n    \".read\": false,\n    \".write\": false,\n    \"g\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"ping\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"v\": {\n          \".validate\": \"newData.hasChildren(['t','j'])\",\n          \"t\": {\n            \".validate\": \"newData.isNumber()\"\n          },\n          \"j\": {\n            \".validate\": \"newData.isString() && newData.val().length < 400000\"\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"d\": {\n          \"$gun\": {\n            \".validate\": \"$gun.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)\",\n            \"$kisi\": {\n              \".validate\": \"$kisi.matches(/^([0-9]|1[01])$/)\",\n              \"$alan\": {\n                \".validate\": \"$alan.matches(/^[a-z]{2,10}$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999999\"\n              }\n            }\n          }\n        },\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as'])) && (!newData.hasChild('q') || newData.hasChildren(['qn','qm']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && newData.val() == 1\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 9000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"q\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"qn\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"qm\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 100\"\n            },\n            \"fw\": {\n              \".validate\": \"newData.isNumber() && newData.val() == 1\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"vd\": {\n          \".validate\": \"newData.hasChildren(['t','j','u'])\",\n          \"t\": {\n            \".validate\": \"newData.isNumber() && newData.val() == now\"\n          },\n          \"j\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length < 300000\"\n          },\n          \"u\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"yl\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(sy|tk|mk|pf|mf)$/)\",\n            \".indexOn\": [\n              \"t\"\n            ],\n            \"$id\": {\n              \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','b']) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as']))\",\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() == now\"\n              },\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n              },\n              \"b\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n              },\n              \"s\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 300\"\n              },\n              \"a\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n              },\n              \"at\": {\n                \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n              },\n              \"an\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n              },\n              \"as\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 3000000\"\n              },\n              \"th\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          }\n        },\n        \"yp\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 2800000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"lg\": {\n          \"cfg\": {\n            \"req\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 0 || newData.val() == 1)\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          },\n          \"p\": {\n            \"$pid\": {\n              \".validate\": \"$pid.matches(/^[0-9a-f]{20}$/) && newData.hasChildren(['n','f','r','t'])\",\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length <= 60\"\n              },\n              \"f\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^5[0-9]{9}$/)\"\n              },\n              \"r\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[myp]$/)\"\n              },\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"e\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"cs\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n              },\n              \"tk\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-f]{64}$/)\"\n              },\n              \"dv\": {\n                \"$dev\": {\n                  \".validate\": \"$dev.matches(/^[0-9a-z]{16}$/) && newData.hasChildren(['t','u'])\",\n                  \"t\": {\n                    \".validate\": \"newData.isNumber() && newData.val() == now\"\n                  },\n                  \"u\": {\n                    \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20\"\n                  },\n                  \"$x\": {\n                    \".validate\": false\n                  }\n                }\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          },\n          \"$x\": {\n            \".validate\": false\n          }\n        },\n        \"cp\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m','w'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 120\"\n            },\n            \"w\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rx\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^[0-9a-z]{10,40}-(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','e','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"e\": {\n              \".validate\": \"newData.isString() && newData.val().length <= 16\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"fb\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','k','m'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"k\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^(o|s|t)$/)\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 600\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"gv\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','m','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 300\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"gy\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"f\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 30 && newData.val().length <= 60000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"yo\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/)\",\n            \"$r\": {\n              \".validate\": \"$r.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','n'])\",\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() == now\"\n              },\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            }\n          }\n        },\n        \"pk\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-f]{16}-[0-9a-z]{4}$/)\",\n            \"h\": {\n              \".validate\": \"newData.hasChildren(['t','n','r','b'])\",\n              \"t\": {\n                \".validate\": \"newData.isNumber() && newData.val() == now\"\n              },\n              \"n\": {\n                \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n              },\n              \"r\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[myp]$/)\"\n              },\n              \"k\": {\n                \".validate\": \"newData.isString() && newData.val().length <= 10\"\n              },\n              \"b\": {\n                \".validate\": \"newData.isString() && newData.val().matches(/^[akyx]$/)\"\n              },\n              \"bt\": {\n                \".validate\": \"newData.isNumber()\"\n              },\n              \"s\": {\n                \".validate\": \"newData.isString() && newData.val().length <= 8\"\n              },\n              \"ms\": {\n                \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 999\"\n              },\n              \"$x\": {\n                \".validate\": false\n              }\n            },\n            \"u\": {\n              \"$gun\": {\n                \".validate\": \"$gun.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)\",\n                \"$bol\": {\n                  \".validate\": \"$bol.matches(/^[a-z]{2,10}$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 90000\"\n                }\n              }\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"q\": {\n      \"$tk\": {\n        \".read\": \"$tk.length == 64\",\n        \".write\": \"$tk.length == 64\",\n        \".validate\": \"$tk.matches(/^[0-9a-f]{64}$/) && newData.hasChildren(['k','p','x','t'])\",\n        \"k\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[a-z0-9]{20,64}$/)\"\n        },\n        \"p\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)\"\n        },\n        \"s\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[a-z0-9-]{1,40}$/)\"\n        },\n        \"x\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"t\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"n\": {\n      \"$ph\": {\n        \".read\": \"$ph.length == 64\",\n        \".write\": \"$ph.length == 64\",\n        \".validate\": \"$ph.matches(/^[0-9a-f]{64}$/) && newData.hasChildren(['b','t'])\",\n        \"b\": {\n          \".validate\": \"newData.isNumber() && (newData.val() == 0 || newData.val() == 1)\"\n        },\n        \"t\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"rc\": {\n      \"$rk\": {\n        \".read\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \".write\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as'])) && (!newData.hasChild('q') || newData.hasChildren(['qn','qm']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 1 || newData.val() == 2)\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 9000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"q\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"qn\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"qm\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 100\"\n            },\n            \"fw\": {\n              \".validate\": \"newData.isNumber() && newData.val() == 1\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"cp\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m','w'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 120\"\n            },\n            \"w\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rx\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^[0-9a-z]{10,40}-(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','e','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"e\": {\n              \".validate\": \"newData.isString() && newData.val().length <= 16\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"gs\": {\n          \"$s\": {\n            \".validate\": \"$s.matches(/^[a-z0-9-]{1,40}$/) && newData.hasChildren(['t','s','j'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"s\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"j\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length <= 20000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"gc\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"rk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sq\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9]{5}[.][0-9]{5}$/)\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"kz\": {\n      \"$id\": {\n        \".read\": \"$id.length == 32\",\n        \".write\": \"$id.length == 32\",\n        \"t\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"j\": {\n          \".validate\": \"newData.isString() && newData.val().length < 600000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }\n  }\n}";
 var RULES_ADD = {"gc": "    \"gc\": {\n      \"$kod\": {\n        \".read\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \".write\": \"$kod.length >= 20 && $kod.length <= 64\",\n        \"rk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sk\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{20,64}$/)\"\n        },\n        \"sq\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9]{5}[.][0-9]{5}$/)\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }", "rc": "    \"rc\": {\n      \"$rk\": {\n        \".read\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \".write\": \"$rk.matches(/^[0-9a-z]{20,64}$/)\",\n        \"c\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m']) && (!newData.hasChild('x') || newData.hasChild('r')) && (!newData.hasChild('a') || newData.hasChildren(['at','an','as'])) && (!newData.hasChild('q') || newData.hasChildren(['qn','qm']))\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 500\"\n            },\n            \"r\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"x\": {\n              \".validate\": \"newData.isNumber() && (newData.val() == 1 || newData.val() == 2)\"\n            },\n            \"a\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"at\": {\n              \".validate\": \"newData.isString() && (newData.val() == 'i' || newData.val() == 'f')\"\n            },\n            \"an\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 80\"\n            },\n            \"as\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 9000000\"\n            },\n            \"th\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 20 && newData.val().length <= 12000\"\n            },\n            \"q\": {\n              \".validate\": \"newData.isString() && newData.val().matches(/^[0-9a-z]{10,40}$/)\"\n            },\n            \"qn\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"qm\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 100\"\n            },\n            \"fw\": {\n              \".validate\": \"newData.isNumber() && newData.val() == 1\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rd\": {\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','u','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"u\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"av\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','d','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 20000\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"p\": {\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','d','y'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"d\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 10 && newData.val().length <= 1500000\"\n            },\n            \"y\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 3 && newData.val().length <= 100\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"cp\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$id\": {\n            \".validate\": \"$id.matches(/^[0-9a-z]{10,40}$/) && newData.hasChildren(['t','n','m','w'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"m\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 120\"\n            },\n            \"w\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"rx\": {\n          \".indexOn\": [\n            \"t\"\n          ],\n          \"$k\": {\n            \".validate\": \"$k.matches(/^[0-9a-z]{10,40}-(r[0-9]{4,9}|m)$/) && newData.hasChildren(['t','e','n'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"e\": {\n              \".validate\": \"newData.isString() && newData.val().length <= 16\"\n            },\n            \"n\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"gs\": {\n          \"$s\": {\n            \".validate\": \"$s.matches(/^[a-z0-9-]{1,40}$/) && newData.hasChildren(['t','s','j'])\",\n            \"t\": {\n              \".validate\": \"newData.isNumber() && newData.val() == now\"\n            },\n            \"s\": {\n              \".validate\": \"newData.isNumber() && newData.val() >= 0 && newData.val() <= 4102444800000\"\n            },\n            \"j\": {\n              \".validate\": \"newData.isString() && newData.val().length >= 2 && newData.val().length <= 20000\"\n            },\n            \"$x\": {\n              \".validate\": false\n            }\n          }\n        },\n        \"$diger\": {\n          \".validate\": false\n        }\n      }\n    }", "kz": "    \"kz\": {\n      \"$id\": {\n        \".read\": \"$id.length == 32\",\n        \".write\": \"$id.length == 32\",\n        \"t\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"j\": {\n          \".validate\": \"newData.isString() && newData.val().length < 600000\"\n        },\n        \"$x\": {\n          \".validate\": false\n        }\n      }\n    }"};
 
 var LS = (function(){
@@ -15025,12 +15063,14 @@ function bgInitUi(){
     + '<button class="tab" id="tabBY" type="button" role="tab" aria-selected="false" aria-controls="viewBY" tabindex="-1">MMA<span class="tbd" id="yrBdB" hidden></span></button>'
     + '<button class="tab" id="tabBS" type="button" aria-haspopup="dialog" aria-label="Sorgu Takip">SORGU<span class="tbd dot" hidden></span></button>'
     + '<button class="tab" id="tabBK" type="button" aria-haspopup="dialog" aria-label="Kampanyalar" hidden>Kampanyalar<span class="tbd dot" hidden></span></button>'
-    + '<button class="tab" id="tabBT" type="button" aria-haspopup="dialog">Bölge</button>';
+    + '<button class="tab" id="tabBT" type="button" aria-haspopup="dialog">Bölge</button>'
+    + '<button class="tab" id="tabBP" type="button" aria-haspopup="dialog">Panel</button>';
   if (hb) tabs.appendChild(hb);                                                 /* 34. sürüm: «Hızlı Erişim» Bölge'de de sekme sırasında */
   $('#tabBG').addEventListener('click', function(){ if (BG.tab !== 'gid') bgSetTab('gid'); });
   $('#tabBB').addEventListener('click', function(){ if (BG.tab !== 'bb') bgSetTab('bb'); });
   $('#tabBM').addEventListener('click', function(){ if (BG.tab !== 'msg') bgSetTab('msg'); });
   $('#tabBT').addEventListener('click', function(){ tgBgOpen(); });
+  $('#tabBP').addEventListener('click', pnOpen);
   $('#tabBS').addEventListener('click', sqTabGo);
   $('#tabBK').addEventListener('click', kmTabGo);
   $('#tabBY').addEventListener('click', function(){ if (BG.tab !== 'yr') bgSetTab('yr'); });
@@ -17511,7 +17551,7 @@ function hubSheetClose(force){
   var s = $('#hubSheet'), c = HUB.comp, t;
   if (!s) return;
   if (!force && hubSheetBusy()){ cxNote(HBE, 'Gönderiliyor, birkaç saniye bekle.', true); return; }
-  if (c && (c.blobOk || c.partOk) && c.aid && !c.pub){ t = hubTgt(c.tid); if (t) hubBlobDel(t, c.aid, !!c.parts); }       /* yayın tamamlanmadan kapandı: yüklenen ek yetim kalmasın */
+  if (c && (c.blobOk || c.partOk) && c.aid && !c.pub){ t = hubTgt(c.cur || c.tid); if (t) hubBlobDel(t, c.aid, !!c.parts); }       /* yayın tamamlanmadan kapandı: yüklenen ek yetim kalmasın */
   s.hidden = true; s.innerHTML = '';
   HUB.comp = null; HUB.up = null; HUB.rm = null; HB.stg = null; HB.stgBusy = false; HB.note = null;
   if (HUB.open && !force){ try { $('#hubAct').focus(); } catch(e){} }
@@ -17560,7 +17600,8 @@ function hubCompose(){
   HB.stg = null; HB.stgBusy = false; HB.note = null; HB.edit = ''; ML.auto = { t:'', n:'' }; ML.gen++;
   HUB.comp = { id:hubNewId(HUB.sd), aid:'', sref:null, blobOk:false, busy:false, tid:t.id, k:HUB.sec, sd:!!HUB.sd, ay:ay };
   hubSheetOpen('<div class="cxs-bg" data-hb="sx"></div><div class="cxs-p" role="document"><h3 class="hb-sh">' + (HUB.sd ? 'Son durum ekle' : 'Yayınla') + '</h3>'
-    + '<p class="cxs-h">' + esc(sp.n) + (BG.on ? ' · ' + esc(t.name) : '') + '. ' + (HUB.sd ? 'Güncel son durum olarak görünür. ' : '') + (BG.on ? 'Şubenin' : 'Şubedeki') + ' herkes görür, bildirim gider.</p>'
+    + '<p class="cxs-h">' + esc(sp.n) + '. ' + (HUB.sd ? 'Güncel son durum olarak görünür. ' : '') + 'Herkes görür, bildirim gider.</p>'
+    + (BG.on && hubTargets().length > 1 ? '<label class="pl-all"><input type="checkbox" id="hbAll" checked><span>Bütün şubelere gönder (' + hubTargets().length + ' şube). İşaret kalkarsa yalnız ' + esc(t.name) + '.</span></label>' : (BG.on ? '<p class="cxs-h">' + esc(t.name) + '</p>' : ''))
     + (ay ? '<span class="hb-lb" id="hbAyL">Kampanya ayı</span><div class="hb-ay" role="group" aria-labelledby="hbAyL"><button type="button" data-hb="aym" aria-label="Önceki ay">‹</button><b id="hbAy" aria-live="polite">' + esc(hubAyStr(ay)) + '</b><button type="button" data-hb="ayp" aria-label="Sonraki ay">›</button></div>' : '')
     + '<label class="hb-lb" for="hbTi">Başlık</label><input type="text" id="hbTi" class="hb-in" maxlength="' + (ay ? HB_TITLE - HB_AYLEN : HB_TITLE) + '" autocomplete="off">'
     + '<label class="hb-lb" for="hbNo">Açıklama (isteğe bağlı)</label><textarea id="hbNo" class="hb-in" rows="3" maxlength="' + HB_NOTE + '"></textarea>'
@@ -17607,29 +17648,45 @@ function hubSend(){
     + (s ? ',"a":"' + c.aid + '","at":"' + s.kind + '","an":' + JSON.stringify(s.name) + ',"as":' + Math.min(Math.floor(s.size), HB_ASMAX) + (s.kind === 'i' && s.th ? ',"th":' + JSON.stringify(s.th) : '') : '') + '}';
   c.busy = true; sb = $('#hbSend'); if (sb) sb.disabled = true;
   cxNote(HBE, s ? 'Gönderiliyor… (dosya büyükse biraz sürebilir)' : 'Gönderiliyor…', true);
-  function done(st){
-    var ok = st >= 200 && st < 300, b, what;
+  /* 38. sürüm: Bölge'de tek dokunuşla bütün şubelere (aynı yayın kimliği); gidemeyen şube tekrar denenir, giden bir daha gönderilmez */
+  var ck = $('#hbAll'), ts = BG.on && ck && ck.checked ? hubTargets() : [t], n = 0, lastSt = 0, fails = [], pushed = { n:0, g:0 }, what = c.sd ? 'Son durum eklendi.' : 'Yayınlandı.';
+  if (c.doneAid !== c.aid){ c.done = {}; c.doneAid = c.aid; }
+  function end(){
+    var b;
     if (gen !== HUB.gen) return;
     c.busy = false;
-    if (!ok){
-      if (HUB.comp === c){ b = $('#hbSend'); if (b) b.disabled = false; cxNote(HBE, st === 400 || st === 401 || st === 403 ? hubRules() : 'Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.', false); }
+    if (fails.length){
+      if (HUB.comp === c){ b = $('#hbSend'); if (b) b.disabled = false; cxNote(HBE, lastSt === 400 || lastSt === 401 || lastSt === 403 ? hubRules() : (ts.length > 1 ? (ts.length - fails.length) + '/' + ts.length + ' şubeye gitti. Gitmeyen: ' + fails.join(', ') + '. Tekrar dokun.' : 'Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.'), false); }
       return;
     }
-    key = c.tid + ':' + c.k; c.pub = true;
-    if (HUB.cmp[key] instanceof Array) HUB.cmp[key].push(c.id);                /* kendi yayınım «Yeni» görünmesin */
     hubSheetClose(true);
-    hubOwnAdd(c.tid, c.k, c.id);
-    if (c.sd) hubSt(c.tid)[c.k].prune = true;                                  /* son durum: liste gelince en yeni HB_SDKEEP kalır */
-    hubLoad(c.tid, c.k);
-    what = c.sd ? 'Son durum eklendi.' : 'Yayınlandı.';
-    hubNote(what, true);
-    hubPush(t, c.k, function(g, n){ hubNote(hubPushMsg(t, what, g, n), g === n); }, c.sd);
+    hubNote(ts.length > 1 ? what + ' ' + ts.length + ' şubeye gitti.' : what, true);
   }
-  function rec(){ xhr('PUT', t.url('/yl/' + c.k + '/' + c.id + '.json?print=silent'), body, done, 60000); }
-  if (s && !c.blobOk) hubPutBlob(t, c, s, function(st){
-    if (st >= 200 && st < 300){ c.blobOk = true; rec(); } else done(st);
-  });
-  else rec();
+  function step(){
+    var tx = ts[n++];
+    if (!tx){ end(); return; }
+    if (c.done[tx.id]){ step(); return; }
+    if (c.cur !== tx.id){ c.cur = tx.id; c.blobOk = false; c.partOk = 0; c.parts = false; }
+    function done(st){
+      var ok = st >= 200 && st < 300;
+      if (gen !== HUB.gen) return;
+      if (!ok){ lastSt = st; fails.push(tx.name); step(); return; }
+      c.done[tx.id] = true; c.pub = true;
+      key = tx.id + ':' + c.k;
+      if (HUB.cmp[key] instanceof Array) HUB.cmp[key].push(c.id);              /* kendi yayınım «Yeni» görünmesin */
+      hubOwnAdd(tx.id, c.k, c.id);
+      if (c.sd) hubSt(tx.id)[c.k].prune = true;                                /* son durum: liste gelince en yeni HB_SDKEEP kalır */
+      hubLoad(tx.id, c.k);
+      hubPush(tx, c.k, function(g, m){ if (ts.length === 1) hubNote(hubPushMsg(tx, what, g, m), g === m); }, c.sd);
+      step();
+    }
+    function rec(){ xhr('PUT', tx.url('/yl/' + c.k + '/' + c.id + '.json?print=silent'), body, done, 60000); }
+    if (s && !c.blobOk) hubPutBlob(tx, c, s, function(st){
+      if (st >= 200 && st < 300){ c.blobOk = true; rec(); } else done(st);
+    });
+    else rec();
+  }
+  step();
 }
 
 /* ---------- 36. sürüm: Tüm Bölge Geneli (Gidişat ▸ «Bölge») ----------
@@ -31863,6 +31920,319 @@ function fbInit(){
 
 
 /* ---------- başlat ---------- */
+/* ================= 38. sürüm — Bölge kontrol paneli: kim okudu, kim ne kadar hangi bölümde, kimin bildirimi açık =================
+   Şube telefonu yazar:  g/<kod>/pk/<kişi özeti>-<cihaz>/h = { t, n, r: m|y|p, k: okundu anahtarı, b: a(açık)|k(kapalı)|y(hiç açmadı)|x(kurulamıyor), bt, s: sessiz saat, ms: sessiz sohbet sayısı }
+                         g/<kod>/pk/<…>/u/<gün>/<bölüm> = saniye (yalnız uygulama ekrandayken ve son 2 dakikada dokunulmuşken sayılır; 30 günden eskisi silinir).
+   Bölge okur; okundu bilgisi eskiden beri tutulan yo/ kaydıdır. */
+var PK_STEP = 5, PK_KEEP = 30;
+var PK_SEC = { giris:'Satış girişi', gidisat:'Gidişat', mma:'MMA', sira:'Bölge sırası', kart:'Kartlar', mesaj:'Mesajlar', sorgu:'Sorgu', kazanc:'Kazanç', kampanya:'Kampanyalar', fiyat:'Fiyat listesi', vardiya:'Vardiya', istek:'Çalışma isteği', hizli:'Hızlı erişim', diger:'Diğer' };
+var PK = { touch:Date.now(), dirty:false, id:'', n:0, b:'', sent:0, pruned:false };
+function pkDay(t){ var d = new Date(t || Date.now()); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function pkWho(){
+  var n, r, dev;
+  if (BG.on || PRV || !E.cfg) return null;
+  n = String(chMe() || '').replace(/[\u0000-\u001f]+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 40);
+  if (!n) return null;
+  r = LG.sess ? LG.sess.r : csMode(); if (r !== 'm' && r !== 'y') r = 'p';
+  dev = LS.get('gk_pkd');
+  if (!/^[0-9a-z]{4}$/.test(dev || '')){ dev = (Math.random().toString(36) + '0000').slice(2, 6); LS.set('gk_pkd', dev); }
+  return { n:n, r:r, id:sha256hex('gk-pk:' + n.toLocaleUpperCase('tr-TR')).slice(0, 16) + '-' + dev };
+}
+function pkSec(){
+  var c = document.documentElement.classList;
+  if (c.contains('sqopen')) return 'sorgu';
+  if (c.contains('chopen')) return 'mesaj';
+  if (c.contains('kzopen')) return 'kazanc';
+  if (HUB.open){
+    if (HUB.page === 'cs') return 'istek';
+    if (HUB.page !== 'sec') return 'hizli';
+    if (HUB.sec === 'pf' || HUB.sec === 'mf') return 'fiyat';
+    if (HUB.sec === 'vd') return 'vardiya';
+    return HUB.sec === 'sy' || HUB.sec === 'tk' || HUB.sec === 'mk' ? 'kampanya' : 'diger';
+  }
+  if (TAB === 'gir' || TAB === 'gun') return 'giris';
+  if (TAB === 'gid') return GVIEW === 'yorum' ? 'mma' : (GVIEW === 'bolge' ? 'sira' : 'gidisat');
+  return 'kart';
+}
+function pkBell(){
+  var p;
+  if (pushSupport()) return 'x';
+  p = pushPerm();
+  if (p === 'denied') return 'k';
+  if (p === 'granted') return PF.push ? 'a' : 'k';
+  return 'y';
+}
+function pkStore(who){
+  var s = jget('gk_pku', null);
+  if (!s || typeof s !== 'object' || s.id !== who.id || !s.d || typeof s.d !== 'object') s = { id:who.id, d:{} };
+  return s;
+}
+function pkHead(who){
+  var b = pkBell(), o = jget('gk_pkb', null), ms = 0, k, q = '';
+  if (!o || o.b !== b){ o = { b:b, t:Date.now() }; jset('gk_pkb', o); }
+  try { dlLoad(); for (k in DL.m) if (DL.m.hasOwnProperty(k) && dlMuted(k)) ms++; } catch(e){}
+  try { if (PF.qs && PF.qa !== PF.qb) q = PF.qa + '-' + PF.qb; } catch(e2){}
+  PK.b = b; PK.sent = Date.now();
+  xhr('PUT', base() + '/pk/' + who.id + '/h.json?print=silent', JSON.stringify({ t:{ '.sv':'timestamp' }, n:who.n, r:who.r, k:yoKey() || '', b:b, bt:o.t, s:String(q).slice(0, 8), ms:Math.min(ms, 999) }), function(){});
+}
+function pkFlush(who){
+  var s = pkStore(who), day = pkDay(), old = pkDay(Date.now() - PK_KEEP * 86400000), k;
+  for (k in s.d) if (s.d.hasOwnProperty(k) && k < old){ delete s.d[k]; xhr('PUT', base() + '/pk/' + who.id + '/u/' + k + '.json?print=silent', 'null', function(){}); }
+  jset('gk_pku', s);
+  if (PK.dirty && s.d[day]){ PK.dirty = false; xhr('PUT', base() + '/pk/' + who.id + '/u/' + day + '.json?print=silent', JSON.stringify(s.d[day]), function(st){ if (!(st >= 200 && st < 300)) PK.dirty = true; }); }
+}
+function pkTick(){
+  var who, s, day, sec;
+  if (document.hidden) return;
+  who = pkWho(); if (!who) return;
+  if (Date.now() - PK.touch < 120000){
+    s = pkStore(who); day = pkDay(); sec = pkSec();
+    if (!s.d[day]) s.d[day] = {};
+    s.d[day][sec] = Math.min(86400, (+s.d[day][sec] || 0) + PK_STEP);
+    jset('gk_pku', s); PK.dirty = true;
+  }
+  if (++PK.n % 12 === 0){ pkHead(who); pkFlush(who); }
+  else if (PK.b && pkBell() !== PK.b) pkHead(who);                            /* bildirim açıldı / kapandı: hemen haber */
+}
+function pkBoot(){
+  function touch(){ PK.touch = Date.now(); }
+  ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function(ev){ window.addEventListener(ev, touch, { passive:true, capture:true }); });
+  document.addEventListener('visibilitychange', function(){ var who = pkWho(); if (!who) return; if (document.hidden) pkFlush(who); else { touch(); pkHead(who); } });
+  setTimeout(function(){ var who = pkWho(); if (who) pkHead(who); }, 4000);
+  setInterval(pkTick, PK_STEP * 1000);
+}
+
+/* ---------- Bölge tarafı ---------- */
+var PN = { tab:'oku', d:{}, got:0, want:0, sel:'', per:1, tm:0, busy:false, sig:'' };
+var PN_K = { sy:'Yarışma', tk:'Çalışan', mk:'Müşteri', pf:'Fiyat listesi' };
+var PN_R = { m:'Müdür', y:'Müdür yrd.', p:'İletişim Dan.' };
+var PN_B = { a:'Açık', k:'Kapalı', y:'Hiç açmadı', x:'Kurulamıyor' };
+function pnOpen(){
+  var ov = $('#pnov');
+  if (!ov){
+    ov = el('div'); ov.id = 'pnov'; ov.hidden = true;
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Kontrol paneli');
+    ov.innerHTML = '<div class="tgov-h"><b>Kontrol paneli</b><button type="button" class="tgov-x" data-pn="x" aria-label="Kapat">×</button></div><div class="tgov-b"><div class="pn-w" id="pnW"></div></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', pnClick);
+    window.addEventListener('resize', function(){ if (!ov.hidden) pnDraw(); });
+    document.addEventListener('keydown', function(e){ if (!ov.hidden && (e.key === 'Escape' || e.keyCode === 27)) pnClose(); });
+  }
+  ov.hidden = false; document.documentElement.classList.add('tgov-on');
+  pnDraw(); pnLoad();
+  clearInterval(PN.tm); PN.tm = setInterval(function(){ if (!document.hidden) pnLoad(); }, 30000);
+}
+function pnClose(){ var ov = $('#pnov'); if (ov) ov.hidden = true; clearInterval(PN.tm); document.documentElement.classList.remove('tgov-on'); }
+function pnLoad(){
+  var list = BG.list.filter(function(x){ return x.k; });
+  if (PN.busy && Date.now() - PN.t0 < 45000) return;
+  PN.busy = true; PN.t0 = Date.now(); PN.got = 0; PN.want = list.length;
+  if (!list.length){ PN.busy = false; pnDraw(); return; }
+  list.forEach(function(it){
+    var o = { pk:{}, yo:{}, yl:{}, err:false }, left = 2 + 4;
+    function end(){
+      if (--left) return;
+      if (!o.err || !PN.d[it.s]) PN.d[it.s] = o;
+      if (++PN.got >= PN.want){ PN.busy = false; pnDraw(); }
+    }
+    function get(path, set){ xhr('GET', bgUrl(it, path), null, function(st, j){ if (st === 200) set(j && typeof j === 'object' ? j : {}); else o.err = true; end(); }); }
+    get('/pk.json', function(j){ o.pk = j; });
+    get('/yo.json', function(j){ o.yo = j; });
+    ['sy', 'tk', 'mk', 'pf'].forEach(function(k){ get('/yl/' + k + '.json?orderBy=%22%24key%22&limitToLast=8', function(j){ o.yl[k] = j; }); });
+  });
+}
+function pnUp(s){ return String(s || '').toLocaleUpperCase('tr-TR').replace(/\s+/g, ' ').replace(/^ | $/g, ''); }
+/* kişiler: Excel'deki İletişim Danışmanları + uygulamayı açmış herkes (aynı kişinin iki telefonu birleşir) */
+function pnPeople(){
+  var out = [], now = Date.now(), from = pkDay(now - (PN.per - 1) * 86400000), today = pkDay(now);
+  BG.list.forEach(function(it){
+    var d = PN.d[it.s], by = {}, ro = [], nm = bgName(it.s);
+    function get(n){ var key = pnUp(n), p = by[key]; if (!p){ p = by[key] = { slug:it.s, store:nm, n:n, r:'p', keys:{}, last:0, b:'', bt:0, sec:{}, tot:0, td:0 }; out.push(p); } return p; }
+    if (!d) return;
+    try { ro = yoRoster({ id:it.s }); } catch(e){}
+    ro.forEach(function(x){ get(x[1]).keys[x[0]] = 1; });
+    Object.keys(d.pk || {}).forEach(function(id){
+      var rec = d.pk[id], h = rec && rec.h, p, u;
+      if (!h || typeof h.n !== 'string') return;
+      p = get(h.n);
+      if (h.k && h.k !== 'm') p.keys[h.k] = 1;
+      if (h.t > p.last){ p.last = h.t; p.b = PN_B[h.b] ? h.b : ''; p.bt = +h.bt || 0; p.r = PN_R[h.r] ? h.r : 'p'; }
+      u = rec.u || {};
+      Object.keys(u).forEach(function(day){
+        Object.keys(u[day] || {}).forEach(function(s){
+          var v = +u[day][s] || 0;
+          if (day >= from){ p.sec[s] = (p.sec[s] || 0) + v; p.tot += v; }
+          if (day === today) p.td += v;
+        });
+      });
+    });
+  });
+  return out;
+}
+/* yayınlar: aynı başlıkla aynı gün şubelere giden kayıtlar tek satır */
+function pnPubs(){
+  var map = {}, out = [];
+  BG.list.forEach(function(it){
+    var d = PN.d[it.s];
+    if (!d) return;
+    Object.keys(PN_K).forEach(function(k){
+      var l = d.yl[k] || {};
+      Object.keys(l).forEach(function(id){
+        var x = l[id], key, p;
+        if (!x || typeof x.b !== 'string' || hubIsSd(id)) return;
+        key = k + '|' + x.b + '|' + pkDay(x.t);
+        p = map[key];
+        if (!p){ p = map[key] = { key:key, k:k, b:x.b, t:x.t, ids:{} }; out.push(p); }
+        p.ids[it.s] = id; if (x.t > p.t) p.t = x.t;
+      });
+    });
+  });
+  out.sort(function(a, b){ return b.t - a.t; });
+  return out.slice(0, 12);
+}
+function pnRead(pub, person){
+  var d = PN.d[person.slug], r, k, n;
+  if (!d || !pub.ids[person.slug]) return null;                                /* bu yayın o şubeye gitmedi */
+  r = (d.yo || {})[pub.ids[person.slug]] || {};
+  for (k in person.keys) if (r[k]) return true;
+  n = pnUp(person.n);
+  for (k in r) if (r[k] && pnUp(r[k].n) === n) return true;
+  return false;
+}
+function pnSplit(pub, people){
+  var yes = [], no = [];
+  people.forEach(function(p){ var v = pnRead(pub, p); if (v === true) yes.push(p); else if (v === false) no.push(p); });
+  return { yes:yes, no:no };
+}
+function pnAgo(t){
+  var m;
+  if (!t) return 'hiç görülmedi';
+  m = Math.floor((Date.now() - t) / 60000);
+  if (m < 3) return 'şu an açık';
+  if (m < 60) return m + ' dk önce';
+  if (m < 1440) return Math.floor(m / 60) + ' sa önce';
+  return Math.floor(m / 1440) + ' gün önce';
+}
+function pnDur(s){ var m = Math.round(s / 60); return !s ? '0 dk' : (m < 1 ? '1 dk’dan az' : (m < 60 ? m + ' dk' : Math.floor(m / 60) + ' sa ' + (m % 60) + ' dk')); }
+function pnTop(sec){ var best = '', v = 0, s; for (s in sec) if (sec[s] > v){ v = sec[s]; best = s; } return PK_SEC[best] || '—'; }
+function pnRow(p, right, cls){
+  return '<div class="pn-r"><div class="pn-rl"><b>' + esc(p.n) + '</b><span>' + esc(p.store) + ' · ' + PN_R[p.r] + ' · ' + esc(pnAgo(p.last)) + '</span></div>' + (right ? '<em class="' + (cls || '') + '">' + esc(right) + '</em>' : '') + '</div>';
+}
+function pnCard(n, t, cls){ return '<div class="pn-c ' + (cls || '') + '"><b>' + esc(n) + '</b><span>' + esc(t) + '</span></div>'; }
+function pnChips(list, cur, attr){
+  return '<div class="pn-ch">' + list.map(function(x){ return '<button type="button" class="bgchip' + (x[0] === cur ? ' on' : '') + '" data-pn="' + attr + '" data-v="' + esc(x[0]) + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>';
+}
+function pnDm(p){ return RC.rk ? tpDm(dmIdOf(p.n, p.slug)) : ''; }
+function pnHat(){ var o = jget('gk_pnh', null); return o && typeof o === 'object' ? o : {}; }
+function pnReadHTML(people, pubs){
+  var pub = null, sp, i, sent;
+  if (!pubs.length) return '<p class="pn-e">Henüz yayın yok.</p>';
+  for (i = 0; i < pubs.length; i++) if (pubs[i].key === PN.sel) pub = pubs[i];
+  if (!pub) pub = pubs[0];
+  PN.sel = pub.key;
+  sp = pnSplit(pub, people);
+  sent = Date.now() - (pnHat()[pub.key] || 0) < 1800000;
+  return '<select class="pn-sel" id="pnSel" aria-label="Yayın seç">' + pubs.map(function(x){ return '<option value="' + esc(x.key) + '"' + (x === pub ? ' selected' : '') + '>' + esc(PN_K[x.k] + ' · ' + x.b) + '</option>'; }).join('') + '</select>'
+    + '<div class="pn-cs">' + pnCard(sp.no.length, 'okumadı', 'bad') + pnCard(sp.yes.length, 'okudu', 'good') + '</div>'
+    + (sp.no.length ? '<button type="button" class="pn-btn" data-pn="hat"' + (sent || !RC.rk ? ' disabled' : '') + '>' + (sent ? 'Hatırlatma gönderildi ✓' : 'Okumayanlara hatırlat (' + sp.no.length + ')') + '</button><p class="pn-h" id="pnMsg" role="status"></p>' : '')
+    + (sp.no.length ? '<h4>Okumayanlar</h4>' + sp.no.map(function(p){ return pnRow(p, 'Okumadı', 'bad'); }).join('') : '<p class="pn-e">Herkes okudu ✓</p>')
+    + (sp.yes.length ? '<h4>Okuyanlar</h4>' + sp.yes.map(function(p){ return pnRow(p, 'Okudu', 'good'); }).join('') : '');
+}
+function pnBars(people){
+  var sum = {}, tot = 0, keys, max;
+  people.forEach(function(p){ var s; for (s in p.sec){ sum[s] = (sum[s] || 0) + p.sec[s]; tot += p.sec[s]; } });
+  keys = Object.keys(sum).filter(function(s){ return PK_SEC[s]; }).sort(function(a, b){ return sum[b] - sum[a]; });
+  if (!tot) return '<p class="pn-e">Bu süre için kullanım kaydı yok.</p>';
+  max = sum[keys[0]];
+  return keys.map(function(s){ return '<div class="pn-bar"><div><b>' + PK_SEC[s] + '</b><span>' + pnDur(sum[s]) + ' · %' + Math.round(sum[s] / tot * 100) + '</span></div><i><s style="width:' + Math.max(2, Math.round(sum[s] / max * 100)) + '%"></s></i></div>'; }).join('');
+}
+function pnUseHTML(people){
+  var l = people.filter(function(p){ return p.tot > 0; }).sort(function(a, b){ return b.tot - a.tot; }), z = people.length - l.length;
+  return pnChips([['1', 'Bugün'], ['7', '7 gün'], ['30', '30 gün']], String(PN.per), 'per') + '<h4>Bölümlere göre süre</h4>' + pnBars(people)
+    + '<h4>Kişi kişi</h4>' + l.map(function(p){ return pnRow(p, pnDur(p.tot) + ' · ' + pnTop(p.sec)); }).join('')
+    + (z ? '<p class="pn-h">' + z + ' kişide bu süre için kayıt yok.</p>' : '');
+}
+function pnBellHTML(people){
+  var c = { a:0, k:0, y:0, x:0, '':0 }, chg, off;
+  people.forEach(function(p){ c[p.b]++; });
+  chg = people.filter(function(p){ return p.b && Date.now() - p.bt < 7 * 86400000; }).sort(function(a, b){ return b.bt - a.bt; }).slice(0, 8);
+  off = people.filter(function(p){ return p.b && p.b !== 'a'; });
+  return '<div class="pn-cs">' + pnCard(c.a, 'açık', 'good') + pnCard(c.k, 'kapalı', 'bad') + pnCard(c.y + c.x, 'hiç açmadı', 'warn') + pnCard(c[''], 'bilgi yok') + '</div>'
+    + (off.length ? '<h4>Bildirimi açık olmayanlar</h4>' + off.map(function(p){ return pnRow(p, PN_B[p.b], p.b === 'k' ? 'bad' : 'warn'); }).join('') : '')
+    + (chg.length ? '<h4>Son değişiklikler</h4>' + chg.map(function(p){ return pnRow(p, (p.b === 'a' ? 'Açtı' : PN_B[p.b]) + ' · ' + pnAgo(p.bt).replace('şu an açık', 'şimdi'), p.b === 'a' ? 'good' : 'bad'); }).join('') : '')
+    + '<p class="pn-h">«Bilgi yok»: uygulamayı güncellemeden sonra henüz açmamış.</p>';
+}
+function pnPubHTML(people, pubs){
+  return '<div class="pn-pb">' + [['sy', 'Yarışma'], ['tk', 'Çalışan kampanyası'], ['mk', 'Müşteri kampanyası'], ['pf', 'Fiyat listesi']].map(function(x){ return '<button type="button" class="pn-btn" data-pn="pub" data-v="' + x[0] + '">+ ' + x[1] + '</button>'; }).join('') + '</div>'
+    + '<p class="pn-h">Yayın bütün şubelere gider.</p>'
+    + (pubs.length ? '<h4>Son yayınlar</h4>' + pubs.map(function(x){ var s = pnSplit(x, people); return '<button type="button" class="pn-r pn-go" data-pn="go" data-v="' + esc(x.key) + '"><div class="pn-rl"><b>' + esc(x.b) + '</b><span>' + PN_K[x.k] + ' · ' + esc(hubWhen(x.t)) + ' · ' + Object.keys(x.ids).length + ' şube</span></div><em>' + s.yes.length + '/' + (s.yes.length + s.no.length) + ' okudu</em></button>'; }).join('') : '');
+}
+function pnWebHTML(people, pubs){
+  var un = {}, on = 0, off = 0, td = 0, tdn = 0, rows;
+  pubs.slice(0, 5).forEach(function(x){ pnSplit(x, people).no.forEach(function(p){ var k = p.slug + '|' + pnUp(p.n); un[k] = (un[k] || 0) + 1; }); });
+  people.forEach(function(p){ if (p.last && Date.now() - p.last < 180000) on++; if (p.b && p.b !== 'a') off++; if (p.td){ td += p.td; tdn++; } });
+  rows = people.slice().sort(function(a, b){ return b.last - a.last; }).map(function(p){
+    var u = un[p.slug + '|' + pnUp(p.n)] || 0;
+    return '<tr><th scope="row">' + esc(p.n) + '</th><td>' + esc(p.store) + '</td><td>' + PN_R[p.r] + '</td><td>' + esc(pnAgo(p.last)) + '</td><td class="' + (u ? 'bad' : '') + '">' + (u || '✓') + '</td><td>' + pnDur(p.td) + '</td><td>' + esc(pnTop(p.sec)) + '</td><td class="' + (p.b === 'a' ? 'good' : (p.b ? 'bad' : '')) + '">' + (PN_B[p.b] || '—') + '</td></tr>';
+  }).join('');
+  return '<div class="pn-cs">' + pnCard(on, 'şu an uygulamada', 'good') + pnCard(Object.keys(un).length, 'okunmamış yayını olan', 'bad') + pnCard(off, 'bildirimi açık değil', 'warn') + pnCard(tdn ? pnDur(td / tdn) : '0 dk', 'bugün ortalama süre') + '</div>'
+    + '<div class="pn-g"><section><h4>Kişiler</h4><div class="pn-tw"><table class="pn-t"><thead><tr><th>Ad</th><th>Şube</th><th>Görev</th><th>Son görülme</th><th>Okunmayan</th><th>Bugün</th><th>En çok</th><th>Bildirim</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>'
+    + '<aside><h4>Yayınla</h4>' + pnPubHTML(people, pubs.slice(0, 5)) + '<h4>Bölümlere göre süre</h4>' + pnChips([['1', 'Bugün'], ['7', '7 gün'], ['30', '30 gün']], String(PN.per), 'per') + pnBars(people) + '</aside></div>'
+    + (pubs.length ? '<section class="pn-oku"><h4>Kim okudu</h4>' + pnReadHTML(people, pubs) + '</section>' : '');
+}
+function pnDraw(){
+  var w = $('#pnW'), ov = $('#pnov'), people, pubs, h, wide = window.innerWidth >= 900, any = false, s, sc, y;
+  if (!w || !ov || ov.hidden) return;
+  if (!Object.keys(PN.d).length){ w.className = 'pn-w'; w.innerHTML = '<p class="pn-e">' + (BG.list.some(function(x){ return x.k; }) ? (PN.busy ? 'Yükleniyor…' : 'Veri alınamadı. İnterneti kontrol edin.') : 'Bölge bağlantısı yok.') + '</p>'; return; }
+  people = pnPeople(); pubs = pnPubs();
+  for (s in PN.d) if (Object.keys(PN.d[s].pk || {}).length) any = true;
+  h = any ? '' : '<p class="pn-warn">Henüz kullanım kaydı yok. Firebase kuralı yapıştırılmalı ve telefonlar uygulamayı bir kez açmalı.</p>';
+  if (wide) h += pnWebHTML(people, pubs);
+  else h += pnChips([['oku', 'Okuma'], ['kul', 'Kullanım'], ['bil', 'Bildirim'], ['yay', 'Yayınla']], PN.tab, 'tab')
+    + (PN.tab === 'oku' ? pnReadHTML(people, pubs) : (PN.tab === 'kul' ? pnUseHTML(people) : (PN.tab === 'bil' ? pnBellHTML(people) : pnPubHTML(people, pubs))));
+  if (document.activeElement && document.activeElement.id === 'pnSel') return;  /* açık seçim listesi yenilemede kapanmasın */
+  sc = $('.tgov-b', ov); y = sc.scrollTop;
+  w.className = 'pn-w' + (wide ? ' wide' : ''); w.innerHTML = h; sc.scrollTop = y;
+  s = $('#pnSel', w);
+  if (s) s.addEventListener('change', function(){ PN.sel = s.value; s.blur(); pnDraw(); });
+}
+function pnRemind(){
+  var pubs = pnPubs(), pub = null, i, no, left, ok = 0, st = pnHat(), b = $('#pnov [data-pn="hat"]');
+  for (i = 0; i < pubs.length; i++) if (pubs[i].key === PN.sel) pub = pubs[i];
+  if (!pub || !RC.rk) return;
+  no = pnSplit(pub, pnPeople()).no; left = no.length;
+  if (!left) return;
+  if (b){ b.disabled = true; b.textContent = 'Gönderiliyor…'; }
+  no.forEach(function(p){
+    ntfySend('Perakende Satış Yöneticisi', 'Okumadığın bir yayın var: «' + String(pub.b).slice(0, 60) + '». Uygulamayı açıp bakar mısın?', function(g){
+      var m;
+      if (g) ok++;
+      if (--left) return;
+      if (ok){ st[pub.key] = Date.now(); jset('gk_pnh', st); }
+      pnDraw(); m = $('#pnMsg'); if (m) m.textContent = ok === no.length ? ok + ' kişiye gönderildi. Bildirimi kapalı olanlara ulaşmaz.' : ok + ' kişiye gitti, ' + (no.length - ok) + ' kişiye gitmedi.';
+    }, false, pnDm(p));
+  });
+}
+function pnPublish(k){
+  var t = hubTargets()[0];
+  if (!t) return;
+  pnClose(); hubOpen();
+  HUB.tid = t.id; HUB.page = 'sec'; HUB.sec = k; HUB.sd = false; hubEnsure(false); hubRender();
+  if (k !== 'pf') hubCompose();                                                /* fiyat listesi: bölümdeki «Excel yükle» */
+}
+function pnClick(e){
+  var n = e.target, a, v;
+  while (n && n !== this && !n.getAttribute('data-pn')) n = n.parentNode;
+  if (!n || n === this) return;
+  a = n.getAttribute('data-pn'); v = n.getAttribute('data-v');
+  if (a === 'x') pnClose();
+  else if (a === 'tab'){ PN.tab = v; pnDraw(); }
+  else if (a === 'per'){ PN.per = +v || 1; pnDraw(); }
+  else if (a === 'go'){ PN.sel = v; PN.tab = 'oku'; pnDraw(); if (window.innerWidth >= 900){ var s = $('.pn-oku', this); if (s) s.scrollIntoView(); } }
+  else if (a === 'hat') pnRemind();
+  else if (a === 'pub') pnPublish(v);
+}
+
 function init(){
   loadSnap(); SNAP.t = V.meta.stamp || 0; setData(V);
   $('#defs').innerHTML = defsHTML();
@@ -31898,6 +32268,7 @@ function init(){
   funBoot();
   lgBoot();
   apvSync();
+  pkBoot();
 }
 init();
 })();
