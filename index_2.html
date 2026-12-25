@@ -12247,6 +12247,7 @@ function pushTopics(){
     tp = bgSelfTopic(); if (tp) t.push(tp);
     tp = rcTopic(); if (tp) t.push(tp);
     tp = mdTopic(); if (tp) t.push(tp);
+    tp = tpDm(dmMyId()); if (tp) t.push(tp);                                  /* bana özel: özel mesaj, arama, etiketleme */
     t.push(tpLgb());                                                          /* müdür giriş istekleri */
     return t;
   }
@@ -12255,6 +12256,7 @@ function pushTopics(){
   if (LG.sess && (LG.sess.r === 'm' || LG.sess.r === 'y')) t.push(tpMgr(E.cfg.k));   /* müdür / yardımcı: ek kanal; personel ve oturumsuz cihaz dinlemez */
   tp = rcTopic(); if (tp) t.push(tp);
   tp = mdTopic(); if (tp) t.push(tp);
+  tp = tpDm(dmMyId()); if (tp) t.push(tp);                                    /* bana özel: özel mesaj, arama, etiketleme */
   if (LG.sess && LG.sess.r === 'm'){ if (LG.sess.s) t.push(tpLgq(LG.sess.s)); t.push(tpLgs(LG.sess.p)); }   /* müdür: şubesinin giriş istekleri + kendi 2. telefon isteği */
   peers = pushPeers();
   return t.length + peers.length <= PUSH_MAX ? t.concat(peers) : t;
@@ -19364,8 +19366,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 113;
-var FUN_VER = 34;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 114;
+var FUN_VER = 35;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
