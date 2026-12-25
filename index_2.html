@@ -10174,7 +10174,7 @@ function prefAct(act, b){
       PF.ntfy = true; prefSave();                      /* yalnızca "bu telefonda kurulum denendi" işareti; göndermeyi etkilemez */
       if (okl) okl.hidden = false;
       sheetMsg('', true);
-    });
+    }, false, RELAY ? tpTest() : '');                   /* aracı açıkken deneme yalnız bu telefona (genel konu bütün şubeye giderdi) */
     return true;
   }
   return false;
@@ -12239,6 +12239,12 @@ function pushPeers(){                                                         /*
 }
 /* bu telefonun dinleyeceği konular: şube uygulamasında kendi mağazası (genel + müdürden gelen + çalışan arkadaşlarından gelen);
    Bölge ekranında kapatılmamış şubelerin genel ve "yukarı" konuları + yalnızca bu telefona giden deneme konusu */
+/* yalnız BU telefonun dinlediği deneme konusu: «Test bildirimi» şubedeki başkalarına gitmesin */
+function tpTest(){
+  var id = LS.get('gk_tid');
+  if (!id){ id = sha256hex('gk-tid:' + Date.now() + ':' + Math.random() + ':' + Math.random()).slice(0, 32); LS.set('gk_tid', id); }
+  return tpHash('gk-test:' + id);
+}
 function pushReady(){ return BG.on ? BG.list.some(function(x){ return !!x.k; }) : !!E.cfg; }
 function pushTopics(){
   var t = [], tp, peers;
@@ -12252,7 +12258,7 @@ function pushTopics(){
     return t;
   }
   tp = ntfyTopic(); if (!tp) return [];
-  t.push(tp); t.push(tpDown(E.cfg.k));
+  t.push(tp); t.push(tpDown(E.cfg.k)); t.push(tpTest());
   if (LG.sess && (LG.sess.r === 'm' || LG.sess.r === 'y')) t.push(tpMgr(E.cfg.k));   /* müdür / yardımcı: ek kanal; personel ve oturumsuz cihaz dinlemez */
   tp = rcTopic(); if (tp) t.push(tp);
   tp = mdTopic(); if (tp) t.push(tp);
@@ -12361,7 +12367,7 @@ function pushTest(){
     if (e){ pushMsg(pushErr(e), false); return; }
     ntfySend(BG.on ? 'Bölge' : ntfyName(), 'Deneme bildirimi: bu telefona geldiyse hazırsın.', function(ok){
       pushMsg(ok ? 'Gönderildi. Telefonu kilitle; birkaç saniye içinde bildirim gelmeli.' : 'Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.', ok);
-    }, false, BG.on ? bgSelfTopic() : '');
+    }, false, BG.on ? bgSelfTopic() : tpTest());
   });
 }
 function pushRefresh(){
@@ -13442,7 +13448,7 @@ function gvBzSend(){
         okN++;
         var r = GV.bz.rows[it.s] = GV.bz.rows[it.s] || { gv:{}, gy:{}, ok:true };
         r.gv[id] = { t:Date.now(), m:m, n:'Bölge müdürü' };
-        ntfySend('Bölge müdürü', 'Yeni görev var. Uygulamada Giriş sekmesinin üstünde.', null, false, tpMgr(it.k));
+        ntfySend('Perakende Satış Yöneticisi', 'Yeni görev var. Uygulamada Giriş sekmesinin üstünde.', null, false, tpMgr(it.k));
       } else if (st === 400 || st === 401 || st === 403) rules++; else bad++;
       if (--left) return;
       if (okN === list.length){ gvBzMsg(okN + ' şubeye gönderildi. Müdürlere bildirim gitti.', true); if (ta) ta.value = ''; }
@@ -14531,7 +14537,7 @@ function bbRemind(){
   BB.sending = true; bbHatBtn();
   st = bbHatGet();
   list.forEach(function(it){
-    ntfySend('Bölge müdürü', 'Excel henüz yüklenmemiş. Uygulamada «Excel yükle» ile son durum raporunu yükler misin?', function(ok){
+    ntfySend('Perakende Satış Yöneticisi', 'Excel henüz yüklenmemiş. Uygulamada «Excel yükle» ile son durum raporunu yükler misin?', function(ok){
       if (ok){ okN++; st[it.s] = Date.now(); }
       if (--left) return;
       BB.sending = false;
@@ -19366,8 +19372,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 114;
-var FUN_VER = 35;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 115;
+var FUN_VER = 36;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
