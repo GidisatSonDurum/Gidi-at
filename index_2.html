@@ -10009,8 +10009,8 @@ function ntfySend(title, msg, cb, beacon, topic, ctag){
 function ntfyNote(p, k, old){
   if (!E.cfg) return;                                /* mağazaya bağlı HER cihaz haber gönderir; kimsenin ayar açması gerekmez */
   var o = E.np[p] || (E.np[p] = {});
-  if (!o[k]) o[k] = { b: old || 0 };                 /* 20 sn penceresindeki İLK önceki değer */
-  if (!E.npT) E.npT = setTimeout(function(){ ntfyFlush(false); }, 20000);   /* 20 sn içindeki girişler tek bildirim */
+  if (!o[k]) o[k] = { b: old || 0 };                 /* 2 dk penceresindeki İLK önceki değer */
+  if (!E.npT) E.npT = setTimeout(function(){ ntfyFlush(false); }, 120000);   /* 2 dk içindeki girişler tek bildirim (uygulama kapanırsa hemen gider) */
 }
 function ntfyFlush(beacon){
   var np = E.np, parts = [], p, t, msg, nm, me;
@@ -19364,8 +19364,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 111;
-var FUN_VER = 32;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 112;
+var FUN_VER = 33;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -23162,9 +23162,9 @@ function rcBadge(){
 /* ----- yazma ----- */
 function tpRc(rk, slug){ return tpHash('gk-rc:' + rk + ':' + slug); }
 function rcTopic(){ var s = rcSlug(); return RC.rk && s && PF.rcb !== false ? tpRc(RC.rk, s) : ''; }   /* bu telefonun dinleyeceği Bölge sohbeti konusu */
-function rcPush(){                                                              /* mesajın metni YOK; art arda yazılanlar 30 sn'de tek bildirim */
+function rcPush(){                                                              /* mesajın metni YOK; art arda yazılanlar 5 dk'da tek bildirim */
   var who = rcMe(), now = Date.now(), t = [], s0 = rcSlug(), me;
-  if (!RC.rk || !who || now - RC.lastPush < 30000) return;
+  if (!RC.rk || !who || now - RC.lastPush < 300000) return;
   RC.lastPush = now;
   rcSlugs().forEach(function(x){ if (x !== s0) t.push(tpRc(RC.rk, x)); });      /* kendi şubesi hariç her şube */
   if (!BG.on){

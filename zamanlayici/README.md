@@ -3,12 +3,11 @@
 GitHub Actions saatte 18 kez (yuvarlak olmayan dakikalarda) `zamanlayici.js` çalıştırır; gerektiğinde ntfy ile bildirim gönderir.
 GitHub tetiklemeleri seyrek gelebildiği için gün sonu özetinin penceresi 3 saattir (gece yarısını geçmez).
 
-- Saatlik iki hatırlatma (şubedeki herkese): her saat başı «MMA oylaması…», 10 dakika sonra «Google yorumu…».
-  Cadde 09–20 (Pazar 11–19), AVM 10–22.
+- İki hatırlatma (şubedeki herkese): 12:00 ve 17:00 «MMA oylaması…», 14:10 ve 18:10 «Google yorumu…».
   GitHub tetiklemeleri seyrek gelebildiği için bu hatırlatmalar önümüzdeki 4 saat için ntfy'ye «şu saatte ilet» diye bırakılır
   (`delay`); ntfy saatinde iletir. Bırakılmış bir hatırlatma geri alınamaz: `saatlik: false` yapılsa bile en çok 4 saat içinde giden olabilir.
 - «Son durum raporunu yükle» (yalnız müdür ve müdür yardımcısına, o gün yükleme yapılmadıysa):
-  açılışta bir kez; yükleme saati (Cadde 10:30, Pazar 12:00, AVM 11:30) geçince kapanışa kadar 15 dakikada bir.
+  açılışta bir kez; yükleme saati (Cadde 10:30, Pazar 12:00, AVM 11:30) geçince kapanışa kadar saatte bir.
 - Gün sonu özeti: mağaza kapandıktan 15 dakika sonra o mağazanın herkesine (Cadde 20:15, Pazar 19:15, AVM 22:15),
   22:20'de bölge müdürüne 8 şubenin tek mesajı.
 

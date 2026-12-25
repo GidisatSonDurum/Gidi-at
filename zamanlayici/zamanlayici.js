@@ -3,12 +3,12 @@
 /* Gidişat zamanlayıcı — GitHub Actions her 5 dakikada bir çalıştırır, ntfy ile bildirim gönderir.
 
    Ne yapar (her çalışmada, şu anki saate göre):
-     1) Saatlik iki hatırlatma — şubedeki herkese:  hh:00  «MMA oylaması …»   hh:10  «Google yorumu …»
-        Cadde 09–20 (Pazar 11–19), AVM 10–22 (saat başları dâhil: Cadde 24, Pazar 18, AVM 26 bildirim).
+     1) Saatlik iki hatırlatma — şubedeki herkese:  12:00 ve 17:00  «MMA oylaması …»   14:10 ve 18:10  «Google yorumu …»
+        Günde toplam 4 bildirim.
         GitHub zamanlayıcısı seyrek çalışabildiği için (ilk gün ~2 saatte bir) bu iletiler saatini beklemeden, önümüzdeki 4 saatlik dilimler
         ntfy'ye «şu saatte ilet» (delay) diye bırakılır; ntfy saatinde iletir. Saati yeni gelmiş dilim (≤12 dk) hemen gönderilir, daha eskisi atlanır.
      2) «Son durum raporunu yükle» — yalnızca müdür ve müdür yardımcısına, yalnız o gün yükleme YAPILMADIYSA:
-        açılışta bir kez, yükleme saati geçince kapanışa kadar her 15 dakikada bir.
+        açılışta bir kez, yükleme saati geçince kapanışa kadar saatte bir.
         Yükleme saati: Cadde 10:30 (Pazar 12:00), AVM 11:30.
      3) Gün sonu özeti — şube çalışanlarına (mağaza kapanışından 15 dk sonra) ve bölge müdürüne (22:20): metin uygulamanın «Bugün» ekranındaki
         kutulardan kurulur. Başsız tarayıcı gerektirdiği için ayrı dosyada (gunsonu.js) çalışır; bu dosya yalnız «şimdi gönderilecek bir özet var mı?» diye bakar
@@ -30,7 +30,9 @@ const PLAN_AHEAD = 4 * 60 * MIN;  /* saatlik hatırlatmalar bu kadar önceden nt
 const PLAN_MAX = 90;              /* bir çalışmada en çok bu kadar yeni plan (ntfy hız sınırına takılmamak için; kalanı sonraki çalışmada) */
 const PLAN_LEAD = 20 * 1000;      /* ntfy gecikmeli iletiyi en az 10 sn ilerisine kabul eder; bundan yakın dilimler hemen gönderilir */
 const REM_GRACE = 7 * MIN;         /* 15 dakikalık hatırlatma dilimi: en geç +7 dk */
-const REM_STEP = 15 * MIN;
+const REM_STEP = 60 * MIN;       /* yükleme hatırlatması saatte bir */
+const NUDGE_A_AT = [12 * 60, 17 * 60];            /* MMA hatırlatması: günde iki kez */
+const NUDGE_B_AT = [14 * 60 + 10, 18 * 60 + 10];  /* Google yorumu: günde iki kez */
 const SUM_AFTER = 15 * MIN;        /* gün sonu özeti: mağaza kapanışından 15 dk sonra */
 const SUM_GRACE = 180 * MIN;       /* en geç üç saat sonra (gece yarısını geçmez): GitHub zamanlayıcısı seyrek çalışabildiği için geniş tutuldu */
 const BOLGE_AT = 22 * 60 + 20;     /* bölge özeti: 22:20 (en geç kapanan AVM 22:00) */
@@ -206,11 +208,9 @@ Ntfy.prototype.once = async function(topic, title, text, tag, sinceMs){
 /* saatlik iki hatırlatma */
 function nudgeSlots(store, now){
   const p = profile(store.tur, now), d0 = dayStartMs(now), out = [];
-  for (let h = p.open / 60; h <= p.close / 60; h++) {
-    out.push({ at: d0 + h * 60 * MIN, text: NUDGE_A, id: 'A' + h });
-    out.push({ at: d0 + (h * 60 + 10) * MIN, text: NUDGE_B, id: 'B' + h });
-  }
-  return out;
+  const add = function(list, text, k){ list.forEach(function(m){ if (m >= p.open && m <= p.close + 10) out.push({ at: d0 + m * MIN, text: text, id: k + Math.floor(m / 60) }); }); };
+  add(NUDGE_A_AT, NUDGE_A, 'A'); add(NUDGE_B_AT, NUDGE_B, 'B');
+  return out.sort(function(x, y){ return x.at - y.at; });
 }
 /* bu dilim konuda var mı (gönderilmiş ya da bırakılmış)?  ileti saati dilimin başı (planlı) ya da en geç +NUDGE_GRACE (gecikmeli hemen gönderim) */
 function slotHave(lst, x){
@@ -228,7 +228,7 @@ function dueReminder(store, now){
     return { at: open, text: 'Günlük son durum raporunu saat ' + hhmm(p.dead) + '\'a kadar yüklemeyi unutma.' };
   if (now >= dead && now <= close + REM_GRACE) {
     const n = Math.floor((now - dead) / REM_STEP), at = dead + n * REM_STEP;
-    if (at <= close && now < at + REM_GRACE)
+    if (at <= close && now < at + REM_STEP)      /* zamanlayıcı seyrek çalışsa da o saatin hatırlatması atlanmaz; once() ikinciyi engeller */
       return { at: at, text: 'Günlük son durum raporu henüz yüklenmedi (' + hhmm(p.dead) + '\'a kadardı). Lütfen yükle.' };
   }
   return null;
