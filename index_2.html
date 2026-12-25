@@ -852,7 +852,7 @@ body[data-tab="krt"] .tabpill{background:linear-gradient(90deg,#E5435F,#C42343);
 .toast .av img{display:block;width:100%;height:100%;object-fit:cover}
 .toast .tt{flex:1 1 0;min-width:0;margin:0 10px}
 .toast .tt b{display:block;font-size:calc(14px*var(--fz,1));font-weight:850;color:var(--ink)}
-.toast .tt span{display:block;margin-top:1px;font-size:calc(12px*var(--fz,1));color:var(--ink2)}
+.toast .tt span{display:block;margin-top:1px;font-size:calc(12px*var(--fz,1));color:var(--ink2);white-space:pre-line}
 .toast .tx3{flex:none;font-size:calc(11.5px*var(--fz,1));font-weight:700;color:var(--muted)}
 
 
@@ -8904,6 +8904,7 @@ var FIT_NAMES = '.pname, .bn .bt b, .nm b, .nm i, .th span.nm';
 var FIT_NUMS = '.bc .bl, .bc .bp';
 var FIT_CELLS = '.tc b, .tbg b';
 var FIT_BOX = '#tabs .tab, .brow .bh, .cav:not(.big)';
+var KM_TABS = '#tabs .tab';
 function txtW(e){                                                       /* öğenin yalnız kendi yazı düğümlerinin genişliği (içindeki simge/rozet sayılmaz) */
   var n = e.firstChild, g = document.createRange(), l = 1e9, r = -1e9, q;
   for (; n; n = n.nextSibling){
@@ -8933,11 +8934,13 @@ function fitAll(){
   Array.prototype.forEach.call(document.querySelectorAll('.t .tl, .t .tv, .tx .txn, .tx .txv, .tx .txs, .t .ts'), fitOne);
   try { fitShrink(FIT_NAMES, 0.74); fitShrink(FIT_NUMS, 0.72); fitShrink(FIT_CELLS, 0.72, true); fitShrink(FIT_BOX, 0.72, false, true); kmFit(); if (document.querySelector('#tabs .tab[style*="font-size"]')) movePill(true); } catch(e){}   /* sekme yazısı küçüldüyse seçili sekme hapı yeniden hizalanır */
 }
-function kmFit(){                                                        /* «Kampanyalar» sekmesi en küçük yazıda bile sığmıyorsa (en dar ekran + en büyük yazı) gizlenir; yol Hızlı erişimde durur */
-  var h = document.documentElement, k = $('#tabKm'), b = $('#tabBK'), x = k && !k.hidden ? k : (b && !b.hidden ? b : null), had = h.classList.contains('kmfit');
-  if (!x){ if (had) h.classList.remove('kmfit'); return; }
-  if (had){ h.classList.remove('kmfit'); fitShrink(FIT_BOX, 0.72, false, true); }      /* gizliyken ölçülemez: görünür yap, yeniden uydur, yeniden ölç */
-  if (x.offsetWidth && x.scrollWidth > x.clientWidth + 1){ h.classList.add('kmfit'); fitShrink(FIT_BOX, 0.72, false, true); movePill(true); }
+function kmFit(){                                                        /* «Kampanyalar» sekmesi görünürken sekme yazıları yeniden uydurulur; en küçük yazıda bile sığmıyorsa (en dar ekran + en büyük yazı) sekme gizlenir, yol Hızlı erişimde durur. Bölge'de fitAll yalnız kartları uydurur, sekmeleri bu işlev uydurur */
+  var h = document.documentElement, k = $('#tabKm'), b = $('#tabBK'), x = k && !k.hidden ? k : (b && !b.hidden ? b : null), had = h.classList.contains('kmfit'), now;
+  if (!x){ if (had){ h.classList.remove('kmfit'); fitShrink(KM_TABS, 0.72, false, true); movePill(true); } return; }
+  if (had) h.classList.remove('kmfit');                                          /* gizliyken ölçülemez: görünür yap, uydur, yeniden ölç */
+  fitShrink(KM_TABS, 0.72, false, true);
+  if (x.offsetWidth && x.scrollWidth > x.clientWidth + 1){ h.classList.add('kmfit'); fitShrink(KM_TABS, 0.72, false, true); }
+  movePill(true);
 }
 function fitSoon(){ clearTimeout(FIT_T); FIT_T = setTimeout(fitAll, 90); }
 var FIT_W = window.innerWidth;                                          /* yalnız GENİŞLİK değişince yeniden ölç (adres çubuğunun inip çıkması yüksekliği değiştirir, ölçümü gerektirmez) */
@@ -9204,10 +9207,10 @@ function gidTabGo(){                                                         /* 
    Yalın düzende MMA'dan sonra, Bölge ekranında MMA ile «Bölge» arasında. Sorgu Takip'i açar (Hızlı erişimdeki kutuyla aynı ekran; «Bölge» düğmesi gibi bir katman açar).
    Kimde görünür: Sorgu Takip kutusuyla aynı kişilerde: Bölge'de her zaman; mağaza cihazında Bölge sorgu bağlantısını kurduktan sonra (yalnız Yalın düzende; öbür düzende kutu Hızlı erişimde).
    Yeni sorgu verisi gelince sekmede küçük nokta çıkar; Sorgu Takip açılınca söner. */
-/* ===== 31. sürüm: «Kampanyalar» üst sekmesi (SORGU'nun yanında) =====
+/* ===== 32. sürüm: «Kampanyalar» üst sekmesi (SORGU'nun yanında) =====
    Dokununca Hızlı erişim doğrudan Kampanyalar sayfasında açılır: üstte üç başlık (Yarışmalar | Çalışan | Müşteri). Yeni olan tür, yoksa içeriği olan ilk tür seçili gelir.
    Geri okuyla doğrudan kapanır (Hızlı erişim ana sayfasına uğramaz). Bayrak kapalıyken sekme hiç görünmez ve hiçbir şeyi değiştirmez. */
-var FEAT_KMPTAB = false;
+var FEAT_KMPTAB = true;
 function kmTabOn(){
   var ts, i, j, k, L;
   if (!FEAT_KMPTAB || !yalin()) return false;
@@ -9251,7 +9254,7 @@ function kmTabSync(){
     if (d) d.hidden = !(x[1] && nw);
     b.setAttribute('aria-label', 'Kampanyalar' + (x[1] && nw ? ', yeni var' : ''));
   });
-  if (ch){ try { movePill(true); segAlign(); fitSoon(); } catch(e){} }                  /* sekme belirince yazı ölçüsü yeniden uydurulur */
+  if (ch){ try { movePill(true); segAlign(); fitSoon(); kmFit(); } catch(e){} }         /* sekme belirince yazı ölçüsü yeniden uydurulur (Bölge'de fitSoon sekmelere bakmaz: kmFit doğrudan) */
 }
 function sqTabGo(){ try { sqOpen(); } catch(e){} }
 function sqTabSync(){
@@ -9820,7 +9823,7 @@ function showToast(av, title, sub, onTap, photo){
   t.innerHTML = '<span class="av' + (photo ? ' ph' : '') + '">' + (photo ? phImg(photo) : esc(av)) + '</span><span class="tt"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span><span class="tx3">şimdi</span>';
   t.style.top = (mbTopH() + 8) + 'px';
   t.hidden = false;
-  clearTimeout(E.tt); E.tt = setTimeout(hideToast, 5200);
+  clearTimeout(E.tt); E.tt = setTimeout(hideToast, 5200 + Math.min(3, Math.max(0, String(sub).split('\n').length - 2)) * 1000);   /* alt alta satır çoksa okuma süresi uzar */
 }
 function hideToast(){ var t = $('#toast'); if (t) t.hidden = true; E.ttTap = null; clearTimeout(E.tt); }
 
@@ -9868,36 +9871,46 @@ function valList(p, ks, max){
   });
   return l.length > max ? l.slice(0, max).join(', ') + ' +' + (l.length - max) : l.join(', ');
 }
-/* 31. sürüm — bildirimin ALT SATIRI ne girildiğini TÜRÜYLE söyler (tür adı giriş ekranındaki başlıktır): «Sorgu: 3 adet TFŞ, 2 adet SOL», «Aktivasyon: 1 adet Fiber», «Terminal: 2 adet iPhone».
-   «Aksesuar ve VAS» türünde kalem adı zaten «Aksesuar toplam 6.000 TL» / «VAS toplam 1.200 TL» diye açıktır; tür başlığı eklenmez.
-   Kazanç, ücret ya da telefon numarası yazılmaz (yalnız adet ve tutar toplamı). Eksilen kalem «(düzeltildi)», fazla kalem «+N» ile kısalır. sep: türler arası ayraç. */
+/* 32. sürüm — GİRİLEN ADETLER ALT ALTA: her tür kendi satırında, «kalem adı + güncel rakam» (kalem adları giriş ekranındaki gibi kısa).
+   «TFŞ sorgu 1» / «Post 1» / «Aksesuar 1.000 TL · 3 adet» / «SP 1 · AKG 1 · EGYG 1» (sıra: Sorgu, Aktivasyon, Aksesuar, Terminal). Aksesuar tutarı ile adedi tek satırda, VAS ayrı satırda.
+   Sorgu kalemlerine «sorgu» eklenir (TFŞ, SOL tek başına satış gibi okunmasın). Kazanç, ücret ya da telefon numarası yazılmaz (yalnız adet ve tutar toplamı).
+   Eksilen kalem «(düzeltildi)», fazla kalem son satırda «+N» ile kısalır. Dönüş: satır dizisi (telefon bildirimi ve uyarı satırları «\n» ile birleştirir). */
 var NTF_NOKIND = 'Aksesuar ve VAS';
-function valKinds(p, ks, max, sep){
-  var gs = [], n = 0, out = [], left;
-  GROUPS.forEach(function(gr){
-    var it = [];
+var NTF_KISA = { tfs:'TFŞ sorgu', sol:'SOL sorgu', post:'Post', prep:'Prep+Rahat', sprbox:'Superbox' };
+var NB = '\u00a0';                                                              /* kalem adı, rakam ve birimi aynı satırda kalsın: dar ekranda yalnız « · » yerinden bölünür */
+var NTF_SIRA = ['Sorgu', 'Aktivasyon', 'Aksesuar ve VAS', 'Terminal'];            /* bildirimde tür sırası, istenen örnekteki gibi: Sorgu, Aktivasyon, Aksesuar, Terminal; tanınmayan türler sonda */
+function ntfGroups(){
+  return GROUPS.map(function(g, i){ var k = NTF_SIRA.indexOf(g.n); return { g:g, o:(k < 0 ? 99 : k), i:i }; })
+    .sort(function(a, b){ return a.o - b.o || a.i - b.i; })
+    .map(function(x){ return x.g; });
+}
+function valLines(p, ks, max){
+  var out = [], n = 0, left = max;
+  ntfGroups().forEach(function(gr){
+    var it = [], aks = '', adet = '', vas = '', nok = gr.n === NTF_NOKIND;
     gr.f.forEach(function(a){
-      var o = ks[a.k], b, v;
+      var o = ks[a.k], b, v, d;
       if (!o) return;
       b = o.b || 0; v = gv(p, a.k);
       if (v === b) return;
-      it.push(ntfVal(p, a.k) + (v < b ? ' (düzeltildi)' : ''));
+      n++;
+      if (left-- <= 0) return;                                              /* sınırı aşan kalemler yalnız «+N» diye sayılır */
+      d = v < b ? ' (düzeltildi)' : '';
+      if (nok && a.k === 'aksadet') adet = fInt(v) + NB + 'adet' + d;
+      else if (nok && a.k === 'vas') vas = 'VAS' + NB + fTL2(v) + NB + 'TL' + d;
+      else if (nok && a.k === 'aks') aks = 'Aksesuar' + NB + fTL2(v) + NB + 'TL' + d;
+      else it.push((NTF_KISA[a.k] || NTF_AD[a.k] || a.ad) + NB + (a.u === 'tl' ? fTL2(v) + NB + 'TL' : fInt(v)) + d);
     });
-    if (it.length) gs.push({ n:gr.n, l:it });
+    if (aks || adet) out.push(aks ? aks + (adet ? ' · ' + adet : '') : 'Aksesuar' + NB + adet);
+    if (vas) out.push(vas);
+    if (it.length) out.push(it.join(' · '));
   });
-  gs.forEach(function(g){ n += g.l.length; });
-  left = max;
-  gs.forEach(function(g){
-    var take = g.l.slice(0, Math.max(0, left));
-    if (!take.length) return;
-    left -= take.length;
-    out.push((g.n === NTF_NOKIND ? '' : g.n + ': ') + take.join(', '));
-  });
-  return out.join(sep || ' · ') + (n > max ? ' +' + (n - max) : '');
+  if (n > max && out.length) out[out.length - 1] += ' +' + (n - max);
+  return out;
 }
 function valKindNames(ps, nb){                                                  /* birden çok kişi girince alt satır: hangi türlerde giriş var */
   var out = [];
-  GROUPS.forEach(function(gr){
+  ntfGroups().forEach(function(gr){
     var hit = ps.some(function(p){ return gr.f.some(function(a){ var o = nb[p] ? nb[p][a.k] : null; return o && gv(p, a.k) !== (o.b || 0); }); });
     if (hit) out.push(gr.n);
   });
@@ -9909,7 +9922,7 @@ function remShow(){
   for (p = 0; p < NP; p++) if (nb[p] && valList(p, nb[p], 9)) ps.push(p);     /* alanların hepsi eski değerine dönmüşse o kişi için uyarı yok */
   if (!ps.length) return;
   if (ps.length === 1){
-    nm = V.kisiler[ps[0]].adT; title = nm + ' veri girdi'; sub = valKinds(ps[0], nb[ps[0]], 4, ' · '); av = iniOf(nm); pho = phFind(phTh(''), nm);
+    nm = V.kisiler[ps[0]].adT; title = nm + ' veri girdi'; sub = valLines(ps[0], nb[ps[0]], 12).join('\n'); av = iniOf(nm); pho = phFind(phTh(''), nm);
   } else {
     title = ps.length + ' kişi veri girdi';
     sub = ps.slice(0, 2).map(function(q){ return V.kisiler[q].adT; }).join(', ') + (ps.length > 2 ? ' ve ' + (ps.length - 2) + ' kişi daha' : '');
@@ -10005,12 +10018,12 @@ function ntfyFlush(beacon){
   if (!E.cfg) return;
   for (p = 0; p < NP; p++){
     if (!np[p]) continue;
-    t = valKinds(p, np[p], 4, '; ');
-    if (t) parts.push(V.kisiler[p].adT + ': ' + t);                          /* yazıp geri alınan alan için bildirim yok */
+    t = valLines(p, np[p], 12);
+    if (t.length) parts.push(V.kisiler[p].adT + '\n' + t.join('\n'));      /* yazıp geri alınan alan için bildirim yok; ad üstte, girilenler alt alta */
   }
   if (!parts.length) return;
   if (parts.length > 3) parts = parts.slice(0, 3).concat('+' + (parts.length - 3) + ' kişi daha');
-  msg = parts.join(' · '); nm = ntfyName(); me = chMe();
+  msg = parts.join('\n\n'); nm = ntfyName(); me = chMe();                  /* kişiler arasında bir boş satır */
   if (tpNamed() && me){ ntfySend(nm, msg, null, beacon, tpFrom(E.cfg.k, me)); ntfySend(nm, msg, null, beacon, tpUp(E.cfg.k)); }   /* giren kendi girişinin bildirimini almaz: «yazan» konusunu yalnız arkadaşları dinler, müdür «yukarı» konusunu dinler */
   else ntfySend(nm, msg, null, beacon);                                        /* büyük şube ya da adı seçilmemiş cihaz: eski yol (şubenin genel konusu) */
 }
@@ -12628,6 +12641,7 @@ function bgByDist(x, y){ return x.d - y.d; }
 function bgFitIn(root){ var els = root.querySelectorAll(BG_FSEL), i; for (i = 0; i < els.length; i++) fitOne(els[i]); }
 function bgFitAll(){
   var els = document.querySelectorAll(BG_FSEL), vis = [], a = [], i, vh = window.innerHeight || 800, k = 0, gen;
+  try { kmFit(); } catch(e){}                                                 /* üst sekmeler (Kampanyalar dahil) kartlardan bağımsız, her sığdırmada ölçülür */
   clearTimeout(BG_FIT.tm); BG_FIT.tm = 0; gen = ++BG_FIT.gen;
   BG.fk = bgFitKey();
   for (i = 0; i < els.length; i++) if (els[i].offsetWidth) vis.push(els[i]);
@@ -19350,8 +19364,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 110;
-var FUN_VER = 31;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 111;
+var FUN_VER = 32;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
