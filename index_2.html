@@ -14,6 +14,40 @@
 <link rel="manifest" id="mf">
 <title>Şube Gidişat</title>
 <script>
+/* Sağlık bekçisi · erken kulak: ana betik yüklenmeden önceki hataları da yakalar. Hiçbir şey yazmaz, göndermez, ağa çıkmaz.
+   Ana betik açılınca window.__hq.sink'i bağlar ve kuyruğu boşaltır. Adrese ?bekci=0 eklenirse tamamen kapalıdır. */
+(function(){
+  var H = window.__hq = { q:[], sink:null, n:0, on:true }, busy = false;
+  try { if (/[?&]bekci=0(?=[&#]|$)/.test(String(location.search))){ H.on = false; return; } } catch(e){}
+  function fileOf(f){ try { f = String(f || '').split('#')[0].split('?')[0]; return f.slice(f.lastIndexOf('/') + 1).slice(0, 40); } catch(e){ return ''; } }
+  function put(m, w){
+    var ev;
+    if (busy || H.n >= 60) return;
+    busy = true;
+    try {
+      H.n++;
+      ev = { m:String(m).replace(/^Uncaught\s+/, '').slice(0, 300), w:String(w || '').slice(0, 80) };
+      if (H.sink) H.sink(ev); else if (H.q.length < 40) H.q.push(ev);
+    } catch(e){}
+    busy = false;
+  }
+  window.addEventListener('error', function(e){
+    try {
+      if (!e || (e.target && e.target !== window && e.target.nodeType)) return;                    /* resim / betik yükleme hataları değil, yalnız betik hataları */
+      if (typeof e.message !== 'string' || !e.message) return;
+      put(e.message, fileOf(e.filename) + (e.lineno ? ':' + e.lineno + (e.colno ? ':' + e.colno : '') : ''));
+    } catch(x){}
+  });
+  window.addEventListener('unhandledrejection', function(e){
+    try {
+      var r = e && e.reason, m = '';
+      if (r && typeof r === 'object' && typeof r.message === 'string') m = r.message; else if (typeof r === 'string') m = r;
+      if (m) put(m, 'söz');
+    } catch(x){}
+  });
+})();
+</script>
+<script>
 /* Önizleme (yalnız bakmak için): link «…&onizle=m» (müdür) ya da «…&onizle=p» (personel). Gerçek veriler okunur; HİÇBİR ŞEY yazılmaz, bildirim gitmez. */
 var PRV = (function(){ var m = /[?&]onizle=(m|p)(?=[&#]|$)/.exec(String(location.search)); return m ? m[1] : ''; })();
 (function(){
@@ -5346,6 +5380,13 @@ html[data-theme="light"] .dn-ok{border-color:rgba(10,128,86,.4);background:rgba(
 @media (min-width:900px){
   .dn-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:18px}
 }
+/* ===== Sağlık bekçisi (Kontrol paneli ▸ Sağlık) · kartlar ve başlıklar Denetim'in .dn-* sınıflarını kullanır ===== */
+.hq-g{min-width:0;margin:0 0 10px}
+.hq-gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0;margin:10px 2px 6px}
+.hq-gh b{min-width:0;font-size:calc(13.5px*var(--fz,1));font-weight:800;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.hq-gh small{min-width:0;font-size:calc(11.5px*var(--fz,1));line-height:1.35;color:var(--ink2);overflow-wrap:anywhere}
+.hq-sg{min-width:0;margin:0 0 4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:calc(11px*var(--fz,1));line-height:1.35;color:var(--ink2);overflow-wrap:anywhere;word-break:break-all}
+.hq-nb{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -15523,6 +15564,7 @@ function bgInit(){
   apvSync();
   setTimeout(function(){ bgEkRun(false); }, 2500);                               /* 31. sürüm: eksik şubeler kendiliğinden tamamlanır */
   dnBoot();
+  hqBoot();
   setInterval(function(){ bgTick(false); }, 15000);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) bgTick(true); });
   window.addEventListener('online', function(){ bgTick(true); });
@@ -17094,7 +17136,7 @@ function hubProbe(t, done){
   });
   if (BG.on) xhr('GET', t.url('/fb.json?shallow=true'), null, function(st, j){                      /* 29. sürüm: geri bildirim kimlikleri (yalnız Bölge) */
     var a, f = fbSt(t.id);
-    if (gen === HUB.gen){ f.got = true; if (st === 200){ a = hubKeys(j); f.n = a.length; f.ids = a.slice(0, 200); } }
+    if (gen === HUB.gen){ f.got = true; if (st === 200){ a = hubKeys(j).filter(function(id){ return id.slice(0, 2) !== 'zz'; }); f.n = a.length; f.ids = a.slice(0, 200); } }
     fin();
   });
 }
@@ -19885,8 +19927,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 120;
-var FUN_VER = 41;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 121;
+var FUN_VER = 42;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -32252,12 +32294,12 @@ function fbLoad(t){
   var f = fbSt(t.id), gen = HUB.gen, ks;
   if (f.busy) return;
   f.busy = true; ks = f.ids.slice(0, FB_LIST).join(',');
-  xhr('GET', t.url('/fb.json?orderBy=%22t%22&limitToLast=' + FB_LIST), null, function(st, j){
+  xhr('GET', t.url('/fb.json?orderBy=%22%24key%22&endAt=%22zy%22&limitToLast=' + FB_LIST), null, function(st, j){
     var id, o, a = [];
     if (gen !== HUB.gen) return;
     f.busy = false;
     if (st === 200){
-      if (j && typeof j === 'object') for (id in j) if (j.hasOwnProperty(id)){ o = fbOk(id, j[id]); if (o) a.push(o); }
+      if (j && typeof j === 'object') for (id in j) if (j.hasOwnProperty(id) && id.slice(0, 2) !== 'zz'){ o = fbOk(id, j[id]); if (o) a.push(o); }
       a.sort(function(x, y){ return y.t - x.t; });
       f.items = a; f.ls = ks; f.err = '';
     } else f.err = st === 400 || st === 401 || st === 403 ? 'rules' : 'net';
@@ -32404,6 +32446,7 @@ function pkTick(){
     s.d[day][sec] = Math.min(86400, (+s.d[day][sec] || 0) + PK_STEP);
     jset('gk_pku', s); PK.dirty = true;
   }
+  try { hqPkTick(who); } catch(e){}                                              /* 42. sürüm: sağlık sayaçları */
   if (++PK.n % 12 === 0){ pkHead(who); pkFlush(who); }
   else if (PK.b && pkBell() !== PK.b) pkHead(who);                            /* bildirim açıldı / kapandı: hemen haber */
 }
@@ -32432,10 +32475,10 @@ function pnOpen(){
     document.addEventListener('keydown', function(e){ if (!ov.hidden && (e.key === 'Escape' || e.keyCode === 27)) pnClose(); });
   }
   ov.hidden = false; document.documentElement.classList.add('tgov-on');
-  pnDraw(); pnLoad(); dnLoad(false);
-  clearInterval(PN.tm); PN.tm = setInterval(function(){ if (!document.hidden){ pnLoad(); dnLoad(false); } }, 30000);
+  pnDraw(); pnLoad(); dnLoad(false); hqLoadRemote(false);
+  clearInterval(PN.tm); PN.tm = setInterval(function(){ if (!document.hidden){ pnLoad(); dnLoad(false); hqLoadRemote(false); } }, 30000);
 }
-function pnClose(){ var ov = $('#pnov'); if (ov) ov.hidden = true; clearInterval(PN.tm); document.documentElement.classList.remove('tgov-on'); dnClose(); }
+function pnClose(){ var ov = $('#pnov'); if (ov) ov.hidden = true; clearInterval(PN.tm); document.documentElement.classList.remove('tgov-on'); dnClose(); hqClose(); }
 function pnLoad(){
   var list = BG.list.filter(function(x){ return x.k; });
   if (PN.busy && Date.now() - PN.t0 < 45000) return;
@@ -32473,7 +32516,9 @@ function pnPeople(){
       u = rec.u || {};
       Object.keys(u).forEach(function(day){
         Object.keys(u[day] || {}).forEach(function(s){
-          var v = +u[day][s] || 0;
+          var v;
+          if (s.charAt(0) === 'z') return;                                      /* 42. sürüm: zsurum / zhata / ztasma süre değil */
+          v = +u[day][s] || 0;
           if (day >= from){ p.sec[s] = (p.sec[s] || 0) + v; p.tot += v; }
           if (day === today) p.td += v;
         });
@@ -32596,7 +32641,7 @@ function pnWebHTML(people, pubs){
 function pnDraw(){
   var w = $('#pnW'), ov = $('#pnov'), people = null, pubs = null, h = '', wide = window.innerWidth >= 900, any = false, s, sc, y, none, msg, nouse;
   if (!w || !ov || ov.hidden) return;
-  if (document.activeElement && (document.activeElement.id === 'pnSel' || document.activeElement.id === 'dnQ')) return;  /* açık seçim listesi ve yazılan soru yenilemede bozulmasın */
+  if (document.activeElement && (document.activeElement.id === 'pnSel' || document.activeElement.id === 'dnQ' || document.activeElement.id === 'hqTa')) return;  /* açık seçim listesi ve yazılan soru yenilemede bozulmasın */
   none = !Object.keys(PN.d).length;
   msg = '<p class="pn-e">' + (BG.list.some(function(x){ return x.k; }) ? (PN.busy ? 'Yükleniyor…' : 'Veri alınamadı. İnterneti kontrol edin.') : 'Bölge bağlantısı yok.') + '</p>';
   if (!none){
@@ -32604,10 +32649,11 @@ function pnDraw(){
     for (s in PN.d) if (Object.keys(PN.d[s].pk || {}).length) any = true;
   }
   nouse = any ? '' : '<p class="pn-warn">Henüz kullanım kaydı yok. Firebase kuralı yapıştırılmalı ve telefonlar uygulamayı bir kez açmalı.</p>';
-  if (wide) h = dnHTML() + (none ? msg : nouse + pnWebHTML(people, pubs));
+  if (wide) h = dnHTML() + hqHTML() + (none ? msg : nouse + pnWebHTML(people, pubs));
   else {
-    h = pnChips([['den', 'Denetim'], ['oku', 'Okuma'], ['kul', 'Kullanım'], ['bil', 'Bildirim'], ['yay', 'Yayınla']], PN.tab, 'tab');
+    h = pnChips([['den', 'Denetim'], ['sag', 'Sağlık'], ['oku', 'Okuma'], ['kul', 'Kullanım'], ['bil', 'Bildirim'], ['yay', 'Yayınla']], PN.tab, 'tab');
     if (PN.tab === 'den') h += dnHTML();
+    else if (PN.tab === 'sag') h += hqHTML();
     else if (none) h += msg;
     else h += nouse + (PN.tab === 'oku' ? pnReadHTML(people, pubs) : (PN.tab === 'kul' ? pnUseHTML(people) : (PN.tab === 'bil' ? pnBellHTML(people) : pnPubHTML(people, pubs))));
   }
@@ -32616,6 +32662,7 @@ function pnDraw(){
   s = $('#pnSel', w);
   if (s) s.addEventListener('change', function(){ PN.sel = s.value; s.blur(); pnDraw(); });
   dnWire(w);
+  if (wide || PN.tab === 'sag') hqMark();                                       /* ekranda gösterilen sağlık sorunları «görüldü» olur */
   if (wide || PN.tab === 'den') dnMark();                                       /* ekranda gösterilen işaretler «görüldü» olur; Panel sekmesindeki nokta söner */
   dnDot();
 }
@@ -32656,6 +32703,7 @@ function pnClick(e){
   else if (a === 'hat') pnRemind();
   else if (a === 'pub') pnPublish(v);
   else if (a.charAt(0) === 'd' && a.charAt(1) === 'n') dnClick(a, v);
+  else if (a.charAt(0) === 'h' && a.charAt(1) === 'q') hqClick(a, v);
 }
 
 function init(){
@@ -34088,7 +34136,7 @@ function dnMark(){                                                            /*
   for (i = 0; i < r.flags.length; i++) if (seen.indexOf(r.flags[i].id) < 0){ seen.push(r.flags[i].id); ch = true; }
   if (ch) jset(DN_SEEN, seen.slice(-300));
 }
-function dnDot(){ var e = $('#dnDot'); if (e) e.hidden = !dnNew(); }
+function dnDot(){ var e = $('#dnDot'); if (e) e.hidden = !(dnNew() || hqNewN()); }
 
 /* ----- veri: ayın başından (ya da 8 gün önceden) bugüne tek sorgu; sonra yalnız dün ve bugün ----- */
 function dnFrom(today){ var m1 = today.slice(0, 8) + '01', b = dnAddDays(today, -8); return m1 < b ? m1 : b; }
@@ -34255,6 +34303,935 @@ function dnClick(a, v){
 }
 function dnClose(){ DN.fresh = {}; DN.msg = ''; DN.ta = ''; dnDot(); }
 /*DNU-END*/
+/*HQ-CORE-BEGIN*/
+/* ===== Sağlık bekçisi çekirdeği (ücretsiz, cihaz içi): hata / taşma kaydı, gürültü süzgeci, özet ve kopyalanacak rapor ===== */
+var HQ_MAX = 30, HQ_KEEP_MS = 7 * 86400000, HQ_DAY_MS = 86400000;
+var HQ_NOISE = [
+  /ResizeObserver loop/i, /^Script error\.?$/i,
+  /Failed to fetch/i, /Load failed/i, /NetworkError/i, /Network request failed/i, /network connection was lost/i, /Internet connection appears to be offline/i,
+  /AbortError|operation was aborted|user aborted a request/i,
+  /NotAllowedError/i, /not allowed by the user agent/i, /user didn'?t interact/i, /play\(\) request was interrupted/i
+];
+var HQ_TY = { clip: 'TAŞMA (kırpılıyor)', spill: 'TAŞMA (kutudan çıkıyor)', selfspill: 'TAŞMA (kendi kutusundan)', offscreen: 'EKRAN DIŞI', overlap: 'ÜST ÜSTE BİNME', 'icon-overlap': 'SİMGE YAZININ ÜSTÜNDE', 'page-hscroll': 'SAYFA YANA KAYIYOR' };
+
+/* sonu korunan kısaltma: CSS yol imzasında önemli olan yaprak öğedir (başı değil) */
+function hqTail(s, n) {
+  if (typeof s !== 'string') return '';
+  return s.length <= n ? s : '…' + s.slice(s.length - (n - 1));
+}
+
+/* adresleri, sorgu/anahtarları, uzun belirteçleri atar; boşluk toparlar; uzunluğu kısar. Metin olmayan girdi → '' */
+function hqClean(s, max) {
+  if (typeof s === 'number' && isFinite(s)) s = String(s);
+  if (typeof s !== 'string') return '';
+  s = s.replace(/https?:\/\/[^\s)'"<>]+/gi, '‹adres›')
+    .replace(/[A-Za-z0-9_\-]{20,}/g, function (m) { return (m.length >= 32 || (/[0-9]/.test(m) && /[A-Za-z]/.test(m))) ? '‹…›' : m; })
+    .replace(/\s+/g, ' ')
+    .replace(/[\u0000-\u001f\u007f]/g, '')
+    .replace(/^ | $/g, '');
+  return s.slice(0, max || 200);
+}
+
+/* zararsız ya da ortamdan gelen gürültü mü (ağ kopması, eklenti, tarayıcı izni, boş ileti) */
+function hqNoise(m, w) {
+  var i;
+  m = typeof m === 'string' ? m : '';
+  w = typeof w === 'string' ? w : '';
+  if (!m.replace(/\s+/g, '')) return true;
+  if (/(chrome|moz|safari-web|safari)-extension:\/\//i.test(w) || /(chrome|moz|safari-web|safari)-extension:\/\//i.test(m)) return true;
+  for (i = 0; i < HQ_NOISE.length; i++) if (HQ_NOISE[i].test(m)) return true;
+  return false;
+}
+
+/* en eski (son görülme) kayıtları atarak listeyi HQ_MAX'a indirir */
+function hqTrim(list) {
+  var i, o;
+  while (list.length > HQ_MAX) {
+    o = 0;
+    for (i = 1; i < list.length; i++) if ((list[i].t || 0) < (list[o].t || 0)) o = i;
+    list.splice(o, 1);
+  }
+}
+
+function hqNum(v, d) { v = +v; return isFinite(v) ? v : (d || 0); }
+
+/* hata kaydı: ev = { m: ileti, w: «dosya:satır:sütun», sc: ekran } */
+function hqAddErr(st, ev, now, build) {
+  var m, w, key, i, x;
+  if (!st) st = { e: [], l: [] };
+  if (!st.e) st.e = [];
+  if (!ev || typeof ev.m !== 'string' || hqNoise(ev.m, ev.w)) return st;
+  m = hqClean(ev.m, 200); w = hqClean(ev.w, 60);
+  if (!m) return st;
+  key = m + '|' + w;
+  for (i = 0; i < st.e.length; i++) {
+    x = st.e[i];
+    if (x.k === key) { x.c = hqNum(x.c, 1) + 1; x.t = now; x.b = build; if (ev.sc) x.sc = hqClean(ev.sc, 20); return st; }
+  }
+  st.e.push({ k: key, m: m, w: w, sc: hqClean(ev.sc, 20), c: 1, b0: build, b: build, t0: now, t: now });
+  hqTrim(st.e);
+  return st;
+}
+
+/* yerleşim bulgusu: f = { ty, sig, tx, sc, w (ekran genişliği), by (taşma px) } */
+function hqAddLay(st, f, now, build) {
+  var ty, sig, sc, tx, key, i, x, by;
+  if (!st) st = { e: [], l: [] };
+  if (!st.l) st.l = [];
+  if (!f || typeof f.ty !== 'string' || typeof f.sig !== 'string') return st;
+  ty = hqClean(f.ty, 20); sig = hqTail(hqClean(f.sig, 400), 90); sc = hqClean(f.sc, 20);
+  tx = hqClean(f.tx, 24).replace(/[0-9]/g, '#');
+  by = Math.round(hqNum(f.by) * 10) / 10;
+  key = ty + '|' + sig + '|' + sc;
+  for (i = 0; i < st.l.length; i++) {
+    x = st.l[i];
+    if (x.k === key) { x.c = hqNum(x.c, 1) + 1; x.t = now; x.b = build; x.w = hqNum(f.w); if (by > hqNum(x.by)) x.by = by; if (tx) x.tx = tx; return st; }
+  }
+  st.l.push({ k: key, ty: ty, sig: sig, tx: tx, sc: sc, w: hqNum(f.w), by: by, c: 1, b0: build, b: build, t0: now, t: now });
+  hqTrim(st.l);
+  return st;
+}
+
+/* 7 günden eski (son görülme) kayıtları siler */
+function hqPrune(st, now) {
+  var lim = now - HQ_KEEP_MS;
+  function keep(x) { return hqNum(x && x.t) >= lim; }
+  if (!st) return { e: [], l: [] };
+  st.e = (st.e || []).filter(keep);
+  st.l = (st.l || []).filter(keep);
+  return st;
+}
+
+function hqNewest(list, n) {
+  return (list || []).slice().sort(function (a, b) { return hqNum(b.t) - hqNum(a.t); }).slice(0, n);
+}
+
+/* Bölge'ye gidecek küçük özet: en yeni 5 hata + 5 yerleşim bulgusu (≈2 KB'ı geçmez) */
+function hqDigest(st, build, now) {
+  var d = { b: build, e: [], l: [] }, a, i, x;
+  a = hqNewest(st && st.e, 5);
+  for (i = 0; i < a.length; i++) { x = a[i]; d.e.push({ m: hqClean(x.m, 120), w: hqClean(x.w, 40), sc: hqClean(x.sc, 20), c: hqNum(x.c, 1), b0: hqNum(x.b0), t: hqNum(x.t) }); }
+  a = hqNewest(st && st.l, 5);
+  for (i = 0; i < a.length; i++) { x = a[i]; d.l.push({ ty: hqClean(x.ty, 20), sig: hqTail(hqClean(x.sig, 200), 50), tx: hqClean(x.tx, 20), sc: hqClean(x.sc, 20), c: hqNum(x.c, 1), b0: hqNum(x.b0), by: hqNum(x.by), w: hqNum(x.w), t: hqNum(x.t) }); }
+  return d;
+}
+
+/* ekranda görünen sürüm numarası = derleme − 79 (79. derlemede sıfırlandı) */
+function hqVer(b) { b = hqNum(b); return b > 79 ? b - 79 : b; }
+
+/* ilk görüldüğü derleme en yeni derlemeyse «bu sürümde yeni». base: bekçinin ilk çalıştığı derleme; o derlemedeki kayıtlar
+   «bu sürümde başladı» denemez (öncesine bakamadık), yalnız sonraki derlemelerdekiler yeni sayılır. */
+function hqIsNew(it, latest, base) { return !!it && typeof it.b0 === 'number' && it.b0 >= latest && it.b0 > hqNum(base); }
+
+/* Firebase dizi de nesne de döndürebilir */
+function hqList(v) {
+  var o = [], k;
+  if (!v || typeof v !== 'object') return o;
+  if (Object.prototype.toString.call(v) === '[object Array]') return v;
+  for (k in v) if (v.hasOwnProperty(k)) o.push(v[k]);
+  return o;
+}
+
+/* uzaktan gelen (güvenilmez) kayıtları temiz biçime sokar: [{k:'e'|'l', x:{…}}] */
+function hqItems(z, latest, base) {
+  var out = [], a, i, x;
+  if (!z || typeof z !== 'object') return out;
+  a = hqList(z.e);
+  for (i = 0; i < a.length; i++) {
+    x = a[i];
+    if (!x || typeof x !== 'object' || typeof x.m !== 'string') continue;
+    x = { m: hqClean(x.m, 160), w: hqClean(x.w, 60), sc: hqClean(x.sc, 20), c: hqNum(x.c, 1), b0: typeof x.b0 === 'number' ? x.b0 : 0, t: hqNum(x.t) };
+    if (x.m) out.push({ k: 'e', x: x, fresh: hqIsNew(x, latest, base) });
+  }
+  a = hqList(z.l);
+  for (i = 0; i < a.length; i++) {
+    x = a[i];
+    if (!x || typeof x !== 'object' || typeof x.ty !== 'string') continue;
+    x = { ty: hqClean(x.ty, 20), sig: hqTail(hqClean(x.sig, 200), 60), tx: hqClean(x.tx, 24), sc: hqClean(x.sc, 20), w: hqNum(x.w), by: hqNum(x.by), c: hqNum(x.c, 1), b0: typeof x.b0 === 'number' ? x.b0 : 0, t: hqNum(x.t) };
+    out.push({ k: 'l', x: x, fresh: hqIsNew(x, latest, base) });
+  }
+  out.sort(function (p, q) { return (q.fresh ? 1 : 0) - (p.fresh ? 1 : 0) || q.x.t - p.x.t; });
+  return out;
+}
+
+/* panel ve rapor için özet. inp = { now, build, self: {e,l}|null, devs: [{store, n, r, id, z|null}] } */
+function hqSummary(inp) {
+  var now = hqNum(inp && inp.now), devs = (inp && inp.devs) || [], i, d, z, latest, base, sm, row, bmap = {}, k;
+  latest = hqNum(inp && inp.build); base = hqNum(inp && inp.base);
+  for (i = 0; i < devs.length; i++) { z = devs[i] && devs[i].z; if (z && typeof z === 'object' && typeof z.b === 'number' && z.b > latest) latest = z.b; }
+  sm = { total: devs.length, active: 0, stale: 0, none: 0, sick: 0, issues: 0, fresh: 0, selfIssues: 0, selfFresh: 0, latest: latest, builds: [], rows: [], selfItems: hqItems(inp && inp.self, latest, base) };
+  sm.selfIssues = sm.selfItems.length;
+  for (i = 0; i < sm.selfItems.length; i++) if (sm.selfItems[i].fresh) sm.selfFresh++;
+  for (i = 0; i < devs.length; i++) {
+    d = devs[i]; if (!d) continue;
+    z = d.z && typeof d.z === 'object' ? d.z : null;
+    row = { d: d, st: 'none', items: [], b: z && typeof z.b === 'number' ? z.b : 0, t: z ? hqNum(z.t) : 0 };
+    if (z) {
+      row.st = (row.t && now - row.t <= HQ_DAY_MS) ? 'active' : 'stale';
+      row.items = hqItems(z, latest, base);
+    }
+    sm[row.st]++;
+    if (row.st === 'active' && row.b) bmap[row.b] = (bmap[row.b] || 0) + 1;
+    if (row.items.length) { sm.sick++; sm.issues += row.items.length; row.items.forEach(function (it) { if (it.fresh) sm.fresh++; }); }
+    sm.rows.push(row);
+  }
+  for (k in bmap) if (bmap.hasOwnProperty(k)) sm.builds.push({ b: +k, n: bmap[k] });
+  sm.builds.sort(function (a, b) { return b.b - a.b; });
+  sm.rows.sort(function (a, b) {
+    var fa = a.items.filter(function (x) { return x.fresh; }).length, fb = b.items.filter(function (x) { return x.fresh; }).length;
+    return (fb - fa) || (b.items.length - a.items.length) || String(a.d.store || '').localeCompare(String(b.d.store || ''), 'tr') || String(a.d.n || '').localeCompare(String(b.d.n || ''), 'tr');
+  });
+  return sm;
+}
+
+function hqPad(n) { return (n < 10 ? '0' : '') + n; }
+/* bugünse SS:DD, değilse GG.AA SS:DD (cihazın yerel saati) */
+function hqWhen(t, now) {
+  var a, b;
+  t = hqNum(t); if (!t) return '';
+  a = new Date(t); b = new Date(now);
+  if (a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()) return hqPad(a.getHours()) + ':' + hqPad(a.getMinutes());
+  return hqPad(a.getDate()) + '.' + hqPad(a.getMonth() + 1) + ' ' + hqPad(a.getHours()) + ':' + hqPad(a.getMinutes());
+}
+
+var HQ_ROLE = { m: 'müdür', y: 'müdür yrd.', p: 'iletişim dan.' };
+/* tek bulgunun kopyalanacak satırı */
+function hqItemLine(it, now) {
+  var x = it.x, s;
+  if (it.k === 'e') {
+    s = 'HATA' + (x.c > 1 ? ' ×' + x.c : '') + ' · ' + x.m + (x.w ? ' · ' + x.w : '') + (x.sc ? ' · ekran: ' + x.sc : '');
+  } else {
+    s = (HQ_TY[x.ty] || ('TAŞMA (' + x.ty + ')')) + (x.c > 1 ? ' ×' + x.c : '') + ' · ' + x.sig + (x.tx ? ' · "' + x.tx + '"' : '') + (x.by ? ' · ' + x.by + ' px' : '') + (x.sc ? ' · ekran: ' + x.sc : '') + (x.w ? ' · ' + x.w + ' px' : '');
+  }
+  s += ' · ' + (it.fresh ? 'YENİ (bu sürümde başladı)' : (x.b0 ? 'ilk görülen derleme ' + x.b0 : 'eski')) + (x.t ? ' · son ' + hqWhen(x.t, now) : '');
+  return s;
+}
+
+/* panelden «Raporu kopyala»: Claude'a yapıştırılacak düz metin (anahtar/adres içermez, ≤ 4000 karakter) */
+function hqReport(inp) {
+  var sm = hqSummary(inp), now = hqNum(inp && inp.now), build = hqNum(inp && inp.build), L = [], blocks = [], total = 0, shown = 0, i, j, r, it, head, foot, cap = 4000, b, line, room, stop = false;
+  L.push('Uygulama sağlığı raporu · ' + hqClean(inp && inp.stamp, 20) + ' · Sürüm ' + hqVer(build) + ' (derleme ' + build + ')');
+  L.push('Bekçi çalışan cihaz: ' + sm.active + ' / ' + sm.total + ' (son 24 saat) · Sorunlu cihaz: ' + sm.sick + ' · Sorun: ' + sm.issues + ' (bu sürümde yeni: ' + sm.fresh + ') · Bu cihaz: ' + sm.selfIssues + ' sorun (yeni: ' + sm.selfFresh + ')');
+  if (sm.builds.length) { b = []; for (i = 0; i < sm.builds.length; i++) b.push('Sürüm ' + hqVer(sm.builds[i].b) + ': ' + sm.builds[i].n + ' cihaz'); L.push('Cihaz sürümleri: ' + b.join(' · ')); }
+  if (!sm.selfIssues && !sm.issues) L.push('Sorun yok.');
+  head = L.join('\n');
+  foot = '\n\nBu raporu Claude\'a yapıştır ve «Bu sorunları incele, nedenini bul ve düzelt» de.';
+  /* bloklar: önce bu cihaz, sonra sorunlu cihazlar */
+  if (sm.selfItems.length) blocks.push({ title: 'BU CİHAZ (Bölge)', items: sm.selfItems });
+  for (i = 0; i < sm.rows.length; i++) {
+    r = sm.rows[i]; if (!r.items.length) continue;
+    blocks.push({ title: hqClean(r.d.store, 30) + ' · ' + hqClean(r.d.n, 40) + (HQ_ROLE[r.d.r] ? ' · ' + HQ_ROLE[r.d.r] : '') + ' · cihaz ' + hqClean(r.d.id, 12) + (r.b ? ' · Sürüm ' + hqVer(r.b) : ''), items: r.items });
+  }
+  for (i = 0; i < blocks.length; i++) total += blocks[i].items.length;
+  room = cap - head.length - foot.length - 60;
+  line = '';
+  for (i = 0; i < blocks.length && !stop; i++) {
+    b = '\n\n' + blocks[i].title;
+    if (b.length > room) break;
+    room -= b.length; line += b;
+    for (j = 0; j < blocks[i].items.length && j < 6; j++) {                    /* cihaz başına en çok 6 satır; kalanı «… ve N sorun daha» */
+      it = '\n' + (j + 1) + '. ' + hqItemLine(blocks[i].items[j], now);
+      if (it.length > room) { stop = true; break; }
+      room -= it.length; line += it; shown++;
+    }
+  }
+  if (shown < total) line += '\n… ve ' + (total - shown) + ' sorun daha';
+  return head + line + foot;
+}
+
+
+/* ===================== Sürüm 42: uzaktan gönderim ve Bölge tarafı ===================== */
+
+/* geri bildirim kutusuna giden otomatik rapor kimliği: zz + cihaz (tiresiz, 20) + gün (yyaagg) + sıra (1–9) = 29 karakter; kural: ^[0-9a-z]{10,40}$ */
+function hqRepId(dev, day, seq) {
+  if (typeof dev !== 'string' || !/^[0-9a-f]{16}-[0-9a-z]{4}$/.test(dev)) return '';
+  if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return '';
+  if (typeof seq !== 'number' || seq !== Math.floor(seq) || seq < 1 || seq > 9) return '';
+  return 'zz' + dev.replace('-', '') + day.slice(2).replace(/-/g, '') + seq;
+}
+function hqRepDev(id) {
+  var m = typeof id === 'string' ? /^zz([0-9a-f]{16})([0-9a-z]{4})\d{6}[1-9]$/.exec(id) : null;
+  return m ? m[1] + '-' + m[2] : '';
+}
+
+/* henüz Bölge'ye bildirilmemiş kayıtlar (hata ve yerleşim birlikte; yaprak nesneler aynen) */
+function hqUnsent(st) {
+  var out = [], a, i;
+  a = (st && st.e) || []; for (i = 0; i < a.length; i++) if (a[i] && !a[i].s) out.push(a[i]);
+  a = (st && st.l) || []; for (i = 0; i < a.length; i++) if (a[i] && !a[i].s) out.push(a[i]);
+  return out;
+}
+function hqMarkSent(st, keys) {
+  var a, i, j;
+  if (!st || !keys) return st;
+  a = [].concat(st.e || [], st.l || []);
+  for (i = 0; i < a.length; i++) for (j = 0; j < keys.length; j++) if (a[i] && a[i].k === keys[j]) a[i].s = 1;
+  return st;
+}
+
+/* geri bildirim kutusuna gidecek tek metin: «⚙OTO » + JSON. Kural sınırı 600; güvenli pay için ≤ 560.
+   Kısa anahtarlar: hata {m,w,s,c,f,t}, yerleşim {y,g,x,s,n,w,c,f,t}; f = ilk görülen derleme. Sığmazsa kayıt sayısı ve yazılar küçülür. */
+var HQ_PACK_MAX = 560;
+var HQ_PACK_LEVELS = [
+  { n: 3, m: 80, w: 28, s: 10, g: 44, x: 16 },
+  { n: 3, m: 50, w: 20, s: 10, g: 30, x: 10 },
+  { n: 2, m: 50, w: 20, s: 10, g: 30, x: 10 },
+  { n: 1, m: 40, w: 16, s: 8, g: 24, x: 8 },
+  { n: 1, m: 24, w: 0, s: 6, g: 16, x: 0 }
+];
+function hqPack(st, build, now) {
+  var un = hqUnsent(st), L, lv, pick, o, i, x, s, er = [], ly = [], mix = [], newer = function (a, b) { return hqNum(b.t) - hqNum(a.t); };
+  if (!un.length) return null;
+  for (i = 0; i < un.length; i++) (typeof un[i].ty === 'string' ? ly : er).push(un[i]);
+  er.sort(newer); ly.sort(newer);
+  /* sıra: en yeniler önce, ama hata ile taşma birbirini dışarıda bırakmasın → türleri dönüşümlü al (önce en yeni olanın türü) */
+  i = ly.length && (!er.length || hqNum(ly[0].t) > hqNum(er[0].t)) ? 1 : 0;
+  while (er.length || ly.length) {
+    if (i === 0 && er.length) mix.push(er.shift());
+    else if (i === 1 && ly.length) mix.push(ly.shift());
+    else if (er.length) mix.push(er.shift());
+    else mix.push(ly.shift());
+    i = 1 - i;
+  }
+  un = mix;
+  for (L = 0; L < HQ_PACK_LEVELS.length; L++) {
+    lv = HQ_PACK_LEVELS[L];
+    pick = un.slice(0, lv.n);
+    o = { b: hqNum(build), e: [], l: [] };
+    for (i = 0; i < pick.length; i++) {
+      x = pick[i];
+      if (typeof x.ty === 'string') o.l.push({ y: hqClean(x.ty, 20), g: hqTail(hqClean(x.sig, 200), lv.g), x: hqClean(x.tx, lv.x), s: hqClean(x.sc, lv.s), n: hqNum(x.by), w: hqNum(x.w), c: hqNum(x.c, 1), f: hqNum(x.b0), t: hqNum(x.t) });
+      else o.e.push({ m: hqClean(x.m, lv.m), w: hqClean(x.w, lv.w), s: hqClean(x.sc, lv.s), c: hqNum(x.c, 1), f: hqNum(x.b0), t: hqNum(x.t) });
+    }
+    s = '⚙OTO ' + JSON.stringify(o);
+    if (s.length <= HQ_PACK_MAX) return { m: s, keys: pick.map(function (y) { return y.k; }), n: pick.length };
+  }
+  x = un[0];
+  s = '⚙OTO ' + JSON.stringify({ b: hqNum(build), e: [], l: [] });
+  return { m: s, keys: [x.k], n: 1 };
+}
+
+/* gelen metni (geri bildirim kutusundan) güvenle çöz; bizim biçimimiz değilse null */
+function hqUnpack(m) {
+  var j, out, a, i, x, r;
+  if (typeof m !== 'string' || m.indexOf('⚙OTO ') !== 0) return null;
+  try { j = JSON.parse(m.slice(5)); } catch (e) { return null; }
+  if (!j || typeof j !== 'object' || typeof j.b !== 'number' || !isFinite(j.b)) return null;
+  out = { b: j.b, e: [], l: [] };
+  a = hqList(j.e);
+  for (i = 0; i < a.length && out.e.length < 10; i++) {
+    x = a[i];
+    if (!x || typeof x !== 'object' || typeof x.m !== 'string') continue;
+    r = { m: hqClean(x.m, 160), w: hqClean(x.w, 60), sc: hqClean(x.s, 20), c: hqNum(x.c, 1), b0: typeof x.f === 'number' ? x.f : 0, t: hqNum(x.t) };
+    if (r.m) out.e.push(r);
+  }
+  a = hqList(j.l);
+  for (i = 0; i < a.length && out.l.length < 10; i++) {
+    x = a[i];
+    if (!x || typeof x !== 'object' || typeof x.y !== 'string' || typeof x.g !== 'string') continue;
+    out.l.push({ ty: hqClean(x.y, 20), sig: hqTail(hqClean(x.g, 200), 60), tx: hqClean(x.x, 24), sc: hqClean(x.s, 20), w: hqNum(x.w), by: hqNum(x.n), c: hqNum(x.c, 1), b0: typeof x.f === 'number' ? x.f : 0, t: hqNum(x.t) });
+  }
+  return out;
+}
+
+/* bir cihazın raporlarını tek duruma birleştirir: reps = [{t: rapor zamanı, z: hqUnpack çıktısı}] */
+function hqMergeReps(reps, now) {
+  var out = { b: 0, t: 0, e: [], l: [] }, em = {}, lm = {}, lim = hqNum(now) - HQ_KEEP_MS, i, r, z, a, j, x, k, ex;
+  function put(map, key, x, list) {
+    var ex = map[key];
+    if (!ex) { map[key] = ex = {}; for (var f in x) if (x.hasOwnProperty(f)) ex[f] = x[f]; list.push(ex); return; }
+    if (x.t >= ex.t) { for (var g in x) if (x.hasOwnProperty(g)) if (g !== 'c' && g !== 'b0') ex[g] = x[g]; }
+    ex.c = Math.max(hqNum(ex.c, 1), hqNum(x.c, 1));
+    ex.b0 = !ex.b0 ? x.b0 : (!x.b0 ? ex.b0 : Math.min(ex.b0, x.b0));
+    ex.t = Math.max(hqNum(ex.t), hqNum(x.t));
+  }
+  if (!reps || typeof reps.length !== 'number') return out;
+  for (i = 0; i < reps.length; i++) {
+    r = reps[i];
+    if (!r || typeof r !== 'object' || !r.z || typeof r.z !== 'object' || hqNum(r.t) < lim) continue;
+    z = r.z;
+    if (hqNum(z.b) > out.b) out.b = hqNum(z.b);
+    if (hqNum(r.t) > out.t) out.t = hqNum(r.t);
+    a = hqList(z.e); for (j = 0; j < a.length; j++) { x = a[j]; if (x && typeof x.m === 'string') put(em, x.m + '|' + (x.w || ''), x, out.e); }
+    a = hqList(z.l); for (j = 0; j < a.length; j++) { x = a[j]; if (x && typeof x.ty === 'string') put(lm, x.ty + '|' + (x.sig || '') + '|' + (x.sc || ''), x, out.l); }
+  }
+  out.e = out.e.filter(function (y) { return hqNum(y.t) >= lim; });
+  out.l = out.l.filter(function (y) { return hqNum(y.t) >= lim; });
+  return out;
+}
+
+/* Bölge: şubelerin pk kayıtları (+ rapor listeleri) → hqSummary'nin cihaz listesi.
+   inp = { now, dayOf: t → «YYYY-MM-DD», stores: [{ name, pk: {<id>: {h, u}}, reps: {<id>: [{t, z}]} }] } */
+function hqBuildDevs(inp) {
+  var out = [], now = hqNum(inp && inp.now), dayOf = inp && typeof inp.dayOf === 'function' ? inp.dayOf : null, stores = (inp && inp.stores) || [], i, s, id, rec, h, u, days, k, d, hb, merged, z;
+  for (i = 0; i < stores.length; i++) {
+    s = stores[i];
+    if (!s || typeof s !== 'object' || !s.pk || typeof s.pk !== 'object') continue;
+    for (id in s.pk) {
+      if (!s.pk.hasOwnProperty(id)) continue;
+      rec = s.pk[id]; h = rec && typeof rec === 'object' ? rec.h : null;
+      if (!h || typeof h !== 'object' || typeof h.n !== 'string' || typeof h.t !== 'number' || !isFinite(h.t) || now - h.t > HQ_KEEP_MS) continue;
+      u = rec.u && typeof rec.u === 'object' ? rec.u : {};
+      days = Object.keys(u).sort(); hb = null;
+      for (k = days.length - 1; k >= 0; k--) { d = u[days[k]]; if (d && typeof d === 'object' && typeof d.zsurum === 'number' && d.zsurum > 0) { hb = { b: d.zsurum, day: days[k] }; break; } }
+      merged = hqMergeReps(s.reps && typeof s.reps === 'object' ? s.reps[id] : null, now);
+      z = null;
+      if (hb || merged.e.length || merged.l.length) z = { b: hb ? hb.b : merged.b, t: hb ? (dayOf && dayOf(h.t) === hb.day ? h.t : 0) : merged.t, e: merged.e, l: merged.l };
+      out.push({ store: s.name, n: h.n, r: typeof h.r === 'string' && /^[myp]$/.test(h.r) ? h.r : 'p', id: id, z: z });
+    }
+  }
+  return out;
+}
+/*HQ-CORE-END*/
+/*HQU-BEGIN*/
+/* ===== Sağlık bekçisi: her cihazda hata + taşma kaydı, günde ≤ 2 küçük rapor, Bölge'de «Sağlık» sekmesi =====
+   Ücretsiz, cihaz içi, kural tabanlı. Yazılan yerler (mevcut Firebase kurallarına uygun, kural değişmedi):
+     g/<kod>/pk/<cihaz>/u/<gün>/zsurum | zhata | ztasma   (sayılar: derleme no, bugünkü hata sayısı, bugünkü yerleşim sorunu sayısı)
+     g/<kod>/fb/zz<cihaz><gün><sıra>                       (kind «s», m = «⚙OTO » + küçük JSON; günde ≤ 2; bildirim GİTMEZ)
+   Çekirdek (hq_core) yukarıdaki bölümdedir; saf fonksiyonlardır. Hiçbir hata uygulamayı durdurmaz: her giriş noktası try/catch içindedir. */
+var HQ_FIRST = 121;                                                           /* bekçinin ilk çalıştığı derleme: öncesine bakamadık, o derlemedeki kayıtlar «yeni» sayılmaz */
+var HQ_KEY = 'gk_hq', HQ_SEEN = 'gk_hqs';
+var HQ_TYU = { clip:'Yazı kırpılıyor', spill:'Yazı kutudan taşıyor', selfspill:'Yazı kendi kutusundan taşıyor', offscreen:'Ekran dışına çıkıyor', overlap:'Yazılar üst üste biniyor', 'icon-overlap':'Simge yazının üstünde', 'page-hscroll':'Sayfa yana kayıyor' };
+var HQ_STATE = /^(good|bad|mid|warn|ok|on|open|me|ro|stg|r\d|x\d|cu|fxm|fxmw|has|done|hot|dim|lock|sel|act|cur|first|last|show|hide|anim|tmp|new|old|big|sm|nb|zero|neg|pos|up|dn|hi|lo|k\d|g\d|n\d|i\d)$/;
+var HQ = { off:false, soff:false, st:null, gen:0, t0:Date.now(), touch:Date.now(), dirty:true, lastScan:0, lastMs:0, nScan:0, gap:40000, per:{}, busy:false, fail:0, slow:0,
+           lastFind:0, sending:false, lastSend:0, sfail:0, saveT:0, pz:{ day:'', he:-1, hl:-1 },
+           rem:{}, remAt:0, remBusy:false, remT0:0, msg:'', ta:'' };
+
+/* ----- yerel kayıt (cihazda; 7 günden eski silinir) ----- */
+function hqLoadSt(){
+  var o = jget(HQ_KEY, null);
+  if (!o || typeof o !== 'object') o = {};
+  if (!(o.e instanceof Array)) o.e = [];
+  if (!(o.l instanceof Array)) o.l = [];
+  if (!o.dn || typeof o.dn !== 'object') o.dn = {};
+  return hqPrune(o, Date.now());
+}
+function hqSave(){ clearTimeout(HQ.saveT); HQ.saveT = 0; if (HQ.st) jset(HQ_KEY, HQ.st); }
+function hqSaveSoon(){ if (!HQ.saveT) HQ.saveT = setTimeout(hqSave, 1500); }
+function hqDn(){                                                              /* bugünün sayaçları: hata sayısı, gönderilen rapor sayısı */
+  var day = pkDay(), dn = HQ.st.dn;
+  if (dn.d !== day){ dn.d = day; dn.he = 0; dn.sent = 0; }
+  return dn;
+}
+function hqTodayN(){ var a = HQ.st.l, day = pkDay(), n = 0, i; for (i = 0; i < a.length; i++) if (pkDay(a[i].t) === day) n++; return Math.min(n, 90000); }
+
+/* ----- ekran adı ----- */
+function hqScreen(){
+  var s;
+  try {
+    if (document.documentElement.classList.contains('tgov-on')) return 'panel';
+    s = pkSec();
+    if (s === 'diger' && HUB.open) return 'hub.' + String(HUB.sec || HUB.page || '').slice(0, 12);
+    return s;
+  } catch(e){ return ''; }
+}
+function hqScName(sc){ return PK_SEC[sc] || (sc === 'panel' ? 'Kontrol paneli' : (sc.indexOf('hub.') === 0 ? 'Hızlı erişim · ' + sc.slice(4) : sc)); }
+function hqSigNow(){
+  var w = window.innerWidth;
+  return hqScreen() + '|' + w + (w > (window.innerHeight || 0) ? 'L' : 'P') + '|' + (HUB.open ? HUB.page + '.' + (HUB.sec || '') : TAB + '.' + (typeof GVIEW === 'string' ? GVIEW : ''));
+}
+function hqRoot(){                                                            /* üstte açık katman varsa yalnız onu tara (arkadaki sayfa görünmüyor) */
+  var e;
+  if (document.documentElement.classList.contains('tgov-on')){ e = $('#pnov'); if (e && !e.hidden) return e; }
+  if (HUB.open){ e = $('#hub'); if (e && !e.hidden) return e; }
+  return document.body;
+}
+
+/* ----- hata kaydı ----- */
+function hqErr(ev){
+  var dn;
+  if (HQ.off || !HQ.st || !ev || typeof ev.m !== 'string') return;
+  if (hqNoise(ev.m, ev.w)) return;
+  hqAddErr(HQ.st, { m:ev.m, w:ev.w, sc:hqScreen() }, Date.now(), FUN_BUILD);
+  dn = hqDn(); dn.he = Math.min(90000, (dn.he || 0) + 1);
+  HQ.lastFind = Date.now();
+  hqSaveSoon();
+  if (BG.on) dnDot();
+}
+function hqLay(f){
+  hqAddLay(HQ.st, { ty:f.ty, sig:f.sig, tx:f.tx, sc:hqScreen(), w:f.w, by:f.by }, Date.now(), FUN_BUILD);
+  HQ.lastFind = Date.now();
+  hqSaveSoon();
+  if (BG.on) dnDot();
+}
+
+/* ----- yerleşim tarayıcısı: dışarıdaki aud_lint.js'in kısaltılmış, zaman sınırlı hâli. Yalnız ekranın yakınındaki yazılara bakar. ----- */
+function hqScan(root){
+  var t0 = Date.now(), gen = ++HQ.gen, de = document.documentElement, vw = de.clientWidth, vh = window.innerHeight || de.clientHeight || 700;
+  var found = [], seenK = {}, runs = [], cut = false, visited = 0, tw, nd, raw, p, tg, pr, rg, rects, cb, vr, i, j, k, a, b, q, anc, depth, ac, ar, clipped, spilled, ox, oy, clipX, clipY, scX, scY, ow, ob, oc, flat, A, B, iw, ih, ca, cbb, icons, smalls, ic, r, s;
+  root = root || document.body;
+  function over(){ if (Date.now() - t0 > 90){ cut = true; return true; } return false; }
+  function num(x){ return parseFloat(x) || 0; }
+  function alpha(x){ var m = /rgba?\(([^)]+)\)/.exec(x || ''), pp; if (!m) return 0; pp = m[1].split(','); return pp.length > 3 ? parseFloat(pp[3]) : 1; }
+  function CS(e){ if (e.__hg !== gen){ e.__hg = gen; e.__hs = getComputedStyle(e); e.__hv = 0; e.__hl = ''; } return e.__hs; }
+  function vis(e){
+    var c, v;
+    if (!e || e === de) return true;
+    c = CS(e);
+    if (e.__hv) return e.__hv === 1;
+    if (e.hidden) v = false;
+    else if (c.display === 'none' || c.visibility === 'hidden' || c.visibility === 'collapse' || +c.opacity === 0) v = false;
+    else if (/^rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)$/.test(c.clip) || /inset\((50|100)%\)/.test(c.clipPath || '') || c.fontSize === '0px') v = false;
+    else if (c.position === 'absolute' && c.overflowX !== 'visible' && num(c.width) <= 1.5 && num(c.height) <= 1.5) v = false;
+    else if (c.contentVisibility === 'hidden' || (e.parentElement && e.parentElement.tagName === 'DETAILS' && !e.parentElement.open && e.tagName !== 'SUMMARY')) v = false;   /* kapalı <details> içeriği ekranda yok; tarayıcı yine de «sanal» bir yerleşim verir ve gerçek yazılarla üst üste biniyor gibi görünür */
+    else v = vis(e.parentElement);
+    e.__hv = v ? 1 : 2;
+    return v;
+  }
+  function layerOf(e){
+    var c, l;
+    if (!e || e === de) return 'flow';
+    c = CS(e);
+    if (e.__hl) return e.__hl;
+    l = (c.position === 'fixed' || c.position === 'sticky') ? 'fixed:' + (e.id || String(e.className) || e.tagName) : layerOf(e.parentElement);   /* yapışkan çubuğun altından geçen içerik ayrı katmandır */
+    e.__hl = l;
+    return l;
+  }
+  function sg(el){
+    var parts = [], e = el, n = 0, s2, cls;
+    while (e && e.nodeType === 1 && e !== document.body && n < 3){
+      s2 = e.tagName.toLowerCase();
+      cls = (e.getAttribute('class') || '').split(/\s+/).filter(function(c){ return c && !HQ_STATE.test(c) && !/^\d/.test(c); });
+      if (e.id && !/^\w*\d{3,}/.test(e.id)) s2 += '#' + e.id; else if (cls.length) s2 += '.' + cls.slice(0, 2).join('.');
+      parts.unshift(s2); e = e.parentElement; n++;
+    }
+    return parts.join('>');
+  }
+  function scroller(e){ var x, c; for (x = e; x && x !== document.body; x = x.parentElement){ c = CS(x); if ((c.overflowX === 'auto' || c.overflowX === 'scroll') && x.scrollWidth > x.clientWidth + 2) return x; } return null; }
+  function isBox(e){
+    var c = CS(e);
+    if (c.overflowX !== 'visible' || c.overflowY !== 'visible') return true;
+    if (alpha(c.backgroundColor) > 0.04 || (c.backgroundImage && c.backgroundImage !== 'none')) return true;
+    if (num(c.borderTopWidth) > 0 && c.borderTopStyle !== 'none' && alpha(c.borderTopColor) > 0.05) return true;
+    return false;
+  }
+  function clipBox(el){
+    var L = -1e9, T = -1e9, R = 1e9, B2 = 1e9, skip = false, x, c, rr;
+    for (x = el; x && x !== document.body && x !== de; x = x.parentElement){
+      c = CS(x);
+      if (c.position === 'fixed') break;
+      if (skip){ if (c.position !== 'static' || c.transform !== 'none') skip = false; else continue; }
+      if (c.overflowX !== 'visible' || c.overflowY !== 'visible'){
+        rr = x.getBoundingClientRect();
+        if (c.overflowX !== 'visible'){ L = Math.max(L, rr.left + num(c.borderLeftWidth)); R = Math.min(R, rr.right - num(c.borderRightWidth)); }
+        if (c.overflowY !== 'visible'){ T = Math.max(T, rr.top + num(c.borderTopWidth)); B2 = Math.min(B2, rr.bottom - num(c.borderBottomWidth)); }
+      }
+      if (c.position === 'absolute') skip = true;
+    }
+    return { L:L, T:T, R:R, B:B2 };
+  }
+  function vrect(qq, c2){
+    var l = Math.max(qq.left, c2.L), t = Math.max(qq.top, c2.T), rr = Math.min(qq.right, c2.R), bb = Math.min(qq.bottom, c2.B);
+    if (rr - l < 0.6 || bb - t < 0.6) return null;
+    return { left:l, top:t, right:rr, bottom:bb, width:rr - l, height:bb - t };
+  }
+  function R4(qq){ return [Math.round(qq.left * 10) / 10, Math.round(qq.top * 10) / 10, Math.round(qq.width * 10) / 10, Math.round(qq.height * 10) / 10]; }
+  function add(ty, el, tx, by, rc){
+    var key = ty + '|' + sg(el);
+    if (seenK[key] || found.length >= 8) return;
+    seenK[key] = 1;
+    found.push({ ty:ty, sig:sg(el), tx:String(tx || '').replace(/\s+/g, ' ').slice(0, 30), by:Math.round(by * 10) / 10, w:vw, r:rc });
+  }
+
+  /* 1) ekran yakınındaki görünür yazı parçaları (gizli alt ağaçlara hiç girilmez: display:none olan sekmeler, kapalı katmanlar) */
+  function take(nd, p){
+    var raw = nd.nodeValue, pr, rg, rects, a2, cb, vr, i2, b2, vt, vb;
+    if (!raw || !/\S/.test(raw)) return;
+    if (!vis(p)) return;
+    pr = p.getBoundingClientRect();
+    if (pr.bottom < -vh || pr.top > 2 * vh) return;
+    rg = document.createRange(); rg.selectNodeContents(nd);
+    rects = [];
+    a2 = rg.getClientRects();
+    for (i2 = 0; i2 < a2.length; i2++) if (a2[i2].width > 0.6 && a2[i2].height > 0.6) rects.push(a2[i2]);
+    if (!rects.length || rects[0].bottom < -vh || rects[0].top > 2 * vh) return;
+    cb = clipBox(p); vr = [];
+    for (i2 = 0; i2 < rects.length; i2++){ b2 = vrect(rects[i2], cb); if (b2) vr.push(b2); }
+    vt = 1e9; vb = -1e9;
+    for (i2 = 0; i2 < vr.length; i2++){ if (vr[i2].top < vt) vt = vr[i2].top; if (vr[i2].bottom > vb) vb = vr[i2].bottom; }
+    runs.push({ n:nd, p:p, t:raw.trim().replace(/\s+/g, ' '), rects:rects, vrects:vr, svg:false, layer:layerOf(p), vt:vt, vb:vb });
+  }
+  function walk(el){
+    var n, g, cd = el.tagName === 'DETAILS' && !el.open;   /* kapalı katlanır bölümde yalnız başlık (summary) görünür */
+    for (n = el.firstChild; n && !cut; n = n.nextSibling){
+      if (++visited > 6000 || runs.length >= 1500){ cut = true; return; }
+      if ((visited & 31) === 0 && over()) return;
+      if (n.nodeType === 3){ if (!cd) take(n, el); }
+      else if (n.nodeType === 1){
+        g = n.tagName;
+        if (g === 'SCRIPT' || g === 'STYLE' || g === 'NOSCRIPT' || g === 'TEXTAREA' || g === 'OPTION' || g === 'svg' || g === 'SVG') continue;
+        if (cd && g !== 'SUMMARY') continue;
+        if (n.hidden || CS(n).display === 'none' || CS(n).contentVisibility === 'hidden') continue;
+        walk(n);
+      }
+    }
+  }
+  walk(root);
+
+  /* 2) kırpılma / kutudan taşma · ekran dışı · kendi kutusundan taşma */
+  for (k = 0; k < runs.length && !over(); k++){
+    a = runs[k];
+    if (a.svg) continue;
+    for (i = 0; i < a.rects.length; i++){
+      q = a.rects[i]; anc = a.p; depth = 0; clipped = null; spilled = null;
+      while (anc && anc !== document.body && depth < 6){
+        ac = CS(anc); ar = anc.getBoundingClientRect();
+        if (ar.width > 0 && ar.height > 0){
+          clipX = ac.overflowX === 'hidden' || ac.overflowX === 'clip'; clipY = ac.overflowY === 'hidden' || ac.overflowY === 'clip';
+          ox = Math.max(ar.left - q.left, q.right - ar.right); oy = Math.max(ar.top - q.top, q.bottom - ar.bottom);
+          if ((clipX && ox > 2.2) || (clipY && oy > 2.6)){ clipped = { anc:anc, ac:ac, ox:ox, oy:oy, ar:ar }; break; }
+          scX = ac.overflowX === 'auto' || ac.overflowX === 'scroll'; scY = ac.overflowY === 'auto' || ac.overflowY === 'scroll';
+          if (!spilled && depth > 0 && isBox(anc) && ((ox > 1.2 && !scX) || (oy > 1.5 && !scY))) spilled = { anc:anc, ox:ox, oy:oy, ar:ar };
+        }
+        anc = anc.parentElement; depth++;
+      }
+      if (clipped && a.vrects.length === 0 && !(clipped.ox > 0.8)){ clipped = null; spilled = null; }
+      if (clipped){
+        if (!(CS(a.p).textOverflow === 'ellipsis' || clipped.ac.textOverflow === 'ellipsis')) add('clip', a.p, a.t, Math.max(clipped.ox, clipped.oy), R4(q));
+        break;
+      } else if (spilled){
+        add('spill', a.p, a.t, Math.max(spilled.ox, spilled.oy), R4(q));
+        break;
+      }
+    }
+    if (a.layer === 'flow' && !scroller(a.p) && a.vrects.length){
+      q = a.vrects[0];
+      if (q.right > vw + 1.5 || q.left < -1.5) add('offscreen', a.p, a.t, Math.max(q.right - vw, -q.left), R4(q));
+    }
+    ow = a.p;
+    while (ow && ow !== document.body && /^(inline|contents)$/.test(CS(ow).display)) ow = ow.parentElement;
+    if (ow && ow !== document.body && ow.__hq !== gen){
+      if (ow.__hn !== gen){                                                    /* sahibin ön sınaması her taramada bir kez: içerik kutudan geniş mi? */
+        ow.__hn = gen; oc = CS(ow);
+        ow.__hz = (oc.overflowX === 'visible' && ow.clientWidth > 0 && ow.scrollWidth > ow.clientWidth + 1.5 && !/^(table|table-row|table-cell|inline-table)/.test(oc.display) && !scroller(ow)) ? 1 : 0;
+      }
+      if (ow.__hz){                                                           /* geniş olan YAZI mı? (görünmez ::after tıklama alanı vb. yazı taşması sayılmaz) */
+        ob = ow.getBoundingClientRect();
+        for (i = 0; i < a.rects.length; i++) if (a.rects[i].right > ob.right + 1.5){
+          ow.__hq = gen;
+          add('selfspill', ow, (ow.innerText || a.t).trim(), a.rects[i].right - ob.right, R4(ob));
+          break;
+        }
+      }
+    }
+  }
+
+  /* 3) yazı–yazı üst üste binme */
+  flat = [];
+  for (i = 0; i < runs.length; i++){ if (runs[i].svg) continue; for (j = 0; j < runs[i].vrects.length; j++) flat.push({ q:runs[i].vrects[j], a:runs[i] }); }
+  flat.sort(function(x, y){ return x.q.top - y.q.top; });
+  for (i = 0; i < flat.length && !cut; i++){
+    if ((i & 15) === 0 && over()) break;
+    A = flat[i];
+    for (j = i + 1; j < flat.length; j++){
+      B = flat[j];
+      if (B.q.top > A.q.bottom) break;
+      if (A.a === B.a || A.a.p === B.a.p || A.a.layer !== B.a.layer) continue;
+      iw = Math.min(A.q.right, B.q.right) - Math.max(A.q.left, B.q.left);
+      ih = Math.min(A.q.bottom, B.q.bottom) - Math.max(A.q.top, B.q.top);
+      if (iw > 1.6 && ih > 0.4 * Math.min(A.q.height, B.q.height) && ih > 2.2) add('overlap', A.a.p, A.a.t, Math.min(iw, ih), R4(A.q));
+    }
+  }
+
+  /* 4) küçük simge – yazı üst üste binme (tik, ok, rozet) */
+  if (!cut){
+    icons = root.querySelectorAll('svg, img'); smalls = [];
+    for (i = 0; i < icons.length && smalls.length < 150; i++){
+      ic = icons[i];
+      r = ic.getBoundingClientRect();                                           /* önce en ucuz eleme: gizli/büyük/ekran dışı simgeler burada düşer */
+      if (r.width < 4 || r.height < 4 || r.width > 34 || r.height > 34 || r.bottom < -vh || r.top > 2 * vh) continue;
+      if (!vis(ic) || (ic.closest && ic.closest('[data-lint-skip], .medal, .fxmw, .ring, .bdg, .marq, .fxcr'))) continue;
+      smalls.push({ ic:ic, r:r, layer:layerOf(ic) });
+    }
+    for (i = 0; i < smalls.length && !over(); i++){
+      s = smalls[i];
+      for (k = 0; k < runs.length; k++){
+        a = runs[k];
+        if (a.vb < s.r.top - 1 || a.vt > s.r.bottom + 1) continue;                 /* önce ucuz dikey eleme */
+        if (a.svg || a.layer !== s.layer || a.p.contains(s.ic) || s.ic.contains(a.p)) continue;
+        for (j = 0; j < a.vrects.length; j++){
+          q = a.vrects[j];
+          if (q.bottom < s.r.top - 1 || q.top > s.r.bottom + 1) continue;
+          iw = Math.min(q.right, s.r.right) - Math.max(q.left, s.r.left);
+          ih = Math.min(q.bottom, s.r.bottom) - Math.max(q.top, s.r.top);
+          if (iw > 1.8 && ih > 2.2){ add('icon-overlap', s.ic.parentElement || s.ic, a.t, Math.min(iw, ih), R4(s.r)); break; }
+        }
+      }
+    }
+  }
+
+  /* 5) sayfa yana kayıyor */
+  if (de.scrollWidth > vw + 1) add('page-hscroll', de, 'scrollWidth ' + de.scrollWidth, de.scrollWidth - vw, [0, 0, de.scrollWidth, 0]);
+  return { f:found, n:runs.length, ms:Date.now() - t0, cut:cut };
+}
+function hqSame(a, b){ var i; if (!a || !b) return false; for (i = 0; i < 4; i++) if (Math.abs(a[i] - b[i]) > 2) return false; return true; }
+
+/* ----- tarama zamanlaması: boştayken, ≥ 40 sn arayla, ekran değişince ya da dokunuştan sonra; çift doğrulama (1,3 sn sonra aynı yerde duran) ----- */
+function hqCan(now){
+  var a;
+  if (HQ.off || HQ.soff || !HQ.st || HQ.busy || document.hidden) return false;
+  if (now - HQ.touch < 2500) return false;
+  a = document.activeElement;
+  if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT')) return false;
+  return true;
+}
+function hqRun(sg, manual, done){
+  var r, t0 = Date.now();
+  HQ.busy = true; HQ.lastScan = t0; HQ.dirty = false; HQ.per[sg] = t0;
+  try { r = hqScan(hqRoot()); } catch(e){ HQ.busy = false; if (++HQ.fail >= 3) HQ.soff = true; if (done) done(null); return; }
+  HQ.lastMs = r.ms; HQ.nScan++;
+  if (r.ms > 150) HQ.gap = Math.min(300000, HQ.gap * 2);                      /* yavaş telefonda seyrekleş; çok yavaşsa kapan */
+  if (r.ms > 400 && ++HQ.slow >= 2) HQ.soff = true;
+  if (!r.f.length){ HQ.busy = false; if (done) done({ n:0, ms:r.ms, f:[], cut:r.cut }); return; }
+  setTimeout(function(){
+    var r2, keep = [], i, j;
+    try {
+      if (document.hidden || hqSigNow() !== sg){ HQ.busy = false; if (done) done({ n:0, ms:r.ms, f:[], skip:true }); return; }
+      r2 = hqScan(hqRoot());
+      for (i = 0; i < r.f.length; i++) for (j = 0; j < r2.f.length; j++) if (r.f[i].ty === r2.f[j].ty && r.f[i].sig === r2.f[j].sig && hqSame(r.f[i].r, r2.f[j].r)){ keep.push(r2.f[j]); break; }
+      for (i = 0; i < keep.length; i++) hqLay(keep[i]);
+    } catch(e){}
+    HQ.busy = false;
+    if (done) done({ n:keep.length, ms:r.ms, f:keep, cut:r.cut });
+  }, 1300);
+}
+function hqTick(){
+  var now = Date.now(), sg;
+  try { hqSendTick(now); } catch(e){}
+  try {
+    if (!hqCan(now) || now - HQ.t0 < 20000 || now - HQ.lastScan < HQ.gap) return;
+    sg = hqSigNow();
+    if (!HQ.dirty && HQ.per[sg] && now - HQ.per[sg] < 300000) return;
+    hqRun(sg, false, null);
+  } catch(e){ HQ.busy = false; }
+}
+
+/* ----- telemetri: sayılar (kural: pk/<cihaz>/u/<gün>/<a-z, 2–10 harf> = 0..90000) ve günde ≤ 2 rapor ----- */
+function hqPkTick(who){
+  var day = pkDay(), dn, he, hl, s, d;
+  if (HQ.off || !HQ.st) return;
+  dn = hqDn(); he = Math.round(Math.min(90000, Math.max(0, dn.he || 0))); hl = hqTodayN();
+  if (HQ.pz.day === day && HQ.pz.he === he && HQ.pz.hl === hl) return;
+  s = pkStore(who);
+  if (!s.d[day]) s.d[day] = {};
+  d = s.d[day];
+  d.zsurum = FUN_BUILD; d.zhata = he; d.ztasma = hl;
+  jset('gk_pku', s); PK.dirty = true;
+  HQ.pz.day = day; HQ.pz.he = he; HQ.pz.hl = hl;
+}
+function hqSendTick(now){
+  var who, dn, pk, id, body;
+  if (HQ.off || !HQ.st || HQ.sending || PRV || BG.on || document.hidden || !E.cfg || HQ.sfail >= 3) return;
+  if (!hqUnsent(HQ.st).length || now - HQ.lastFind < 20000) return;           /* aynı anda gelenler toplansın */
+  if (HQ.lastSend && now - HQ.lastSend < 600000) return;
+  who = pkWho(); if (!who) return;
+  dn = hqDn(); if (dn.sent >= 2) return;
+  pk = hqPack(HQ.st, FUN_BUILD, now); if (!pk) return;
+  id = hqRepId(who.id, pkDay(), dn.sent + 1); if (!id) return;
+  HQ.sending = true;
+  body = '{"t":{".sv":"timestamp"},"k":"s","m":' + JSON.stringify(pk.m) + '}';
+  xhr('PUT', base() + '/fb/' + id + '.json?print=silent', body, function(st){
+    HQ.sending = false; HQ.lastSend = Date.now();
+    if (st >= 200 && st < 300){ hqMarkSent(HQ.st, pk.keys); dn.sent++; HQ.sfail = 0; hqSave(); }
+    else HQ.sfail++;
+  });
+}
+
+/* ----- Bölge: şubelerden gelen raporlar (fb/zz…) ve cihaz listesi ----- */
+function hqLoadRemote(force){
+  var list = BG.list.filter(function(x){ return x.k; }), now = Date.now(), left;
+  if (HQ.off || !list.length) return;
+  if (HQ.remBusy && now - HQ.remT0 < 60000) return;
+  if (!force && HQ.remAt && now - HQ.remAt < 90000) return;
+  HQ.remBusy = true; HQ.remT0 = now; left = list.length;
+  list.forEach(function(it){
+    xhr('GET', bgUrl(it, '/fb.json?orderBy=%22%24key%22&startAt=%22zz%22'), null, function(st, j){
+      var o = { ok:false, reps:{}, old:[] }, id, e, dev, z, i;
+      if (st === 200 && (j === null || typeof j === 'object')){
+        o.ok = true;
+        if (j) for (id in j) if (j.hasOwnProperty(id)){
+          dev = hqRepDev(id); e = j[id];
+          if (!dev || !e || typeof e !== 'object' || typeof e.t !== 'number') continue;
+          if (e.t < now - HQ_KEEP_MS){ o.old.push(id); continue; }
+          z = hqUnpack(e.m); if (!z) continue;
+          (o.reps[dev] = o.reps[dev] || []).push({ t:e.t, z:z });
+        }
+      }
+      if (o.ok || !HQ.rem[it.s]) HQ.rem[it.s] = o;
+      if (o.ok && !PRV) for (i = 0; i < o.old.length && i < 20; i++) xhr('PUT', bgUrl(it, '/fb/' + o.old[i] + '.json?print=silent'), 'null', function(){});   /* 7 günden eski raporlar silinir */
+      if (--left === 0){ HQ.remBusy = false; HQ.remAt = Date.now(); hqDraw(); dnDot(); }
+    });
+  });
+}
+function hqDevs(){
+  var stores = [];
+  BG.list.forEach(function(it){
+    var d, r, pk = {}, reps, id, t, i, a;
+    if (!it.k) return;
+    d = PN.d[it.s]; r = HQ.rem[it.s];
+    if (d && d.pk) for (id in d.pk) if (d.pk.hasOwnProperty(id)) pk[id] = d.pk[id];
+    reps = r && r.reps ? r.reps : {};
+    for (id in reps) if (reps.hasOwnProperty(id) && !pk[id]){                  /* kullanım kaydı henüz yüklenmedi: cihazı raporun kendisinden kur */
+      t = 0; a = reps[id]; for (i = 0; i < a.length; i++) if (a[i].t > t) t = a[i].t;
+      pk[id] = { h:{ n:'Cihaz ' + id.slice(-4), r:'p', t:t }, u:{} };
+    }
+    stores.push({ name:bgName(it.s), pk:pk, reps:reps });
+  });
+  return hqBuildDevs({ now:Date.now(), dayOf:pkDay, stores:stores });
+}
+function hqSum(){ return hqSummary({ now:Date.now(), build:FUN_BUILD, base:HQ_FIRST, self:HQ.st, devs:hqDevs() }); }
+
+/* ----- «görüldü» ve Panel sekmesindeki nokta: bu cihazda henüz görülmemiş her sorun ----- */
+function hqIid(it){ return sha256hex(it.k + '|' + (it.k === 'e' ? it.x.m + '|' + it.x.w : it.x.ty + '|' + it.x.sig + '|' + it.x.sc)).slice(0, 10); }
+function hqIds(sm){
+  var out = [];
+  sm.selfItems.forEach(function(it){ out.push('s' + hqIid(it)); });
+  sm.rows.forEach(function(r){ r.items.forEach(function(it){ out.push(String(r.d.id).slice(-4) + hqIid(it)); }); });
+  return out;
+}
+function hqSeenList(){ var o = jget(HQ_SEEN, []); return o instanceof Array ? o : []; }
+function hqNewN(){
+  var ids, seen, n = 0, i;
+  try {
+    if (!HQ || HQ.off || !HQ.st) return 0;                                    /* HQ henüz kurulmadıysa (çok erken çağrı) sessizce 0 */
+    ids = hqIds(hqSum()); seen = hqSeenList();
+    for (i = 0; i < ids.length; i++) if (seen.indexOf(ids[i]) < 0) n++;
+  } catch(e){ return 0; }
+  return n;
+}
+function hqMark(){
+  var ids, seen, i, ch = false;
+  try {
+    if (!HQ || HQ.off || !HQ.st) return;
+    ids = hqIds(hqSum()); seen = hqSeenList();
+    for (i = 0; i < ids.length; i++) if (seen.indexOf(ids[i]) < 0){ seen.push(ids[i]); ch = true; }
+    if (ch) jset(HQ_SEEN, seen.slice(-300));
+  } catch(e){}
+}
+
+/* ----- ekran ----- */
+function hqSumHTML(sm, n){
+  var p = [], b = [], i;
+  if (n) p.push('<b>Kayıtlı sorun: ' + n + '</b> · bu sürümde yeni: ' + (sm.fresh + sm.selfFresh) + ' · sorunlu cihaz: ' + (sm.sick + (sm.selfIssues ? 1 : 0)) + '.');
+  else p.push('<b>Sorun görünmüyor ✓</b> Hata ve taşma kaydı yok.');
+  if (sm.total) p.push('Bekçi çalışan cihaz: ' + sm.active + ' / ' + sm.total + ' (son 24 saat).' + (sm.stale ? ' Son 24 saatte açılmayan: ' + sm.stale + '.' : '') + (sm.none ? ' Eski sürümde (bekçisiz): ' + sm.none + '.' : ''));
+  else p.push('Henüz cihaz kaydı yok.');
+  for (i = 0; i < sm.builds.length; i++) b.push('Sürüm ' + hqVer(sm.builds[i].b) + ': ' + sm.builds[i].n + ' cihaz');
+  if (b.length) p.push('Sürümler: ' + b.join(' · ') + '.');
+  return p.join(' ');
+}
+function hqItemHTML(it, now){
+  var x = it.x, e = it.k === 'e', meta = [], t, sub, sg;
+  if (e){ t = 'Hata' + (x.c > 1 ? ' ×' + x.c : ''); sub = x.m; sg = x.w; }
+  else { t = (HQ_TYU[x.ty] || 'Yerleşim sorunu') + (x.c > 1 ? ' ×' + x.c : ''); sub = x.tx ? '“' + x.tx + '”' : ''; sg = x.sig; }
+  if (x.sc) meta.push('Ekran: ' + hqScName(x.sc));
+  if (!e && x.w) meta.push(x.w + ' px genişlik');
+  if (!e && x.by) meta.push(x.by + ' px');
+  meta.push(it.fresh ? 'bu sürümde başladı' : (x.b0 ? 'ilk görülen: Sürüm ' + hqVer(x.b0) : 'eski'));
+  if (x.t) meta.push('son ' + hqWhen(x.t, now));
+  return '<div class="dn-c ' + (e ? 'k' : 's') + '"><div class="dn-ch"><b>' + esc(t) + '</b>' + (it.fresh ? '<u>yeni</u>' : '') + '</div>'
+    + (sub ? '<div class="dn-cs">' + esc(sub) + '</div>' : '')
+    + (sg ? '<div class="hq-sg">' + esc(sg) + '</div>' : '')
+    + '<div class="dn-cs">' + esc(meta.join(' · ')) + '</div></div>';
+}
+function hqGroupHTML(title, small, items, now){
+  var h = '<div class="hq-g"><div class="hq-gh"><b>' + esc(title) + '</b><small>' + esc(small) + '</small></div>', i;
+  for (i = 0; i < items.length && i < 6; i++) h += hqItemHTML(items[i], now);
+  if (items.length > 6) h += '<p class="dn-n">… ve ' + (items.length - 6) + ' sorun daha.</p>';
+  return h + '</div>';
+}
+function hqHowHTML(){
+  return '<details class="dn-how"><summary>Nasıl çalışır?</summary><ul>'
+    + '<li><b>Hata:</b> uygulama kendi içinde bir hata verirse kaydedilir (ağ kopması gibi zararsız olanlar sayılmaz).</li>'
+    + '<li><b>Taşma / üst üste binme:</b> telefonda ekrandaki yazılar boştayken taranır; yazı kutusundan çıkıyor, kırpılıyor ya da başka yazının üstüne biniyorsa aynı yerde iki kez görülünce kaydedilir.</li>'
+    + '<li><b>Bu sürümde yeni:</b> sorun ilk kez en yeni sürümde görüldüyse. İlk yayında (Sürüm 42) hiçbir şey «yeni» sayılmaz; çünkü öncesini bilmiyoruz.</li>'
+    + '<li>Gönderilen: hata iletisi, ekran adı, sürüm ve taşan yazının ilk kelimeleri (rakamlar # olur; adres ve anahtarlar atılır). Telefon başına günde en çok 2 küçük kayıt; bildirim gitmez. Yedi günden eski kayıtlar silinir.</li>'
+    + '<li>Yalnız uygulama açıkken ve o ekran görünürken çalışır; kimsenin açmadığı ekranı göremez. Nedenini söylemez, düzeltmez: «Raporu kopyala» ile Claude\'a yapıştırırsın.</li>'
+    + '<li>Kapatmak için uygulamanın adresinin sonuna <b class="hq-nb">?bekci=0</b> eklenir.</li></ul></details>';
+}
+function hqHTML(){
+  var now = Date.now(), sm, n, tm, h, i, list = [], noStore = !BG.list.some(function(x){ return x.k; }), self;
+  if (HQ.off) return '<div class="dn-w"><p class="pn-e">Sağlık bekçisi kapalı (adreste <b class="hq-nb">?bekci=0</b> var).</p></div>';
+  if (noStore && !(HQ.st && (HQ.st.e.length || HQ.st.l.length))) return '<div class="dn-w"><p class="pn-e">Bölge bağlantısı yok.</p></div>';
+  try { sm = hqSum(); } catch(e){ return '<div class="dn-w"><p class="pn-e">Sağlık özeti hazırlanamadı.</p></div>'; }
+  n = sm.issues + sm.selfIssues; tm = HQ.remAt ? new Date(HQ.remAt) : null;
+  h = '<div class="dn-w"><div class="dn-l"><div class="dn-h"><div class="dn-t"><b>Uygulama sağlığı</b><small>Hata ve taşma kayıtları · son 7 gün' + (HQ.remBusy || PN.busy ? ' · yükleniyor' : (tm ? ' · ' + pad2(tm.getHours()) + ':' + pad2(tm.getMinutes()) : '')) + '</small></div>'
+    + (n ? '<span class="dn-pill">' + n + ' sorun</span>' : '<span class="dn-pill ok">sorun yok</span>') + '</div>'
+    + '<div class="dn-ai"><div class="dn-ai-t">✦ OTOMATİK ÖZET</div><p>' + hqSumHTML(sm, n) + '</p><small>Yalnız uygulamanın kendi kayıtlarına bakar; nedenini bilmez, düzeltmez. Raporu kopyalayıp Claude\'a yapıştırırsın.</small></div>'
+    + '<p class="dn-n">Bu cihaz: Sürüm ' + FUN_VER + ' · ' + HQ.nScan + ' tarama' + (HQ.nScan ? ' · son tarama ' + HQ.lastMs + ' ms' : '') + '.</p>'
+    + '</div><div class="dn-r"><h4 class="dn-sec">Kayıtlar</h4>';
+  if (sm.selfItems.length) list.push(hqGroupHTML('Bu cihaz (Bölge)', 'Sürüm ' + FUN_VER + ' · bu telefonda görülenler', sm.selfItems, now));
+  for (i = 0; i < sm.rows.length; i++){
+    self = sm.rows[i];
+    if (!self.items.length) continue;
+    list.push(hqGroupHTML(self.d.store + ' · ' + self.d.n, (HQ_ROLE[self.d.r] || '') + (self.b ? ' · Sürüm ' + hqVer(self.b) : '') + (self.t ? ' · son ' + hqWhen(self.t, now) : ''), self.items, now));
+  }
+  if (list.length) h += list.slice(0, 12).join('') + (list.length > 12 ? '<p class="dn-n">… ve ' + (list.length - 12) + ' cihaz daha.</p>' : '');
+  else h += '<div class="dn-ok">Dikkat çeken bir sorun yok ✓</div>';
+  h += '<p class="dn-f">İşaretleri yalnız sen görürsün; kişilere bildirim gitmez.</p>'
+    + '<div class="dn-bs"><button type="button" class="pn-btn" data-pn="hqrep">Raporu kopyala</button>'
+    + '<button type="button" class="pn-btn" data-pn="hqscan"' + (HQ.busy ? ' disabled' : '') + '>' + (HQ.busy ? 'Taranıyor…' : 'Şimdi tara') + '</button>'
+    + '<button type="button" class="pn-btn" data-pn="hqrf"' + (HQ.remBusy || PN.busy ? ' disabled' : '') + '>' + (HQ.remBusy || PN.busy ? 'Yenileniyor…' : 'Yenile') + '</button>'
+    + '<button type="button" class="pn-btn" data-pn="hqclr">Günlüğü temizle</button></div>'
+    + '<p class="dn-m" id="hqMsg" role="status" aria-live="polite">' + esc(HQ.msg) + '</p>'
+    + (HQ.ta ? '<textarea class="dn-ta" id="hqTa" readonly rows="7" aria-label="Kopyalanacak metin">' + esc(HQ.ta) + '</textarea>' : '')
+    + hqHowHTML() + '</div></div>';
+  return h;
+}
+function hqDraw(){ var ov = $('#pnov'); if (ov && !ov.hidden) pnDraw(); }
+function hqReportText(){
+  var d = new Date();
+  return hqReport({ now:d.getTime(), build:FUN_BUILD, base:HQ_FIRST, self:HQ.st, devs:hqDevs(), stamp:pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) });
+}
+function hqCopy(t, okMsg){
+  copyText(t, function(ok){
+    var ta;
+    HQ.msg = ok ? okMsg : 'Kopyalanamadı. Aşağıdaki yazıyı seçip kendin kopyala.';
+    HQ.ta = ok ? '' : t;
+    pnDraw();
+    ta = $('#hqTa'); if (ta){ ta.focus(); ta.select(); }
+  });
+}
+function hqClick(a){
+  var sg;
+  if (a === 'hqrep'){ hqCopy(hqReportText(), 'Rapor kopyalandı. Şimdi Claude uygulamasını açıp yapıştır.'); }
+  else if (a === 'hqrf'){ HQ.msg = ''; HQ.ta = ''; pnLoad(); hqLoadRemote(true); pnDraw(); }
+  else if (a === 'hqclr'){ HQ.st.e = []; HQ.st.l = []; hqSave(); HQ.msg = 'Bu cihazın günlüğü temizlendi.'; HQ.ta = ''; pnDraw(); dnDot(); }
+  else if (a === 'hqscan'){
+    if (HQ.busy || HQ.off || !HQ.st) return;
+    HQ.msg = ''; HQ.ta = ''; sg = hqSigNow();
+    hqRun(sg, true, function(r){
+      HQ.msg = !r ? 'Tarama yapılamadı.' : (r.skip ? 'Ekran değişti; tekrar dene.' : (r.n ? 'Tarandı: ' + r.n + ' sorun kaydedildi.' : 'Tarandı: sorun yok (' + r.ms + ' ms).' + (r.cut ? ' Süre doldu; ekranın bir kısmına bakılamadı.' : '')));
+      pnDraw(); dnDot();
+    });
+    pnDraw();
+  }
+}
+function hqClose(){ HQ.msg = ''; HQ.ta = ''; }
+function hqBoot(){
+  setTimeout(function(){ hqLoadRemote(true); }, 12000);                        /* Panel sekmesindeki nokta için; panel açıkken zaten 30 sn'de bir denenir */
+  setInterval(function(){ if (!document.hidden) hqLoadRemote(false); }, 600000);
+}
+
+/* ----- açılış: erken kulaktaki kuyruğu boşalt, dinleyicileri bağla ----- */
+function hqInit(){
+  var H = window.__hq, q, i;
+  try {
+    if (!H || H.on === false){ HQ.off = true; return; }
+    HQ.st = hqLoadSt();
+    H.sink = function(ev){ try { hqErr(ev); } catch(e){} };
+    q = H.q.splice(0, H.q.length);
+    for (i = 0; i < q.length; i++){ try { hqErr(q[i]); } catch(e){} }
+    ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function(ev){ window.addEventListener(ev, function(){ HQ.touch = Date.now(); }, { passive:true, capture:true }); });
+    document.addEventListener('click', function(){ HQ.dirty = true; }, true);
+    window.addEventListener('resize', function(){ HQ.dirty = true; });
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) hqSave(); });
+    window.addEventListener('pagehide', hqSave);
+    setInterval(hqTick, 6000);
+  } catch(e){ HQ.off = true; }
+}
+/*HQU-END*/
+hqInit();
 init();
 })();
 </script>
