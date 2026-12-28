@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Şube Takip"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#10141b"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-180.png"><title>Şube Takip</title>
+<style>
+:root{--bg:#10141b;--c:#1a202a;--t:#e8ebf0;--m:#98a2b3;--l:#2c3442;--k:#f97066;--u:#fdb022;--i:#47cd89;--a:#7aa2ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 system-ui,sans-serif;touch-action:pan-y;-webkit-text-size-adjust:100%;overflow-x:hidden}
+main{max-width:560px;margin:auto;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 84px);overflow-wrap:anywhere}
+h1{font-size:20px;margin:4px 0}h2{font-size:15px;margin:18px 0 8px}p{margin:4px 0}.not{font-size:12px;color:var(--m)}
+.oz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kutu,.kart{background:var(--c);border:1px solid var(--l);border-radius:12px}
+.kutu{padding:10px 4px;text-align:center;color:inherit;font:inherit}.kutu b{display:block;font-size:24px}.kutu span{font-size:12px;color:var(--m)}.kutu.sec{border-color:var(--a)}
+.kart{padding:12px;margin-bottom:8px}
+button.kart{width:100%;font:inherit;color:inherit;text-align:left;display:flex;gap:10px;align-items:center}
+.n{width:10px;height:10px;border-radius:50%;flex:none}.or{flex:1;min-width:0}.or b{display:block}.or small{color:var(--m);display:block}
+.sag{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
+.k{color:var(--k)}.u{color:var(--u)}.i{color:var(--i)}.n.k{background:var(--k)}.n.u{background:var(--u)}.n.i{background:var(--i)}
+.geri{border:0;background:none;color:var(--a);font:inherit;padding:6px 0}
+.sat{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--l)}.sat:last-child{border:0}.sat>b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.btn,textarea{font:inherit;font-size:16px;width:100%;padding:12px;border-radius:10px;border:1px solid var(--l);background:var(--c);color:var(--t);margin-top:8px}
+.btn{background:var(--a);color:#0b1020;border:0;font-weight:600}.btn.ikinci{background:var(--c);color:var(--t);border:1px solid var(--l)}
+.cubuk{height:6px;border-radius:3px;background:var(--l);margin-top:6px}.cubuk i{display:block;height:6px;border-radius:3px;background:var(--a)}
+svg{width:100%;height:auto;display:block}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--c);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;color:var(--m);font:inherit;padding:14px 0}nav button.sec{color:var(--a);font-weight:600}
+#yuk{position:fixed;top:env(safe-area-inset-top);left:0;height:3px;width:100%;background:var(--a);display:none}
+</style></head><body><div id="yuk"></div><main id="m"></main><nav id="nav" hidden></nav>
+<script>
+const m=document.getElementById('m'),nav=document.getElementById('nav');
+let D=[],sayfa='ozet',filtre='',soru='',cevap='';
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tl=v=>Math.round(v).toLocaleString('tr-TR')+' TL';
+const imz=v=>(v>0?'+':v<0?'−':'')+tl(Math.abs(v));
+const zam=t=>new Date(t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const gun=s=>/^\d{4}-\d\d-\d\d$/.test(s)?s.split('-').reverse().join('.'):s;
+const ACIL=['FORMUL_BOZUK','YAPI_DEGISMIS','FORMUL_HATASI','KAR_DUSTU'];
+const AD={FORMUL_DUZELTILDI:'Formül düzeltildi',FORMUL_BOZUK:'Formül bozuk',YAPI_DEGISMIS:'Sayfa yapısı değişmiş',FORMUL_HATASI:'Formül hata veriyor',KAR_DUSTU:'Aksesuar kârı düştü',KAR_ANORMAL:'Kârda anormal değişim',BUYUK_SATIR:'Yüksek tutarlı satır',RAPOR_YOK:'Rapor yüklü değil',ESKI_AY:'Eski ay kaydı var',KAPASITE:'Sekme dolmak üzere',AKSESUAR_FARK:'Aksesuar kontrol farkı',PERSONEL_LISTE_DISI:'Listede olmayan satıcı',GELMEDI:'2 gündür veri gelmedi'};
+const ad={k:'Acil',u:'Kontrol et',i:'Sorun yok'};
+const sorun=s=>{const h=[...s.hatalar];if(Date.now()-s.zaman>172800000)h.unshift({kod:'GELMEDI',aciklama:'Mağazayı arayın.'});return h};
+const durum=s=>{const h=sorun(s);return h.some(x=>ACIL.includes(x.kod))?'k':h.length?'u':'i'};
+const kar=s=>s.analiz&&typeof s.analiz.toplam=='number'?s.analiz.toplam:null;
+function baglanti(h){const k=(h.match(/[#&]k=([A-Za-z0-9]{32,})/)||[])[1],a=(h.match(/&a=(AKfy[\w-]+)/)||[])[1];return k&&a?{k,a}:null}
+function anahtar(){const y=baglanti(location.hash);try{if(y)localStorage.setItem('sube-takip',JSON.stringify(y));return y||JSON.parse(localStorage.getItem('sube-takip'))}catch(x){return y}}
+async function api(is,ek){document.getElementById('yuk').style.display='block';
+ try{const g=anahtar();const r=await fetch('https://script.google.com/macros/s/'+g.a+'/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({panel:g.k,is,...ek})});
+  const j=await r.json();if(j.hata)throw new Error(j.hata);return j.sonuc}
+ finally{document.getElementById('yuk').style.display='none'}}
+function bagla(hata){nav.hidden=true;m.innerHTML='<h1>Şube Takip</h1><p>Size özel bağlantıyı buraya yapıştırın.</p><textarea id="b" rows="4"></textarea><button class="btn">Bağlan</button><p class="k">'+e(hata||'')+'</p>';
+ m.querySelector('.btn').onclick=()=>{const y=baglanti(m.querySelector('#b').value.trim());if(!y)return bagla('Bağlantı tanınmadı.');location.hash='k='+y.k+'&a='+y.a;yukle()}}
+async function yukle(){if(!anahtar())return bagla();if(!D.length)m.innerHTML='<p class="not">Yükleniyor…</p>';
+ try{D=await api('veri');ciz()}catch(x){if(/anahtar/i.test(x.message))return bagla(x.message);m.innerHTML='<h1>Şube Takip</h1><p class="k">Bağlanılamadı: '+e(x.message)+'</p><button class="btn">Tekrar dene</button>';m.querySelector('.btn').onclick=yukle}}
+function menu(){nav.hidden=false;nav.innerHTML=[['ozet','Özet'],['kar','Aksesuar'],['sor','Sor']].map(([k,a])=>`<button data-s="${k}" class="${sayfa==k?'sec':''}">${a}</button>`).join('');
+ nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{sayfa=b.dataset.s;ciz()})}
+const sube=(s,sag,alt)=>`<button class="kart" data-b="${e(s.bayi)}"><i class="n ${durum(s)}"></i><span class="or"><b>${e(s.sube)}</b>${alt}</span><span class="sag">${sag}</span></button>`;
+function tikla(){m.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>detay(b.dataset.b))}
+function ciz(){menu();scrollTo(0,0);({ozet,kar:karlar,sor})[sayfa]()}
+function ozet(){const sira={k:0,u:1,i:2};
+ const L=D.filter(s=>!filtre||durum(s)==filtre).sort((a,b)=>sira[durum(a)]-sira[durum(b)]);
+ m.innerHTML='<h1>Şube Takip</h1><p class="not">'+D.length+' şubeden veri var</p><div class="oz">'+['k','u','i'].map(x=>`<button class="kutu ${filtre==x?'sec':''}" data-f="${x}"><b class="${x}">${D.filter(s=>durum(s)==x).length}</b><span>${ad[x]}</span></button>`).join('')+
+ '</div><button class="btn" id="yz">Yapay zeka: bugün neye bakmalıyım?</button><p id="yzm" style="white-space:pre-line"></p><button class="btn ikinci" id="yn">Yenile</button><h2>Şubeler</h2>'+
+ (L.length?L.map(s=>{const h=sorun(s);return sube(s,'›',`<small>${h.length?e(AD[h[0].kod]||h[0].kod):'Sorun yok'}${h.length>1?' +'+(h.length-1):''}</small><small>Son veri: ${zam(s.zaman)}</small>`)}).join(''):'<p class="not">Gösterilecek şube yok.</p>');
+ m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtre=filtre==b.dataset.f?'':b.dataset.f;ozet()});
+ m.querySelector('#yn').onclick=yukle;m.querySelector('#yz').onclick=()=>yaz(m.querySelector('#yzm'),'yorum',{bayi:''});tikla()}
+async function yaz(el,is,ek){el.textContent='Yapay zeka inceliyor…';try{el.textContent=await api(is,ek)}catch(x){el.textContent=x.message}return el.textContent}
+function karlar(){const L=D.filter(s=>kar(s)!==null).sort((a,b)=>kar(b)-kar(a)),en=Math.max(1,...L.map(kar));
+ m.innerHTML='<h1>Aksesuar kârı</h1><div class="kart">'+`<div class="sat"><span>Toplam</span><b>${tl(L.reduce((t,s)=>t+kar(s),0))}</b></div></div><p class="not">Şubelerin son aktarım tarihleri farklı olabilir.</p>`+
+ L.map((s,i)=>sube(s,tl(kar(s)),`<small>${i+1}. sıra · ${e(gun(s.analiz.tarih))}</small><span class="cubuk" style="display:block"><i style="width:${Math.max(0,Math.round(kar(s)/en*100))}%"></i></span>`)).join('');tikla()}
+function sor(){m.innerHTML='<h1>Yapay zekaya sor</h1><p class="not">Yalnız panele gelen uyarı ve aksesuar verisini bilir. Yanılabilir.</p><textarea id="s" rows="3" maxlength="300" placeholder="Örn: Hangi şubede aksesuar kârı en düşük?">'+e(soru)+'</textarea><button class="btn">Sor</button><div class="kart" style="margin-top:12px;white-space:pre-line" id="c" '+(cevap?'':'hidden')+'>'+e(cevap)+'</div>';
+ m.querySelector('.btn').onclick=async()=>{soru=m.querySelector('#s').value.trim();if(!soru)return;const c=m.querySelector('#c');c.hidden=false;cevap=await yaz(c,'sor',{soru})}}
+function grafik(G){if(G.length<2)return'<p class="not">Grafik için en az iki farklı günün verisi gerekiyor.</p>';
+ const v=G.map(g=>g.kar),a=Math.min(0,...v),b=Math.max(0,...v),x=i=>8+i*(304/(G.length-1)),y=k=>b==a?55:100-(k-a)/(b-a)*90;
+ return `<svg viewBox="0 0 320 110" role="img" aria-label="Aksesuar kârı grafiği"><polyline fill="none" stroke="#7aa2ff" stroke-width="2" points="${v.map((k,i)=>x(i)+','+y(k)).join(' ')}"/>${v.map((k,i)=>`<circle cx="${x(i)}" cy="${y(k)}" r="3" fill="#7aa2ff"/>`).join('')}</svg><div class="sat"><span>${e(G[0].gun)}</span><b>${tl(v[0])}</b></div><div class="sat"><span>${e(G[G.length-1].gun)}</span><b>${tl(v[v.length-1])}</b></div>`}
+const satir=(a,b)=>`<div class="sat"><span>${a}</span><b>${b}</b></div>`;
+function mesaj(s){const h=sorun(s);return s.sube+' merhaba, Excel dosyasında kontrol etmeniz gerekenler:\n'+h.map(x=>'- '+(AD[x.kod]||x.kod)+': '+x.aciklama).join('\n')+'\nKontrol edip dosyayı kaydedebilir misiniz? Teşekkürler.'}
+async function detay(bayi){const s=D.find(x=>x.bayi==bayi);if(!s)return ciz();const h=sorun(s),a=s.analiz;scrollTo(0,0);
+ let t=`<button class="geri">‹ Geri</button><h1>${e(s.sube)}</h1><p class="not">Son veri: ${zam(s.zaman)}</p>`+
+ (h.length?h.map(x=>`<div class="kart"><b class="${ACIL.includes(x.kod)?'k':'u'}">${e(AD[x.kod]||x.kod)}</b><p>${e(x.aciklama)}</p></div>`).join(''):'<div class="kart i">Sorun görünmüyor.</div>');
+ if(h.some(x=>x.kod=='FORMUL_BOZUK'||x.kod=='YAPI_DEGISMIS'))t+=s.bekliyor?'<p class="not">Düzeltme isteği bekliyor. Mağaza Excel’i kaydedince uygulanır.</p>':'<button class="btn" id="d">Düzelt</button>';
+ if(h.length)t+='<button class="btn ikinci" id="p">Müdüre hazır mesaj</button>';
+ t+='<div class="kart" style="margin-top:8px"><b>Yapay zeka yorumu</b><p id="yzm" style="white-space:pre-line"></p></div>';
+ if(a){t+='<h2>Aksesuar kârı</h2><div class="kart">'+(a.oncekiTarih?satir(e(gun(a.oncekiTarih))+' itibarıyla',tl(a.onceki)):'')+satir(e(gun(a.tarih))+' itibarıyla',tl(a.toplam))+(a.oncekiTarih?satir('Fark',imz(a.toplam-a.onceki)):'')+'</div><h2>Toplamın dökümü</h2><div class="kart">'+satir('Satış kârı',imz(a.satis))+satir('İade',imz(a.iade))+'</div><h2>Hesaba katılmayanlar</h2><div class="kart">'+satir('Zararına işlemler',imz(a.malalti))+satir('Sayılmayan işlemler',imz(a.diger))+'</div>'}
+ t+='<div id="g"></div>';m.innerHTML=t;m.querySelector('.geri').onclick=ciz;
+ const d=m.querySelector('#d');if(d)d.onclick=async()=>{d.disabled=true;try{D=await api('duzelt',{bayi});detay(bayi)}catch(x){d.disabled=false;alert(x.message)}};
+ const p=m.querySelector('#p');if(p)p.onclick=async()=>{const x=mesaj(s);try{if(navigator.share)await navigator.share({text:x});else{await navigator.clipboard.writeText(x);p.textContent='Kopyalandı'}}catch(y){}};
+ const yzm=m.querySelector('#yzm'),g=m.querySelector('#g');yaz(yzm,'yorum',{bayi});
+ try{const G=await api('gecmis',{bayi});if(!g.isConnected)return;const son=G[G.length-1];
+  const gunluk=Object.values(Object.fromEntries(G.filter(x=>typeof x.kar=='number').map(x=>[zam(x.zaman).slice(0,5),{gun:zam(x.zaman).slice(0,5),kar:x.kar}])));
+  g.innerHTML='<h2>Kâr seyri</h2><div class="kart">'+grafik(gunluk)+'</div>'+(son&&son.raporlar?'<h2>Raporların son kayıt tarihi</h2><div class="kart">'+son.raporlar.split(', ').map(r=>{const i=r.lastIndexOf(': ');return satir(e(r.slice(0,i)),e(gun(r.slice(i+2))))}).join('')+'</div>':'')+
+  '<h2>Kayıt geçmişi</h2><div class="kart">'+(G.slice(-10).reverse().map(x=>satir(zam(x.zaman),x.adet?`<span class="u">${x.adet} uyarı</span>`:'<span class="i">sorunsuz</span>')).join('')||'<p class="not">Kayıt yok.</p>')+'</div>'}
+ catch(x){g.innerHTML='<p class="not">Geçmiş alınamadı.</p>'}}
+document.addEventListener('gesturestart',x=>x.preventDefault());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D.length&&!m.querySelector('#d,#g,#s'))yukle()});
+yukle();
+</script></body></html>
