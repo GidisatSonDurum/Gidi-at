@@ -22,7 +22,7 @@ h1{font-size:19px;margin:4px 0 10px}h2{font-size:19px;margin:0}
 .ln{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:4px 0}.ln b{white-space:nowrap;overflow-wrap:normal}
 .hd{font-weight:700;margin:10px 0 2px}
 .it{display:flex;gap:9px}.main{flex:1;min-width:0}
-.day{flex:0 0 56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px}.day b{font-size:24px;line-height:1.1}.day span{font-size:12px}
+.day small{display:block;text-align:center;font-size:10px;line-height:1.25;font-weight:700;margin-top:5px;padding:0 3px;overflow-wrap:normal}.day{flex:0 0 72px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px}.day b{font-size:24px;line-height:1.1}.day span{font-size:12px}
 .day.red{background:var(--redbg);color:var(--red)}.day.or{background:var(--orbg);color:var(--or)}.day.gr{background:var(--line);color:var(--mut)}.day.ok{color:var(--ok)}
 .day.cz{background:#C4234A;color:#fff}.day.cz b{font-size:15px}
 .nm{font-size:17px;font-weight:800;line-height:1.25}.ph{font-size:16px}.who{color:var(--ac);font-weight:700}.ev{font-weight:700}.tn{color:var(--mut);font-size:14px}
@@ -50,7 +50,7 @@ input[type=file]{display:none}
 .back{position:fixed;inset:0;background:rgba(5,8,20,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5}
 .sheet{background:var(--card);border-radius:18px 18px 0 0;padding:16px 14px;width:100%;max-width:720px;max-height:100%;overflow:auto}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chips button{border-radius:999px;padding:6px 12px;font-weight:700}.chips button[aria-pressed="true"]{background:var(--redbg);border-color:var(--red);color:var(--red)}
-.warnbox{background:var(--orbg);color:var(--or);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px;font-weight:700}
+.warnbox.old{margin:0 0 8px}.warnbox{background:var(--orbg);color:var(--or);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px;font-weight:700}
 #msg{margin:0 0 8px;color:var(--or);font-weight:700}
 </style>
 </head>
@@ -310,15 +310,16 @@ function group(o){
 function isLate(o){ var g = group(o); return g === 'late' || (g === 'cant' && daysLeft(o.d) < 0); }
 function sumFine(a){ return a.reduce(function(n, o){ return n + fine(kindOf(o)); }, 0); }
 function what(o){ return kindOf(o) === 'e' ? o.ev : 'Evrak ulaşmadı'; }
-function phone(n){                                                             /* kısmen gizli; dokununca tam numarayı arar */
+function phone(n){                                                             /* tam numara; dokununca arar */
   if (!n) return '';
-  return '<a href="tel:0' + esc(n) + '">0' + esc(n.slice(0, 3)) + ' *** ' + esc(n.slice(-4, -2)) + ' ' + esc(n.slice(-2)) + '</a>';
+  return '<a href="tel:0' + esc(n) + '">0' + esc(n.slice(0, 3)) + ' ' + esc(n.slice(3, 6)) + ' ' + esc(n.slice(6, 8)) + ' ' + esc(n.slice(8)) + '</a>';
 }
+function stale(list){ return list.some(function(o){ return !o.gone && o.ac === undefined; }) ? '<div class="warnbox old">⚠ Açıklamalar bu raporda kayıtlı değil. ' + (isBoss() ? 'Eksik ve Ulaşmayan raporunu yeniden yükleyin; işaretler korunur.' : 'Müdüründen raporu yeniden yüklemesini iste.') + '</div>' : ''; }
 function dayBox(o){
   var left = daysLeft(o.d);
   if (group(o) === 'done') return '<div class="day ok"><b>✓</b></div>';
-  if (left < 0) return '<div class="day cz"><b>Ceza</b></div>';
-  return '<div class="day ' + (left <= HOT ? 'red' : left <= 30 ? 'or' : 'gr') + '"><b>' + left + '</b><span>gün</span></div>';
+  if (left < 0) return '<div class="day cz"><b>Ceza</b><small>Süre doldu</small></div>';
+  return '<div class="day ' + (left <= HOT ? 'red' : left <= 30 ? 'or' : 'gr') + '"><b>' + left + '</b><span>gün</span><small>Tamamlamak için kalan süre</small></div>';
 }
 function detail(o){                                                            /* sadeleştirilmiş Excel'in diğer sütunları; boş olan gösterilmez */
   var f = kindOf(o) === 'e' ? [
@@ -343,9 +344,9 @@ function card(o){
   var k = kindOf(o), m = MARKS[o.id] || {}, g = group(o), left = daysLeft(o.d), boss = isBoss();
   var tags = (m.st === 'a' ? '<span class="tag w">Arandı ' + dm(m.t) + '</span>' : '') + (o.n && g !== 'done' ? '<span class="tag n">Yeni</span>' : '');
   var h = '<div class="card it">' + dayBox(o) + '<div class="main"><div class="nm">' + esc(o.c) + ' ' + tags + '</div>'
-    + (boss ? '<div class="who">' + esc(keyName(keyOf(o))) + '</div>' : '<div class="ph">📞 ' + phone(o.g) + '</div>')
+    + (boss ? '<div class="who">' + esc(keyName(keyOf(o))) + '</div>' : '') + '<div class="ph">📞 ' + phone(o.g) + '</div>'
     + '<div class="ev">' + esc(what(o)) + ' <span class="tag k">' + (k === 'e' ? 'Eksik' : 'Ulaşmayan') + '</span></div>'
-    + (o.ac ? '<div class="tn">Turkcell: ' + esc(o.ac) + '</div>' : '')
+    + (o.ac ? '<div class="tn">Açıklama: ' + esc(o.ac) + '</div>' : '')
     + '<div class="sm mut">İşlem ' + trDate(o.d) + ' · son gün ' + dm(new Date(deadline(o.d) + 'T12:00:00').getTime()) + '</div>';
   if (g !== 'done') h += '<div class="fine">' + (left < 0 ? 'Ceza: ' + tl(fine(k)) : 'Süre dolarsa ' + tl(fine(k)) + ' ceza') + '</div>';
   if (m.st === 'x') h += '<div class="why"><b>' + esc(m.why) + '</b><br>' + esc(m.note) + '</div><div class="sm mut">' + esc(m.by) + ' · ' + dm(m.t) + ' · ' + hm(m.t) + (m.ack ? ' · Müdür gördü ' + dm(m.ack.t) + ' ' + hm(m.ack.t) : '') + '</div>';
@@ -353,7 +354,7 @@ function card(o){
   if (o.gone) h += '<div class="sm mut">' + dm(o.gone) + ' raporunda yok; tamamlandı sayıldı.</div>';
   else if (m.st === 't' && DATA[k + 'At'] > m.t) h += '<div class="why">Turkcell’in yeni raporunda hâlâ görünüyor.</div>';
   var open = OPEN[o.id] ? ' open' : '';
-  h += '<details data-id="' + esc(o.id) + '"' + open + '><summary>Ayrıntı</summary><div class="sm">' + (boss ? '<div><span class="mut">Gsm No:</span> ' + phone(o.g) + '</div>' : '') + detail(o) + '</div>'
+  h += '<details data-id="' + esc(o.id) + '"' + open + '><summary>Ayrıntı</summary><div class="sm">' + detail(o) + '</div>'
     + (boss && m.st !== 'x' && g !== 'done' ? buttons(o) : '') + '</details>';
   if (!boss || m.st === 'x') h += buttons(o);
   return h + '</div></div>';
@@ -472,7 +473,7 @@ function render(){
   var scope = all().filter(function(o){ return o.d >= from && (boss || mine(o)); }).sort(function(a, b){ return daysLeft(a.d) - daysLeft(b.d); });
   var h = '';
   if (!boss){
-    h = '<div class="ln"><span class="sm mut">Rapor: ' + lastText() + '</span><span class="lockchip">Yalnız sen</span></div>' + msgHtml() + boxes(scope);
+    h = '<div class="ln"><span class="sm mut">Rapor: ' + lastText() + '</span><span class="lockchip">Yalnız sen</span></div>' + msgHtml() + boxes(scope) + stale(scope);
     if (!scope.length && all().length) h += '<div class="card">Adına kayıt görünmüyor. Olması gerekiyorsa müdürün «Ayarlar» bölümünden adını eşleştirsin.</div>';
     h += tabbed(scope, ['wait','call','done','cant','late']);
   } else if (WHO){
@@ -480,7 +481,7 @@ function render(){
     h = '<button class="backbtn" data-a="who" data-c="">‹ Tüm mağaza</button><h1>' + esc(keyName(WHO)) + '</h1>' + msgHtml() + boxes(list) + tabbed(list, ['wait','done','cant','late']);
   } else {
     var unseen = CTX.role === 'b' ? 0 : scope.filter(function(o){ return group(o) === 'cant' && !(MARKS[o.id] || {}).ack; }).length;
-    h = storeSelect() + reportCard() + msgHtml() + boxes(scope) + (unseen ? '<button class="alert" data-a="stab" data-t="cant">' + unseen + ' «Tamamlanamıyor» kaydı görülmedi · Aç</button>' : '')
+    h = storeSelect() + reportCard() + msgHtml() + stale(scope) + boxes(scope) + (unseen ? '<button class="alert" data-a="stab" data-t="cant">' + unseen + ' «Tamamlanamıyor» kaydı görülmedi · Aç</button>' : '')
       + quick(scope) + tabbed(scope, ['wait','done','cant','late']) + setup(scope);
   }
   app.innerHTML = h + (SHEET ? sheet() : '');
