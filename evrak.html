@@ -37,7 +37,7 @@ button.call[aria-pressed="true"]{background:var(--orbg);color:var(--or);border-c
 button.seen{background:rgba(61,214,140,.18);color:var(--ok)}
 button.danger{background:#C4234A;border-color:#C4234A;color:#fff}
 button.alert{display:block;width:100%;background:var(--redbg);border-color:var(--red);color:var(--red);font-weight:700;margin-bottom:8px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}.three .card{margin:0;padding:8px 5px}.three b{display:block;font-size:22px;line-height:1.2}.three span{display:block;font-size:11px;color:var(--mut);overflow-wrap:normal}.three .red b{color:var(--red)}.three .ok b{color:var(--ok)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}.three .card{margin:0;padding:8px 5px}.three b{display:block;font-size:min(22px,5vw);line-height:1.2;white-space:nowrap;letter-spacing:-.3px}.three span{display:block;font-size:11px;color:var(--mut);overflow-wrap:normal}.three .red b{color:var(--red)}.three .ok b{color:var(--ok)}
 .seg{display:flex;flex-wrap:nowrap;gap:2px;margin-bottom:8px;background:var(--line);border-radius:11px;padding:2px}.seg button{flex:1 1 auto;white-space:nowrap;overflow-wrap:normal;border:0;background:none;padding:6px 1px;font-weight:700;font-size:min(12.5px,3.25vw);color:var(--mut)}.seg button[aria-selected="true"]{background:var(--card);color:var(--tx)}
 .strip{background:#8E1231;color:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px}
 .rep{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rep .main{flex:1 1 170px}
@@ -451,17 +451,25 @@ function storeSelect(){
   if (CTX.stores.length < 2) return '';
   return '<select id="store" aria-label="Şube">' + (CTX.role === 'b' ? '<option value="-1">Tüm mağazalar</option>' : '') + CTX.stores.map(function(s, i){ return '<option value="' + i + '"' + (s === ST ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>';
 }
-function renderAll(){
-  var have = ALL.filter(function(r){ return r.at; }), add = function(k){ return have.reduce(function(n, r){ return n + r[k]; }, 0); };
-  var h = storeSelect() + '<div class="three"><div class="card red"><b>' + add('hot') + '</b><span>10 gün altı</span></div><div class="card"><b>' + add('open') + '</b><span>Bekleyen</span></div><div class="card red"><b>' + lira(add('lateTl')) + '</b><span>bu ay ceza</span></div></div>';
-  ALL.slice().sort(function(a, b){ return (b.at ? 1 : 0) - (a.at ? 1 : 0) || (b.open || 0) - (a.open || 0); }).forEach(function(r){
-    h += '<div class="card"><div class="ln"><b>' + esc(r.name) + '</b><button data-a="store" data-i="' + r.i + '">Aç</button></div>';
-    if (r.err) h += '<div class="sm">Okunamadı; bağlantıyı kontrol et.</div>';
-    else if (!r.at) h += '<div class="sm mut">Henüz rapor yüklenmedi.</div>';
-    else h += '<div>Bekleyen <b>' + r.open + '</b> · ' + lira(r.openTl) + ' risk</div><div class="' + (r.hot || r.late ? 'rd' : '') + ' sm">' + r.hot + ' kırmızı · ' + lira(r.lateTl) + ' ceza</div><div class="sm">Olmuyor: ' + r.cant + (r.unseen ? ' (müdür görmedi: ' + r.unseen + ')' : '') + '</div><div class="sm mut">Son yükleme ' + dm(r.at) + ' ' + hm(r.at) + '</div>';
-    h += '</div>';
+function renderAll(){                                                          /* Bölge tek bakış: mağaza mağaza Eksik / Ulaşmayan / Toplam */
+  var have = ALL.filter(function(r){ return r.at; });
+  var sum = { e:0, u:0, n:0, red:0, fine:0 }; have.forEach(function(r){ for (var k in sum) sum[k] += r.t[k]; });
+  var h = storeSelect() + '<div class="three"><div class="card red"><b>' + sum.red + '</b><span>10 gün altı</span></div><div class="card"><b>' + sum.n + '</b><span>Bekleyen</span></div><div class="card red"><b>' + lira(sum.fine) + '</b><span>bu ay ceza</span></div></div>';
+  h += '<div class="card q"><div class="qr qh"><span class="qn">Mağaza</span><span>Eksik</span><span>Ulaşm.</span><span>Top.</span></div>';
+  ALL.slice().sort(function(a, b){ return (b.at ? 1 : 0) - (a.at ? 1 : 0) || (a.at ? b.t.n - a.t.n || b.t.red - a.t.red || b.t.fine - a.t.fine : 0) || a.name.localeCompare(b.name, 'tr'); }).forEach(function(r){
+    var attr = ' data-a="store" data-i="' + r.i + '"', sub = [];
+    if (!r.at){
+      h += '<button class="qr"' + attr + '><span class="qn">' + esc(r.name) + '</span><span>–</span><span>–</span><span>–</span><span class="qs mut">' + (r.err ? 'Okunamadı; bağlantıyı kontrol et' : 'Rapor yüklenmedi') + '</span></button>';
+      return;
+    }
+    if (r.t.red) sub.push('<span class="rd">' + r.t.red + ' kırmızı</span>');
+    if (r.t.fine) sub.push('<span class="rd">' + lira(r.t.fine) + ' ceza</span>');
+    if (r.cant) sub.push('<span class="rd">' + r.cant + ' olmuyor' + (r.unseen ? ' (' + r.unseen + ' görülmedi)' : '') + '</span>');
+    sub.push('<span class="mut">rapor ' + dm(r.at) + '</span>');
+    h += '<button class="qr"' + attr + '><span class="qn">' + esc(r.name) + '</span><span>' + r.t.e + '</span><span>' + r.t.u + '</span><span><b>' + r.t.n + '</b></span><span class="qs">' + sub.join(' ') + '</span></button>';
   });
-  return h;
+  h += sumRow('div', ' id="qt"', 'Bölge toplamı', sum, '') + '</div>';
+  return h + '<div class="sm mut ctr">Mağazaya dokununca İletişim Danışmanı özeti açılır.' + '</div>';
 }
 function render(){
   if (!CTX) return;
@@ -500,9 +508,8 @@ async function openAll(){
       if (DATA){
         DATA = normData(DATA); await loadMarks();
         var list = all().filter(function(o){ return o.d >= from; });
-        var open = list.filter(function(o){ return group(o) === 'open'; }), late = list.filter(function(o){ return isLate(o) && deadline(o.d).slice(0, 7) === month; }), cant = list.filter(function(o){ return group(o) === 'cant'; });
-        row.open = open.length; row.openTl = sumFine(open); row.late = late.length; row.lateTl = sumFine(late);
-        row.hot = open.filter(function(o){ return daysLeft(o.d) <= HOT; }).length;
+        var cant = list.filter(function(o){ return group(o) === 'cant'; });
+        row.t = tally(list, month);
         row.cant = cant.length; row.unseen = cant.filter(function(o){ return !(MARKS[o.id] || {}).ack; }).length;
         row.at = lastAt();
       }
