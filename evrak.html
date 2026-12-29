@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Evrak Takibi</title>
+<style>
+:root{--bg:#070A18;--card:#121734;--line:#2A3160;--tx:#EEF0FF;--mut:#A6ADD6;--ac:#6E7BFF;--red:#FF5C7A;--redbg:#3A1424;--ok:#3DD68C;--warn:#FFC24B}
+html[data-theme="light"]{--bg:#F3F5FB;--card:#fff;--line:#DCE0EF;--tx:#161A33;--mut:#565E85;--ac:#3D4BD6;--red:#C4234A;--redbg:#FDEBEF;--ok:#127A4B;--warn:#8A5A00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;min-height:40px}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+button[aria-pressed="true"],button[aria-selected="true"]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
+.mut{color:var(--mut)}.sm{font-size:13px}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.sum .card{margin:0}.sum b{display:block;font-size:21px;line-height:1.25}
+.sum .bad b{color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tabs button{flex:1 1 auto}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sp{justify-content:space-between}
+.it.red{border-color:var(--red);background:var(--redbg)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.tag.r{color:var(--red);border-color:var(--red)}.tag.g{color:var(--ok);border-color:var(--ok)}.tag.w{color:var(--warn);border-color:var(--warn)}
+.what{font-weight:700;margin:6px 0 2px}
+a{color:var(--ac)}
+.acts{margin-top:8px}.acts button{flex:1 1 0;min-width:88px;padding:8px 4px;font-size:13px}
+textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;margin:6px 0}
+.tag.n{background:var(--ac);border-color:var(--ac);color:#fff}
+.fine{font-weight:700;margin-top:6px}.fine.on{color:var(--red)}
+input[type=number]{display:block;width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px;margin:4px 0 8px;font:inherit}
+.note{border-left:3px solid var(--warn);padding:2px 0 2px 8px;margin-top:6px}
+#msg{margin:0 0 10px;color:var(--warn)}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<main id="app"><div class="card">Yükleniyor…</div></main>
+<script>
+'use strict';
+var DB = 'https://capitol-a361b-default-rtdb.europe-west1.firebasedatabase.app';
+var FINE = { e:345, u:1035 }, LIMIT = 60, HOT = 10;
+var SKIP = { e:['SIM kart değişikliği','Hat İptal','Sosyal Destek İşlemi','Tohaş KYC'], u:['İşlem Bazlı İrade Beyanı','Hat İptal','SIM kart değişikliği'] };
+var WHY = ['Müşteri gelmiyor','Ulaşılamıyor','Numara kapalı','Şehir dışında','Diğer'];
+var P = window.parent !== window ? window.parent : null;
+var CTX = null, ST = null, DATA = null, MARKS = {}, PEOPLE = {}, TAB = 'open', WHO = '', NOTE = '', MSG = '', BUSY = false;
+
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function tl(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' TL'; }
+function norm(s){ return String(s || '').toLocaleUpperCase('tr').replace(/\s+/g, ' ').trim(); }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function iso(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function trDate(s){ return s ? s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4) : ''; }
+function periodStart(){ var d = new Date(); return iso(new Date(d.getFullYear(), d.getMonth() - 2, 1)); }   /* bu ay + önceki iki ay */
+function daysLeft(d){ var a = d.split('-'), n = new Date(); return Math.round((Date.UTC(+a[0], +a[1] - 1, +a[2] + LIMIT) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000); }
+function stamp(t){ var d = new Date(t); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function deadline(d){ var a = d.split('-'); return iso(new Date(+a[0], +a[1] - 1, +a[2] + LIMIT)); }
+function fine(k){ var f = DATA && DATA.fine && +DATA.fine[k]; return f > 0 ? f : FINE[k]; }
+function isBoss(){ return CTX.role === 'm' || CTX.role === 'y' || CTX.role === 'b'; }
+
+/* ---------- şifreli kayıt ---------- */
+var TE = new TextEncoder();
+function sha(s){ return crypto.subtle.digest('SHA-256', TE.encode(s)); }
+function hex(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return pad(x.toString(16)); }).join(''); }
+async function path(tag){ return hex(await sha('gk-evrak1:' + tag + ':' + ST.k)).slice(0, 40); }
+async function aes(){ return crypto.subtle.importKey('raw', await sha('gk-evrak-key:' + ST.k), 'AES-GCM', false, ['encrypt','decrypt']); }
+function b64(u){ var s = '', i; for (i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); }
+function unb64(s){ var t = atob(s), u = new Uint8Array(t.length), i; for (i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return u; }
+async function get(url){
+  var r = await fetch(url, { cache:'no-store' });
+  if (!r.ok) throw new Error('Bağlantı hatası (' + r.status + ').');
+  return r.json();
+}
+async function load(tag){
+  var v = await get(DB + '/g/' + await path(tag) + '/v.json');
+  if (!v || !v.j) return null;
+  var u = unb64(v.j);
+  var p = await crypto.subtle.decrypt({ name:'AES-GCM', iv:u.subarray(0, 12) }, await aes(), u.subarray(12));
+  return JSON.parse(new TextDecoder().decode(p));
+}
+async function save(tag, obj){
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  var c = new Uint8Array(await crypto.subtle.encrypt({ name:'AES-GCM', iv:iv }, await aes(), TE.encode(JSON.stringify(obj))));
+  var all = new Uint8Array(12 + c.length); all.set(iv); all.set(c, 12);
+  var j = b64(all);
+  if (j.length >= 400000) throw new Error('Liste kayıt sınırından büyük.');
+  var r = await fetch(DB + '/g/' + await path(tag) + '/v.json', { method:'PUT', body:JSON.stringify({ t:Date.now(), j:j }) });
+  if (!r.ok) throw new Error('Kaydedilemedi (' + r.status + ').');
+}
+
+/* ---------- Excel okuma (tarayıcıda; dosya hiçbir yere gönderilmez) ---------- */
+function xent(s){ return s.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, function(m, e){ if (e[0] === '#') return String.fromCodePoint(e[1] === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)); return {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"}[e]; }); }
+async function unzip(buf){
+  var dv = new DataView(buf), e = -1, i, dec = new TextDecoder(), ent = {};
+  for (i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50){ e = i; break; }
+  if (e < 0) throw new Error('Bu bir .xlsx dosyası değil.');
+  var n = dv.getUint16(e + 10, true), p = dv.getUint32(e + 16, true);
+  for (i = 0; i < n; i++){
+    var m = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    ent[dec.decode(new Uint8Array(buf, p + 46, nl))] = { m:m, cs:cs, off:off }; p += 46 + nl + el + cl;
+  }
+  return async function(name){
+    var x = ent[name]; if (!x) return '';
+    var st = x.off + 30 + dv.getUint16(x.off + 26, true) + dv.getUint16(x.off + 28, true), raw = new Uint8Array(buf, st, x.cs);
+    if (!x.m) return dec.decode(raw);
+    return new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  };
+}
+async function readRows(buf, each){
+  var read = await unzip(buf), ss = [], m, x;
+  var sx = await read('xl/sharedStrings.xml'), reSi = /<si\b[^>]*>([\s\S]*?)<\/si>/g;
+  while ((m = reSi.exec(sx))){ var t = '', reT = /<t\b[^>]*>([\s\S]*?)<\/t>/g; while ((x = reT.exec(m[1]))) t += x[1]; ss.push(xent(t)); }
+  var sh = await read('xl/worksheets/sheet1.xml'), reRow = /<row\b[^>]*>([\s\S]*?)<\/row>/g;
+  while ((m = reRow.exec(sh))){
+    var row = [], reC = /<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g, c;
+    while ((c = reC.exec(m[1]))){
+      if (c[3] === undefined) continue;
+      var col = 0, k; for (k = 0; k < c[1].length; k++) col = col * 26 + c[1].charCodeAt(k) - 64;
+      var v = /<v>([\s\S]*?)<\/v>/.exec(c[3]), val;
+      if (/t="s"/.test(c[2])) val = v ? ss[+v[1]] : '';
+      else if (/t="inlineStr"/.test(c[2])){ x = /<t\b[^>]*>([\s\S]*?)<\/t>/.exec(c[3]); val = x ? xent(x[1]) : ''; }
+      else val = v ? xent(v[1]) : '';
+      row[col - 1] = val;
+    }
+    each(row);
+  }
+}
+function toDate(v){
+  if (/^\d+(\.\d+)?$/.test(v || '')) return new Date(Math.floor(+v - 25569) * 86400000).toISOString().slice(0, 10);
+  var m = /^(\d\d)[.\/](\d\d)[.\/](\d{4})/.exec(v || ''); if (m) return m[3] + '-' + m[2] + '-' + m[1];
+  return /^\d{4}-\d\d-\d\d/.test(v || '') ? v.slice(0, 10) : '';
+}
+function reason(a){ a = String(a || ''); if (/evrak bulunamadığı/i.test(a)) return 'Evrak bulunamadı'; return a.replace(/^Dijital evrak kontrol(de| sonrası) /, '').replace(/ nedeni ile otomatik yaratılmıştır\.?$/, ''); }
+async function parseReport(buf, code){
+  var H = null, kind = '', list = [], names = {}, total = 0, from = periodStart();
+  await readRows(buf, function(r){
+    if (!H){
+      if (r.indexOf('Gsm No') >= 0){
+        H = {}; r.forEach(function(h, i){ if (h) H[String(h).trim()] = i; });
+        kind = 'Eksik Evrak' in H ? 'e' : ('Barkod No' in H ? 'u' : '');
+      }
+      return;
+    }
+    function g(n){ return String(r[H[n]] == null ? '' : r[H[n]]).trim(); }
+    var user = g('Işlemi Tamamlayan User');
+    total++;
+    if (user && g('Kullanici Adi')) names[user] = g('Kullanici Adi');
+    if (g('Işlemi Tamamlayan Bayi Kodu') !== code) return;
+    var type = g(kind === 'e' ? 'Islem Tipi' : 'Islem Tipi, Aktivasyon Nedeni'), d = toDate(g('Aktivasyon Tarihi'));
+    if (!d || d < from || SKIP[kind].indexOf(type) >= 0) return;
+    var o = { s:user, c:g('Musteri Adi'), g:g('Gsm No'), ir:g('Irtibat No'), t:type, d:d };
+    if (kind === 'e'){ o.ev = g('Eksik Evrak'); o.a = reason(g('Aciklama')); o.id = 'e|' + g('Sözleşme No') + '|' + o.ev + '|' + o.g; }
+    else { o.a = g('Açıklama'); o.b = g('Barkod No'); o.id = 'u|' + o.b; }
+    list.push(o);
+  });
+  if (!kind) throw new Error('Turkcell Eksik ya da Ulaşmayan Evrak raporu değil.');
+  list.sort(function(a, b){ return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  return { kind:kind, list:list, names:names, total:total };
+}
+async function upload(files){
+  if (!files.length || BUSY) return;
+  BUSY = true; MSG = 'Rapor okunuyor, büyük dosyada bir dakika sürebilir…'; render();
+  try {
+    var next = (await load('data')) || { e:[], u:[], names:{}, map:{} }, done = [], i;
+    next.gone = next.gone || []; next.e = next.e || []; next.u = next.u || []; next.names = next.names || {};
+    for (i = 0; i < files.length; i++){
+      var r = await parseReport(await files[i].arrayBuffer(), ST.code);
+      if (!r.total) throw new Error(files[i].name + ': raporda kayıt yok.');
+      if (!merge(next, r)) continue;
+      var k; for (k in r.names) next.names[k] = r.names[k];
+      done.push((r.kind === 'e' ? 'Eksik: ' : 'Ulaşmayan: ') + r.list.length + ' (yeni ' + r.fresh + ', tamamlanan ' + r.closed + ')');
+    }
+    if (!done.length) throw new Error('Yükleme yapılmadı.');
+    var keep = {}; next.e.concat(next.u, next.gone).forEach(function(o){ if (next.names[o.s]) keep[o.s] = next.names[o.s]; });
+    next.names = keep;
+    await save('data', next);
+    DATA = next; await loadMarks();
+    MSG = ST.name + ' için yüklendi. ' + done.join(' · ');
+  } catch(e){ MSG = e.message || 'Yüklenemedi.'; }
+  BUSY = false; render();
+}
+
+/* Yeni raporda da olan evrak aynı satırdır (işaret ve not korunur); ilk kez gelen «Yeni»; raporda artık olmayan tamamlanmış sayılır. */
+function merge(next, r){
+  var k = r.kind, from = periodStart(), first = !next[k + 'At'], old = {}, now = {}, prev;
+  prev = next[k].filter(function(o){ return o.d >= from; });
+  prev.forEach(function(o){ old[o.id] = 1; });
+  r.list.forEach(function(o){ now[o.id] = 1; });
+  var lost = prev.filter(function(o){ return !now[o.id]; });
+  if (lost.length > 5 && lost.length > prev.length / 2 && !window.confirm('Bu raporda önceki ' + prev.length + ' kaydın ' + lost.length + ' tanesi yok; yüklersen tamamlanmış sayılacak. Doğru ve güncel raporu seçtiğinden emin misin?')) return false;
+  r.fresh = 0;
+  r.list.forEach(function(o){ if (!first && !old[o.id]){ o.n = 1; r.fresh++; } });
+  r.closed = lost.length;
+  next.gone = next.gone.filter(function(o){ return o.d >= from && !now[o.id]; });
+  lost.forEach(function(o){ delete o.n; o.gone = Date.now(); next.gone.push(o); });
+  next[k] = r.list; next[k + 'At'] = Date.now();
+  return true;
+}
+
+/* ---------- kişiler ve işaretler ---------- */
+function all(){ return DATA ? DATA.e.concat(DATA.u, DATA.gone) : []; }
+function kindOf(o){ return o.id.charAt(0); }
+function matchPid(code){
+  if (DATA.map[code]) return DATA.map[code];
+  var n = norm(DATA.names[code]); if (!n) return '';
+  var w = n.split(' '), hit = [], id;
+  for (id in PEOPLE){
+    var a = norm(PEOPLE[id].n).split(' ');
+    if (norm(PEOPLE[id].n) === n) return id;
+    if (a.length > 1 && a.every(function(x){ return w.indexOf(x) >= 0; })) hit.push(id);
+  }
+  return hit.length === 1 ? hit[0] : '';
+}
+function mine(o){
+  var pid = matchPid(o.s);
+  return pid ? pid === CTX.uid : norm(DATA.names[o.s]) === norm(CTX.me);
+}
+function who(o){ var pid = matchPid(o.s); return pid && PEOPLE[pid] ? PEOPLE[pid].n : (DATA.names[o.s] || o.s || 'Kişi belirsiz'); }
+async function loadMarks(){
+  var codes = {}; all().forEach(function(o){ if (isBoss() || mine(o)) codes[o.s] = 1; });
+  var out = {};
+  await Promise.all(Object.keys(codes).map(async function(c){ var m = await load('mark-' + c); for (var k in (m || {})) out[k] = m[k]; }));
+  MARKS = out;
+}
+async function mark(id, act, why, note){
+  var o = all().filter(function(x){ return x.id === id; })[0]; if (!o || BUSY) return;
+  BUSY = true;
+  try {
+    var m = (await load('mark-' + o.s)) || {}, c = m[id] || { st:'', log:[] }, now = Date.now();
+    c.log = c.log || [];
+    if (c.st === 'x' && act !== 'ack' && act !== 'back') throw new Error('Bu kayıt «Tamamlanamıyor». Yalnız müdür geri alabilir.');
+    if (act === 'ack') c.ack = { by:CTX.me, t:now };
+    else {
+      c.st = act === 'back' ? '' : act; c.by = CTX.me; c.t = now; delete c.ack;
+      if (act === 'x'){ c.why = why; c.note = note; } else { delete c.why; delete c.note; }
+    }
+    c.log.push({ a:act || 'sil', by:CTX.me, t:now, why:why || '', note:note || '' });
+    m[id] = c;
+    await save('mark-' + o.s, m);
+    MARKS[id] = c; NOTE = ''; MSG = '';
+    if (act === 'x') notify();
+  } catch(e){ MSG = e.message; }
+  BUSY = false; render();
+}
+function notify(){                                                             /* müdür ve müdür yardımcısının telefonuna; ad ve müşteri bilgisi gönderilmez */
+  var ok = function(g){ if (!g){ MSG = 'Kaydedildi ama bildirim gönderilemedi; müdürüne kendin haber ver.'; render(); } };
+  try { if (P && P.evNotify) P.evNotify(ST.k, ok); else ok(false); } catch(e){ ok(false); }
+}
+
+/* ---------- ekran ---------- */
+function group(o){
+  var m = MARKS[o.id] || {}, late = daysLeft(o.d) < 0;
+  if (o.gone) return 'done';
+  if (m.st === 't') return late && DATA[kindOf(o) + 'At'] > m.t ? 'late' : 'done';   /* «tamamlandı» dendi ama süre geçti ve rapor hâlâ gösteriyor */
+  if (m.st === 'x') return 'cant';
+  return late ? 'late' : 'open';
+}
+var LOG = { a:'Arandı', t:'Tamamlandı', x:'Tamamlanamıyor', ack:'Müdür gördü', back:'Müdür geri aldı', sil:'İşaret kaldırıldı' };
+function itemHtml(o){
+  var k = kindOf(o), left = daysLeft(o.d), m = MARKS[o.id] || {}, g = group(o), hot = g === 'open' && left <= HOT;
+  var h = '<div class="card it' + (hot || g === 'late' ? ' red' : '') + '"><div class="row">'
+    + (o.n && g !== 'done' ? '<span class="tag n">Yeni</span>' : '')
+    + '<span class="tag">' + (k === 'e' ? 'Eksik' : 'Ulaşmayan') + '</span>'
+    + (g === 'done' ? '<span class="tag g">Tamamlandı</span>' : left < 0 ? '<span class="tag r">Süresi doldu</span>' : '<span class="tag' + (hot ? ' r' : '') + '">' + (left === 0 ? 'Son gün' : left + ' gün kaldı') + '</span>')
+    + (m.st === 'a' ? '<span class="tag w">Arandı</span>' : '') + (m.st === 'x' ? '<span class="tag w">Tamamlanamıyor</span>' : '') + '</div>'
+    + '<div class="what">' + esc(k === 'e' ? o.ev : (o.a || 'Evrak ulaşmadı')) + '</div>'
+    + '<div>' + esc(o.c) + '</div>'
+    + '<div class="sm mut">' + esc(o.t) + ' · İşlem ' + trDate(o.d) + ' · Son gün ' + trDate(deadline(o.d)) + (k === 'e' && o.a ? ' · ' + esc(o.a) : '') + '</div>'
+    + '<div class="sm">Hat <a href="tel:0' + esc(o.g) + '">0' + esc(o.g) + '</a>' + (o.ir && o.ir !== o.g ? ' · İrtibat <a href="tel:0' + esc(o.ir) + '">0' + esc(o.ir) + '</a>' : '') + '</div>'
+    + (o.b ? '<div class="sm mut">Barkod ' + esc(o.b) + '</div>' : '')
+    + (isBoss() ? '<div class="sm mut">Sorumlu: ' + esc(who(o)) + '</div>' : '')
+    + (g === 'done' ? '' : '<div class="fine' + (left < 0 ? ' on' : '') + '">' + (left < 0 ? 'Ceza: ' + tl(fine(k)) : 'Süre dolarsa ' + tl(fine(k)) + ' ceza') + '</div>');
+  if (o.gone) h += '<div class="sm mut">' + stamp(o.gone) + ' yüklemesinde raporda yok.</div>';
+  if (m.st === 'x') h += '<div class="note sm"><b>' + esc(m.why) + '</b> · ' + esc(m.note) + '<br>' + esc(m.by) + ' · ' + stamp(m.t) + (m.ack ? '<br>Gördü: ' + esc(m.ack.by) + ' · ' + stamp(m.ack.t) : '') + '</div>';
+  else if (m.st) h += '<div class="sm mut">' + esc(m.by) + ' · ' + stamp(m.t) + '</div>';
+  if (m.st === 't' && !o.gone && DATA[k + 'At'] > m.t) h += '<div class="note sm">Turkcell’in yeni raporunda hâlâ görünüyor.</div>';
+  if (m.log && m.log.length > 1) h += '<details class="sm mut"><summary>Geçmiş (' + m.log.length + ')</summary>' + m.log.map(function(l){ return '<div>' + stamp(l.t) + ' · ' + esc(l.by) + ' · ' + (LOG[l.a] || '') + (l.why ? ' · ' + esc(l.why) + ' · ' + esc(l.note) : '') + '</div>'; }).join('') + '</details>';
+  if (o.gone) return h + '</div>';
+  if (m.st === 'x'){
+    if (isBoss()) h += '<div class="row acts">' + (m.ack ? '' : '<button class="pri" data-a="mark" data-st="ack" data-id="' + esc(o.id) + '">Gördüm</button>') + '<button data-a="mark" data-st="back" data-id="' + esc(o.id) + '">Geri al</button></div>';
+  } else if (NOTE === o.id){
+    h += '<select id="reason" aria-label="Sebep"><option value="">Sebep seç</option>' + WHY.map(function(w){ return '<option>' + w + '</option>'; }).join('') + '</select>'
+      + '<textarea id="why" rows="2" maxlength="200" placeholder="Not (zorunlu)"></textarea><div id="need" class="sm" role="alert"></div>'
+      + '<div class="row acts"><button data-a="why" data-id="' + esc(o.id) + '" class="pri">Kaydet</button><button data-a="nocancel">Vazgeç</button></div>';
+  } else {
+    h += '<div class="row acts">'
+      + [['a','Arandı'],['t','Tamamlandı'],['x','Tamamlanamıyor']].map(function(b){ return '<button data-a="mark" data-st="' + b[0] + '" data-id="' + esc(o.id) + '" aria-pressed="' + (m.st === b[0]) + '">' + b[1] + '</button>'; }).join('') + '</div>';
+  }
+  return h + '</div>';
+}
+function sumFine(a){ return a.reduce(function(n, o){ return n + fine(kindOf(o)); }, 0); }
+function isLate(o){ var g = group(o); return g === 'late' || (g === 'cant' && daysLeft(o.d) < 0); }
+function bossStaff(list){
+  var by = {}; list.forEach(function(o){ (by[o.s] = by[o.s] || []).push(o); });
+  return '<div class="card"><b style="display:block">Ceza tutarları (adet başı, TL)</b><label class="sm">Ulaşmayan<input id="fu" type="number" min="1" inputmode="numeric" value="' + fine('u') + '"></label>'
+    + '<label class="sm">Eksik<input id="fe" type="number" min="1" inputmode="numeric" value="' + fine('e') + '"></label><button data-a="fine">Tutarları kaydet</button></div>'
+    + Object.keys(by).sort(function(a, b){ return sumFine(by[b]) - sumFine(by[a]); }).map(function(c){
+    var a = by[c], open = a.filter(function(o){ return group(o) === 'open'; }), late = a.filter(isLate);
+    var pid = matchPid(c), opts = '<option value="">Uygulamadaki kişiyi seç</option>' + Object.keys(PEOPLE).sort(function(x, y){ return norm(PEOPLE[x].n).localeCompare(norm(PEOPLE[y].n), 'tr'); }).map(function(id){ return '<option value="' + id + '"' + (id === pid ? ' selected' : '') + '>' + esc(PEOPLE[id].n) + '</option>'; }).join('');
+    return '<div class="card"><div class="row sp"><b>' + esc(DATA.names[c] || c || 'Kişi belirsiz') + '</b><span class="sm mut">' + esc(c) + '</span></div>'
+      + '<div class="sm">Açık ' + open.length + ' (' + tl(sumFine(open)) + ') · Ceza ' + late.length + ' (' + tl(sumFine(late)) + ')</div>'
+      + (pid ? '' : '<div class="sm" style="color:var(--warn)">Uygulamada eşleşmedi; kişi bu kayıtları göremiyor.</div>')
+      + '<select data-map="' + esc(c) + '" aria-label="Uygulamadaki kişi">' + opts + '</select>'
+      + '<button data-a="who" data-c="' + esc(c) + '">Kayıtlarını gör</button></div>';
+  }).join('');
+}
+function render(){
+  var app = $('#app');
+  if (!CTX){ return; }
+  var h = '';
+  if (CTX.stores.length > 1) h += '<select id="store" aria-label="Şube">' + CTX.stores.map(function(s, i){ return '<option value="' + i + '"' + (s === ST ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>';
+  if (isBoss()) h += '<div class="card"><button class="pri" data-a="pick"' + (BUSY ? ' disabled' : '') + '>Turkcell raporu yükle</button><input type="file" id="file" accept=".xlsx" multiple>'
+    + '<div class="sm mut" style="margin-top:6px">Pazartesi, çarşamba, cuma. Eksik ve Ulaşmayan raporu birlikte seçebilirsin. Yalnız ' + esc(ST.name) + ' kayıtları, ' + trDate(periodStart()) + ' ve sonrası alınır.'
+    + (DATA ? '<br>Eksik: ' + (DATA.eAt ? stamp(DATA.eAt) : 'yüklenmedi') + ' · Ulaşmayan: ' + (DATA.uAt ? stamp(DATA.uAt) : 'yüklenmedi') : '') + '</div></div>';
+  if (MSG) h += '<div id="msg" role="status">' + esc(MSG) + '</div>';
+  if (!DATA){ app.innerHTML = h + '<div class="card">Henüz rapor yüklenmedi.</div>'; return; }
+  var from = periodStart(), month = iso(new Date()).slice(0, 7);
+  var scope = all().filter(function(o){ return o.d >= from && (isBoss() || mine(o)); });
+  var list = scope.filter(function(o){ return !WHO || o.s === WHO; });
+  var g = { open:[], late:[], cant:[], done:[] }; list.forEach(function(o){ g[group(o)].push(o); });
+  g.late = list.filter(isLate);
+  g.open.sort(function(a, b){ return daysLeft(a.d) - daysLeft(b.d); });
+  var hot = g.open.filter(function(o){ return daysLeft(o.d) <= HOT; }).length;
+  var monthFine = g.late.filter(function(o){ return deadline(o.d).slice(0, 7) === month; });
+  var unseen = g.cant.filter(function(o){ return !(MARKS[o.id] || {}).ack; }).length;
+  h += '<div class="sum"><div class="card bad"><span class="sm mut">Bu ay toplam ceza</span><b>' + tl(sumFine(monthFine)) + '</b><span class="sm">' + monthFine.length + ' adet</span></div>'
+    + '<div class="card"><span class="sm mut">Açık, süresi var</span><b>' + tl(sumFine(g.open)) + '</b><span class="sm">' + g.open.length + ' adet risk</span></div></div>';
+  if (isBoss() && unseen) h += '<div class="card it red"><b>' + unseen + ' «Tamamlanamıyor» kaydı görülmedi.</b> <button data-a="tab" data-t="cant">Aç</button></div>';
+  if (hot) h += '<div class="card it red"><b>' + hot + ' kaydın son ' + HOT + ' günü.</b> Önce bunlar.</div>';
+  if (!isBoss() && !scope.length && all().length) h += '<div class="card">Adına kayıt görünmüyor. Olması gerekiyorsa müdürün “Personel” bölümünden adını eşleştirsin.</div>';
+  var tabs = [['open','Açık ' + g.open.length],['late','Ceza ' + g.late.length],['cant','Yapılamıyor ' + g.cant.length],['done','Tamam ' + g.done.length]];
+  if (isBoss()) tabs.push(['staff','Personel']);
+  h += '<div class="tabs" role="tablist">' + tabs.map(function(t){ return '<button role="tab" data-a="tab" data-t="' + t[0] + '" aria-selected="' + (TAB === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
+  if (WHO) h += '<button data-a="who" data-c="" style="margin-bottom:10px">✕ ' + esc(DATA.names[WHO] || WHO) + '</button>';
+  if (TAB === 'staff' && isBoss()) h += bossStaff(all().filter(function(o){ return o.d >= from; }));
+  else h += g[TAB].map(itemHtml).join('') || '<div class="card mut">Bu bölümde kayıt yok.</div>';
+  app.innerHTML = h;
+}
+async function openStore(s){
+  ST = s; DATA = null; MARKS = {}; WHO = ''; TAB = 'open'; MSG = ''; $('#app').innerHTML = '<div class="card">Yükleniyor…</div>';
+  try {
+    var p = await get(DB + '/g/' + ST.k + '/lg/p.json'), id; PEOPLE = {};
+    for (id in (p || {})) if (p[id] && typeof p[id].n === 'string') PEOPLE[id] = { n:p[id].n, r:p[id].r };
+    DATA = await load('data');
+    if (DATA){ DATA.names = DATA.names || {}; DATA.map = DATA.map || {}; DATA.e = DATA.e || []; DATA.u = DATA.u || []; DATA.gone = DATA.gone || []; await loadMarks(); }
+  } catch(e){ MSG = e.message || 'Bağlantı kurulamadı.'; }
+  render();
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('button[data-a]'); if (!b) return;
+  var a = b.getAttribute('data-a'), id = b.getAttribute('data-id');
+  if (a === 'pick') $('#file').click();
+  else if (a === 'tab'){ TAB = b.getAttribute('data-t'); if (TAB === 'staff') WHO = ''; render(); }
+  else if (a === 'who'){ WHO = b.getAttribute('data-c'); TAB = 'open'; render(); window.scrollTo(0, 0); }
+  else if (a === 'nocancel'){ NOTE = ''; render(); }
+  else if (a === 'why'){
+    var t = $('#why').value.trim(), r = $('#reason').value;
+    if (!r || t.length < 3){ $('#need').textContent = 'Sebep seç ve not yaz.'; $(r ? '#why' : '#reason').focus(); } else mark(id, 'x', r, t);
+  }
+  else if (a === 'fine') saveFine();
+  else if (a === 'mark'){
+    var st = b.getAttribute('data-st'), on = b.getAttribute('aria-pressed') === 'true';
+    if (st === 'x'){ NOTE = id; render(); $('#reason').focus(); } else mark(id, on ? '' : st);
+  }
+});
+async function saveFine(){
+  var u = Math.round(+$('#fu').value), e = Math.round(+$('#fe').value);
+  if (!(u > 0 && e > 0)){ MSG = 'Tutarları rakamla yaz.'; render(); return; }
+  try { var d = await load('data'); d.fine = { u:u, e:e }; await save('data', d); DATA.fine = d.fine; MSG = 'Ceza tutarları kaydedildi.'; }
+  catch(x){ MSG = x.message; }
+  render();
+}
+document.addEventListener('change', async function(e){
+  var t = e.target;
+  if (t.id === 'file') upload(Array.prototype.slice.call(t.files));
+  else if (t.id === 'store') openStore(CTX.stores[+t.value]);
+  else if (t.hasAttribute('data-map')){
+    try {
+      var d = await load('data'); d.map = d.map || {};
+      if (t.value) d.map[t.getAttribute('data-map')] = t.value; else delete d.map[t.getAttribute('data-map')];
+      await save('data', d); DATA.map = d.map; MSG = 'Eşleştirme kaydedildi.';
+    } catch(x){ MSG = x.message; }
+    render();
+  }
+});
+(function(){
+  try { if (P) document.documentElement.setAttribute('data-theme', P.document.documentElement.getAttribute('data-theme') || 'dark'); CTX = P && P.evCtx ? P.evCtx() : null; } catch(e){ CTX = null; }
+  if (!CTX || !CTX.stores.length){ CTX = null; $('#app').innerHTML = '<div class="card">Evrak Takibi, Son Durum uygulamasının içinde giriş yaparak açılır (Hızlı erişim → Evrak Takibi).</div>'; return; }
+  if (!window.crypto || !crypto.subtle || !window.DecompressionStream){ $('#app').innerHTML = '<div class="card">Bu tarayıcı eski. Güncel Chrome, Edge ya da Safari ile aç.</div>'; return; }
+  openStore(CTX.stores[0]);
+})();
+</script>
+</body>
+</html>
