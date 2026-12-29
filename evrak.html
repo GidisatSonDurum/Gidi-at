@@ -51,7 +51,6 @@ input[type=file]{display:none}
 .sheet{background:var(--card);border-radius:18px 18px 0 0;padding:16px 14px;width:100%;max-width:720px;max-height:100%;overflow:auto}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chips button{border-radius:999px;padding:6px 12px;font-weight:700}.chips button[aria-pressed="true"]{background:var(--redbg);border-color:var(--red);color:var(--red)}
 .warnbox{background:var(--orbg);color:var(--or);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px;font-weight:700}
-.lock{text-align:center;padding:24px 8px}.lk{font-size:40px}.lock input{width:170px;margin:12px auto 0;display:block;text-align:center;font-size:26px;letter-spacing:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px}.lock button{width:100%;max-width:320px;margin:10px 0}
 #msg{margin:0 0 8px;color:var(--or);font-weight:700}
 </style>
 </head>
@@ -64,7 +63,7 @@ var FINE = { e:345, u:1035 }, LIMIT = 60, HOT = 10;
 var SKIP = { e:['SIM kart değişikliği','Hat İptal','Sosyal Destek İşlemi','Tohaş KYC'], u:['İşlem Bazlı İrade Beyanı','Hat İptal','SIM kart değişikliği'] };
 var WHY = ['Müşteri gelmiyor','Ulaşılamıyor','Numara kapalı','Şehir dışında','Diğer'];
 var P = window.parent !== window ? window.parent : null;
-var CTX = null, ST = null, DATA = null, MARKS = {}, PEOPLE = {}, WHO = '', STAB = 'wait', MSG = '', BUSY = false, SHEET = '', PREVIEW = null, OPEN = {}, ALL = null, LOCK = true, PIN = null, LAST = 0;
+var CTX = null, ST = null, DATA = null, MARKS = {}, PEOPLE = {}, WHO = '', STAB = 'wait', MSG = '', BUSY = false, SHEET = '', PREVIEW = null, OPEN = {}, ALL = null;
 
 function $(s){ return document.querySelector(s); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -414,17 +413,17 @@ function quick(list){
     + rows.map(function(r){ return sumRow('button', ' data-a="who" data-c="' + esc(r.k) + '"', keyName(r.k), r.t, PEOPLE[r.k] ? '' : 'listede yok'); }).join('')
     + sumRow('div', ' id="qt"', 'Mağaza toplamı', tally(list, month), '') + '</div>';
 }
-function setup(list){                                                          /* eşleştirme, kod sıfırlama, ceza tutarları */
+function setup(list){                                                          /* eşleştirme, ceza tutarları */
   var codes = {}; list.forEach(function(o){ codes[o.s] = 1; });
   var ids = Object.keys(PEOPLE).sort(function(x, y){ return norm(PEOPLE[x].n).localeCompare(norm(PEOPLE[y].n), 'tr'); });
-  var h = '<details class="card" data-id="setup"' + (OPEN.setup ? ' open' : '') + '><summary><b>Ayarlar</b> · eşleştirme, kod sıfırlama, ceza tutarı</summary>'
+  var h = '<details class="card" data-id="setup"' + (OPEN.setup ? ' open' : '') + '><summary><b>Ayarlar</b> · eşleştirme, ceza tutarı</summary>'
     + '<label class="sm">Ulaşmayan cezası (TL)<input id="fu" type="number" min="1" inputmode="numeric" value="' + fine('u') + '"></label>'
     + '<label class="sm">Eksik cezası (TL)<input id="fe" type="number" min="1" inputmode="numeric" value="' + fine('e') + '"></label><button data-a="fine">Tutarları kaydet</button>';
   h += '<div class="hd">Rapordaki kişi → uygulamadaki kişi</div>' + Object.keys(codes).map(function(c){
     var pid = matchPid(c);
     return '<label class="sm">' + esc(DATA.names[c] || c || 'Kişi belirsiz') + '<select data-map="' + esc(c) + '"><option value="">Seç</option>' + ids.map(function(id){ return '<option value="' + id + '"' + (id === pid ? ' selected' : '') + '>' + esc(PEOPLE[id].n) + '</option>'; }).join('') + '</select></label>';
   }).join('');
-  h += '<div class="hd">Unutulan kişisel kodu sıfırla</div><select id="pinwho" aria-label="Kişi"><option value="">Kişi seç</option>' + ids.filter(function(id){ return id !== CTX.uid; }).map(function(id){ return '<option value="' + id + '">' + esc(PEOPLE[id].n) + '</option>'; }).join('') + '</select><button data-a="pinreset">Kodunu sıfırla</button></details>';
+  h += '</details>';
   return h;
 }
 function sheet(){
@@ -466,7 +465,6 @@ function renderAll(){
 function render(){
   if (!CTX) return;
   var app = $('#app');
-  if (LOCK){ app.innerHTML = lockHtml(); return; }
   if (PREVIEW){ app.innerHTML = previewHtml(); return; }
   if (!ST){ app.innerHTML = renderAll(); return; }
   var from = periodStart(), boss = isBoss();
@@ -474,7 +472,7 @@ function render(){
   var scope = all().filter(function(o){ return o.d >= from && (boss || mine(o)); }).sort(function(a, b){ return daysLeft(a.d) - daysLeft(b.d); });
   var h = '';
   if (!boss){
-    h = '<div class="ln"><span class="sm mut">Rapor: ' + lastText() + '</span><span class="lockchip">🔒 Yalnız sen</span></div>' + msgHtml() + boxes(scope);
+    h = '<div class="ln"><span class="sm mut">Rapor: ' + lastText() + '</span><span class="lockchip">Yalnız sen</span></div>' + msgHtml() + boxes(scope);
     if (!scope.length && all().length) h += '<div class="card">Adına kayıt görünmüyor. Olması gerekiyorsa müdürün «Ayarlar» bölümünden adını eşleştirsin.</div>';
     h += tabbed(scope, ['wait','call','done','cant','late']);
   } else if (WHO){
@@ -488,46 +486,6 @@ function render(){
   app.innerHTML = h + (SHEET ? sheet() : '');
 }
 
-/* ---------- kilit: kişisel 4 haneli kod, 5 dk kullanılmazsa yeniden sorulur ---------- */
-var IDLE = 5 * 60 * 1000;
-function who(){ return CTX.uid || 'bolge'; }
-function touched(){ if (!LOCK){ try { sessionStorage.setItem('ev_un', who() + '|' + Date.now()); } catch(e){} LAST = Date.now(); } }
-function stillOpen(){ try { var a = (sessionStorage.getItem('ev_un') || '').split('|'); return a[0] === who() && Date.now() - a[1] < IDLE; } catch(e){ return false; } }
-async function pinGet(){
-  if (CTX.role === 'b'){ try { return JSON.parse(localStorage.getItem('gk_evpin')); } catch(e){ return null; } }
-  var r = await load('pin-' + CTX.uid); return r && r.h ? r : null;
-}
-async function pinHash(pin, salt){
-  var k = await crypto.subtle.importKey('raw', TE.encode(pin), 'PBKDF2', false, ['deriveBits']);
-  return hex(await crypto.subtle.deriveBits({ name:'PBKDF2', hash:'SHA-256', salt:TE.encode(salt), iterations:100000 }, k, 256));
-}
-function lockHtml(){
-  var make = !PIN;
-  return '<div class="lock"><div class="lk">🔒</div><h1>' + (make ? 'Kişisel kodunu belirle' : 'Evraklar kilitli') + '</h1><div class="mut">' + (make ? '4 rakam seç. Bu bölüm yalnız bu kodla açılır; kimseyle paylaşma.' : 'Müşteri bilgisi içerdiği için kişisel kodunu gir.') + '</div>'
-    + '<input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Kişisel kod">' + (make ? '<input id="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Kodu tekrar yaz" placeholder="Tekrar">' : '')
-    + '<div id="need" class="sm rd" role="alert">' + esc(MSG) + '</div><button class="pri" data-a="unlock">' + (make ? 'Kaydet ve aç' : 'Aç') + '</button>'
-    + (make ? '' : '<div class="sm mut">Kodunu unuttuysan ' + (CTX.role === 'm' ? 'Bölge’den' : 'müdüründen') + ' sıfırlamasını iste.</div>') + '</div>';
-}
-var FAILS = 0, WAIT = 0;
-async function unlock(){
-  var v = $('#pin').value, need = $('#need');
-  if (!/^\d{4}$/.test(v)){ need.textContent = '4 rakam yaz.'; return; }
-  if (Date.now() < WAIT){ need.textContent = 'Çok yanlış deneme. Bir dakika bekle.'; return; }
-  try {
-    if (!PIN){
-      if ($('#pin2').value !== v){ need.textContent = 'İki kod aynı değil.'; return; }
-      var salt = hex(crypto.getRandomValues(new Uint8Array(12))), rec = { s:salt, h:await pinHash(v, salt) };
-      if (CTX.role === 'b') localStorage.setItem('gk_evpin', JSON.stringify(rec)); else await save('pin-' + CTX.uid, rec);
-      PIN = rec;
-    } else if (await pinHash(v, PIN.s) !== PIN.h){
-      if (++FAILS >= 5){ FAILS = 0; WAIT = Date.now() + 60000; }
-      need.textContent = 'Kod yanlış.'; $('#pin').value = ''; return;
-    }
-  } catch(e){ need.textContent = e.message || 'Bağlantı yok.'; return; }
-  FAILS = 0; MSG = ''; LOCK = false; touched(); start();
-}
-function lockNow(){ LOCK = true; DATA = null; MARKS = {}; ALL = null; PREVIEW = null; SHEET = ''; MSG = ''; try { sessionStorage.removeItem('ev_un'); } catch(e){} render(); }
-function idleCheck(){ if (CTX && !LOCK && !BUSY && Date.now() - LAST > IDLE) lockNow(); }
 function start(){ if (CTX.role === 'b' && CTX.stores.length > 1) openAll(); else openStore(CTX.stores[0]); }
 
 /* Bölge: bütün mağazalar tek ekranda */
@@ -550,7 +508,7 @@ async function openAll(){
     } catch(e){ row.err = true; }
     rows.push(row);
   }
-  ST = null; DATA = null; MARKS = {}; ALL = rows; if (!LOCK) render();
+  ST = null; DATA = null; MARKS = {}; ALL = rows; render();
 }
 async function openStore(s){
   ST = s; DATA = null; MARKS = {}; WHO = ''; STAB = 'wait'; MSG = ''; PREVIEW = null; $('#app').innerHTML = '<div class="card">Yükleniyor…</div>';
@@ -569,17 +527,9 @@ async function saveFine(){
   catch(x){ MSG = x.message; }
   render(); window.scrollTo(0, 0);
 }
-async function pinReset(){
-  var id = $('#pinwho').value; if (!id) return;
-  try { await save('pin-' + id, {}); MSG = keyName(id) + ' için kod sıfırlandı.'; } catch(e){ MSG = e.message; }
-  render(); window.scrollTo(0, 0);
-}
 document.addEventListener('click', function(e){
   var b = e.target.closest('button[data-a]'); if (!b || !CTX) return;
   var a = b.getAttribute('data-a'), id = b.getAttribute('data-id');
-  if (a === 'unlock'){ unlock(); return; }
-  if (LOCK) return;
-  if (Date.now() - LAST > IDLE){ lockNow(); return; }
   if (a === 'pick') $('#file').click();
   else if (a === 'publish') publish();
   else if (a === 'novaz'){ PREVIEW = null; MSG = ''; render(); }
@@ -594,7 +544,6 @@ document.addEventListener('click', function(e){
     else mark(id, 'x', chip.textContent, t);
   }
   else if (a === 'fine') saveFine();
-  else if (a === 'pinreset') pinReset();
   else if (a === 'store') openStore(CTX.stores[+b.getAttribute('data-i')]);
   else if (a === 'mark'){
     var st = b.getAttribute('data-st'), on = b.getAttribute('aria-pressed') === 'true';
@@ -602,12 +551,8 @@ document.addEventListener('click', function(e){
   }
 });
 document.addEventListener('toggle', function(e){ var d = e.target; if (d.getAttribute && d.getAttribute('data-id')) OPEN[d.getAttribute('data-id')] = d.open; }, true);
-['pointerdown','keydown','scroll'].forEach(function(n){ window.addEventListener(n, function(){ if (CTX && !LOCK){ if (Date.now() - LAST > IDLE) lockNow(); else touched(); } }, { passive:true, capture:true }); });
-document.addEventListener('visibilitychange', idleCheck);
-setInterval(idleCheck, 15000);
 document.addEventListener('change', async function(e){
   var t = e.target;
-  if (LOCK) return;
   if (t.id === 'file') upload(Array.prototype.slice.call(t.files));
   else if (t.id === 'store'){ if (+t.value < 0) openAll(); else openStore(CTX.stores[+t.value]); }
   else if (t.hasAttribute('data-map')){
@@ -633,9 +578,7 @@ function theme(){                                                              /
   if (!CTX || !CTX.stores.length){ CTX = null; $('#app').innerHTML = '<div class="card">Evrak Takibi, Son Durum uygulamasının içinde giriş yaparak açılır (Hızlı erişim → Evrak Takibi).</div>'; return; }
   if (!window.crypto || !crypto.subtle || !window.DecompressionStream){ $('#app').innerHTML = '<div class="card">Bu tarayıcı eski. Güncel Chrome, Edge ya da Safari ile aç.</div>'; return; }
   ST = CTX.stores[0];
-  if (stillOpen()){ LOCK = false; LAST = Date.now(); start(); return; }
-  try { PIN = await pinGet(); } catch(e){ $('#app').innerHTML = '<div class="card">Bağlantı kurulamadı. Kapatıp yeniden aç.</div>'; return; }
-  render();
+  start();
 })();
 </script>
 </body>
