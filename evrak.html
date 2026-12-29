@@ -27,7 +27,7 @@ button[aria-pressed="true"],button[aria-selected="true"]{border-color:var(--ac);
 .it.red{border-color:var(--red);background:var(--redbg)}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
 .tag.r{color:var(--red);border-color:var(--red)}.tag.g{color:var(--ok);border-color:var(--ok)}.tag.w{color:var(--warn);border-color:var(--warn)}
-.what{font-weight:700;margin:6px 0 2px}
+.what{font-weight:700;margin:6px 0 2px}.fl{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
 a{color:var(--ac)}
 .acts{margin-top:8px}.acts button{flex:1 1 0;min-width:88px;padding:8px 4px;font-size:13px}
 textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;margin:6px 0}
@@ -48,7 +48,7 @@ var FINE = { e:345, u:1035 }, LIMIT = 60, HOT = 10;
 var SKIP = { e:['SIM kart değişikliği','Hat İptal','Sosyal Destek İşlemi','Tohaş KYC'], u:['İşlem Bazlı İrade Beyanı','Hat İptal','SIM kart değişikliği'] };
 var WHY = ['Müşteri gelmiyor','Ulaşılamıyor','Numara kapalı','Şehir dışında','Diğer'];
 var P = window.parent !== window ? window.parent : null;
-var CTX = null, ST = null, DATA = null, MARKS = {}, PEOPLE = {}, TAB = 'open', WHO = '', NOTE = '', MSG = '', BUSY = false;
+var KIND = '', CTX = null, ST = null, DATA = null, MARKS = {}, PEOPLE = {}, TAB = 'open', WHO = '', NOTE = '', MSG = '', BUSY = false;
 
 function $(s){ return document.querySelector(s); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -136,7 +136,6 @@ function toDate(v){
   var m = /^(\d\d)[.\/](\d\d)[.\/](\d{4})/.exec(v || ''); if (m) return m[3] + '-' + m[2] + '-' + m[1];
   return /^\d{4}-\d\d-\d\d/.test(v || '') ? v.slice(0, 10) : '';
 }
-function reason(a){ a = String(a || ''); if (/evrak bulunamadığı/i.test(a)) return 'Evrak bulunamadı'; return a.replace(/^Dijital evrak kontrol(de| sonrası) /, '').replace(/ nedeni ile otomatik yaratılmıştır\.?$/, ''); }
 async function parseReport(buf, code){
   var H = null, kind = '', list = [], names = {}, total = 0, from = periodStart();
   await readRows(buf, function(r){
@@ -154,9 +153,9 @@ async function parseReport(buf, code){
     if (g('Işlemi Tamamlayan Bayi Kodu') !== code) return;
     var type = g(kind === 'e' ? 'Islem Tipi' : 'Islem Tipi, Aktivasyon Nedeni'), d = toDate(g('Aktivasyon Tarihi'));
     if (!d || d < from || SKIP[kind].indexOf(type) >= 0) return;
-    var o = { s:user, c:g('Musteri Adi'), g:g('Gsm No'), ir:g('Irtibat No'), t:type, d:d, su:user, bu:g('Işlemi Başlatan User') };
-    if (kind === 'e'){ o.ev = g('Eksik Evrak'); o.gt = toDate(g('Eksik Evrak Giris Tarihi')); o.sz = g('Sözleşme No'); o.a = reason(g('Aciklama')); o.id = 'e|' + g('Sözleşme No') + '|' + o.ev + '|' + o.g; }
-    else { o.a = g('Açıklama'); o.b = g('Barkod No'); o.id = 'u|' + o.b; }
+    var o = { s:user, c:g('Musteri Adi'), g:g('Gsm No'), ir:g('Irtibat No'), t:type, d:d, ac:g(kind === 'e' ? 'Aciklama' : 'Açıklama'), su:user, bu:g('Işlemi Başlatan User') };
+    if (kind === 'e'){ o.ev = g('Eksik Evrak'); o.gt = toDate(g('Eksik Evrak Giris Tarihi')); o.sz = g('Sözleşme No'); o.id = 'e|' + g('Sözleşme No') + '|' + o.ev + '|' + o.g; }
+    else { o.b = g('Barkod No'); o.id = 'u|' + o.b; }
     list.push(o);
   });
   if (!kind) throw new Error('Turkcell Eksik ya da Ulaşmayan Evrak raporu değil.');
@@ -262,6 +261,18 @@ function group(o){
   return late ? 'late' : 'open';
 }
 var LOG = { a:'Arandı', t:'Tamamlandı', x:'Tamamlanamıyor', ack:'Müdür gördü', back:'Müdür geri aldı', sil:'İşaret kaldırıldı' };
+/* Sütunlar: sadeleştirilmiş Excel'deki EKSİK ve ULAŞMAYAN sekmelerinin başlıkları, aynı adla ve aynı sırayla */
+function fields(o){
+  var tel = function(n){ return n ? '<a href="tel:0' + esc(n) + '">0' + esc(n) + '</a>' : ''; }, emp = DATA.names[o.su] ? ' · ' + esc(who(o)) : '';
+  var f = kindOf(o) === 'e' ? [
+    ['Musteri Adi', esc(o.c)], ['Eksik Evrak Giris Tarihi', trDate(o.gt)], ['Gsm No', tel(o.g)], ['Işlemi Tamamlayan Bayi Kodu', esc(ST.code)], ['Eksik Evrak', esc(o.ev)], ['Islem Tipi', esc(o.t)],
+    ['Aktivasyon Tarihi', trDate(o.d)], ['Aciklama', esc(o.ac)], ['Irtibat No', tel(o.ir)], ['Sözleşme No', esc(o.sz)], ['Işlemi Tamamlayan User', esc(o.su) + (isBoss() ? emp : '')], ['Işlemi Başlatan User', esc(o.bu)]
+  ] : [
+    ['Gsm No', tel(o.g)], ['Barkod No', esc(o.b)], ['Musteri Adi', esc(o.c)], ['Islem Tipi, Aktivasyon Nedeni', esc(o.t)], ['Işlemi Tamamlayan Bayi Kodu', esc(ST.code)], ['Aktivasyon Tarihi', trDate(o.d)],
+    ['Kullanici Adi', esc(DATA.names[o.su] || '')], ['Irtibat No', tel(o.ir)], ['Açıklama', esc(o.ac)], ['Işlemi Tamamlayan User', esc(o.su)]
+  ];
+  return '<div class="fl sm">' + f.map(function(x){ return '<div><span class="mut">' + x[0] + ':</span> ' + x[1] + '</div>'; }).join('') + '</div>';
+}
 function itemHtml(o){
   var k = kindOf(o), left = daysLeft(o.d), m = MARKS[o.id] || {}, g = group(o), hot = g === 'open' && left <= HOT;
   var h = '<div class="card it' + (hot || g === 'late' ? ' red' : '') + '"><div class="row">'
@@ -269,15 +280,9 @@ function itemHtml(o){
     + '<span class="tag">' + (k === 'e' ? 'Eksik' : 'Ulaşmayan') + '</span>'
     + (g === 'done' ? '<span class="tag g">Tamamlandı</span>' : left < 0 ? '<span class="tag r">Süresi doldu</span>' : '<span class="tag' + (hot ? ' r' : '') + '">' + (left === 0 ? 'Son gün' : left + ' gün kaldı') + '</span>')
     + (m.st === 'a' ? '<span class="tag w">Arandı</span>' : '') + (m.st === 'x' ? '<span class="tag w">Tamamlanamıyor</span>' : '') + '</div>'
-    + '<div class="what">' + esc(k === 'e' ? o.ev : (o.a || 'Evrak ulaşmadı')) + '</div>'
-    + '<div>' + esc(o.c) + '</div>'
-    + '<div class="sm mut">' + esc(o.t) + ' · İşlem ' + trDate(o.d) + ' · Son gün ' + trDate(deadline(o.d)) + (k === 'e' && o.a ? ' · ' + esc(o.a) : '') + '</div>'
-    + '<div class="sm">Hat <a href="tel:0' + esc(o.g) + '">0' + esc(o.g) + '</a>' + (o.ir && o.ir !== o.g ? ' · İrtibat <a href="tel:0' + esc(o.ir) + '">0' + esc(o.ir) + '</a>' : '') + '</div>'
-    + (o.b ? '<div class="sm mut">Barkod ' + esc(o.b) + '</div>' : '')
-    + (o.sz ? '<div class="sm mut">Sözleşme No ' + esc(o.sz) + '</div>' : '')
-    + (o.gt ? '<div class="sm mut">Eksik evrak girişi ' + trDate(o.gt) + '</div>' : '')
-    + '<div class="sm mut">Tamamlayan ' + esc(o.su) + (o.bu ? ' · Başlatan ' + esc(o.bu) : '') + '</div>'
-    + (isBoss() ? '<div class="sm mut">Sorumlu: ' + esc(who(o)) + '</div>' : '')
+    + '<div class="what">' + esc(k === 'e' ? o.ev : (o.ac || 'Evrak ulaşmadı')) + '</div>'
+    + '<div class="sm mut">Son gün ' + trDate(deadline(o.d)) + '</div>'
+    + fields(o)
     + (g === 'done' ? '' : '<div class="fine' + (left < 0 ? ' on' : '') + '">' + (left < 0 ? 'Ceza: ' + tl(fine(k)) : 'Süre dolarsa ' + tl(fine(k)) + ' ceza') + '</div>');
   if (o.gone) h += '<div class="sm mut">' + stamp(o.gone) + ' yüklemesinde raporda yok.</div>';
   if (m.st === 'x') h += '<div class="note sm"><b>' + esc(m.why) + '</b> · ' + esc(m.note) + '<br>' + esc(m.by) + ' · ' + stamp(m.t) + (m.ack ? '<br>Gördü: ' + esc(m.ack.by) + ' · ' + stamp(m.ack.t) : '') + '</div>';
@@ -325,7 +330,7 @@ function render(){
   if (!DATA){ app.innerHTML = h + '<div class="card">Henüz rapor yüklenmedi.</div>'; return; }
   var from = periodStart(), month = iso(new Date()).slice(0, 7);
   var scope = all().filter(function(o){ return o.d >= from && (isBoss() || mine(o)); });
-  var list = scope.filter(function(o){ return !WHO || o.s === WHO; });
+  var list = scope.filter(function(o){ return (!WHO || o.s === WHO) && (!KIND || kindOf(o) === KIND); });
   var g = { open:[], late:[], cant:[], done:[] }; list.forEach(function(o){ g[group(o)].push(o); });
   g.late = list.filter(isLate);
   g.open.sort(function(a, b){ return daysLeft(a.d) - daysLeft(b.d); });
@@ -339,6 +344,7 @@ function render(){
   if (!isBoss() && !scope.length && all().length) h += '<div class="card">Adına kayıt görünmüyor. Olması gerekiyorsa müdürün “Personel” bölümünden adını eşleştirsin.</div>';
   var tabs = [['open','Açık ' + g.open.length],['late','Ceza ' + g.late.length],['cant','Yapılamıyor ' + g.cant.length],['done','Tamam ' + g.done.length]];
   if (isBoss()) tabs.push(['staff','Personel']);
+  h += '<div class="tabs">' + [['','Tümü'],['e','Eksik'],['u','Ulaşmayan']].map(function(t){ return '<button data-a="kind" data-k="' + t[0] + '" aria-pressed="' + (KIND === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
   h += '<div class="tabs" role="tablist">' + tabs.map(function(t){ return '<button role="tab" data-a="tab" data-t="' + t[0] + '" aria-selected="' + (TAB === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
   if (WHO) h += '<button data-a="who" data-c="" style="margin-bottom:10px">✕ ' + esc(DATA.names[WHO] || WHO) + '</button>';
   if (TAB === 'staff' && isBoss()) h += bossStaff(all().filter(function(o){ return o.d >= from; }));
@@ -404,6 +410,7 @@ document.addEventListener('click', function(e){
   var a = b.getAttribute('data-a'), id = b.getAttribute('data-id');
   if (a === 'pick') $('#file').click();
   else if (a === 'tab'){ TAB = b.getAttribute('data-t'); if (TAB === 'staff') WHO = ''; render(); }
+  else if (a === 'kind'){ KIND = b.getAttribute('data-k'); render(); }
   else if (a === 'who'){ WHO = b.getAttribute('data-c'); TAB = 'open'; render(); window.scrollTo(0, 0); }
   else if (a === 'nocancel'){ NOTE = ''; render(); }
   else if (a === 'why'){
