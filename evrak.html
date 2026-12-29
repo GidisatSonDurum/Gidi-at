@@ -283,7 +283,7 @@ function itemHtml(o){
   if (m.log && m.log.length > 1) h += '<details class="sm mut"><summary>Geçmiş (' + m.log.length + ')</summary>' + m.log.map(function(l){ return '<div>' + stamp(l.t) + ' · ' + esc(l.by) + ' · ' + (LOG[l.a] || '') + (l.why ? ' · ' + esc(l.why) + ' · ' + esc(l.note) : '') + '</div>'; }).join('') + '</details>';
   if (o.gone) return h + '</div>';
   if (m.st === 'x'){
-    if (isBoss()) h += '<div class="row acts">' + (m.ack ? '' : '<button class="pri" data-a="mark" data-st="ack" data-id="' + esc(o.id) + '">Gördüm</button>') + '<button data-a="mark" data-st="back" data-id="' + esc(o.id) + '">Geri al</button></div>';
+    if (isBoss()) h += '<div class="row acts">' + (m.ack || CTX.role === 'b' ? '' : '<button class="pri" data-a="mark" data-st="ack" data-id="' + esc(o.id) + '">Gördüm</button>') + '<button data-a="mark" data-st="back" data-id="' + esc(o.id) + '">Geri al</button></div>';
   } else if (NOTE === o.id){
     h += '<select id="reason" aria-label="Sebep"><option value="">Sebep seç</option>' + WHY.map(function(w){ return '<option>' + w + '</option>'; }).join('') + '</select>'
       + '<textarea id="why" rows="2" maxlength="200" placeholder="Not (zorunlu)"></textarea><div id="need" class="sm" role="alert"></div>'
@@ -313,8 +313,8 @@ function bossStaff(list){
 function render(){
   var app = $('#app');
   if (!CTX){ return; }
-  var h = '';
-  if (CTX.stores.length > 1) h += '<select id="store" aria-label="Şube">' + CTX.stores.map(function(s, i){ return '<option value="' + i + '"' + (s === ST ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>';
+  if (!ST){ renderAll(); return; }
+  var h = storeSelect();
   if (isBoss()) h += '<div class="card"><button class="pri" data-a="pick"' + (BUSY ? ' disabled' : '') + '>Turkcell raporu yükle</button><input type="file" id="file" accept=".xlsx" multiple>'
     + '<div class="sm mut" style="margin-top:6px">Pazartesi, çarşamba, cuma. Eksik ve Ulaşmayan raporu birlikte seçebilirsin. Yalnız ' + esc(ST.name) + ' kayıtları, ' + trDate(periodStart()) + ' ve sonrası alınır.'
     + (DATA ? '<br>Eksik: ' + (DATA.eAt ? stamp(DATA.eAt) : 'yüklenmedi') + ' · Ulaşmayan: ' + (DATA.uAt ? stamp(DATA.uAt) : 'yüklenmedi') : '') + '</div></div>';
@@ -331,7 +331,7 @@ function render(){
   var unseen = g.cant.filter(function(o){ return !(MARKS[o.id] || {}).ack; }).length;
   h += '<div class="sum"><div class="card bad"><span class="sm mut">Bu ay toplam ceza</span><b>' + tl(sumFine(monthFine)) + '</b><span class="sm">' + monthFine.length + ' adet</span></div>'
     + '<div class="card"><span class="sm mut">Açık, süresi var</span><b>' + tl(sumFine(g.open)) + '</b><span class="sm">' + g.open.length + ' adet risk</span></div></div>';
-  if (isBoss() && unseen) h += '<div class="card it red"><b>' + unseen + ' «Tamamlanamıyor» kaydı görülmedi.</b> <button data-a="tab" data-t="cant">Aç</button></div>';
+  if (isBoss() && CTX.role !== 'b' && unseen) h += '<div class="card it red"><b>' + unseen + ' «Tamamlanamıyor» kaydı görülmedi.</b> <button data-a="tab" data-t="cant">Aç</button></div>';
   if (hot) h += '<div class="card it red"><b>' + hot + ' kaydın son ' + HOT + ' günü.</b> Önce bunlar.</div>';
   if (!isBoss() && !scope.length && all().length) h += '<div class="card">Adına kayıt görünmüyor. Olması gerekiyorsa müdürün “Personel” bölümünden adını eşleştirsin.</div>';
   var tabs = [['open','Açık ' + g.open.length],['late','Ceza ' + g.late.length],['cant','Yapılamıyor ' + g.cant.length],['done','Tamam ' + g.done.length]];
@@ -341,6 +341,50 @@ function render(){
   if (TAB === 'staff' && isBoss()) h += bossStaff(all().filter(function(o){ return o.d >= from; }));
   else h += g[TAB].map(itemHtml).join('') || '<div class="card mut">Bu bölümde kayıt yok.</div>';
   app.innerHTML = h;
+}
+/* Bölge: bütün mağazalar tek ekranda */
+var ALL = null;
+async function openAll(){
+  var rows = [], i, from = periodStart(), month = iso(new Date()).slice(0, 7);
+  ALL = null; MSG = ''; $('#app').innerHTML = '<div class="card">Mağazalar yükleniyor…</div>';
+  for (i = 0; i < CTX.stores.length; i++){
+    var row = { i:i, name:CTX.stores[i].name };
+    try {
+      ST = CTX.stores[i]; MARKS = {}; DATA = await load('data');
+      if (DATA){
+        DATA.names = DATA.names || {}; DATA.map = DATA.map || {}; DATA.e = DATA.e || []; DATA.u = DATA.u || []; DATA.gone = DATA.gone || [];
+        await loadMarks();
+        var list = all().filter(function(o){ return o.d >= from; });
+        var open = list.filter(function(o){ return group(o) === 'open'; }), late = list.filter(function(o){ return isLate(o) && deadline(o.d).slice(0, 7) === month; }), cant = list.filter(function(o){ return group(o) === 'cant'; });
+        row.open = open.length; row.openTl = sumFine(open); row.late = late.length; row.lateTl = sumFine(late);
+        row.hot = open.filter(function(o){ return daysLeft(o.d) <= HOT; }).length;
+        row.cant = cant.length; row.unseen = cant.filter(function(o){ return !(MARKS[o.id] || {}).ack; }).length;
+        row.at = Math.max(DATA.eAt || 0, DATA.uAt || 0);
+      }
+    } catch(e){ row.err = true; }
+    rows.push(row);
+  }
+  ST = null; DATA = null; MARKS = {}; ALL = rows; render();
+}
+function storeSelect(){
+  if (CTX.stores.length < 2) return '';
+  return '<select id="store" aria-label="Şube">' + (CTX.role === 'b' ? '<option value="-1">Tüm mağazalar</option>' : '') + CTX.stores.map(function(s, i){ return '<option value="' + i + '"' + (s === ST ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>';
+}
+function renderAll(){
+  var have = ALL.filter(function(r){ return r.at; }), add = function(k){ return have.reduce(function(n, r){ return n + r[k]; }, 0); };
+  var h = storeSelect()
+    + '<div class="sum"><div class="card bad"><span class="sm mut">Bu ay toplam ceza</span><b>' + tl(add('lateTl')) + '</b><span class="sm">' + add('late') + ' adet</span></div>'
+    + '<div class="card"><span class="sm mut">Açık, süresi var</span><b>' + tl(add('openTl')) + '</b><span class="sm">' + add('open') + ' adet risk</span></div></div>';
+  ALL.slice().sort(function(a, b){ return (b.at ? 1 : 0) - (a.at ? 1 : 0) || (b.lateTl + b.openTl || 0) - (a.lateTl + a.openTl || 0); }).forEach(function(r){
+    h += '<div class="card' + (r.unseen || r.hot ? ' it red' : '') + '"><div class="row sp"><b>' + esc(r.name) + '</b><button data-a="store" data-i="' + r.i + '">Aç</button></div>';
+    if (r.err) h += '<div class="sm">Okunamadı; bağlantıyı kontrol et.</div>';
+    else if (!r.at) h += '<div class="sm mut">Henüz rapor yüklenmedi.</div>';
+    else h += '<div>Bu ay ceza <b>' + tl(r.lateTl) + '</b> · ' + r.late + ' adet</div><div>Açık <b>' + tl(r.openTl) + '</b> · ' + r.open + ' adet</div>'
+      + '<div class="sm">Son 10 gün: ' + r.hot + ' · Tamamlanamıyor: ' + r.cant + (r.unseen ? ' (müdür görmedi: ' + r.unseen + ')' : '') + '</div>'
+      + '<div class="sm mut">Son yükleme ' + stamp(r.at) + '</div>';
+    h += '</div>';
+  });
+  $('#app').innerHTML = h;
 }
 async function openStore(s){
   ST = s; DATA = null; MARKS = {}; WHO = ''; TAB = 'open'; MSG = ''; $('#app').innerHTML = '<div class="card">Yükleniyor…</div>';
@@ -364,6 +408,7 @@ document.addEventListener('click', function(e){
     if (!r || t.length < 3){ $('#need').textContent = 'Sebep seç ve not yaz.'; $(r ? '#why' : '#reason').focus(); } else mark(id, 'x', r, t);
   }
   else if (a === 'fine') saveFine();
+  else if (a === 'store') openStore(CTX.stores[+b.getAttribute('data-i')]);
   else if (a === 'mark'){
     var st = b.getAttribute('data-st'), on = b.getAttribute('aria-pressed') === 'true';
     if (st === 'x'){ NOTE = id; render(); $('#reason').focus(); } else mark(id, on ? '' : st);
@@ -379,7 +424,7 @@ async function saveFine(){
 document.addEventListener('change', async function(e){
   var t = e.target;
   if (t.id === 'file') upload(Array.prototype.slice.call(t.files));
-  else if (t.id === 'store') openStore(CTX.stores[+t.value]);
+  else if (t.id === 'store'){ if (+t.value < 0) openAll(); else openStore(CTX.stores[+t.value]); }
   else if (t.hasAttribute('data-map')){
     try {
       var d = await load('data'); d.map = d.map || {};
@@ -393,7 +438,7 @@ document.addEventListener('change', async function(e){
   try { if (P) document.documentElement.setAttribute('data-theme', P.document.documentElement.getAttribute('data-theme') || 'dark'); CTX = P && P.evCtx ? P.evCtx() : null; } catch(e){ CTX = null; }
   if (!CTX || !CTX.stores.length){ CTX = null; $('#app').innerHTML = '<div class="card">Evrak Takibi, Son Durum uygulamasının içinde giriş yaparak açılır (Hızlı erişim → Evrak Takibi).</div>'; return; }
   if (!window.crypto || !crypto.subtle || !window.DecompressionStream){ $('#app').innerHTML = '<div class="card">Bu tarayıcı eski. Güncel Chrome, Edge ya da Safari ile aç.</div>'; return; }
-  openStore(CTX.stores[0]);
+  if (CTX.role === 'b' && CTX.stores.length > 1) openAll(); else openStore(CTX.stores[0]);
 })();
 </script>
 </body>
