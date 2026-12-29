@@ -5446,7 +5446,45 @@ a.cxs-b.phg{background:#22B463;color:#04170B;border-color:#22B463}
 a.cxs-b.phg .cxs-i{color:#04170B}
 .dmr-1 small.un{color:#22B463!important}
 .dmr-rt i:not(.mu):not(.dt){background:#22B463!important;color:#04170B!important}
-#dmlF button em.dlc{font-style:normal;margin-left:5px;font-size:.86em;font-weight:850;opacity:.85}
+#dmlF button em.dlc,.dlp-f button em.dlc{font-style:normal;margin-left:5px;font-size:.86em;font-weight:850;opacity:.85}
+
+/* 56. sürüm: alt çubuk */
+#dml .dml-pen{background:#22B463;color:#04170B}
+#dml .dml-pen svg{width:22px;height:22px}
+#dml.dl-pane .dml-pen,#dml.dl-pane .dml-sr:not(.dlp-sr),#dml.dl-pane #dmlF{display:none}
+#dml .dml-l{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.dln{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:space-around;align-items:center;height:64px;padding:0 6px;border-radius:32px;background:var(--card2);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+#dml.dl-sel .dln{display:none}
+.dln button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:0;border-radius:24px;background:transparent;color:var(--muted);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dln button.on{background:rgba(var(--cyRgb),.16);color:var(--ink)}
+.dln-i{position:relative;display:grid;place-items:center;width:24px;height:22px}
+.dln-i svg{width:21px;height:21px}
+.dln-i em{position:absolute;top:-6px;left:15px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#22B463;color:#04170B;font-style:normal;font-size:10.5px;font-weight:850;display:grid;place-items:center}
+.dln-t{font-size:calc(11px*var(--fz,1));font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dlp .dml-f{border-bottom:0}
+.dlp-sr{position:relative}
+.dlp-r{display:flex;align-items:center;gap:8px;padding:0 14px 0 0}
+.dlp-m{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:9px 0 9px 14px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dlp-m .cav{flex:none;width:50px;height:50px}
+.dlav{display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:800;font-size:calc(16px*var(--fz,1))}
+.dlp-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.dlp-1{display:flex;align-items:baseline;gap:8px}
+.dlp-1 b{flex:1;min-width:0;font-size:calc(16px*var(--fz,1));font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlp-1 b.ms{color:#FF6B7A}
+.dlp-1 small{flex:none;font-size:calc(12.5px*var(--fz,1));color:var(--muted);font-weight:600}
+.dlp-2{font-size:calc(14px*var(--fz,1));color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlp-ph{font-size:calc(14.5px*var(--fz,1));font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dlp-c{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:0;background:rgba(34,180,99,.16);color:#22B463;cursor:pointer;text-decoration:none}
+.dlp-c svg{width:19px;height:19px}
+.dlp-sec{padding:12px 16px 4px;font-size:calc(13px*var(--fz,1));font-weight:800;color:var(--muted)}
+.dlp-pf{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 16px 16px}
+.dlp-pf .dlav{width:88px;height:88px;font-size:calc(28px*var(--fz,1));margin-bottom:10px}
+.dlp-pf b{font-size:calc(21px*var(--fz,1));font-weight:850;max-width:100%;overflow-wrap:anywhere}
+.dlp-pf small{margin-top:3px;font-size:calc(13.5px*var(--fz,1));color:var(--muted)}
+.dlp-li{display:flex;align-items:center;gap:12px;width:calc(100% - 28px);margin:0 14px 8px;padding:13px 14px;border:0;border-radius:14px;background:var(--fill);color:var(--ink);font:inherit;font-size:calc(15px*var(--fz,1));font-weight:700;text-align:left;cursor:pointer}
+.dlp-li svg{flex:none;width:20px;height:20px;color:var(--cy)}
+.dlp-li span{flex:1;min-width:0}
+.dlp-li i{flex:none;font-style:normal;color:var(--muted);font-weight:650;font-size:calc(14px*var(--fz,1))}
 </style>
 </head>
 <body>
@@ -20010,8 +20048,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 134;
-var FUN_VER = 55;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 135;
+var FUN_VER = 56;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -27990,7 +28028,7 @@ function dlNote(t){
 var DL_SW = 128;
 function dmlHTML(){
   return '<div class="ch-wrap"><div class="dml-top"><button class="ch-back" type="button" data-dl="close" aria-label="Geri">' + IC.back + '</button><b id="dmlTitle">Sohbetler</b>'
-    + '<button type="button" class="dml-pen" data-dl="new" aria-label="Yeni sohbet">' + IC.pen + '</button></div>'
+    + '<button type="button" class="dml-pen" data-dl="new" aria-label="Yeni sohbet">' + IC.dlplus + '</button></div>'
     + '<div class="dl-sb" id="dlSb" role="toolbar" aria-label="Seçili sohbetler" hidden><button type="button" class="dl-sx" data-dl="selx" aria-label="Seçimi bırak">' + IC.xx + '</button><b id="dlSn" aria-live="polite">0 seçildi</b><span class="dl-sp"></span>'
     + '<button type="button" class="dl-sa" id="dlSp" data-dl="sela" data-a="pin" aria-label="Sabitle">' + IC.pin + '</button>'
     + '<button type="button" class="dl-sa" id="dlSm" data-dl="sela" data-a="mute" aria-label="Sessize al">' + IC.dlmu + '</button>'
@@ -27999,8 +28037,9 @@ function dmlHTML(){
     + '<div class="dml-sr">' + IC.srch + '<input id="dmlQ" type="search" placeholder="Kişi veya sohbet ara" aria-label="Sohbetlerde ara" autocomplete="off"></div>'
     + '<div class="dml-f" id="dmlF" role="tablist" aria-label="Süzgeç"></div>'
     + '<div class="dml-l" id="dmlBox" role="list"></div>'
+    + '<div class="dml-l dlp" id="dlPane" hidden></div>'
     + '<div class="dl-note" id="dlNote" role="status" aria-live="polite" hidden></div>'
-    + '</div>';
+    + dlNavHTML() + '</div>';
 }
 function dmlShell(){
   var c = $('#dml');
@@ -28016,7 +28055,7 @@ function dmlShell(){
 }
 function dlOpenInit(){ DL.sel = null; DL.pressed = false; DL.pAt = 0; DLS.down = false; dlSwClose(); dlSelSync(); }
 function dlChips(){
-  var f = $('#dmlF'), h = '', lf = DM.lf || 'all', base = [['all', 'Tümü'], ['un', 'Okunmamış'], ['grp', 'Gruplar'], ['dm', 'Kişiler']], i, x, on, sg;
+  var f = $('#dmlF'), h = '', lf = DM.lf || 'all', base = [['all', 'Tümü'], ['un', 'Okunmamış'], ['fav', 'Favoriler'], ['grp', 'Gruplar'], ['dm', 'Kişiler']], i, x, on, sg;
   if (!f) return;
   for (i = 0; i < base.length; i++){
     on = lf === base[i][0];
@@ -28106,6 +28145,7 @@ function dmListRows(){
     else if (r.arc && !q) continue;
     if (lf === 'un' && !(r.un || r.mu)) continue;
     if (lf === 'grp' && !r.g) continue;
+    if (lf === 'fav' && !(r.pin >= 0)) continue;
     if (lf === 'dm' && r.g) continue;
     if (lf.indexOf('l:') === 0 && !dlHasLbl(r.key, lf.slice(2))) continue;
     out.push(r);
@@ -28126,11 +28166,11 @@ function dmListRefresh(force){
   if (lf.indexOf('l:') === 0 && !dlLblName(lf.slice(2))){ DM.lf = lf = 'all'; rows = dmListRows(); }
   if (!force && (DLS.open || DLS.lock === 'h' || (DLS.down && Date.now() - DL.tAt < 10000))){ DL.dirty = true; return; }       /* satır kaydırılmışken ya da parmak listedeyken yeniden çizilmez (dokunulan öğe silinirse parmak kalkma olayı kaybolur); bitince çizilir */
   c.classList.toggle('dl-ar', ar);
-  t = $('#dmlTitle'); if (t && t.textContent !== (ar ? 'Arşivlenenler' : 'Sohbetler')) t.textContent = ar ? 'Arşivlenenler' : 'Sohbetler';
+  t = $('#dmlTitle'); if (t && (DL.tab || 's') === 's' && t.textContent !== (ar ? 'Arşivlenenler' : 'Sohbetler')) t.textContent = ar ? 'Arşivlenenler' : 'Sohbetler';
   dlChips();
   if (lf === 'all' && !DM.lq && DL.arN) h += dlArcRowHTML();
   for (i = 0; i < rows.length; i++) h += dmRowHTML(rows[i]);
-  if (!rows.length && !h) h = '<p class="dml-e">' + (DM.lq ? 'Aramana uyan sohbet yok.' : (ar ? 'Arşivde sohbet yok.' : (lf === 'un' ? 'Okunmamış sohbet yok.' : 'Burada sohbet yok.'))) + '</p>';
+  if (!rows.length && !h) h = '<p class="dml-e">' + (DM.lq ? 'Aramana uyan sohbet yok.' : (ar ? 'Arşivde sohbet yok.' : (lf === 'un' ? 'Okunmamış sohbet yok.' : lf === 'fav' ? 'Favori sohbet yok. Bir sohbeti sola kaydırıp ya da basılı tutup «Sabitle» de; burada görünür.' : 'Burada sohbet yok.'))) + '</p>';
   if (!dmOk()) h += '<p class="dml-n">Kişiye özel yazışma için ' + (BG.on ? 'Ayarlar\'dan adını kaydet.' : 'önce adını seç (Giriş sekmesi) ya da giriş yap.') + '</p>';
   sg = String(h.length) + ':' + fnv(h);
   if (!force && box.getAttribute('data-sg') === sg) return;
@@ -28155,6 +28195,8 @@ function dlClick(e){
   }
   if (act === 'close'){ if (DL.sel) dlSelClear(); else if (DM.lf === 'ar'){ DM.lf = 'all'; dmListRefresh(true); } else dmlClose(); }
   else if (act === 'new'){ if (DL.sel) return; dmNewOpen(); }
+  else if (act === 'tab'){ if (DL.sel) return; dlTab(b.getAttribute('data-v')); }
+  else if (act === 'pane'){ dlPaneAct(b); }
   else if (act === 'f'){ DM.lf = b.getAttribute('data-v'); dmListRefresh(true); }
   else if (act === 'lnew') dlLblNewCard(null, '');
   else if (act === 'ch') chOpen();
@@ -35454,6 +35496,132 @@ function nmInit(){
   nmRender(true);
   setInterval(function(){ nmRender(false); }, 1500);
 }
+
+/* ================= 56. sürüm: Sohbetler · Aramalar · Kişiler · Siz (alt çubuk) =================
+   Aramalar: özel sohbetlere zaten yazılan arama kayıtlarından (clLogOf) çıkar; yeni kayıt tutulmaz, yalnız bu telefonda yüklü sohbetleri görür.
+   Kişiler: şubenin kişi listesi (PHN / KS), numara ile. Siz: kendi bilgilerin ve kısayollar. */
+IC.dlnS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+IC.dlnK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.4 3.4 0 0 1 0 6.4M18.5 14.8c1.7.7 2.8 2.4 3 5.2"/></svg>';
+IC.dlbell = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
+IC.dlnZ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/></svg>';
+var DLN = [['s', 'Sohbetler', 'dlnS'], ['a', 'Aramalar', 'clph'], ['k', 'Kişiler', 'dlnK'], ['z', 'Siz', 'dlnZ']];
+function dlNavHTML(){
+  var h = '<nav class="dln" id="dln" aria-label="Sohbet bölümleri">', i;
+  for (i = 0; i < DLN.length; i++) h += '<button type="button" data-dl="tab" data-v="' + DLN[i][0] + '"' + (i ? '' : ' class="on" aria-current="page"') + '><span class="dln-i">' + IC[DLN[i][2]] + '<em hidden></em></span><span class="dln-t">' + DLN[i][1] + '</span></button>';
+  return h + '</nav>';
+}
+function dlCalls(){
+  var out = [], me = rcMe(), pk, p, a, i, m, g;
+  if (!dmOk()) return out;
+  for (pk in DM.peers) if (DM.peers.hasOwnProperty(pk)){
+    p = DM.peers[pk]; if (!DM.th[pk]) continue;
+    try { a = dmAll(pk); } catch(e){ a = []; }
+    for (i = 0; i < a.length; i++){ m = a[i]; if (!m || m.a || m.r) continue; g = clLogOf(m.m); if (g) out.push({ pk:pk, p:p, t:m.t, g:g, own:!!me && m.n === me }); }
+  }
+  out.sort(function(x, y){ return y.t - x.t; });
+  return out.slice(0, 80);
+}
+function dlMiss(c){ return !c.own && (c.g.k === 'miss' || c.g.k === 'bs' || c.g.k === 'fl'); }
+function dlMissNew(){ var a = dlCalls(), n = 0, sn = +(LS.get('gk_clsn') || 0), i; for (i = 0; i < a.length; i++) if (dlMiss(a[i]) && a[i].t > sn) n++; return n; }
+function dlNavSync(){
+  var nav = $('#dln'), b, e, v, n, i;
+  if (!nav) return;
+  b = nav.querySelectorAll('button');
+  for (i = 0; i < b.length; i++){
+    v = b[i].getAttribute('data-v'); e = b[i].querySelector('em');
+    n = v === 's' ? (DL.cU || 0) : (v === 'a' && DL.tab !== 'a' ? dlMissNew() : 0);
+    if (e){ e.hidden = !n; e.textContent = n > 99 ? '99+' : String(n || ''); }
+    b[i].classList.toggle('on', v === (DL.tab || 's'));
+    if (v === (DL.tab || 's')) b[i].setAttribute('aria-current', 'page'); else b[i].removeAttribute('aria-current');
+  }
+}
+function dlTab(v){
+  var c = $('#dml'), t = $('#dmlTitle'), names = { s:'Sohbetler', a:'Aramalar', k:'Kişiler', z:'Siz' };
+  if (!c || !names[v]) return;
+  DL.tab = v; DL.af = DL.af || 'all'; DL.kq = '';
+  c.classList.toggle('dl-pane', v !== 's');
+  $('#dmlBox').hidden = v !== 's'; $('#dlPane').hidden = v === 's';
+  if (v === 's'){ if (DM.lf === 'ar') DM.lf = 'all'; dmListRefresh(true); }
+  else { if (t) t.textContent = names[v]; if (v === 'a') LS.set('gk_clsn', String(Date.now())); if (v === 'k') phnLoad(); dlPaneRender(true); }
+  dlNavSync();
+  try { (v === 's' ? $('#dmlBox') : $('#dlPane')).scrollTop = 0; } catch(e){}
+}
+function dlAv(n){ var w = String(n || '').replace(/^\s+/, '').split(/\s+/), s = ((w[0] || '').charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : '')).toLocaleUpperCase('tr'); return '<span class="cav dlav" style="background:' + dlCol(n) + '">' + esc(s || '?') + '</span>'; }
+function dlCol(n){ var c = ['#5A8CFF', '#E0735E', '#2FB67C', '#D6A23A', '#C45BB8', '#3CA9D7', '#8B7BFF', '#E85B8A'], h = 0, i, k = nameKey(n); for (i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 9973; return c[h % c.length]; }
+function dlMeN(){ var m = String(rcMe() || ''), i = m.indexOf(' · '); return i > 0 ? m.slice(0, i) : m; }
+function dlPeople(){
+  var out = [], seen = {}, me = nameKey(dlMeN()), st = ksStores(), i, k, P, pid, p, nm;
+  function add(sl, sn, P){
+    if (!P) return;
+    for (pid in P) if (P.hasOwnProperty(pid)){ p = P[pid]; if (!lgPersonOk(p)) continue; nm = titleTR(p.n); k = sl + '|' + nameKey(nm); if (seen[k] || nameKey(nm) === me) continue; seen[k] = 1; out.push({ n:nm, r:p.r, f:/^5[0-9]{9}$/.test(p.f) ? p.f : '', s:sl, sn:sn }); }
+  }
+  for (i = 0; i < st.length; i++) add(st[i].s, st[i].n, KS.d[st[i].k] && KS.d[st[i].k].p);
+  for (k in PHN.d) if (PHN.d.hasOwnProperty(k)) add(PHN.d[k].s, '', PHN.d[k].p);
+  out.sort(function(x, y){ return x.sn !== y.sn ? String(x.sn).localeCompare(String(y.sn), 'tr') : (KS_ROLK.indexOf(x.r) - KS_ROLK.indexOf(y.r)) || x.n.localeCompare(y.n, 'tr'); });
+  return out;
+}
+function dlPaneHTML(){
+  var v = DL.tab, h = '', a, i, c, sub, n, q, L, last = null, cnt;
+  if (v === 'a'){
+    a = dlCalls(); n = 0; for (i = 0; i < a.length; i++) if (dlMiss(a[i])) n++;
+    h += '<div class="dml-f dlp-f" role="tablist"><button type="button" role="tab" data-dl="pane" data-a="af" data-v="all"' + (DL.af !== 'miss' ? ' class="on" aria-selected="true"' : ' aria-selected="false"') + '>Tümü</button><button type="button" role="tab" data-dl="pane" data-a="af" data-v="miss"' + (DL.af === 'miss' ? ' class="on" aria-selected="true"' : ' aria-selected="false"') + '>Cevapsız' + (n ? '<em class="dlc">' + n + '</em>' : '') + '</button></div>';
+    cnt = 0;
+    for (i = 0; i < a.length; i++){
+      c = a[i]; if (DL.af === 'miss' && !dlMiss(c)) continue; cnt++;
+      sub = (c.own ? '↗ Giden ' : (dlMiss(c) ? '↙ Cevapsız ' : (c.g.k === 'dc' ? '↙ Reddedilen ' : '↙ Gelen '))) + (c.g.v ? 'görüntülü' : 'sesli') + (c.g.k === 'ok' ? ' · ' + clDurTxt(c.g.sec) : (c.own ? ' · ulaşılamadı' : ''));
+      h += '<div class="dlp-r"><button type="button" class="dlp-m" data-dl="pane" data-a="open" data-k="' + esc(c.pk) + '" aria-label="' + esc(c.p.n + ', ' + sub + ', ' + bcWhen(c.t)) + '">' + dmPeerAv(c.p, DM.th[c.pk] ? cxTh(DM.th[c.pk]) : null)
+        + '<span class="dlp-t"><span class="dlp-1"><b class="' + (dlMiss(c) ? 'ms' : '') + '">' + esc(c.p.n) + '</b><small>' + esc(bcWhen(c.t)) + '</small></span><span class="dlp-2">' + esc(sub) + '</span></span></button>'
+        + '<button type="button" class="dlp-c" data-dl="pane" data-a="call" data-k="' + esc(c.pk) + '" data-vv="' + (c.g.v ? 1 : 0) + '" aria-label="' + esc(c.p.n + ': uygulamadan geri ara') + '">' + (c.g.v ? IC.gvid : IC.clph) + '</button></div>';
+    }
+    if (!cnt) h += '<p class="dml-e">' + (DL.af === 'miss' ? 'Cevapsız arama yok.' : (dmOk() ? 'Henüz arama yok. Özel sohbette 📞 ile arayabilirsin.' : 'Aramalar için önce adını seç ya da giriş yap.')) + '</p>';
+    else h += '<p class="dml-n">Bu telefonda yüklü sohbetlerdeki aramalar.</p>';
+  } else if (v === 'k'){
+    L = dlPeople(); q = nameKey(DL.kq || '');
+    h += '<div class="dml-sr dlp-sr">' + IC.srch + '<input id="dlKq" type="search" placeholder="Kişi ara" aria-label="Kişilerde ara" autocomplete="off" value="' + esc(DL.kq || '') + '"></div>';
+    cnt = 0;
+    for (i = 0; i < L.length; i++){
+      c = L[i]; if (q && nameKey(c.n).indexOf(q) < 0) continue;
+      if (last !== c.sn && c.sn){ h += '<div class="dlp-sec">' + esc(c.sn) + '</div>'; } last = c.sn; cnt++;
+      h += '<div class="dlp-r"><button type="button" class="dlp-m" data-dl="pane" data-a="dm" data-n="' + esc(c.n) + '" data-s="' + esc(c.s) + '" aria-label="' + esc(c.n + ': mesaj yaz') + '">' + dlAv(c.n)
+        + '<span class="dlp-t"><span class="dlp-1"><b>' + esc(c.n) + '</b></span><span class="dlp-2">' + esc(KS_ROL[c.r] || '') + '</span>' + (c.f ? '<span class="dlp-ph">' + esc(lgPhoneShow(c.f)) + '</span>' : '') + '</span></button>'
+        + (c.f ? '<a class="dlp-c tel" href="tel:0' + c.f + '" aria-label="' + esc(c.n + ': telefonla ara') + '">' + IC.clph + '</a>' : '') + '</div>';
+    }
+    if (!cnt) h += '<p class="dml-e">' + (q ? 'Aramana uyan kişi yok.' : (L.length ? '' : 'Kişi listesi yükleniyor ya da boş. Kişileri müdür «Kişiler» bölümünden ekler.')) + '</p>';
+  } else if (v === 'z'){
+    n = dlMeN() || 'Adın seçilmemiş';
+    sub = (LG.sess && KS_ROL[LG.sess.r] ? KS_ROL[LG.sess.r] : (BG.on ? 'Bölge' : '')) + (LG.sess && LG.sess.s && !BG.on ? ' · ' + bgName(LG.sess.s) : '');
+    h += '<div class="dlp-pf">' + dlAv(n) + '<b>' + esc(n) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div>';
+    if (!BG.on && typeof CHE !== 'undefined' && CHE && rcMe()) h += '<button type="button" class="dlp-li" data-dl="pane" data-a="pf">' + IC.cam + '<span>Profil fotoğrafı</span><i>Değiştir</i></button>';
+    h += '<button type="button" class="dlp-li" data-dl="pane" data-a="fav">' + IC.pin + '<span>Favoriler (sabitlenenler)</span><i>' + DL.p.length + '</i></button>';
+    h += '<button type="button" class="dlp-li" data-dl="pane" data-a="ar">' + IC.dlarc + '<span>Arşivlenenler</span><i>' + (DL.arN || 0) + '</i></button>';
+    h += '<button type="button" class="dlp-li" data-dl="pane" data-a="set">' + IC.dlbell + '<span>Bildirimler ve ayarlar</span><i>›</i></button>';
+  }
+  return h;
+}
+function dlPaneRender(force){
+  var p = $('#dlPane'), h, sg, f, st;
+  if (!p || p.hidden) return;
+  if (!force && document.activeElement && document.activeElement.id === 'dlKq') return;
+  h = dlPaneHTML(); sg = String(h.length) + ':' + fnv(h);
+  if (!force && p.getAttribute('data-sg') === sg) return;
+  st = p.scrollTop; p.setAttribute('data-sg', sg); p.innerHTML = h; p.scrollTop = st;
+  f = $('#dlKq'); if (f) f.addEventListener('input', function(){ DL.kq = this.value; var pos = this.selectionStart; dlPaneRender(true); var g = $('#dlKq'); if (g){ g.focus(); try { g.setSelectionRange(pos, pos); } catch(e){} } });
+}
+function dlPaneAct(b){
+  var a = b.getAttribute('data-a'), k = b.getAttribute('data-k');
+  if (a === 'af'){ DL.af = b.getAttribute('data-v'); dlPaneRender(true); }
+  else if (a === 'open'){ if (k) dmOpen(k); }
+  else if (a === 'call'){ if (k) clCall(k, b.getAttribute('data-vv') === '1'); }
+  else if (a === 'dm'){ dmLoad(); dmStart(b.getAttribute('data-n'), b.getAttribute('data-s')); }
+  else if (a === 'fav'){ DM.lf = 'fav'; dlTab('s'); }
+  else if (a === 'ar'){ dlTab('s'); DM.lf = 'ar'; dmListRefresh(true); }
+  else if (a === 'set'){ dmlClose(); try { $('#btnSet').click(); } catch(e){} }
+  else if (a === 'pf'){ try { chOpen(); setTimeout(function(){ try { cxProfile(CHE, 'close'); } catch(e){} }, 350); } catch(e){} }
+}
+(function(){
+  var r0 = dmListRefresh;
+  dmListRefresh = function(force){ r0(force); try { dlNavSync(); if (DL.tab && DL.tab !== 's') dlPaneRender(false); } catch(e){} };
+})();
 
 /* ================= 55. sürüm: numaralar ve telefonla arama =================
    Numara, şubenin kişi listesinden (g/<kod>/lg/p, müdürün «Kişi ekle» ile girdiği) gelir; yeni bir yere yazılmaz.
