@@ -20065,8 +20065,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 139;
-var FUN_VER = 60;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 140;
+var FUN_VER = 61;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -21404,12 +21404,38 @@ function funUpdCheck(first){
     var o = null;
     try { o = JSON.parse(t); } catch(e){}
     if (o && typeof o.b === 'number' && isFinite(o.b) && o.b > FUN.upd){ FUN.upd = o.b; funUpdUi(); }
+    funAutoUpd();
   }
   try {
     if (window.fetch){ window.fetch(u, { cache:'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(got, function(){}); return; }
   } catch(e){}
   try { var x = new XMLHttpRequest(); x.open('GET', u, true); x.onreadystatechange = function(){ if (x.readyState === 4 && x.status === 200) got(x.responseText); }; x.send(); } catch(e2){}
 }
+/* 61. sürüm: açılışta kendiliğinden güncelleme.
+   Yalnız uygulama yeni açıldığında ya da 10 dk'dan uzun arka planda kalıp öne geldiğinde, ilk 25 sn içinde ve kullanıcı henüz
+   ekrana dokunmamış / yazmamışken. Aynı derleme için 10 dk'da bir kezden fazla denenmez (önbellek eski sayfayı verirse döngü olmaz). */
+var FAU = { win:Date.now(), touched:false, hidAt:0 };
+function funAutoUpd(){
+  var now = Date.now(), last, a, ins, i;
+  if (!(FUN.upd > FUN_BUILD) || FAU.touched || now - FAU.win > 25000) return;
+  a = document.activeElement;
+  if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) return;
+  ins = document.querySelectorAll('textarea, input[type="text"], input[type="search"], input[type="number"], input:not([type])');
+  for (i = 0; i < ins.length; i++) if (ins[i].value && ins[i].offsetParent !== null) return;          /* görünür bir kutuda yazı varsa dokunma */
+  last = jget('gk_autoupd', null);
+  if (last && last.b === FUN.upd && now - last.t < 600000) return;
+  jset('gk_autoupd', { b:FUN.upd, t:now });
+  funUpdGo();
+}
+(function(){
+  function mark(){ FAU.touched = true; }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function(t){ document.addEventListener(t, mark, true); });
+  document.addEventListener('visibilitychange', function(){
+    var now = Date.now();
+    if (document.hidden){ FAU.hidAt = now; return; }
+    if (FAU.hidAt && now - FAU.hidAt > 600000){ FAU.win = now; FAU.touched = false; funUpdCheck(true); }
+  });
+})();
 function funUpdGo(){
   var u = window.location.href.split('#')[0], hash = window.location.hash || '';
   function go(){ try { window.location.reload(); } catch(e){ window.location.href = u; } }
