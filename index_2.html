@@ -17832,7 +17832,7 @@ function hubWebCode(){                                                         /
   return c && SQ_KOD_RE.test(c) ? c : '';
 }
 function hwPlSee(){ return BG.on || hubWebCode() !== ''; }                       /* Planogram: herkes yalnız KENDİ mağazasını görür; Bölge hepsini; kodu bilinmeyen cihazda karo yok */
-var EV_TEST = ['01469.00070'];                                                  /* Evrak Takibi şimdilik yalnız İstinye'de (deneme). Herkese açmak için: null */
+var EV_TEST = null;                                                             /* 51. sürüm: Evrak Takibi bütün mağazalarda açık */
 function hwEvSee(){ return evCtx().stores.length > 0; }                          /* 43. sürüm: Evrak Takibi — giriş yapmış müdür, yardımcı, personel ve Bölge (önizleme ve oturumsuz cihazda yok) */
 function evCtx(){                                                              /* evrak.html bu bilgiyi okur: görev, kişi ve görebileceği mağaza(lar) */
   var r = lgRole(), o = { role:r, uid:'', me:'', stores:[] }, ts, i, c;
@@ -19947,8 +19947,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 129;
-var FUN_VER = 50;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 130;
+var FUN_VER = 51;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
