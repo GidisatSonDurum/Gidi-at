@@ -34,6 +34,8 @@ textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);bor
 .tag.n{background:var(--ac);border-color:var(--ac);color:#fff}
 .fine{font-weight:700;margin-top:6px}.fine.on{color:var(--red)}
 input[type=number]{display:block;width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px;margin:4px 0 8px;font:inherit}
+.q{padding:4px 8px}.qr{display:grid;grid-template-columns:minmax(0,1fr) 32px 66px 44px;column-gap:4px;width:100%;align-items:center;text-align:right;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.qr .qn{text-align:left;font-weight:600;font-size:13px}.qh{border-top:0;font-size:11px;color:var(--mut)}.qr.qh .qn{font-size:11px}.qs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 10px;text-align:left;font-size:12px}.qs .red{color:var(--red);font-weight:700}#qt{font-weight:700;border-top:2px solid var(--line)}
 .note{border-left:3px solid var(--warn);padding:2px 0 2px 8px;margin-top:6px}
 #msg{margin:0 0 10px;color:var(--warn)}
 input[type=file]{display:none}
@@ -315,8 +317,34 @@ function bossStaff(list){
       + '<div class="sm">Açık ' + open.length + ' (' + tl(sumFine(open)) + ') · Ceza ' + late.length + ' (' + tl(sumFine(late)) + ')</div>'
       + (pid ? '' : '<div class="sm" style="color:var(--warn)">Uygulamada eşleşmedi; kişi bu kayıtları göremiyor.</div>')
       + '<select data-map="' + esc(c) + '" aria-label="Uygulamadaki kişi">' + opts + '</select>'
-      + '<button data-a="who" data-c="' + esc(c) + '">Kayıtlarını gör</button></div>';
+      + '<button data-a="who" data-c="' + esc(pid || c) + '">Kayıtlarını gör</button></div>';
   }).join('');
+}
+/* Müdür, yardımcı ve Bölge: kişi bazlı hızlı özet. Bekleyen = süresi dolmamış ve tamamlanmamış kayıt. */
+function keyOf(o){ return matchPid(o.s) || o.s; }
+function keyName(k){ return PEOPLE[k] ? PEOPLE[k].n : (DATA.names[k] || k || 'Kişi belirsiz'); }
+function tally(a, month){
+  var r = { e:0, u:0, n:0, red:0, fine:0 };
+  a.forEach(function(o){
+    var g = group(o), left = daysLeft(o.d);
+    if ((g === 'open' || g === 'cant') && left >= 0){ r[kindOf(o)]++; r.n++; if (left <= HOT) r.red++; }
+    else if (isLate(o) && deadline(o.d).slice(0, 7) === month) r.fine += fine(kindOf(o));
+  });
+  return r;
+}
+function sumRow(tag, attr, name, t, note){
+  var sub = (t.red ? '<span class="red">Kırmızı ' + t.red + '</span>' : '') + (t.fine ? '<span class="red">Ceza ' + tl(t.fine) + '</span>' : '') + (note ? '<span class="mut">' + note + '</span>' : '');
+  return '<' + tag + ' class="qr"' + attr + '><span class="qn">' + esc(name) + '</span><span>' + t.e + '</span><span>' + t.u + '</span><span><b>' + t.n + '</b></span>' + (sub ? '<span class="qs">' + sub + '</span>' : '') + '</' + tag + '>';
+}
+function quick(list){
+  var by = {}, month = iso(new Date()).slice(0, 7), id;
+  for (id in PEOPLE) if (PEOPLE[id].r === 'p' && norm(PEOPLE[id].n)) by[id] = [];
+  list.forEach(function(o){ var k = keyOf(o); (by[k] = by[k] || []).push(o); });
+  var rows = Object.keys(by).map(function(k){ return { k:k, t:tally(by[k], month) }; });
+  rows.sort(function(a, b){ return b.t.n - a.t.n || b.t.red - a.t.red || b.t.fine - a.t.fine || keyName(a.k).localeCompare(keyName(b.k), 'tr'); });
+  return '<div class="card q"><div class="qr qh"><span class="qn">İletişim Danışmanı</span><span>Eksik</span><span>Ulaşmayan</span><span>Toplam</span></div>'
+    + rows.map(function(r){ return sumRow('button', ' data-a="who" data-c="' + esc(r.k) + '"', keyName(r.k), r.t, PEOPLE[r.k] ? '' : 'eşleşmedi'); }).join('')
+    + sumRow('div', ' id="qt"', 'Mağaza toplamı', tally(list, month), '') + '</div>';
 }
 function render(){
   var app = $('#app');
@@ -330,7 +358,7 @@ function render(){
   if (!DATA){ app.innerHTML = h + '<div class="card">Henüz rapor yüklenmedi.</div>'; return; }
   var from = periodStart(), month = iso(new Date()).slice(0, 7);
   var scope = all().filter(function(o){ return o.d >= from && (isBoss() || mine(o)); });
-  var list = scope.filter(function(o){ return (!WHO || o.s === WHO) && (!KIND || kindOf(o) === KIND); });
+  var list = scope.filter(function(o){ return (!WHO || keyOf(o) === WHO) && (!KIND || kindOf(o) === KIND); });
   var g = { open:[], late:[], cant:[], done:[] }; list.forEach(function(o){ g[group(o)].push(o); });
   g.late = list.filter(isLate);
   g.open.sort(function(a, b){ return daysLeft(a.d) - daysLeft(b.d); });
@@ -344,9 +372,10 @@ function render(){
   if (!isBoss() && !scope.length && all().length) h += '<div class="card">Adına kayıt görünmüyor. Olması gerekiyorsa müdürün “Personel” bölümünden adını eşleştirsin.</div>';
   var tabs = [['open','Açık ' + g.open.length],['late','Ceza ' + g.late.length],['cant','Yapılamıyor ' + g.cant.length],['done','Tamam ' + g.done.length]];
   if (isBoss()) tabs.push(['staff','Personel']);
+  if (isBoss() && !WHO && TAB !== 'staff') h += quick(all().filter(function(o){ return o.d >= from; }));
   h += '<div class="tabs">' + [['','Tümü'],['e','Eksik'],['u','Ulaşmayan']].map(function(t){ return '<button data-a="kind" data-k="' + t[0] + '" aria-pressed="' + (KIND === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
   h += '<div class="tabs" role="tablist">' + tabs.map(function(t){ return '<button role="tab" data-a="tab" data-t="' + t[0] + '" aria-selected="' + (TAB === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
-  if (WHO) h += '<button data-a="who" data-c="" style="margin-bottom:10px">✕ ' + esc(DATA.names[WHO] || WHO) + '</button>';
+  if (WHO) h += '<button data-a="who" data-c="" style="margin-bottom:10px">✕ ' + esc(keyName(WHO)) + '</button>';
   if (TAB === 'staff' && isBoss()) h += bossStaff(all().filter(function(o){ return o.d >= from; }));
   else h += g[TAB].map(itemHtml).join('') || '<div class="card mut">Bu bölümde kayıt yok.</div>';
   app.innerHTML = h;
@@ -411,7 +440,7 @@ document.addEventListener('click', function(e){
   if (a === 'pick') $('#file').click();
   else if (a === 'tab'){ TAB = b.getAttribute('data-t'); if (TAB === 'staff') WHO = ''; render(); }
   else if (a === 'kind'){ KIND = b.getAttribute('data-k'); render(); }
-  else if (a === 'who'){ WHO = b.getAttribute('data-c'); TAB = 'open'; render(); window.scrollTo(0, 0); }
+  else if (a === 'who'){ WHO = b.getAttribute('data-c'); TAB = 'open'; KIND = ''; render(); window.scrollTo(0, 0); }
   else if (a === 'nocancel'){ NOTE = ''; render(); }
   else if (a === 'why'){
     var t = $('#why').value.trim(), r = $('#reason').value;
