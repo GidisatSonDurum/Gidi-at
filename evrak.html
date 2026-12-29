@@ -6,39 +6,53 @@
 <meta name="robots" content="noindex">
 <title>Evrak Takibi</title>
 <style>
-:root{--bg:#070A18;--card:#121734;--line:#2A3160;--tx:#EEF0FF;--mut:#A6ADD6;--ac:#6E7BFF;--red:#FF5C7A;--redbg:#3A1424;--ok:#3DD68C;--warn:#FFC24B}
-html[data-theme="light"]{--bg:#F3F5FB;--card:#fff;--line:#DCE0EF;--tx:#161A33;--mut:#565E85;--ac:#3D4BD6;--red:#C4234A;--redbg:#FDEBEF;--ok:#127A4B;--warn:#8A5A00}
+:root{--bg:#070A18;--card:#121734;--line:rgba(140,150,200,.28);--tx:#EEF0FF;--mut:#A6ADD6;--ac:#6E7BFF;--red:#FF6B86;--redbg:rgba(255,92,122,.16);--or:#FFB04D;--orbg:rgba(255,160,50,.16);--ok:#3DD68C;--btn:#2563D9}
+html[data-theme="light"]{--bg:#F3F5FB;--card:#fff;--line:rgba(40,50,90,.16);--tx:#161A33;--mut:#565E85;--ac:#1B5FC9;--red:#C4234A;--redbg:#FDE8ED;--or:#A45A00;--orbg:#FFF0DD;--ok:#127A4B}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:10px;overflow-wrap:anywhere}
 main{max-width:720px;margin:0 auto}
-button,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;min-height:40px}
-button.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
-button[aria-pressed="true"],button[aria-selected="true"]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac);font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
-.mut{color:var(--mut)}.sm{font-size:13px}
-.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.sum .card{margin:0}.sum b{display:block;font-size:21px;line-height:1.25}
-.sum .bad b{color:var(--red)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-.tabs button{flex:1 1 auto}
-.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.sp{justify-content:space-between}
-.it.red{border-color:var(--red);background:var(--redbg)}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
-.tag.r{color:var(--red);border-color:var(--red)}.tag.g{color:var(--ok);border-color:var(--ok)}.tag.w{color:var(--warn);border-color:var(--warn)}
-.what{font-weight:700;margin:6px 0 2px}.fl{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
-a{color:var(--ac)}
-.acts{margin-top:8px}.acts button{flex:1 1 0;min-width:88px;padding:8px 4px;font-size:13px}
-textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;margin:6px 0}
-.tag.n{background:var(--ac);border-color:var(--ac);color:#fff}
-.fine{font-weight:700;margin-top:6px}.fine.on{color:var(--red)}
-input[type=number]{display:block;width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px;margin:4px 0 8px;font:inherit}
-.q{padding:4px 8px}.qr{display:grid;grid-template-columns:minmax(0,1fr) 32px 66px 44px;column-gap:4px;width:100%;align-items:center;text-align:right;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0;font-size:14px;font-variant-numeric:tabular-nums}
-.qr .qn{text-align:left;font-weight:600;font-size:13px}.qh{border-top:0;font-size:11px;color:var(--mut)}.qr.qh .qn{font-size:11px}.qs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 10px;text-align:left;font-size:12px}.qs .red{color:var(--red);font-weight:700}#qt{font-weight:700;border-top:2px solid var(--line)}
-.note{border-left:3px solid var(--warn);padding:2px 0 2px 8px;margin-top:6px}
-#msg{margin:0 0 10px;color:var(--warn)}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 6px;min-height:40px}
+button:disabled{opacity:.5}
+button.pri{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700;padding:8px 14px}
+a{color:var(--ac);font-weight:700;text-decoration:none;white-space:nowrap}
+h1{font-size:19px;margin:4px 0 10px}h2{font-size:19px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin:0 0 8px}
+.mut{color:var(--mut)}.sm{font-size:13px}.rd{color:var(--red);font-weight:700}.ctr{text-align:center;margin-top:6px}
+.ln{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:4px 0}.ln b{white-space:nowrap;overflow-wrap:normal}
+.hd{font-weight:700;margin:10px 0 2px}
+.it{display:flex;gap:9px}.main{flex:1;min-width:0}
+.day{flex:0 0 56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px}.day b{font-size:24px;line-height:1.1}.day span{font-size:12px}
+.day.red{background:var(--redbg);color:var(--red)}.day.or{background:var(--orbg);color:var(--or)}.day.gr{background:var(--line);color:var(--mut)}.day.ok{color:var(--ok)}
+.day.cz{background:#C4234A;color:#fff}.day.cz b{font-size:15px}
+.nm{font-size:17px;font-weight:800;line-height:1.25}.ph{font-size:16px}.who{color:var(--ac);font-weight:700}.ev{font-weight:700}.tn{color:var(--mut);font-size:14px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:11px;font-weight:700;vertical-align:middle;white-space:nowrap}
+.tag.w{background:var(--orbg);color:var(--or);border-color:transparent}.tag.n{background:var(--btn);color:#fff;border-color:var(--btn)}
+.fine{display:inline-block;margin-top:4px;background:var(--redbg);color:var(--red);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700}
+.why{background:var(--redbg);border-radius:8px;padding:7px 9px;margin:6px 0 4px;font-size:14px}
+details{margin-top:2px}summary{cursor:pointer;padding:7px 0;font-size:13px;color:var(--mut)}.hist{margin-top:6px;font-weight:700}
+.two{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.two button{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;padding:8px 4px;overflow-wrap:normal}.sheet .two button{flex:1 1 0;overflow-wrap:anywhere}
+button.cant{display:block;width:100%;margin-top:6px;color:var(--red);border-color:var(--red);font-size:13px;font-weight:700}
+button.call[aria-pressed="true"]{background:var(--orbg);color:var(--or);border-color:var(--or)}
+button.seen{background:rgba(61,214,140,.18);color:var(--ok)}
+button.danger{background:#C4234A;border-color:#C4234A;color:#fff}
+button.alert{display:block;width:100%;background:var(--redbg);border-color:var(--red);color:var(--red);font-weight:700;margin-bottom:8px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}.three .card{margin:0;padding:8px 5px}.three b{display:block;font-size:22px;line-height:1.2}.three span{display:block;font-size:11px;color:var(--mut);overflow-wrap:normal}.three .red b{color:var(--red)}.three .ok b{color:var(--ok)}
+.seg{display:flex;flex-wrap:nowrap;gap:2px;margin-bottom:8px;background:var(--line);border-radius:11px;padding:2px}.seg button{flex:1 1 auto;white-space:nowrap;overflow-wrap:normal;border:0;background:none;padding:6px 1px;font-weight:700;font-size:min(12.5px,3.25vw);color:var(--mut)}.seg button[aria-selected="true"]{background:var(--card);color:var(--tx)}
+.strip{background:#8E1231;color:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.rep{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rep .main{flex:1 1 170px}
+.lockchip{background:rgba(61,214,140,.18);color:var(--ok);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.q{padding:4px 8px}.qr{display:grid;grid-template-columns:minmax(0,1fr) 28px 36px 32px;column-gap:6px;width:100%;align-items:center;text-align:right;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.qr>span{overflow-wrap:normal}.qr .qn{text-align:left;font-weight:700;font-size:12px;overflow-wrap:anywhere}.qr.qh{border-top:0;font-size:11px;color:var(--mut)}.qr.qh .qn{font-size:11px}.qs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 10px;text-align:left;font-size:12px}#qt{font-weight:800;border-top:2px solid var(--line)}
+.backbtn{font-weight:700;padding:8px 14px}
+select,textarea,input[type=number]{display:block;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;margin:4px 0 8px}
 input[type=file]{display:none}
+.back{position:fixed;inset:0;background:rgba(5,8,20,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{background:var(--card);border-radius:18px 18px 0 0;padding:16px 14px;width:100%;max-width:720px;max-height:100%;overflow:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chips button{border-radius:999px;padding:6px 12px;font-weight:700}.chips button[aria-pressed="true"]{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.warnbox{background:var(--orbg);color:var(--or);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px;font-weight:700}
+.lock{text-align:center;padding:24px 8px}.lk{font-size:40px}.lock input{width:170px;margin:12px auto 0;display:block;text-align:center;font-size:26px;letter-spacing:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px}.lock button{width:100%;max-width:320px;margin:10px 0}
+#msg{margin:0 0 8px;color:var(--or);font-weight:700}
 </style>
 </head>
 <body>
@@ -50,7 +64,7 @@ var FINE = { e:345, u:1035 }, LIMIT = 60, HOT = 10;
 var SKIP = { e:['SIM kart değişikliği','Hat İptal','Sosyal Destek İşlemi','Tohaş KYC'], u:['İşlem Bazlı İrade Beyanı','Hat İptal','SIM kart değişikliği'] };
 var WHY = ['Müşteri gelmiyor','Ulaşılamıyor','Numara kapalı','Şehir dışında','Diğer'];
 var P = window.parent !== window ? window.parent : null;
-var KIND = '', CTX = null, ST = null, DATA = null, MARKS = {}, PEOPLE = {}, TAB = 'open', WHO = '', NOTE = '', MSG = '', BUSY = false;
+var CTX = null, ST = null, DATA = null, MARKS = {}, PEOPLE = {}, WHO = '', STAB = 'wait', MSG = '', BUSY = false, SHEET = '', PREVIEW = null, OPEN = {}, ALL = null, LOCK = true, PIN = null, LAST = 0;
 
 function $(s){ return document.querySelector(s); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -168,48 +182,72 @@ async function upload(files){
   if (!files.length || BUSY) return;
   BUSY = true; MSG = 'Rapor okunuyor, büyük dosyada bir dakika sürebilir…'; render();
   try {
-    var next = (await load('data')) || { e:[], u:[], names:{}, map:{} }, done = [], i;
-    next.gone = next.gone || []; next.e = next.e || []; next.u = next.u || []; next.names = next.names || {};
+    var parsed = [], i;
     for (i = 0; i < files.length; i++){
       var r = await parseReport(await files[i].arrayBuffer(), ST.code);
       if (!r.total) throw new Error(files[i].name + ': raporda kayıt yok.');
-      if (!merge(next, r)) continue;
-      var k; for (k in r.names) next.names[k] = r.names[k];
-      done.push((r.kind === 'e' ? 'Eksik: ' : 'Ulaşmayan: ') + r.list.length + ' (yeni ' + r.fresh + ', tamamlanan ' + r.closed + ')');
+      r.file = files[i].name; parsed.push(r);
     }
-    if (!done.length) throw new Error('Yükleme yapılmadı.');
+    var trial = normData(await load('data'));
+    parsed.forEach(function(r){ for (var k in r.names) trial.names[k] = r.names[k]; });
+    PREVIEW = { parsed:parsed, rows:parsed.map(function(r){ return preview(trial, r); }) };
+    MSG = '';
+  } catch(e){ MSG = e.message || 'Okunamadı.'; }
+  BUSY = false; render(); window.scrollTo(0, 0);
+}
+function normData(d){
+  d = d || {}; d.e = d.e || []; d.u = d.u || []; d.gone = d.gone || []; d.names = d.names || {}; d.map = d.map || {};
+  return d;
+}
+function copy(x){ return JSON.parse(JSON.stringify(x)); }
+function preview(next, r){                                                     /* yayınlamadan önceki «Rapor kontrolü» sayıları */
+  var from = periodStart(), prev = next[r.kind].filter(function(o){ return o.d >= from; }), first = !next[r.kind + 'At'];
+  var res = merge(next, copy(r)), newest = function(a){ return a.reduce(function(m, o){ return o.d > m ? o.d : m; }, ''); };
+  var warn = [], bad = {}, n = 0;
+  if (!r.list.length) warn.push('Bu dosyada ' + ST.name + ' için takibe girecek evrak yok. Doğru dosya mı?');
+  if (!first && r.list.length && newest(r.list) < newest(prev)) warn.push('Dosya önceki rapordan eski görünüyor.');
+  if (res.closed > 5 && res.closed > prev.length / 2) warn.push('Önceki kayıtların yarısından fazlası bu dosyada yok; yayınlarsan tamamlandı sayılacak.');
+  r.list.forEach(function(o){ var nm = r.names[o.s] || next.names[o.s]; if (!matchName(o.s, nm, next.map)){ bad[nm || o.s || 'kod boş'] = 1; n++; } });
+  if (n) warn.push(n + ' evrakın İletişim Danışmanı uygulama listesinde yok (' + Object.keys(bad).slice(0, 4).join(', ') + (Object.keys(bad).length > 4 ? ' ve ' + (Object.keys(bad).length - 4) + ' kişi daha' : '') + '). Bunları yalnız müdür ve yardımcısı görür.');
+  return { kind:r.kind, file:r.file, total:r.total, kept:r.list.length, fresh:first ? r.list.length : res.fresh, cont:first ? 0 : r.list.length - res.fresh, closed:res.closed, warn:warn };
+}
+async function publish(){
+  if (!PREVIEW || BUSY) return;
+  BUSY = true; render();
+  try {
+    var next = normData(await load('data'));
+    PREVIEW.parsed.forEach(function(r){
+      if (!r.list.length) return;
+      merge(next, copy(r));
+      for (var k in r.names) next.names[k] = r.names[k];
+    });
     var keep = {}; next.e.concat(next.u, next.gone).forEach(function(o){ if (next.names[o.s]) keep[o.s] = next.names[o.s]; });
     next.names = keep;
     await save('data', next);
     DATA = next; await loadMarks();
-    MSG = ST.name + ' için yüklendi. ' + done.join(' · ');
-  } catch(e){ MSG = e.message || 'Yüklenemedi.'; }
-  BUSY = false; render();
+    PREVIEW = null; MSG = 'Yayınlandı. Eksik: ' + next.e.length + ' · Ulaşmayan: ' + next.u.length;
+  } catch(e){ MSG = e.message || 'Yayınlanamadı.'; }
+  BUSY = false; render(); window.scrollTo(0, 0);
 }
-
 /* Yeni raporda da olan evrak aynı satırdır (işaret ve not korunur); ilk kez gelen «Yeni»; raporda artık olmayan tamamlanmış sayılır. */
 function merge(next, r){
-  var k = r.kind, from = periodStart(), first = !next[k + 'At'], old = {}, now = {}, prev;
+  var k = r.kind, from = periodStart(), first = !next[k + 'At'], old = {}, now = {}, prev, fresh = 0;
   prev = next[k].filter(function(o){ return o.d >= from; });
   prev.forEach(function(o){ old[o.id] = 1; });
-  r.list.forEach(function(o){ now[o.id] = 1; });
+  r.list.forEach(function(o){ now[o.id] = 1; if (!first && !old[o.id]){ o.n = 1; fresh++; } });
   var lost = prev.filter(function(o){ return !now[o.id]; });
-  if (lost.length > 5 && lost.length > prev.length / 2 && !window.confirm('Bu raporda önceki ' + prev.length + ' kaydın ' + lost.length + ' tanesi yok; yüklersen tamamlanmış sayılacak. Doğru ve güncel raporu seçtiğinden emin misin?')) return false;
-  r.fresh = 0;
-  r.list.forEach(function(o){ if (!first && !old[o.id]){ o.n = 1; r.fresh++; } });
-  r.closed = lost.length;
   next.gone = next.gone.filter(function(o){ return o.d >= from && !now[o.id]; });
   lost.forEach(function(o){ delete o.n; o.gone = Date.now(); next.gone.push(o); });
   next[k] = r.list; next[k + 'At'] = Date.now();
-  return true;
+  return { fresh:fresh, closed:lost.length };
 }
 
 /* ---------- kişiler ve işaretler ---------- */
 function all(){ return DATA ? DATA.e.concat(DATA.u, DATA.gone) : []; }
 function kindOf(o){ return o.id.charAt(0); }
-function matchPid(code){
-  if (DATA.map[code]) return DATA.map[code];
-  var n = norm(DATA.names[code]); if (!n) return '';
+function matchName(code, name, map){
+  if (map && map[code]) return map[code];
+  var n = norm(name); if (!n) return '';
   var w = n.split(' '), hit = [], id;
   for (id in PEOPLE){
     var a = norm(PEOPLE[id].n).split(' ');
@@ -218,11 +256,13 @@ function matchPid(code){
   }
   return hit.length === 1 ? hit[0] : '';
 }
+function matchPid(code){ return matchName(code, DATA.names[code], DATA.map); }
 function mine(o){
   var pid = matchPid(o.s);
   return pid ? pid === CTX.uid : norm(DATA.names[o.s]) === norm(CTX.me);
 }
-function who(o){ var pid = matchPid(o.s); return pid && PEOPLE[pid] ? PEOPLE[pid].n : (DATA.names[o.s] || o.s || 'Kişi belirsiz'); }
+function keyOf(o){ return matchPid(o.s) || o.s; }
+function keyName(k){ return PEOPLE[k] ? PEOPLE[k].n : (DATA.names[k] || k || 'Kişi belirsiz'); }
 async function loadMarks(){
   var codes = {}; all().forEach(function(o){ if (isBoss() || mine(o)) codes[o.s] = 1; });
   var out = {};
@@ -244,97 +284,125 @@ async function mark(id, act, why, note){
     c.log.push({ a:act || 'sil', by:CTX.me, t:now, why:why || '', note:note || '' });
     m[id] = c;
     await save('mark-' + o.s, m);
-    MARKS[id] = c; NOTE = ''; MSG = '';
-    if (act === 'x') notify();
-  } catch(e){ MSG = e.message; }
+    MARKS[id] = c; SHEET = ''; MSG = '';
+    if (act === 'x') notify(o, why);
+  } catch(e){ MSG = e.message; SHEET = ''; }
   BUSY = false; render();
 }
-function notify(){                                                             /* müdür ve müdür yardımcısının telefonuna; ad ve müşteri bilgisi gönderilmez */
+function notify(o, why){                                                       /* müdür ve yardımcısına; müşteri adı tam yazılır, telefon gönderilmez */
+  var left = daysLeft(o.d), body = o.c + '\n' + what(o) + ' · ' + (left < 0 ? 'süre doldu' : left + ' gün kaldı') + '\nSebep: ' + why;
   var ok = function(g){ if (!g){ MSG = 'Kaydedildi ama bildirim gönderilemedi; müdürüne kendin haber ver.'; render(); } };
-  try { if (P && P.evNotify) P.evNotify(ST.k, ok); else ok(false); } catch(e){ ok(false); }
+  try { if (P && P.evNotify) P.evNotify(ST.k, 'Evrak tamamlanamıyor · ' + CTX.me, body, ok); else ok(false); } catch(e){ ok(false); }
 }
 
-/* ---------- ekran ---------- */
+/* ---------- ekran parçaları ---------- */
+var AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], GUN = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+var LOG = { a:'Arandı', t:'Tamamlandı', x:'Tamamlanamıyor', ack:'Müdür gördü', back:'Müdür geri aldı', sil:'İşaret kaldırıldı' };
+function dm(t){ var d = new Date(t); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1); }
+function hm(t){ var d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function lira(n){ return '₺' + tl(n).replace(' TL', ''); }
 function group(o){
   var m = MARKS[o.id] || {}, late = daysLeft(o.d) < 0;
   if (o.gone) return 'done';
-  if (m.st === 't') return late && DATA[kindOf(o) + 'At'] > m.t ? 'late' : 'done';   /* «tamamlandı» dendi ama süre geçti ve rapor hâlâ gösteriyor */
+  if (m.st === 't') return late && DATA[kindOf(o) + 'At'] > m.t ? 'late' : 'done';
   if (m.st === 'x') return 'cant';
   return late ? 'late' : 'open';
 }
-var LOG = { a:'Arandı', t:'Tamamlandı', x:'Tamamlanamıyor', ack:'Müdür gördü', back:'Müdür geri aldı', sil:'İşaret kaldırıldı' };
-/* Sütunlar: sadeleştirilmiş Excel'deki EKSİK ve ULAŞMAYAN sekmelerinin başlıkları, aynı adla ve aynı sırayla */
-function fields(o){
-  var tel = function(n){ return n ? '<a href="tel:0' + esc(n) + '">0' + esc(n) + '</a>' : ''; }, emp = DATA.names[o.su] ? ' · ' + esc(who(o)) : '';
-  var f = kindOf(o) === 'e' ? [
-    ['Musteri Adi', esc(o.c)], ['Eksik Evrak Giris Tarihi', trDate(o.gt)], ['Gsm No', tel(o.g)], ['Işlemi Tamamlayan Bayi Kodu', esc(ST.code)], ['Eksik Evrak', esc(o.ev)], ['Islem Tipi', esc(o.t)],
-    ['Aktivasyon Tarihi', trDate(o.d)], ['Aciklama', esc(o.ac)], ['Irtibat No', tel(o.ir)], ['Sözleşme No', esc(o.sz)], ['Işlemi Tamamlayan User', esc(o.su) + (isBoss() ? emp : '')], ['Işlemi Başlatan User', esc(o.bu)]
-  ] : [
-    ['Gsm No', tel(o.g)], ['Barkod No', esc(o.b)], ['Musteri Adi', esc(o.c)], ['Islem Tipi, Aktivasyon Nedeni', esc(o.t)], ['Işlemi Tamamlayan Bayi Kodu', esc(ST.code)], ['Aktivasyon Tarihi', trDate(o.d)],
-    ['Kullanici Adi', esc(DATA.names[o.su] || '')], ['Irtibat No', tel(o.ir)], ['Açıklama', esc(o.ac)], ['Işlemi Tamamlayan User', esc(o.su)]
-  ];
-  return '<div class="fl sm">' + f.map(function(x){ return '<div><span class="mut">' + x[0] + ':</span> ' + x[1] + '</div>'; }).join('') + '</div>';
-}
-function itemHtml(o){
-  var k = kindOf(o), left = daysLeft(o.d), m = MARKS[o.id] || {}, g = group(o), hot = g === 'open' && left <= HOT;
-  var h = '<div class="card it' + (hot || g === 'late' ? ' red' : '') + '"><div class="row">'
-    + (o.n && g !== 'done' ? '<span class="tag n">Yeni</span>' : '')
-    + '<span class="tag">' + (k === 'e' ? 'Eksik' : 'Ulaşmayan') + '</span>'
-    + (g === 'done' ? '<span class="tag g">Tamamlandı</span>' : left < 0 ? '<span class="tag r">Süresi doldu</span>' : '<span class="tag' + (hot ? ' r' : '') + '">' + (left === 0 ? 'Son gün' : left + ' gün kaldı') + '</span>')
-    + (m.st === 'a' ? '<span class="tag w">Arandı</span>' : '') + (m.st === 'x' ? '<span class="tag w">Tamamlanamıyor</span>' : '') + '</div>'
-    + '<div class="what">' + esc(k === 'e' ? o.ev : (o.ac || 'Evrak ulaşmadı')) + '</div>'
-    + '<div class="sm mut">Son gün ' + trDate(deadline(o.d)) + '</div>'
-    + fields(o)
-    + (g === 'done' ? '' : '<div class="fine' + (left < 0 ? ' on' : '') + '">' + (left < 0 ? 'Ceza: ' + tl(fine(k)) : 'Süre dolarsa ' + tl(fine(k)) + ' ceza') + '</div>');
-  if (o.gone) h += '<div class="sm mut">' + stamp(o.gone) + ' yüklemesinde raporda yok.</div>';
-  if (m.st === 'x') h += '<div class="note sm"><b>' + esc(m.why) + '</b> · ' + esc(m.note) + '<br>' + esc(m.by) + ' · ' + stamp(m.t) + (m.ack ? '<br>Gördü: ' + esc(m.ack.by) + ' · ' + stamp(m.ack.t) : '') + '</div>';
-  else if (m.st) h += '<div class="sm mut">' + esc(m.by) + ' · ' + stamp(m.t) + '</div>';
-  if (m.st === 't' && !o.gone && DATA[k + 'At'] > m.t) h += '<div class="note sm">Turkcell’in yeni raporunda hâlâ görünüyor.</div>';
-  if (m.log && m.log.length > 1) h += '<details class="sm mut"><summary>Geçmiş (' + m.log.length + ')</summary>' + m.log.map(function(l){ return '<div>' + stamp(l.t) + ' · ' + esc(l.by) + ' · ' + (LOG[l.a] || '') + (l.why ? ' · ' + esc(l.why) + ' · ' + esc(l.note) : '') + '</div>'; }).join('') + '</details>';
-  if (o.gone) return h + '</div>';
-  if (m.st === 'x'){
-    if (isBoss()) h += '<div class="row acts">' + (m.ack || CTX.role === 'b' ? '' : '<button class="pri" data-a="mark" data-st="ack" data-id="' + esc(o.id) + '">Gördüm</button>') + '<button data-a="mark" data-st="back" data-id="' + esc(o.id) + '">Geri al</button></div>';
-  } else if (NOTE === o.id){
-    h += '<select id="reason" aria-label="Sebep"><option value="">Sebep seç</option>' + WHY.map(function(w){ return '<option>' + w + '</option>'; }).join('') + '</select>'
-      + '<textarea id="why" rows="2" maxlength="200" placeholder="Not (zorunlu)"></textarea><div id="need" class="sm" role="alert"></div>'
-      + '<div class="row acts"><button data-a="why" data-id="' + esc(o.id) + '" class="pri">Kaydet</button><button data-a="nocancel">Vazgeç</button></div>';
-  } else {
-    h += '<div class="row acts">'
-      + [['a','Arandı'],['t','Tamamlandı'],['x','Tamamlanamıyor']].map(function(b){ return '<button data-a="mark" data-st="' + b[0] + '" data-id="' + esc(o.id) + '" aria-pressed="' + (m.st === b[0]) + '">' + b[1] + '</button>'; }).join('') + '</div>';
-  }
-  return h + '</div>';
-}
-function sumFine(a){ return a.reduce(function(n, o){ return n + fine(kindOf(o)); }, 0); }
 function isLate(o){ var g = group(o); return g === 'late' || (g === 'cant' && daysLeft(o.d) < 0); }
-function bossStaff(list){
-  var by = {}; list.forEach(function(o){ (by[o.s] = by[o.s] || []).push(o); });
-  return '<div class="card"><b style="display:block">Ceza tutarları (adet başı, TL)</b><label class="sm">Ulaşmayan<input id="fu" type="number" min="1" inputmode="numeric" value="' + fine('u') + '"></label>'
-    + '<label class="sm">Eksik<input id="fe" type="number" min="1" inputmode="numeric" value="' + fine('e') + '"></label><button data-a="fine">Tutarları kaydet</button></div>'
-    + Object.keys(by).sort(function(a, b){ return sumFine(by[b]) - sumFine(by[a]); }).map(function(c){
-    var a = by[c], open = a.filter(function(o){ return group(o) === 'open'; }), late = a.filter(isLate);
-    var pid = matchPid(c), opts = '<option value="">Uygulamadaki kişiyi seç</option>' + Object.keys(PEOPLE).sort(function(x, y){ return norm(PEOPLE[x].n).localeCompare(norm(PEOPLE[y].n), 'tr'); }).map(function(id){ return '<option value="' + id + '"' + (id === pid ? ' selected' : '') + '>' + esc(PEOPLE[id].n) + '</option>'; }).join('');
-    return '<div class="card"><div class="row sp"><b>' + esc(DATA.names[c] || c || 'Kişi belirsiz') + '</b><span class="sm mut">' + esc(c) + '</span></div>'
-      + '<div class="sm">Açık ' + open.length + ' (' + tl(sumFine(open)) + ') · Ceza ' + late.length + ' (' + tl(sumFine(late)) + ')</div>'
-      + (pid ? '' : '<div class="sm" style="color:var(--warn)">Uygulamada eşleşmedi; kişi bu kayıtları göremiyor.</div>')
-      + '<select data-map="' + esc(c) + '" aria-label="Uygulamadaki kişi">' + opts + '</select>'
-      + '<button data-a="who" data-c="' + esc(pid || c) + '">Kayıtlarını gör</button></div>';
-  }).join('');
+function sumFine(a){ return a.reduce(function(n, o){ return n + fine(kindOf(o)); }, 0); }
+function what(o){ return kindOf(o) === 'e' ? o.ev : 'Evrak ulaşmadı'; }
+function phone(n){                                                             /* kısmen gizli; dokununca tam numarayı arar */
+  if (!n) return '';
+  return '<a href="tel:0' + esc(n) + '">0' + esc(n.slice(0, 3)) + ' *** ' + esc(n.slice(-4, -2)) + ' ' + esc(n.slice(-2)) + '</a>';
 }
-/* Müdür, yardımcı ve Bölge: kişi bazlı hızlı özet. Bekleyen = süresi dolmamış ve tamamlanmamış kayıt. */
-function keyOf(o){ return matchPid(o.s) || o.s; }
-function keyName(k){ return PEOPLE[k] ? PEOPLE[k].n : (DATA.names[k] || k || 'Kişi belirsiz'); }
+function dayBox(o){
+  var left = daysLeft(o.d);
+  if (group(o) === 'done') return '<div class="day ok"><b>✓</b></div>';
+  if (left < 0) return '<div class="day cz"><b>Ceza</b></div>';
+  return '<div class="day ' + (left <= HOT ? 'red' : left <= 30 ? 'or' : 'gr') + '"><b>' + left + '</b><span>gün</span></div>';
+}
+function detail(o){                                                            /* sadeleştirilmiş Excel'in diğer sütunları; boş olan gösterilmez */
+  var f = kindOf(o) === 'e' ? [
+    ['Eksik Evrak Giris Tarihi', trDate(o.gt)], ['Islem Tipi', esc(o.t)], ['Işlemi Tamamlayan Bayi Kodu', esc(ST.code)], ['Irtibat No', phone(o.ir)], ['Sözleşme No', esc(o.sz)], ['Işlemi Tamamlayan User', esc(o.su)], ['Işlemi Başlatan User', esc(o.bu)]
+  ] : [
+    ['Barkod No', esc(o.b)], ['Islem Tipi, Aktivasyon Nedeni', esc(o.t)], ['Işlemi Tamamlayan Bayi Kodu', esc(ST.code)], ['Kullanici Adi', esc(DATA.names[o.su] || '')], ['Irtibat No', phone(o.ir)], ['Işlemi Tamamlayan User', esc(o.su)]
+  ];
+  var m = MARKS[o.id] || {};
+  var h = f.filter(function(x){ return x[1]; }).map(function(x){ return '<div><span class="mut">' + x[0] + ':</span> ' + x[1] + '</div>'; }).join('');
+  if (m.log && m.log.length > 1) h += '<div class="mut hist">Geçmiş</div>' + m.log.map(function(l){ return '<div class="mut">' + dm(l.t) + ' ' + hm(l.t) + ' · ' + esc(l.by) + ' · ' + (LOG[l.a] || '') + (l.why ? ' · ' + esc(l.why) + ' · ' + esc(l.note) : '') + '</div>'; }).join('');
+  return h;
+}
+function buttons(o){
+  var m = MARKS[o.id] || {}, id = ' data-id="' + esc(o.id) + '"';
+  if (o.gone) return '';
+  if (m.st === 'x') return isBoss() ? '<div class="two">' + (m.ack || CTX.role === 'b' ? '' : '<button class="seen" data-a="mark" data-st="ack"' + id + '>Gördüm</button>') + '<button data-a="mark" data-st="back"' + id + '>Geri al</button></div>' : '';
+  return '<div class="two"><button data-a="mark" data-st="a" class="call"' + id + ' aria-pressed="' + (m.st === 'a') + '">' + (m.st === 'a' ? '✓ ' : '') + 'Arandı</button>'
+    + '<button data-a="mark" data-st="t"' + id + ' aria-pressed="' + (m.st === 't') + '">Tamamlandı</button></div>'
+    + '<button class="cant" data-a="sheet"' + id + '>Tamamlanamıyor</button>';
+}
+function card(o){
+  var k = kindOf(o), m = MARKS[o.id] || {}, g = group(o), left = daysLeft(o.d), boss = isBoss();
+  var tags = (m.st === 'a' ? '<span class="tag w">Arandı ' + dm(m.t) + '</span>' : '') + (o.n && g !== 'done' ? '<span class="tag n">Yeni</span>' : '');
+  var h = '<div class="card it">' + dayBox(o) + '<div class="main"><div class="nm">' + esc(o.c) + ' ' + tags + '</div>'
+    + (boss ? '<div class="who">' + esc(keyName(keyOf(o))) + '</div>' : '<div class="ph">📞 ' + phone(o.g) + '</div>')
+    + '<div class="ev">' + esc(what(o)) + ' <span class="tag k">' + (k === 'e' ? 'Eksik' : 'Ulaşmayan') + '</span></div>'
+    + (o.ac ? '<div class="tn">Turkcell: ' + esc(o.ac) + '</div>' : '')
+    + '<div class="sm mut">İşlem ' + trDate(o.d) + ' · son gün ' + dm(new Date(deadline(o.d) + 'T12:00:00').getTime()) + '</div>';
+  if (g !== 'done') h += '<div class="fine">' + (left < 0 ? 'Ceza: ' + tl(fine(k)) : 'Süre dolarsa ' + tl(fine(k)) + ' ceza') + '</div>';
+  if (m.st === 'x') h += '<div class="why"><b>' + esc(m.why) + '</b><br>' + esc(m.note) + '</div><div class="sm mut">' + esc(m.by) + ' · ' + dm(m.t) + ' · ' + hm(m.t) + (m.ack ? ' · Müdür gördü ' + dm(m.ack.t) + ' ' + hm(m.ack.t) : '') + '</div>';
+  else if (m.st === 't') h += '<div class="sm mut">Tamamlandı · ' + esc(m.by) + ' · ' + dm(m.t) + '</div>';
+  if (o.gone) h += '<div class="sm mut">' + dm(o.gone) + ' raporunda yok; tamamlandı sayıldı.</div>';
+  else if (m.st === 't' && DATA[k + 'At'] > m.t) h += '<div class="why">Turkcell’in yeni raporunda hâlâ görünüyor.</div>';
+  var open = OPEN[o.id] ? ' open' : '';
+  h += '<details data-id="' + esc(o.id) + '"' + open + '><summary>Ayrıntı</summary><div class="sm">' + (boss ? '<div><span class="mut">Gsm No:</span> ' + phone(o.g) + '</div>' : '') + detail(o) + '</div>'
+    + (boss && m.st !== 'x' && g !== 'done' ? buttons(o) : '') + '</details>';
+  if (!boss || m.st === 'x') h += buttons(o);
+  return h + '</div></div>';
+}
+function boxes(list){
+  var open = list.filter(function(o){ return group(o) === 'open'; });
+  return '<div class="three"><div class="card red"><b>' + open.filter(function(o){ return daysLeft(o.d) <= HOT; }).length + '</b><span>10 gün altı</span></div><div class="card"><b>' + open.length
+    + '</b><span>Bekleyen</span></div><div class="card ok"><b>' + list.filter(function(o){ return group(o) === 'done'; }).length + '</b><span>Tamamlandı</span></div></div>';
+}
+function tabbed(list, tabs){                                                   /* sekmeler + seçili sekmenin kartları */
+  var month = iso(new Date()).slice(0, 7), by = function(x){ return list.filter(function(o){ return group(o) === x; }); }, open = by('open');
+  var sets = { wait:open, call:open.filter(function(o){ return (MARKS[o.id] || {}).st === 'a'; }), done:by('done'), cant:by('cant'), late:list.filter(isLate) };
+  var names = { wait:'Bekleyen', call:'Arandı', done:'Tamam', cant:'Olmuyor', late:'Ceza' };
+  if (tabs.indexOf(STAB) < 0) STAB = 'wait';
+  var h = '<div class="seg" role="tablist">' + tabs.map(function(t){ return '<button role="tab" data-a="stab" data-t="' + t + '" aria-selected="' + (STAB === t) + '">' + names[t] + ' ' + sets[t].length + '</button>'; }).join('') + '</div>';
+  if (STAB === 'late'){
+    var mf = sets.late.filter(function(o){ return deadline(o.d).slice(0, 7) === month; }), ne = mf.filter(function(o){ return kindOf(o) === 'e'; }).length;
+    h += '<div class="strip"><b>' + lira(sumFine(mf)) + '</b> – ' + AY[new Date().getMonth()] + ' ayında cezaya düşen ' + mf.length + ' evrak · ' + ne + ' eksik, ' + (mf.length - ne) + ' ulaşmayan</div>';
+  }
+  return h + (sets[STAB].map(card).join('') || '<div class="card mut">Bu bölümde kayıt yok.</div>');
+}
+function lastAt(){ return Math.max(DATA && DATA.eAt || 0, DATA && DATA.uAt || 0); }
+function lastText(){ var t = lastAt(), d = new Date(t); return t ? GUN[d.getDay()].slice(0, 3).replace('Paz', d.getDay() === 1 ? 'Pzt' : 'Paz') + ' ' + dm(t) + ' · ' + hm(t) : 'henüz yok'; }
+function nextDay(){                                                            /* raporlar pazartesi, çarşamba, cuma */
+  var d = new Date(), t = lastAt(), i;
+  if (t && iso(new Date(t)) === iso(d)) d.setDate(d.getDate() + 1);
+  for (i = 0; i < 7 && [1, 3, 5].indexOf(d.getDay()) < 0; i++) d.setDate(d.getDate() + 1);
+  return GUN[d.getDay()] + ' ' + dm(d.getTime());
+}
+function msgHtml(){ return MSG ? '<div id="msg" role="status">' + esc(MSG) + '</div>' : ''; }
+function reportCard(){
+  var part = function(n, t){ return n + ': ' + (t ? dm(t) + ' ' + hm(t) : 'yüklenmedi'); };
+  return '<div class="card rep"><div class="main"><b>Son rapor: ' + lastText() + '</b><div class="sm mut">Sıradaki: ' + nextDay() + '</div><div class="sm mut">' + part('Eksik', DATA && DATA.eAt) + ' · ' + part('Ulaşmayan', DATA && DATA.uAt) + '</div></div>'
+    + '<button class="pri" data-a="pick"' + (BUSY ? ' disabled' : '') + '>Rapor yükle</button><input type="file" id="file" accept=".xlsx" multiple></div>';
+}
 function tally(a, month){
   var r = { e:0, u:0, n:0, red:0, fine:0 };
   a.forEach(function(o){
-    var g = group(o), left = daysLeft(o.d);
-    if ((g === 'open' || g === 'cant') && left >= 0){ r[kindOf(o)]++; r.n++; if (left <= HOT) r.red++; }
+    var left = daysLeft(o.d);
+    if (group(o) === 'open'){ r[kindOf(o)]++; r.n++; if (left <= HOT) r.red++; }
     else if (isLate(o) && deadline(o.d).slice(0, 7) === month) r.fine += fine(kindOf(o));
   });
   return r;
 }
 function sumRow(tag, attr, name, t, note){
-  var sub = (t.red ? '<span class="red">Kırmızı ' + t.red + '</span>' : '') + (t.fine ? '<span class="red">Ceza ' + tl(t.fine) + '</span>' : '') + (note ? '<span class="mut">' + note + '</span>' : '');
-  return '<' + tag + ' class="qr"' + attr + '><span class="qn">' + esc(name) + '</span><span>' + t.e + '</span><span>' + t.u + '</span><span><b>' + t.n + '</b></span>' + (sub ? '<span class="qs">' + sub + '</span>' : '') + '</' + tag + '>';
+  var sub = []; if (t.red) sub.push(t.red + ' kırmızı'); if (t.fine) sub.push(lira(t.fine) + ' ceza');
+  var s = (sub.length ? '<span class="rd">' + sub.join(' · ') + '</span>' : '') + (note ? '<span class="mut">' + note + '</span>' : '');
+  return '<' + tag + ' class="qr"' + attr + '><span class="qn">' + esc(name) + '</span><span>' + t.e + '</span><span>' + t.u + '</span><span><b>' + t.n + '</b></span>' + (s ? '<span class="qs">' + s + '</span>' : '') + '</' + tag + '>';
 }
 function quick(list){
   var by = {}, month = iso(new Date()).slice(0, 7), id;
@@ -342,46 +410,127 @@ function quick(list){
   list.forEach(function(o){ var k = keyOf(o); (by[k] = by[k] || []).push(o); });
   var rows = Object.keys(by).map(function(k){ return { k:k, t:tally(by[k], month) }; });
   rows.sort(function(a, b){ return b.t.n - a.t.n || b.t.red - a.t.red || b.t.fine - a.t.fine || keyName(a.k).localeCompare(keyName(b.k), 'tr'); });
-  return '<div class="card q"><div class="qr qh"><span class="qn">İletişim Danışmanı</span><span>Eksik</span><span>Ulaşmayan</span><span>Toplam</span></div>'
-    + rows.map(function(r){ return sumRow('button', ' data-a="who" data-c="' + esc(r.k) + '"', keyName(r.k), r.t, PEOPLE[r.k] ? '' : 'eşleşmedi'); }).join('')
+  return '<div class="card q"><div class="qr qh"><span class="qn">İletişim Danışmanı</span><span>Eksik</span><span>Ulaşm.</span><span>Top.</span></div>'
+    + rows.map(function(r){ return sumRow('button', ' data-a="who" data-c="' + esc(r.k) + '"', keyName(r.k), r.t, PEOPLE[r.k] ? '' : 'listede yok'); }).join('')
     + sumRow('div', ' id="qt"', 'Mağaza toplamı', tally(list, month), '') + '</div>';
 }
-function render(){
-  var app = $('#app');
-  if (!CTX){ return; }
-  if (!ST){ renderAll(); return; }
-  var h = storeSelect();
-  if (isBoss()) h += '<div class="card"><button class="pri" data-a="pick"' + (BUSY ? ' disabled' : '') + '>Turkcell raporu yükle</button><input type="file" id="file" accept=".xlsx" multiple>'
-    + '<div class="sm mut" style="margin-top:6px">Pazartesi, çarşamba, cuma. Eksik ve Ulaşmayan raporu birlikte seçebilirsin. Yalnız ' + esc(ST.name) + ' kayıtları, ' + trDate(periodStart()) + ' ve sonrası alınır.'
-    + (DATA ? '<br>Eksik: ' + (DATA.eAt ? stamp(DATA.eAt) : 'yüklenmedi') + ' · Ulaşmayan: ' + (DATA.uAt ? stamp(DATA.uAt) : 'yüklenmedi') : '') + '</div></div>';
-  if (MSG) h += '<div id="msg" role="status">' + esc(MSG) + '</div>';
-  if (!DATA){ app.innerHTML = h + '<div class="card">Henüz rapor yüklenmedi.</div>'; return; }
-  var from = periodStart(), month = iso(new Date()).slice(0, 7);
-  var scope = all().filter(function(o){ return o.d >= from && (isBoss() || mine(o)); });
-  var list = scope.filter(function(o){ return (!WHO || keyOf(o) === WHO) && (!KIND || kindOf(o) === KIND); });
-  var g = { open:[], late:[], cant:[], done:[] }; list.forEach(function(o){ g[group(o)].push(o); });
-  g.late = list.filter(isLate);
-  g.open.sort(function(a, b){ return daysLeft(a.d) - daysLeft(b.d); });
-  var hot = g.open.filter(function(o){ return daysLeft(o.d) <= HOT; }).length;
-  var monthFine = g.late.filter(function(o){ return deadline(o.d).slice(0, 7) === month; });
-  var unseen = g.cant.filter(function(o){ return !(MARKS[o.id] || {}).ack; }).length;
-  h += '<div class="sum"><div class="card bad"><span class="sm mut">Bu ay toplam ceza</span><b>' + tl(sumFine(monthFine)) + '</b><span class="sm">' + monthFine.length + ' adet</span></div>'
-    + '<div class="card"><span class="sm mut">Açık, süresi var</span><b>' + tl(sumFine(g.open)) + '</b><span class="sm">' + g.open.length + ' adet risk</span></div></div>';
-  if (isBoss() && CTX.role !== 'b' && unseen) h += '<div class="card it red"><b>' + unseen + ' «Tamamlanamıyor» kaydı görülmedi.</b> <button data-a="tab" data-t="cant">Aç</button></div>';
-  if (hot) h += '<div class="card it red"><b>' + hot + ' kaydın son ' + HOT + ' günü.</b> Önce bunlar.</div>';
-  if (!isBoss() && !scope.length && all().length) h += '<div class="card">Adına kayıt görünmüyor. Olması gerekiyorsa müdürün “Personel” bölümünden adını eşleştirsin.</div>';
-  var tabs = [['open','Açık ' + g.open.length],['late','Ceza ' + g.late.length],['cant','Yapılamıyor ' + g.cant.length],['done','Tamam ' + g.done.length]];
-  if (isBoss()) tabs.push(['staff','Personel']);
-  if (isBoss() && !WHO && TAB !== 'staff') h += quick(all().filter(function(o){ return o.d >= from; }));
-  h += '<div class="tabs">' + [['','Tümü'],['e','Eksik'],['u','Ulaşmayan']].map(function(t){ return '<button data-a="kind" data-k="' + t[0] + '" aria-pressed="' + (KIND === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
-  h += '<div class="tabs" role="tablist">' + tabs.map(function(t){ return '<button role="tab" data-a="tab" data-t="' + t[0] + '" aria-selected="' + (TAB === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
-  if (WHO) h += '<button data-a="who" data-c="" style="margin-bottom:10px">✕ ' + esc(keyName(WHO)) + '</button>';
-  if (TAB === 'staff' && isBoss()) h += bossStaff(all().filter(function(o){ return o.d >= from; }));
-  else h += g[TAB].map(itemHtml).join('') || '<div class="card mut">Bu bölümde kayıt yok.</div>';
-  app.innerHTML = h;
+function setup(list){                                                          /* eşleştirme, kod sıfırlama, ceza tutarları */
+  var codes = {}; list.forEach(function(o){ codes[o.s] = 1; });
+  var ids = Object.keys(PEOPLE).sort(function(x, y){ return norm(PEOPLE[x].n).localeCompare(norm(PEOPLE[y].n), 'tr'); });
+  var h = '<details class="card" data-id="setup"' + (OPEN.setup ? ' open' : '') + '><summary><b>Ayarlar</b> · eşleştirme, kod sıfırlama, ceza tutarı</summary>'
+    + '<label class="sm">Ulaşmayan cezası (TL)<input id="fu" type="number" min="1" inputmode="numeric" value="' + fine('u') + '"></label>'
+    + '<label class="sm">Eksik cezası (TL)<input id="fe" type="number" min="1" inputmode="numeric" value="' + fine('e') + '"></label><button data-a="fine">Tutarları kaydet</button>';
+  h += '<div class="hd">Rapordaki kişi → uygulamadaki kişi</div>' + Object.keys(codes).map(function(c){
+    var pid = matchPid(c);
+    return '<label class="sm">' + esc(DATA.names[c] || c || 'Kişi belirsiz') + '<select data-map="' + esc(c) + '"><option value="">Seç</option>' + ids.map(function(id){ return '<option value="' + id + '"' + (id === pid ? ' selected' : '') + '>' + esc(PEOPLE[id].n) + '</option>'; }).join('') + '</select></label>';
+  }).join('');
+  h += '<div class="hd">Unutulan kişisel kodu sıfırla</div><select id="pinwho" aria-label="Kişi"><option value="">Kişi seç</option>' + ids.filter(function(id){ return id !== CTX.uid; }).map(function(id){ return '<option value="' + id + '">' + esc(PEOPLE[id].n) + '</option>'; }).join('') + '</select><button data-a="pinreset">Kodunu sıfırla</button></details>';
+  return h;
 }
+function sheet(){
+  var o = all().filter(function(x){ return x.id === SHEET; })[0]; if (!o) return '';
+  return '<div class="back"><div class="sheet" role="dialog" aria-label="Tamamlanamıyor"><h2>Tamamlanamıyor</h2><div class="mut">' + esc(o.c) + ' · ' + esc(what(o)) + '</div>'
+    + '<div class="chips">' + WHY.map(function(w){ return '<button data-a="chip" aria-pressed="false">' + w + '</button>'; }).join('') + '</div>'
+    + '<textarea id="why" rows="4" maxlength="300" placeholder="Ne oldu? (zorunlu)"></textarea><div class="sm mut">Not zorunlu · en az 15 karakter</div><div id="need" class="sm rd" role="alert"></div>'
+    + '<div class="two"><button data-a="nocancel">Vazgeç</button><button class="danger" data-a="why" data-id="' + esc(o.id) + '">Kaydet ve müdüre bildir</button></div>'
+    + '<div class="sm mut ctr">Kayıt silinemez; ad, tarih ve saatle saklanır.</div></div></div>';
+}
+function previewHtml(){
+  var line = function(a, b){ return '<div class="ln"><span>' + a + '</span><b>' + b + '</b></div>'; };
+  var h = '<h1>Rapor kontrolü</h1>' + msgHtml();
+  PREVIEW.rows.forEach(function(r){
+    h += '<div class="card"><b>' + (r.kind === 'e' ? 'Eksik Evrak' : 'Ulaşmayan Evrak') + '</b><div class="sm mut">' + esc(r.file) + '</div>'
+      + line('Okunan satır', r.total) + line('Elenen (başka mağaza, zorunlu olmayan, 3 aydan eski)', r.total - r.kept) + line('Takibe giren evrak', r.kept)
+      + '<div class="hd">Önceki rapora göre</div>' + line('Yeni gelen', r.fresh) + line('Devam eden (işaretler korunur)', r.cont) + line('Raporda yok, tamamlandı sayılır', r.closed)
+      + r.warn.map(function(w){ return '<div class="warnbox">⚠ ' + esc(w) + '</div>'; }).join('') + '</div>';
+  });
+  var any = PREVIEW.parsed.some(function(r){ return r.list.length; });
+  return h + '<div class="two"><button data-a="novaz">Vazgeç</button><button class="pri" data-a="publish"' + (BUSY || !any ? ' disabled' : '') + '>Yayınla</button></div>';
+}
+function storeSelect(){
+  if (CTX.stores.length < 2) return '';
+  return '<select id="store" aria-label="Şube">' + (CTX.role === 'b' ? '<option value="-1">Tüm mağazalar</option>' : '') + CTX.stores.map(function(s, i){ return '<option value="' + i + '"' + (s === ST ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>';
+}
+function renderAll(){
+  var have = ALL.filter(function(r){ return r.at; }), add = function(k){ return have.reduce(function(n, r){ return n + r[k]; }, 0); };
+  var h = storeSelect() + '<div class="three"><div class="card red"><b>' + add('hot') + '</b><span>10 gün altı</span></div><div class="card"><b>' + add('open') + '</b><span>Bekleyen</span></div><div class="card red"><b>' + lira(add('lateTl')) + '</b><span>bu ay ceza</span></div></div>';
+  ALL.slice().sort(function(a, b){ return (b.at ? 1 : 0) - (a.at ? 1 : 0) || (b.open || 0) - (a.open || 0); }).forEach(function(r){
+    h += '<div class="card"><div class="ln"><b>' + esc(r.name) + '</b><button data-a="store" data-i="' + r.i + '">Aç</button></div>';
+    if (r.err) h += '<div class="sm">Okunamadı; bağlantıyı kontrol et.</div>';
+    else if (!r.at) h += '<div class="sm mut">Henüz rapor yüklenmedi.</div>';
+    else h += '<div>Bekleyen <b>' + r.open + '</b> · ' + lira(r.openTl) + ' risk</div><div class="' + (r.hot || r.late ? 'rd' : '') + ' sm">' + r.hot + ' kırmızı · ' + lira(r.lateTl) + ' ceza</div><div class="sm">Olmuyor: ' + r.cant + (r.unseen ? ' (müdür görmedi: ' + r.unseen + ')' : '') + '</div><div class="sm mut">Son yükleme ' + dm(r.at) + ' ' + hm(r.at) + '</div>';
+    h += '</div>';
+  });
+  return h;
+}
+function render(){
+  if (!CTX) return;
+  var app = $('#app');
+  if (LOCK){ app.innerHTML = lockHtml(); return; }
+  if (PREVIEW){ app.innerHTML = previewHtml(); return; }
+  if (!ST){ app.innerHTML = renderAll(); return; }
+  var from = periodStart(), boss = isBoss();
+  if (!DATA){ app.innerHTML = storeSelect() + msgHtml() + (boss ? reportCard() : '') + '<div class="card">Henüz rapor yüklenmedi.</div>'; return; }
+  var scope = all().filter(function(o){ return o.d >= from && (boss || mine(o)); }).sort(function(a, b){ return daysLeft(a.d) - daysLeft(b.d); });
+  var h = '';
+  if (!boss){
+    h = '<div class="ln"><span class="sm mut">Rapor: ' + lastText() + '</span><span class="lockchip">🔒 Yalnız sen</span></div>' + msgHtml() + boxes(scope);
+    if (!scope.length && all().length) h += '<div class="card">Adına kayıt görünmüyor. Olması gerekiyorsa müdürün «Ayarlar» bölümünden adını eşleştirsin.</div>';
+    h += tabbed(scope, ['wait','call','done','cant','late']);
+  } else if (WHO){
+    var list = scope.filter(function(o){ return keyOf(o) === WHO; });
+    h = '<button class="backbtn" data-a="who" data-c="">‹ Tüm mağaza</button><h1>' + esc(keyName(WHO)) + '</h1>' + msgHtml() + boxes(list) + tabbed(list, ['wait','done','cant','late']);
+  } else {
+    var unseen = CTX.role === 'b' ? 0 : scope.filter(function(o){ return group(o) === 'cant' && !(MARKS[o.id] || {}).ack; }).length;
+    h = storeSelect() + reportCard() + msgHtml() + boxes(scope) + (unseen ? '<button class="alert" data-a="stab" data-t="cant">' + unseen + ' «Tamamlanamıyor» kaydı görülmedi · Aç</button>' : '')
+      + quick(scope) + tabbed(scope, ['wait','done','cant','late']) + setup(scope);
+  }
+  app.innerHTML = h + (SHEET ? sheet() : '');
+}
+
+/* ---------- kilit: kişisel 4 haneli kod, 5 dk kullanılmazsa yeniden sorulur ---------- */
+var IDLE = 5 * 60 * 1000;
+function who(){ return CTX.uid || 'bolge'; }
+function touched(){ if (!LOCK){ try { sessionStorage.setItem('ev_un', who() + '|' + Date.now()); } catch(e){} LAST = Date.now(); } }
+function stillOpen(){ try { var a = (sessionStorage.getItem('ev_un') || '').split('|'); return a[0] === who() && Date.now() - a[1] < IDLE; } catch(e){ return false; } }
+async function pinGet(){
+  if (CTX.role === 'b'){ try { return JSON.parse(localStorage.getItem('gk_evpin')); } catch(e){ return null; } }
+  var r = await load('pin-' + CTX.uid); return r && r.h ? r : null;
+}
+async function pinHash(pin, salt){
+  var k = await crypto.subtle.importKey('raw', TE.encode(pin), 'PBKDF2', false, ['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({ name:'PBKDF2', hash:'SHA-256', salt:TE.encode(salt), iterations:100000 }, k, 256));
+}
+function lockHtml(){
+  var make = !PIN;
+  return '<div class="lock"><div class="lk">🔒</div><h1>' + (make ? 'Kişisel kodunu belirle' : 'Evraklar kilitli') + '</h1><div class="mut">' + (make ? '4 rakam seç. Bu bölüm yalnız bu kodla açılır; kimseyle paylaşma.' : 'Müşteri bilgisi içerdiği için kişisel kodunu gir.') + '</div>'
+    + '<input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Kişisel kod">' + (make ? '<input id="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Kodu tekrar yaz" placeholder="Tekrar">' : '')
+    + '<div id="need" class="sm rd" role="alert">' + esc(MSG) + '</div><button class="pri" data-a="unlock">' + (make ? 'Kaydet ve aç' : 'Aç') + '</button>'
+    + (make ? '' : '<div class="sm mut">Kodunu unuttuysan ' + (CTX.role === 'm' ? 'Bölge’den' : 'müdüründen') + ' sıfırlamasını iste.</div>') + '</div>';
+}
+var FAILS = 0, WAIT = 0;
+async function unlock(){
+  var v = $('#pin').value, need = $('#need');
+  if (!/^\d{4}$/.test(v)){ need.textContent = '4 rakam yaz.'; return; }
+  if (Date.now() < WAIT){ need.textContent = 'Çok yanlış deneme. Bir dakika bekle.'; return; }
+  try {
+    if (!PIN){
+      if ($('#pin2').value !== v){ need.textContent = 'İki kod aynı değil.'; return; }
+      var salt = hex(crypto.getRandomValues(new Uint8Array(12))), rec = { s:salt, h:await pinHash(v, salt) };
+      if (CTX.role === 'b') localStorage.setItem('gk_evpin', JSON.stringify(rec)); else await save('pin-' + CTX.uid, rec);
+      PIN = rec;
+    } else if (await pinHash(v, PIN.s) !== PIN.h){
+      if (++FAILS >= 5){ FAILS = 0; WAIT = Date.now() + 60000; }
+      need.textContent = 'Kod yanlış.'; $('#pin').value = ''; return;
+    }
+  } catch(e){ need.textContent = e.message || 'Bağlantı yok.'; return; }
+  FAILS = 0; MSG = ''; LOCK = false; touched(); start();
+}
+function lockNow(){ LOCK = true; DATA = null; MARKS = {}; ALL = null; PREVIEW = null; SHEET = ''; MSG = ''; try { sessionStorage.removeItem('ev_un'); } catch(e){} render(); }
+function idleCheck(){ if (CTX && !LOCK && !BUSY && Date.now() - LAST > IDLE) lockNow(); }
+function start(){ if (CTX.role === 'b' && CTX.stores.length > 1) openAll(); else openStore(CTX.stores[0]); }
+
 /* Bölge: bütün mağazalar tek ekranda */
-var ALL = null;
 async function openAll(){
   var rows = [], i, from = periodStart(), month = iso(new Date()).slice(0, 7);
   ALL = null; MSG = ''; $('#app').innerHTML = '<div class="card">Mağazalar yükleniyor…</div>';
@@ -390,78 +539,75 @@ async function openAll(){
     try {
       ST = CTX.stores[i]; MARKS = {}; DATA = await load('data');
       if (DATA){
-        DATA.names = DATA.names || {}; DATA.map = DATA.map || {}; DATA.e = DATA.e || []; DATA.u = DATA.u || []; DATA.gone = DATA.gone || [];
-        await loadMarks();
+        DATA = normData(DATA); await loadMarks();
         var list = all().filter(function(o){ return o.d >= from; });
         var open = list.filter(function(o){ return group(o) === 'open'; }), late = list.filter(function(o){ return isLate(o) && deadline(o.d).slice(0, 7) === month; }), cant = list.filter(function(o){ return group(o) === 'cant'; });
         row.open = open.length; row.openTl = sumFine(open); row.late = late.length; row.lateTl = sumFine(late);
         row.hot = open.filter(function(o){ return daysLeft(o.d) <= HOT; }).length;
         row.cant = cant.length; row.unseen = cant.filter(function(o){ return !(MARKS[o.id] || {}).ack; }).length;
-        row.at = Math.max(DATA.eAt || 0, DATA.uAt || 0);
+        row.at = lastAt();
       }
     } catch(e){ row.err = true; }
     rows.push(row);
   }
-  ST = null; DATA = null; MARKS = {}; ALL = rows; render();
-}
-function storeSelect(){
-  if (CTX.stores.length < 2) return '';
-  return '<select id="store" aria-label="Şube">' + (CTX.role === 'b' ? '<option value="-1">Tüm mağazalar</option>' : '') + CTX.stores.map(function(s, i){ return '<option value="' + i + '"' + (s === ST ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>';
-}
-function renderAll(){
-  var have = ALL.filter(function(r){ return r.at; }), add = function(k){ return have.reduce(function(n, r){ return n + r[k]; }, 0); };
-  var h = storeSelect()
-    + '<div class="sum"><div class="card bad"><span class="sm mut">Bu ay toplam ceza</span><b>' + tl(add('lateTl')) + '</b><span class="sm">' + add('late') + ' adet</span></div>'
-    + '<div class="card"><span class="sm mut">Açık, süresi var</span><b>' + tl(add('openTl')) + '</b><span class="sm">' + add('open') + ' adet risk</span></div></div>';
-  ALL.slice().sort(function(a, b){ return (b.at ? 1 : 0) - (a.at ? 1 : 0) || (b.lateTl + b.openTl || 0) - (a.lateTl + a.openTl || 0); }).forEach(function(r){
-    h += '<div class="card' + (r.unseen || r.hot ? ' it red' : '') + '"><div class="row sp"><b>' + esc(r.name) + '</b><button data-a="store" data-i="' + r.i + '">Aç</button></div>';
-    if (r.err) h += '<div class="sm">Okunamadı; bağlantıyı kontrol et.</div>';
-    else if (!r.at) h += '<div class="sm mut">Henüz rapor yüklenmedi.</div>';
-    else h += '<div>Bu ay ceza <b>' + tl(r.lateTl) + '</b> · ' + r.late + ' adet</div><div>Açık <b>' + tl(r.openTl) + '</b> · ' + r.open + ' adet</div>'
-      + '<div class="sm">Son 10 gün: ' + r.hot + ' · Tamamlanamıyor: ' + r.cant + (r.unseen ? ' (müdür görmedi: ' + r.unseen + ')' : '') + '</div>'
-      + '<div class="sm mut">Son yükleme ' + stamp(r.at) + '</div>';
-    h += '</div>';
-  });
-  $('#app').innerHTML = h;
+  ST = null; DATA = null; MARKS = {}; ALL = rows; if (!LOCK) render();
 }
 async function openStore(s){
-  ST = s; DATA = null; MARKS = {}; WHO = ''; TAB = 'open'; MSG = ''; $('#app').innerHTML = '<div class="card">Yükleniyor…</div>';
+  ST = s; DATA = null; MARKS = {}; WHO = ''; STAB = 'wait'; MSG = ''; PREVIEW = null; $('#app').innerHTML = '<div class="card">Yükleniyor…</div>';
   try {
     var p = await get(DB + '/g/' + ST.k + '/lg/p.json'), id; PEOPLE = {};
     for (id in (p || {})) if (p[id] && typeof p[id].n === 'string') PEOPLE[id] = { n:p[id].n, r:p[id].r };
     DATA = await load('data');
-    if (DATA){ DATA.names = DATA.names || {}; DATA.map = DATA.map || {}; DATA.e = DATA.e || []; DATA.u = DATA.u || []; DATA.gone = DATA.gone || []; await loadMarks(); }
+    if (DATA){ DATA = normData(DATA); await loadMarks(); }
   } catch(e){ MSG = e.message || 'Bağlantı kurulamadı.'; }
   render();
 }
-document.addEventListener('click', function(e){
-  var b = e.target.closest('button[data-a]'); if (!b) return;
-  var a = b.getAttribute('data-a'), id = b.getAttribute('data-id');
-  if (a === 'pick') $('#file').click();
-  else if (a === 'tab'){ TAB = b.getAttribute('data-t'); if (TAB === 'staff') WHO = ''; render(); }
-  else if (a === 'kind'){ KIND = b.getAttribute('data-k'); render(); }
-  else if (a === 'who'){ WHO = b.getAttribute('data-c'); TAB = 'open'; KIND = ''; render(); window.scrollTo(0, 0); }
-  else if (a === 'nocancel'){ NOTE = ''; render(); }
-  else if (a === 'why'){
-    var t = $('#why').value.trim(), r = $('#reason').value;
-    if (!r || t.length < 3){ $('#need').textContent = 'Sebep seç ve not yaz.'; $(r ? '#why' : '#reason').focus(); } else mark(id, 'x', r, t);
-  }
-  else if (a === 'fine') saveFine();
-  else if (a === 'store') openStore(CTX.stores[+b.getAttribute('data-i')]);
-  else if (a === 'mark'){
-    var st = b.getAttribute('data-st'), on = b.getAttribute('aria-pressed') === 'true';
-    if (st === 'x'){ NOTE = id; render(); $('#reason').focus(); } else mark(id, on ? '' : st);
-  }
-});
 async function saveFine(){
   var u = Math.round(+$('#fu').value), e = Math.round(+$('#fe').value);
   if (!(u > 0 && e > 0)){ MSG = 'Tutarları rakamla yaz.'; render(); return; }
   try { var d = await load('data'); d.fine = { u:u, e:e }; await save('data', d); DATA.fine = d.fine; MSG = 'Ceza tutarları kaydedildi.'; }
   catch(x){ MSG = x.message; }
-  render();
+  render(); window.scrollTo(0, 0);
 }
+async function pinReset(){
+  var id = $('#pinwho').value; if (!id) return;
+  try { await save('pin-' + id, {}); MSG = keyName(id) + ' için kod sıfırlandı.'; } catch(e){ MSG = e.message; }
+  render(); window.scrollTo(0, 0);
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('button[data-a]'); if (!b || !CTX) return;
+  var a = b.getAttribute('data-a'), id = b.getAttribute('data-id');
+  if (a === 'unlock'){ unlock(); return; }
+  if (LOCK) return;
+  if (Date.now() - LAST > IDLE){ lockNow(); return; }
+  if (a === 'pick') $('#file').click();
+  else if (a === 'publish') publish();
+  else if (a === 'novaz'){ PREVIEW = null; MSG = ''; render(); }
+  else if (a === 'stab'){ STAB = b.getAttribute('data-t'); render(); }
+  else if (a === 'who'){ WHO = b.getAttribute('data-c'); STAB = 'wait'; render(); window.scrollTo(0, 0); }
+  else if (a === 'sheet'){ SHEET = id; render(); }
+  else if (a === 'chip'){ var all_ = document.querySelectorAll('.chips button'), i; for (i = 0; i < all_.length; i++) all_[i].setAttribute('aria-pressed', all_[i] === b); }
+  else if (a === 'nocancel'){ SHEET = ''; render(); }
+  else if (a === 'why'){
+    var t = $('#why').value.trim(), chip = $('.chips [aria-pressed="true"]');
+    if (!chip || t.length < 15) $('#need').textContent = !chip ? 'Önce sebep seç.' : 'Not en az 15 karakter olmalı.';
+    else mark(id, 'x', chip.textContent, t);
+  }
+  else if (a === 'fine') saveFine();
+  else if (a === 'pinreset') pinReset();
+  else if (a === 'store') openStore(CTX.stores[+b.getAttribute('data-i')]);
+  else if (a === 'mark'){
+    var st = b.getAttribute('data-st'), on = b.getAttribute('aria-pressed') === 'true';
+    mark(id, on ? '' : st);
+  }
+});
+document.addEventListener('toggle', function(e){ var d = e.target; if (d.getAttribute && d.getAttribute('data-id')) OPEN[d.getAttribute('data-id')] = d.open; }, true);
+['pointerdown','keydown','scroll'].forEach(function(n){ window.addEventListener(n, function(){ if (CTX && !LOCK){ if (Date.now() - LAST > IDLE) lockNow(); else touched(); } }, { passive:true, capture:true }); });
+document.addEventListener('visibilitychange', idleCheck);
+setInterval(idleCheck, 15000);
 document.addEventListener('change', async function(e){
   var t = e.target;
+  if (LOCK) return;
   if (t.id === 'file') upload(Array.prototype.slice.call(t.files));
   else if (t.id === 'store'){ if (+t.value < 0) openAll(); else openStore(CTX.stores[+t.value]); }
   else if (t.hasAttribute('data-map')){
@@ -473,11 +619,23 @@ document.addEventListener('change', async function(e){
     render();
   }
 });
-(function(){
-  try { if (P) document.documentElement.setAttribute('data-theme', P.document.documentElement.getAttribute('data-theme') || 'dark'); CTX = P && P.evCtx ? P.evCtx() : null; } catch(e){ CTX = null; }
+function theme(){                                                              /* uygulamanın seçili teması ve yazı boyutu */
+  try {
+    var root = P.document.documentElement, cs = P.getComputedStyle(root), set = document.documentElement.style;
+    [['--bg','--bg'],['--card','--card'],['--tx','--ink'],['--mut','--muted'],['--line','--line2'],['--ac','--cy']].forEach(function(m){ var v = cs.getPropertyValue(m[1]).trim(); if (v) set.setProperty(m[0], v); });
+    document.documentElement.setAttribute('data-theme', root.getAttribute('data-theme') || 'dark');
+    var fz = +(P.document.body && P.getComputedStyle(P.document.body).getPropertyValue('--fz')) || +cs.getPropertyValue('--fz') || 1;
+    if (fz !== 1) document.body.style.zoom = fz;
+  } catch(e){}
+}
+(async function(){
+  try { if (P){ theme(); CTX = P.evCtx ? P.evCtx() : null; } } catch(e){ CTX = null; }
   if (!CTX || !CTX.stores.length){ CTX = null; $('#app').innerHTML = '<div class="card">Evrak Takibi, Son Durum uygulamasının içinde giriş yaparak açılır (Hızlı erişim → Evrak Takibi).</div>'; return; }
   if (!window.crypto || !crypto.subtle || !window.DecompressionStream){ $('#app').innerHTML = '<div class="card">Bu tarayıcı eski. Güncel Chrome, Edge ya da Safari ile aç.</div>'; return; }
-  if (CTX.role === 'b' && CTX.stores.length > 1) openAll(); else openStore(CTX.stores[0]);
+  ST = CTX.stores[0];
+  if (stillOpen()){ LOCK = false; LAST = Date.now(); start(); return; }
+  try { PIN = await pinGet(); } catch(e){ $('#app').innerHTML = '<div class="card">Bağlantı kurulamadı. Kapatıp yeniden aç.</div>'; return; }
+  render();
 })();
 </script>
 </body>

@@ -17847,7 +17847,7 @@ function evCtx(){                                                              /
   return o;
 }
 window.evCtx = evCtx;
-window.evNotify = function(k, cb){ ntfySend('Evrak Takibi', 'Bir evrak «Tamamlanamıyor» olarak işaretlendi. Hızlı Erişim → Evrak Takibi.', cb, false, tpMgr(k)); };
+window.evNotify = function(k, title, msg, cb){ ntfySend(title, msg, cb, false, tpMgr(k)); };
 function hubWebOk(k){ return (k === 'pl' && hwPlSee()) || (k === 'tm' && hwTmSee()) || (k === 'ev' && hwEvSee()); }
 function hubWebSrc(k){
   if (k === 'tm') return 'tum-kalemler-mudur.html';
@@ -17949,7 +17949,7 @@ function hubRender(){
     tg.hidden = true; act.hidden = true;
     h = ozHTML();
   } else if (HUB.page === 'web'){
-    sp = HB_WEB[HUB.sec]; title = sp.t; sub = BG.on ? 'Bölge · ' + ts.length + ' şube' : t.name;
+    sp = HB_WEB[HUB.sec]; title = HUB.sec === 'ev' ? (lgRole() === 'p' ? 'Evraklarım' : 'Eksik / Ulaşmayan Evrak') : sp.t; sub = BG.on ? 'Bölge · ' + ts.length + ' şube' : t.name;
     tg.hidden = true; act.hidden = true;
     h = '<iframe class="hb-fr" id="hubFr" title="' + esc(sp.t) + '" src="' + esc(hubWebSrc(HUB.sec)) + '"></iframe>';
   } else if (HUB.page === 'fb'){
@@ -19947,8 +19947,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 126;
-var FUN_VER = 47;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 127;
+var FUN_VER = 48;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
