@@ -5421,6 +5421,32 @@ html.nmn .nm-g.six .nm-s .nm-t{font-size:calc(8px*var(--fz,1));letter-spacing:-.
 html.nmn .nm-g.six .nm-s.nm-ev .nm-t{font-size:calc(7.6px*var(--fz,1));letter-spacing:-.25px}
 html.nmc.nmn .nm-m .nm-t .nm-lg{display:none}
 html.mbot body.kpm #nm{padding-bottom:2px}
+
+/* 55. sürüm: numara + telefonla arama, sohbet listesi sayaçları */
+.phn{margin:14px 16px 0}
+.phn-c{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.phn-n{flex:1;min-width:0}
+.phn-n small{display:block;font-size:calc(11.5px*var(--fz,1));font-weight:700;color:var(--muted)}
+.phn-n b{display:block;font-size:calc(17px*var(--fz,1));font-weight:800;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phn-cp{flex:none;padding:6px 9px;border-radius:10px;border:1px solid rgba(var(--cyRgb),.5);background:transparent;color:var(--cy);font:inherit;font-size:calc(12px*var(--fz,1));font-weight:800;cursor:pointer}
+.phn-tel{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;min-height:46px;border-radius:14px;background:#22B463;color:#04170B;font-weight:850;font-size:calc(15px*var(--fz,1));text-decoration:none}
+.phn-tel svg{width:19px;height:19px}
+.phn .cxf-n{margin:8px 2px 0}
+.gi-t span.gi-ph{color:var(--ink2,var(--muted));font-variant-numeric:tabular-nums}
+.gi-tel{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:rgba(34,180,99,.16);color:#22B463;text-decoration:none}
+.gi-tel svg{width:19px;height:19px}
+.ch-tel~.ch-call{margin-left:6px}
+.ch-top .ch-ti{min-width:0;flex:1 1 auto}
+.ch-top .ch-ti b,.ch-top .ch-ti span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (max-width:360px){#chat .ch-tel{display:none}.ch-top .ch-call{width:38px;height:38px}.ch-top .ch-call svg{width:18px;height:18px}.ch-tel~.ch-call{margin-left:4px}}
+.ch-tel{color:#22B463;background:rgba(34,180,99,.14);box-shadow:0 0 0 1.5px rgba(34,180,99,.5) inset}
+.ch-tel+.ch-star,.ch-tel+button:not(.ch-call){margin-left:6px}
+a.cxs-b{text-decoration:none;color:inherit}
+a.cxs-b.phg{background:#22B463;color:#04170B;border-color:#22B463}
+a.cxs-b.phg .cxs-i{color:#04170B}
+.dmr-1 small.un{color:#22B463!important}
+.dmr-rt i:not(.mu):not(.dt){background:#22B463!important;color:#04170B!important}
+#dmlF button em.dlc{font-style:normal;margin-left:5px;font-size:.86em;font-weight:850;opacity:.85}
 </style>
 </head>
 <body>
@@ -10984,9 +11010,10 @@ function cxGiCnt(){
   return n + ' / ' + ppl.length + ' kişi';
 }
 function cxGiRow(ev, th, x, i){
-  var q = cxPfParts(x.n, x.role);
+  var q = cxPfParts(x.n, x.role), f = phnOf(x.n, '');
   return '<div class="gi-row"><button type="button" class="gi-p" data-cxs="rpf:' + i + '" aria-label="' + esc(q.dn + ': kişi bilgisini aç') + '">' + phAv(th, x.n, 'gi-av')
-    + '<span class="gi-t"><b>' + esc(q.dn) + (x.me ? ' <i>Sen</i>' : '') + '</b>' + (q.sub ? '<span>' + esc(q.sub) + '</span>' : '') + '</span></button>'
+    + '<span class="gi-t"><b>' + esc(q.dn) + (x.me ? ' <i>Sen</i>' : '') + '</b>' + (q.sub ? '<span>' + esc(q.sub) + '</span>' : '') + (f ? '<span class="gi-ph">' + esc(lgPhoneShow(f)) + '</span>' : '') + '</span></button>'
+    + (f && !x.me ? '<a class="gi-tel" href="tel:0' + f + '" aria-label="' + esc(q.dn + ': telefonla ara') + '">' + IC.clph + '</a>' : '')
     + (!x.me && dmCanTo(ev, x.n) ? '<button type="button" class="gi-dm" data-cxs="rdm:' + i + '" aria-label="' + esc(q.dn + ': özel mesaj yaz') + '">' + IC.chat + '</button>' : '') + '</div>';
 }
 function cxGiList(ev){                                                         /* üyeler kartı; süzgeç varsa yalnız eşleşenler (sıra numaraları asıl listedekiyle aynı kalır) */
@@ -11199,7 +11226,7 @@ function cxSheetEnsure(ev, id){
   cxSheetOpen(ev, id, '');
 }
 function cxPf(ev, o){
-  var th = cxTh(ev.th()), me = !!o.me, n = o.n, q, cx = th.cx === true, back = o.back || 'close', na = 0, acts = '', h, d, an = '', has, bl, p;
+  var th = cxTh(ev.th()), me = !!o.me, n = o.n, q, cx = th.cx === true, back = o.back || 'close', na = 0, acts = '', h, d, an = '', has, bl, p, f;
   if (!n) return;
   q = cxPfParts(n, o.role || '');
   d = phFind(th, n); has = !!d; if (has) an = cxAvName(th, n);
@@ -11224,7 +11251,7 @@ function cxPf(ev, o){
     if (has){ acts += '<button type="button" class="cxf-act" data-cxs="pfph">' + IC.mexp + '<span>Fotoğraf</span></button>'; na++; }
   }
   if (na) h += '<div class="cxf-acts c' + na + '">' + acts + '</div>';
-  if (!me) h += '<p class="cxf-n">Telefon numarası görünmez.</p>';
+  if (!me){ phnLoad(); f = phnOf(n, ''); h += f ? phnCard(f, q.dn) : ''; }
   else h += cx ? '<p class="cxf-n">Fotoğrafını sohbetteki herkes görür.</p>' : '<p class="cxf-n">Profil fotoğrafı için ortak kaydın yeni kuralları bir kez yapıştırılmalı. Bölge müdürü bunu yaptığında burada açılır.</p>';
   h += '<div class="cxf-end"></div></div>';
   p = $('#cxsP'); p.innerHTML = h; cxFullSync();
@@ -11292,7 +11319,7 @@ function cxDmInfoHTML(ev){
     + '<div class="cxf-hero">' + ring + '<h2 class="cxf-name">' + esc(p.n) + '</h2>' + (sub ? '<div class="cxf-sub">' + esc(sub) + '</div>' : '') + '</div>'
     + '<div class="cxf-acts c4"><button type="button" class="cxf-act" data-cxs="pfmsg">' + IC.chat + '<span>Mesaj</span></button><button type="button" class="cxf-act clx" data-cxs="pfvid">' + IC.gvid + '<span>Görüntülü</span></button><button type="button" class="cxf-act clx" data-cxs="pfvoi">' + IC.clph + '<span>Sesli</span></button><button type="button" class="cxf-act" data-cxs="srch">' + IC.gsr + '<span>Ara</span></button></div>'
     + '<div class="cxf-list">' + cxfLi('gal', IC.gimg, 'Medya ve dosyalar', gl ? gl + (ev.th().more ? '+' : '') : 'Yok') + cxfLi('starl', IC.star, 'Yıldızlı mesajlar', ns ? String(ns) : 'Yok') + dlDmRow(ev) + '</div>'
-    + '<p class="cxf-n">Telefon numarası görünmez.</p><div class="cxf-end"></div></div>';
+    + (function(){ var f; phnLoad(); f = phnOf(p.n, p.s); return f ? phnCard(f, p.n) : ''; })() + '<div class="cxf-end"></div></div>';
 }
 function cxDmInfoShow(ev, keep){
   var p = $('#cxsP'), st = p ? p.scrollTop : 0;
@@ -12367,7 +12394,7 @@ function chFit(){
 function chHTML(){
   var f = cxFoot('ch');
   return '<div class="ch-wrap"><div class="ch-top"><button class="ch-back" type="button" data-act="chclose" aria-label="Geri">' + IC.back + '</button><button type="button" class="ch-rav" data-cx="room" tabindex="-1" aria-hidden="true">' + IC.rcg + '</button>'
-    + '<button type="button" class="ch-ti ch-room" data-cx="room" aria-haspopup="dialog"><b id="chTitle">Şube sohbeti</b><span id="chSub"></span></button>' + cxStarBtn() + '</div>' + kswHTML('ch') + cxPinBox('ch')
+    + '<button type="button" class="ch-ti ch-room" data-cx="room" aria-haspopup="dialog"><b id="chTitle">Şube sohbeti</b><span id="chSub"></span></button><button type="button" class="ch-call ch-tel" data-cx="room" aria-label="Kişiler ve numaralar">' + IC.clph + '</button>' + cxStarBtn() + '</div>' + kswHTML('ch') + cxPinBox('ch')
     + '<div class="ch-list" id="chList" role="region" aria-label="Mesajlar" tabindex="0"></div>'
     + '<div class="ch-msg" id="chMsg" role="status" aria-live="polite"></div>'
     + '<div class="ch-foot"><div class="ch-as" id="chAsW"><button type="button" class="ch-pf" id="chPf" data-cx="prof" aria-label="Profil fotoğrafı" hidden></button><span class="ch-ast" id="chAsT"></span><span class="ch-chg" id="chChg"></span><select id="chAs" aria-label="Yazan kişiyi seç"></select></div>'
@@ -19983,8 +20010,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 133;
-var FUN_VER = 54;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 134;
+var FUN_VER = 55;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -20810,7 +20837,7 @@ function dmHTML(){
   var f = cxFoot('dm');
   return '<div class="ch-wrap"><div class="ch-top"><button class="ch-back" type="button" data-dm="close" aria-label="Geri">' + IC.back + '</button><button type="button" class="ch-rav dmav" id="dmAv" data-cx="room" tabindex="-1" aria-hidden="true"></button>'
     + '<button type="button" class="ch-ti ch-room" data-cx="room" aria-haspopup="dialog"><b id="dmTitle"></b><span id="dmSub"></span></button>'
-    + '<button type="button" class="ch-call" data-dm="call" aria-label="Görüntülü ara">' + IC.gvid + '</button>' + cxStarBtn() + '</div>'
+    + '<button type="button" class="ch-call ch-tel" data-dm="tel" aria-label="Ara: uygulamada ya da telefonla">' + IC.clph + '</button><button type="button" class="ch-call" data-dm="call" aria-label="Görüntülü ara">' + IC.gvid + '</button>' + cxStarBtn() + '</div>'
     + '<div class="ch-list" id="dmList" role="region" aria-label="Mesajlar" tabindex="0"></div>'
     + '<div class="ch-msg" id="dmMsg" role="status" aria-live="polite"></div>'
     + '<div class="ch-foot"><div class="ch-as" id="dmAsW"><button type="button" class="ch-pf" id="dmPf" data-cx="prof" aria-label="Profil fotoğrafı" hidden></button><span class="ch-ast" id="dmAs"></span></div>'
@@ -20845,6 +20872,7 @@ function dmShell(){
     else if (act === 'send') dmSend();
     else if (act === 'old') dmOlder();
     else if (act === 'call') clCall(DM.cur, true);
+    else if (act === 'tel') phnDmSheet();
     else if (act === 'recall') clRecall(b);
   });
   $('#dmIn').addEventListener('input', dmGrow);
@@ -27720,6 +27748,7 @@ function cxGiTabs(){
 }
 function cxRoomHTML(ev){
   var ppl = cxRoomPeople(ev), rc = ev.pre === 'rc';
+  phnLoad();
   CXS.rm = { ev:ev, ppl:ppl };                                                 /* ekrandaki sıra ile dokunma anındaki sıra aynı kalsın */
   return '<div class="cxf" id="cxfRoom">' + cxfTop('', 'close', 'Geri')
     + '<div class="cxf-hero"><span class="gi-gav' + (ev.pre === 'md' ? ' md' : '') + '" aria-hidden="true">' + (ev.pre === 'md' ? IC.mdg : IC.rcg) + '</span><h2 class="cxf-name">' + esc(cxRoomTitle(ev)) + '</h2>'
@@ -27991,7 +28020,7 @@ function dlChips(){
   if (!f) return;
   for (i = 0; i < base.length; i++){
     on = lf === base[i][0];
-    h += '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-dl="f" data-v="' + base[i][0] + '"' + (on ? ' class="on"' : '') + '>' + base[i][1] + '</button>';
+    h += '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-dl="f" data-v="' + base[i][0] + '"' + (on ? ' class="on"' : '') + '>' + base[i][1] + (base[i][0] === 'un' && DL.cU ? '<em class="dlc">' + DL.cU + '</em>' : (base[i][0] === 'grp' && DL.cG ? '<em class="dlc">' + DL.cG + '</em>' : '')) + '</button>';
   }
   for (i = 0; i < DL.l.length; i++){
     x = DL.l[i]; on = lf === 'l:' + x.i;
@@ -28059,7 +28088,7 @@ function dmListRows(){
     if (DM.hid[pk] && !(l && l.t > DM.hid[pk]) && !un) continue;
     rows.push({ act:'dm', k:pk, g:0, n:p.n, av:dmPeerAv(p, th ? cxTh(th) : null), sn:l ? dmSnip(l, me) : (th && th.ready ? dmPeerSub(p) + ' · henüz mesaj yok' : dmPeerSub(p)), t:l ? l.t : (p.t || 0), un:un });
   }
-  DL.cnt = {}; DL.arN = 0; DL.arU = 0;
+  DL.cnt = {}; DL.arN = 0; DL.arU = 0; DL.cU = 0; DL.cG = 0;
   for (i = 0; i < rows.length; i++){
     r = rows[i]; k = dlRowKey(r); r.key = k;
     r.arc = !!(k && DL.a[k]); r.pin = k ? DL.p.indexOf(k) : -1; r.mute = !!(k && dlMuted(k)); r.mu = !!(k && DL.u[k]);
@@ -28067,7 +28096,8 @@ function dmListRows(){
     r.at = !!(k && r.un && cqAtKey(k));
     r.sel = !!(DL.sel && k && DL.sel.keys.indexOf(k) >= 0);
     if (r.arc){ DL.arN++; if ((r.un || r.mu) && !r.mute) DL.arU++; }
-    else for (j = 0; j < r.lb.length; j++) DL.cnt[r.lb[j]] = (DL.cnt[r.lb[j]] || 0) + 1;
+    else { if (r.un || r.mu) DL.cU++; if (r.g) DL.cG++; }
+    if (!r.arc) for (j = 0; j < r.lb.length; j++) DL.cnt[r.lb[j]] = (DL.cnt[r.lb[j]] || 0) + 1;
   }
   for (i = 0; i < rows.length; i++){
     r = rows[i];
@@ -35424,9 +35454,61 @@ function nmInit(){
   nmRender(true);
   setInterval(function(){ nmRender(false); }, 1500);
 }
+
+/* ================= 55. sürüm: numaralar ve telefonla arama =================
+   Numara, şubenin kişi listesinden (g/<kod>/lg/p, müdürün «Kişi ekle» ile girdiği) gelir; yeni bir yere yazılmaz.
+   Herkes kendi şubesindekileri görür; Bölge bütün şubeleri. Başka şubenin listesi okunmaz. */
+var PHN = { d:{}, at:0, busy:0, bg:0 };
+function phnLoad(){
+  var s = LG.sess, now = Date.now();
+  if (BG.on){ if (!PHN.bg){ PHN.bg = 1; try { ksLoad(function(){}); } catch(e){} } return; }
+  if (PHN.busy || !s || !s.k || now - PHN.at < 600000) return;
+  PHN.busy = 1;
+  xhr('GET', lgSt(s.k, '/p'), null, function(code, j){ PHN.busy = 0; PHN.at = Date.now(); if (code === 200) PHN.d[s.k] = { s:s.s, p:ksClean(j) }; }, 15000);
+}
+function phnOf(n, s){
+  var keys = [], out = '', k, st, pid, p, i, x;
+  if (!n) return '';
+  x = String(n); i = x.indexOf(' · '); keys.push(nameKey(i > 0 ? x.slice(0, i) : x));
+  if (!keys[0]) return '';
+  function look(sl, P){
+    if (out || !P || (s && sl && sl !== s)) return;
+    for (pid in P) if (P.hasOwnProperty(pid)){ p = P[pid]; if (p && /^5[0-9]{9}$/.test(p.f) && (nameKey(titleTR(p.n)) === keys[0] || nameKey(p.n) === keys[0])){ out = p.f; return; } }
+  }
+  st = ksStores(); for (i = 0; i < st.length; i++) look(st[i].s, KS.d[st[i].k] && KS.d[st[i].k].p);
+  for (k in PHN.d) if (PHN.d.hasOwnProperty(k)) look(PHN.d[k].s, PHN.d[k].p);
+  if (!out && s) return phnOf(n, '');
+  return out;
+}
+function phnCard(f, nm){
+  var d = lgPhoneShow(f);
+  return '<div class="phn"><div class="phn-c"><div class="phn-n"><small>Cep telefonu</small><b>' + esc(d) + '</b></div><button type="button" class="phn-cp" data-cxs="phcp:0' + f + '">Kopyala</button></div>'
+    + '<a class="phn-tel" href="tel:0' + f + '" aria-label="' + esc(nm + ': telefonla ara') + '">' + IC.clph + '<span>Telefonla ara</span></a>'
+    + '<p class="cxf-n">Telefonun kendi arama ekranı açılır; normal arama ücreti geçerlidir.</p></div>';
+}
+function phnDmSheet(){
+  var ev = DM.cur ? dmEnv(DM.cur) : null, p = DM.peers[DM.cur], f, h;
+  if (!ev || !p) return;
+  phnLoad(); f = phnOf(p.n, p.s);
+  h = '<div class="cxs-h">' + esc(p.n) + '</div>' + (f ? '<p class="cxs-n">' + esc(lgPhoneShow(f)) + '</p>' : '')
+    + cxSB('phvoi', IC.clph, 'Uygulamada ara (sesli)')
+    + (f ? '<a class="cxs-b phg" href="tel:0' + f + '" data-cxs="close"><span class="cxs-i">' + IC.clph + '</span><span>Telefonla ara</span></a>' + cxSB('phcp:0' + f, IC.copy, 'Numarayı kopyala') : '<p class="cxs-n">Bu kişinin numarası kayıtlı değil.</p>')
+    + cxSB('close', '', 'Kapat', 'g');
+  cxSheetOpen(ev, '', h);
+}
+(function(){
+  var a0 = czAct;
+  czAct = function(ev, id, a){
+    a = String(a || '');
+    if (a.indexOf('phcp:') === 0){ copyText(a.slice(5), function(ok){ cxNote(ev, ok ? 'Numara kopyalandı.' : 'Kopyalanamadı.', ok); }); return true; }
+    if (a === 'phvoi'){ cxSheetClose(); if (ev && ev.pk) clCall(ev.pk, false); return true; }
+    return a0(ev, id, a);
+  };
+})();
 hqInit();
 init();
 try { nmInit(); } catch(eNm){}
+try { phnLoad(); setInterval(phnLoad, 600000); } catch(ePh){}
 })();
 </script>
 </body>
