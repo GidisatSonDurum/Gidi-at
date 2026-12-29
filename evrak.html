@@ -154,8 +154,8 @@ async function parseReport(buf, code){
     if (g('Işlemi Tamamlayan Bayi Kodu') !== code) return;
     var type = g(kind === 'e' ? 'Islem Tipi' : 'Islem Tipi, Aktivasyon Nedeni'), d = toDate(g('Aktivasyon Tarihi'));
     if (!d || d < from || SKIP[kind].indexOf(type) >= 0) return;
-    var o = { s:user, c:g('Musteri Adi'), g:g('Gsm No'), ir:g('Irtibat No'), t:type, d:d };
-    if (kind === 'e'){ o.ev = g('Eksik Evrak'); o.a = reason(g('Aciklama')); o.id = 'e|' + g('Sözleşme No') + '|' + o.ev + '|' + o.g; }
+    var o = { s:user, c:g('Musteri Adi'), g:g('Gsm No'), ir:g('Irtibat No'), t:type, d:d, su:user, bu:g('Işlemi Başlatan User') };
+    if (kind === 'e'){ o.ev = g('Eksik Evrak'); o.gt = toDate(g('Eksik Evrak Giris Tarihi')); o.sz = g('Sözleşme No'); o.a = reason(g('Aciklama')); o.id = 'e|' + g('Sözleşme No') + '|' + o.ev + '|' + o.g; }
     else { o.a = g('Açıklama'); o.b = g('Barkod No'); o.id = 'u|' + o.b; }
     list.push(o);
   });
@@ -274,6 +274,9 @@ function itemHtml(o){
     + '<div class="sm mut">' + esc(o.t) + ' · İşlem ' + trDate(o.d) + ' · Son gün ' + trDate(deadline(o.d)) + (k === 'e' && o.a ? ' · ' + esc(o.a) : '') + '</div>'
     + '<div class="sm">Hat <a href="tel:0' + esc(o.g) + '">0' + esc(o.g) + '</a>' + (o.ir && o.ir !== o.g ? ' · İrtibat <a href="tel:0' + esc(o.ir) + '">0' + esc(o.ir) + '</a>' : '') + '</div>'
     + (o.b ? '<div class="sm mut">Barkod ' + esc(o.b) + '</div>' : '')
+    + (o.sz ? '<div class="sm mut">Sözleşme No ' + esc(o.sz) + '</div>' : '')
+    + (o.gt ? '<div class="sm mut">Eksik evrak girişi ' + trDate(o.gt) + '</div>' : '')
+    + '<div class="sm mut">Tamamlayan ' + esc(o.su) + (o.bu ? ' · Başlatan ' + esc(o.bu) : '') + '</div>'
     + (isBoss() ? '<div class="sm mut">Sorumlu: ' + esc(who(o)) + '</div>' : '')
     + (g === 'done' ? '' : '<div class="fine' + (left < 0 ? ' on' : '') + '">' + (left < 0 ? 'Ceza: ' + tl(fine(k)) : 'Süre dolarsa ' + tl(fine(k)) + ' ceza') + '</div>');
   if (o.gone) h += '<div class="sm mut">' + stamp(o.gone) + ' yüklemesinde raporda yok.</div>';
