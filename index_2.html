@@ -5500,6 +5500,7 @@ a.cxs-b.phg .cxs-i{color:#04170B}
 
 /* 59. sürüm: evrak sayısı */
 .nm-b.y{background:#F2B233!important;color:#1A1300!important}
+html.nmn .nm-s .nm-b:not(.d){min-width:14px;height:14px;line-height:14px;font-size:8.5px;padding:0 2.5px;top:-6px;right:-5px;letter-spacing:-.2px}
 </style>
 </head>
 <body>
@@ -20064,8 +20065,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 138;
-var FUN_VER = 59;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 139;
+var FUN_VER = 60;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -35027,6 +35028,7 @@ function hqScan(root){
           if ((clipX && ox > 2.2) || (clipY && oy > 2.6)){ clipped = { anc:anc, ac:ac, ox:ox, oy:oy, ar:ar }; break; }
           scX = ac.overflowX === 'auto' || ac.overflowX === 'scroll'; scY = ac.overflowY === 'auto' || ac.overflowY === 'scroll';
           if (!spilled && depth > 0 && isBox(anc) && ((ox > 1.2 && !scX) || (oy > 1.5 && !scY))) spilled = { anc:anc, ox:ox, oy:oy, ar:ar };
+          if ((scX && ox > 1.2) || (scY && oy > 1.5)) break;                        /* 60. sürüm: kaydırılan listenin dışında kalan yazı kaydırma içeriğidir, taşma değil (dış kutulara bakılmaz) */
         }
         anc = anc.parentElement; depth++;
       }
@@ -35035,6 +35037,7 @@ function hqScan(root){
         if (!(CS(a.p).textOverflow === 'ellipsis' || clipped.ac.textOverflow === 'ellipsis')) add('clip', a.p, a.t, Math.max(clipped.ox, clipped.oy), R4(q));
         break;
       } else if (spilled){
+        if (CS(a.p).position === 'absolute' && a.p.offsetWidth <= 36 && a.p.offsetHeight <= 22 && Math.max(spilled.ox, spilled.oy) < 10) break;   /* 60. sürüm: köşe rozeti (okunmamış sayısı) bilerek kutudan biraz taşar; yazıya binerse «üst üste» kontrolü yakalar */
         add('spill', a.p, a.t, Math.max(spilled.ox, spilled.oy), R4(q));
         break;
       }
