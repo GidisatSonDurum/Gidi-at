@@ -20065,8 +20065,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 141;
-var FUN_VER = 62;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 142;
+var FUN_VER = 63;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -34685,6 +34685,16 @@ function hqReport(inp) {
   L.push('Uygulama sağlığı raporu · ' + hqClean(inp && inp.stamp, 20) + ' · Sürüm ' + hqVer(build) + ' (derleme ' + build + ')');
   L.push('Bekçi çalışan cihaz: ' + sm.active + ' / ' + sm.total + ' (son 24 saat) · Sorunlu cihaz: ' + sm.sick + ' · Sorun: ' + sm.issues + ' (bu sürümde yeni: ' + sm.fresh + ') · Bu cihaz: ' + sm.selfIssues + ' sorun (yeni: ' + sm.selfFresh + ')');
   if (sm.builds.length) { b = []; for (i = 0; i < sm.builds.length; i++) b.push('Sürüm ' + hqVer(sm.builds[i].b) + ': ' + sm.builds[i].n + ' cihaz'); L.push('Cihaz sürümleri: ' + b.join(' · ')); }
+  (function(){                                                                   /* 63. sürüm: eski sürümde kalanlar şube ve adla */
+    var g = {}, ks = [], x, k, r2, t, n = 0;
+    for (x = 0; x < sm.rows.length; x++){ r2 = sm.rows[x]; if (r2.st !== 'active' || !r2.b || r2.b >= sm.latest) continue; (g[r2.b] = g[r2.b] || []).push(hqClean(r2.d.store, 30) + ' · ' + hqClean(r2.d.n, 40) + (HQ_ROLE[r2.d.r] ? ' (' + HQ_ROLE[r2.d.r] + ')' : '')); n++; }
+    if (!n) return;
+    for (k in g) if (g.hasOwnProperty(k)) ks.push(+k);
+    ks.sort(function(p, q){ return q - p; });
+    t = []; for (x = 0; x < ks.length; x++) t.push('Sürüm ' + hqVer(ks[x]) + ': ' + g[ks[x]].join(', '));
+    t = 'Eski sürümde kalanlar (' + n + '): ' + t.join(' · ');
+    L.push(t.length > 900 ? t.slice(0, 897) + '…' : t);
+  })();
   if (!sm.selfIssues && !sm.issues) L.push('Sorun yok.');
   head = L.join('\n');
   foot = '\n\nBu raporu Claude\'a yapıştır ve «Bu sorunları incele, nedenini bul ve düzelt» de.';
