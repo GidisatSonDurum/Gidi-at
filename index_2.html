@@ -20067,8 +20067,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 143;
-var FUN_VER = 64;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 144;
+var FUN_VER = 65;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -34615,6 +34615,7 @@ function hqItems(z, latest, base) {
     x = a[i];
     if (!x || typeof x !== 'object' || typeof x.m !== 'string') continue;
     x = { m: hqClean(x.m, 160), w: hqClean(x.w, 60), sc: hqClean(x.sc, 20), c: hqNum(x.c, 1), b0: typeof x.b0 === 'number' ? x.b0 : 0, t: hqNum(x.t) };
+    if (z.bt && x.t && x.t < z.bt) continue;                                         /* 65. sürüm: bu sürüme geçtikten sonra bir daha görülmedi → çözülmüş */
     if (x.m) out.push({ k: 'e', x: x, fresh: hqIsNew(x, latest, base) });
   }
   a = hqList(z.l);
@@ -34622,6 +34623,7 @@ function hqItems(z, latest, base) {
     x = a[i];
     if (!x || typeof x !== 'object' || typeof x.ty !== 'string') continue;
     x = { ty: hqClean(x.ty, 20), sig: hqTail(hqClean(x.sig, 200), 60), tx: hqClean(x.tx, 24), sc: hqClean(x.sc, 20), w: hqNum(x.w), by: hqNum(x.by), c: hqNum(x.c, 1), b0: typeof x.b0 === 'number' ? x.b0 : 0, t: hqNum(x.t) };
+    if (z.bt && x.t && x.t < z.bt) continue;
     out.push({ k: 'l', x: x, fresh: hqIsNew(x, latest, base) });
   }
   out.sort(function (p, q) { return (q.fresh ? 1 : 0) - (p.fresh ? 1 : 0) || q.x.t - p.x.t; });
@@ -34687,15 +34689,21 @@ function hqReport(inp) {
   L.push('Uygulama sağlığı raporu · ' + hqClean(inp && inp.stamp, 20) + ' · Sürüm ' + hqVer(build) + ' (derleme ' + build + ')');
   L.push('Bekçi çalışan cihaz: ' + sm.active + ' / ' + sm.total + ' (son 24 saat) · Sorunlu cihaz: ' + sm.sick + ' · Sorun: ' + sm.issues + ' (bu sürümde yeni: ' + sm.fresh + ') · Bu cihaz: ' + sm.selfIssues + ' sorun (yeni: ' + sm.selfFresh + ')');
   if (sm.builds.length) { b = []; for (i = 0; i < sm.builds.length; i++) b.push('Sürüm ' + hqVer(sm.builds[i].b) + ': ' + sm.builds[i].n + ' cihaz'); L.push('Cihaz sürümleri: ' + b.join(' · ')); }
-  (function(){                                                                   /* 63. sürüm: eski sürümde kalanlar şube ve adla */
-    var g = {}, ks = [], x, k, r2, t, n = 0;
-    for (x = 0; x < sm.rows.length; x++){ r2 = sm.rows[x]; if (r2.st !== 'active' || !r2.b || r2.b >= sm.latest) continue; (g[r2.b] = g[r2.b] || []).push(hqClean(r2.d.store, 30) + ' · ' + hqClean(r2.d.n, 40) + (HQ_ROLE[r2.d.r] ? ' (' + HQ_ROLE[r2.d.r] + ')' : '')); n++; }
-    if (!n) return;
-    for (k in g) if (g.hasOwnProperty(k)) ks.push(+k);
-    ks.sort(function(p, q){ return q - p; });
-    t = []; for (x = 0; x < ks.length; x++) t.push('Sürüm ' + hqVer(ks[x]) + ': ' + g[ks[x]].join(', '));
-    t = 'Eski sürümde kalanlar (' + n + '): ' + t.join(' · ');
-    L.push(t.length > 900 ? t.slice(0, 897) + '…' : t);
+  (function(){                                                                   /* 63/65. sürüm: eski sürümde kalanlar — elle güncellemesi gerekenler adla, en eski önce */
+    var g = {}, ks = [], x, k, r2, t, n = 0, auto = 0;
+    for (x = 0; x < sm.rows.length; x++){
+      r2 = sm.rows[x]; if (r2.st !== 'active' || !r2.b || r2.b >= sm.latest) continue;
+      if (r2.b >= 140){ auto++; continue; }                                          /* 61. sürüm ve sonrası kendiliğinden güncellenir */
+      (g[r2.b] = g[r2.b] || []).push(hqClean(r2.d.store, 30) + ' · ' + hqClean(r2.d.n, 40) + (HQ_ROLE[r2.d.r] ? ' (' + HQ_ROLE[r2.d.r] + ')' : '')); n++;
+    }
+    if (n){
+      for (k in g) if (g.hasOwnProperty(k)) ks.push(+k);
+      ks.sort(function(p, q){ return p - q; });
+      t = []; for (x = 0; x < ks.length; x++) t.push('Sürüm ' + hqVer(ks[x]) + ': ' + g[ks[x]].join(', '));
+      t = 'Elle «Güncelle» gerekenler (' + n + '): ' + t.join(' · ');
+      L.push(t.length > 900 ? t.slice(0, 897) + '…' : t);
+    }
+    if (auto) L.push('Kendiliğinden güncellenecek: ' + auto + ' cihaz (uygulamayı bir sonraki açışta)');
   })();
   if (!sm.selfIssues && !sm.issues) L.push('Sorun yok.');
   head = L.join('\n');
@@ -34861,6 +34869,10 @@ function hqBuildDevs(inp) {
       merged = hqMergeReps(s.reps && typeof s.reps === 'object' ? s.reps[id] : null, now);
       z = null;
       if (hb || merged.e.length || merged.l.length) z = { b: hb ? hb.b : merged.b, t: hb ? (dayOf && dayOf(h.t) === hb.day ? h.t : 0) : merged.t, e: merged.e, l: merged.l };
+      if (z && z.b && s.reps && s.reps[id] instanceof Array) (function (a, b) {     /* 65. sürüm: cihazın bu sürümle ilk rapor zamanı */
+        var j, bt = 0; for (j = 0; j < a.length; j++) if (a[j] && a[j].z && a[j].z.b === b && typeof a[j].t === 'number' && (!bt || a[j].t < bt)) bt = a[j].t;
+        if (bt) z.bt = bt - 900000;                                                  /* gönderim aralığı payı: 15 dk */
+      })(s.reps[id], z.b);
       out.push({ store: s.name, n: h.n, r: typeof h.r === 'string' && /^[myp]$/.test(h.r) ? h.r : 'p', id: id, z: z });
     }
   }
@@ -35420,6 +35432,7 @@ function hqInit(){
   try {
     if (!H || H.on === false){ HQ.off = true; return; }
     HQ.st = hqLoadSt();
+    if (HQ.st.bv !== FUN_BUILD){ HQ.st.bv = FUN_BUILD; HQ.st.bt = Date.now(); hqSave(); }   /* 65. sürüm: bu sürüme geçiş anı; önceki kayıtlar raporda çözülmüş sayılır */
     H.sink = function(ev){ try { hqErr(ev); } catch(e){} };
     q = H.q.splice(0, H.q.length);
     for (i = 0; i < q.length; i++){ try { hqErr(q[i]); } catch(e){} }
