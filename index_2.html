@@ -20065,8 +20065,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 140;
-var FUN_VER = 61;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 141;
+var FUN_VER = 62;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -35488,6 +35488,7 @@ function nmRender(force){
     h += '</div>';
   }
   r.innerHTML = h;
+  try { nmFit(); } catch(eF){}
 }
 function nmGo(k){
   var p = k.split(':'), e, a, s;
@@ -35543,6 +35544,60 @@ function nmInit(){
   nmRender(true);
   setInterval(function(){ nmRender(false); }, 1500);
 }
+
+/* ================= 62. sürüm: ölçerek sığdırma =================
+   Telefonların yazı tipi (iPhone'da SF) küçük boyutta buradakinden geniş yazar; harf sayısına göre tahmin yetmez.
+   Menü etiketleri ve «gerek» şeritleri ekranda ÖLÇÜLÜR; sığmıyorsa yazı adım adım küçülür (en az %68), ana sekmede gerekirse simge gizlenir. */
+function fitOver(el, box){
+  var rg, rs, i, B, pl, pr, cs;
+  B = box.getBoundingClientRect(); cs = getComputedStyle(box);
+  pl = B.left + (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.borderLeftWidth) || 0) - 0.5;
+  pr = B.right - (parseFloat(cs.paddingRight) || 0) - (parseFloat(cs.borderRightWidth) || 0) + 0.5;
+  try { rg = document.createRange(); rg.selectNodeContents(el); rs = rg.getClientRects(); } catch(e){ return false; }
+  for (i = 0; i < rs.length; i++){ if (rs[i].width && (rs[i].left < pl || rs[i].right > pr || rs[i].top < B.top - 0.5 || rs[i].bottom > B.bottom + 0.5)) return true; }
+  return false;
+}
+function fitShrink(el, box, minR){
+  var base, fs, n = 0;
+  el.style.fontSize = ''; el.style.letterSpacing = '';
+  if (!fitOver(el, box)) return true;
+  base = parseFloat(getComputedStyle(el).fontSize) || 10; fs = base;
+  while (fitOver(el, box) && fs > base * minR && n < 24){ fs -= 0.25; n++; el.style.fontSize = fs + 'px'; if (fs < base * 0.86) el.style.letterSpacing = '-.2px'; }
+  return !fitOver(el, box);
+}
+function nmFit(){
+  var cs = document.querySelectorAll('#nm .nm-c'), i, c, t, ic, ok;
+  for (i = 0; i < cs.length; i++){
+    c = cs[i]; t = c.querySelector('.nm-t'); if (!t || c.offsetParent === null) continue;
+    ic = c.querySelector('.nm-i'); if (ic) ic.style.display = '';
+    ok = fitShrink(t, c, c.classList.contains('nm-m') ? 0.86 : 0.68);
+    if (!ok && ic && c.classList.contains('nm-m')){ ic.style.display = 'none'; fitShrink(t, c, 0.8); }
+  }
+}
+function mkFit(){
+  var a = document.querySelectorAll('.ts.mk'), i, el, tx;
+  for (i = 0; i < a.length; i++){
+    el = a[i]; if (el.offsetParent === null) continue;
+    tx = el.textContent;
+    if (el.getAttribute('data-ft') === tx && el.scrollWidth <= el.clientWidth + 0.5) continue;
+    el.setAttribute('data-ft', tx); el.style.fontSize = ''; el.style.letterSpacing = '';
+    if (el.scrollWidth <= el.clientWidth + 0.5) continue;
+    (function(el){ var fs = parseFloat(getComputedStyle(el).fontSize) || 9, base = fs, n = 0;
+      while (el.scrollWidth > el.clientWidth + 0.5 && fs > base * 0.7 && n < 20){ fs -= 0.25; n++; el.style.fontSize = fs + 'px'; el.style.letterSpacing = '-.02em'; }
+    })(el);
+  }
+}
+function fitInit(){
+  var t = 0;
+  function run(){ t = 0; try { nmFit(); } catch(e){} try { mkFit(); } catch(e2){} }
+  function soon(){ if (!t) t = setTimeout(run, 120); }
+  window.addEventListener('resize', soon);
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon); } catch(e){}
+  setInterval(function(){ if (!document.hidden) run(); }, 2000);
+  setTimeout(run, 600);
+  FIT.soon = soon;
+}
+var FIT = { soon:function(){} };
 
 /* ================= 59. sürüm: «Eksik & Ulaşmayan Evrak» kutusunda açık evrak sayısı =================
    evrak.html'deki kayıtları yalnız OKUR (aynı şifre çözme ve aynı sayım: tally → group === 'open'); hiçbir şey yazmaz.
@@ -35905,6 +35960,7 @@ try { nmInit(); } catch(eNm){}
 try { phnLoad(); setInterval(phnLoad, 600000); } catch(ePh){}
 try { tyInit(); } catch(eTy){}
 try { evbInit(); } catch(eEv){}
+try { fitInit(); } catch(eFt){}
 })();
 </script>
 </body>
