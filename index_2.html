@@ -3561,7 +3561,35 @@ html[data-theme="light"] .eal button{border-color:var(--line2);background:#fff}
 .pn-pb{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
 .pn-h,.pn-e{margin:8px 2px;font-size:calc(12.5px*var(--fz,1));color:var(--ink2);line-height:1.4}
 .pn-warn{margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,185,56,.45);background:rgba(255,185,56,.12);color:var(--ink);font-size:calc(13px*var(--fz,1))}
-.dn-n b{font-size:inherit}
+.dn-n b,.hq-who b,.dn-ai p b,.pn-st td b{font-size:inherit;display:inline}
+.pn-tabs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin:0 0 10px}
+.pn-tabs button{min-height:40px;padding:4px 2px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink2);font-family:inherit;font-weight:800;font-size:calc(13px*var(--fz,1));line-height:1.2;text-align:center;justify-content:center;cursor:pointer}
+.pn-tabs button.on{background:var(--cy);border-color:var(--cy);color:#06101f}
+.pn-4{grid-template-columns:repeat(2,minmax(0,1fr))!important;display:grid!important}
+button.pn-c{font:inherit;color:var(--ink);cursor:pointer}
+.pn-ct{display:flex;align-items:flex-end;gap:3px;padding:8px 6px 4px;border-radius:12px;border:1px solid var(--line2);background:var(--card)}
+.pn-ct div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.pn-ct i{width:100%;border-radius:3px 3px 0 0;background:var(--cy)}
+.pn-ct em,.pn-ct u{font-style:normal;text-decoration:none;font-size:9px;line-height:1.5;color:var(--ink2);white-space:nowrap}
+.pn-mini{flex:none;display:inline-block;padding:7px 10px;border-radius:9px;border:1px solid var(--cy);background:none;color:var(--cy);font-family:inherit;font-weight:800;font-size:calc(12px*var(--fz,1));line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
+.pn-acts{display:flex;flex-wrap:wrap;gap:6px}
+.pn-w>.pn-mini{margin:0 0 8px}
+.pn-list>[hidden]{display:none!important}
+.pn-st th button{border:0;background:none;padding:0;color:var(--ink);font:inherit;text-align:left;text-decoration:underline;cursor:pointer}
+.pn-st th,.pn-st td{padding-left:5px!important;padding-right:5px!important;white-space:normal!important}
+.pn-k{margin:0 0 6px}
+.pn-k>button{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pn-k>button:disabled{cursor:default;opacity:1}
+.pn-k i{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;background:var(--good,#1FA463);color:#06101f}
+.pn-k.warn i{background:var(--warn,#E59A12)}
+.pn-k.bad i{background:var(--bad,#FF5D7A)}
+.pn-k button div{flex:1;min-width:0}
+.pn-k button b{display:block;font-size:calc(13.5px*var(--fz,1))}
+.pn-k button span{display:block;font-size:calc(12px*var(--fz,1));color:var(--ink2)}
+.pn-k em{font-style:normal;color:var(--ink2)}
+.pn-k>div{padding:6px 0 0 8px}
+.pn-two>*{min-width:0}
+@media (min-width:900px){.pn-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}.pn-4{grid-template-columns:repeat(4,minmax(0,1fr))!important}.pn-tabs{max-width:640px}}
 .pn-bar{display:block;width:100%;margin:0 0 6px;padding:5px 0;border:0;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
 .pn-bar>div{flex-wrap:wrap;font-size:calc(14px*var(--fz,1))}
 .pn-bar>div b,.pn-bar>div span{font-size:inherit;line-height:1.35}
@@ -20073,8 +20101,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 147;
-var FUN_VER = 68;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 148;
+var FUN_VER = 69;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -32669,7 +32697,7 @@ function pkBoot(){
 }
 
 /* ---------- Bölge tarafı ---------- */
-var PN = { tab:'den', d:{}, got:0, want:0, sel:'', per:1, tm:0, busy:false, sig:'' };
+var PN = { tab:'ozet', sub:'kon', who:'', flt:'', fs:'', q:'', chk:'', sec:'', d:{}, got:0, want:0, sel:'', per:1, tm:0, busy:false, sig:'' };
 var PN_K = { sy:'Yarışma', tk:'Çalışan', mk:'Müşteri', pf:'Fiyat listesi' };
 var PN_R = { m:'Müdür', y:'Müdür yrd.', p:'İletişim Dan.' };
 var PN_B = { a:'Açık', k:'Kapalı', y:'Hiç açmadı', x:'Kurulamıyor' };
@@ -32685,12 +32713,12 @@ function pnOpen(){
     document.addEventListener('keydown', function(e){ if (!ov.hidden && (e.key === 'Escape' || e.keyCode === 27)) pnClose(); });
   }
   ov.hidden = false; document.documentElement.classList.add('tgov-on');
-  pnDraw(); pnLoad(); dnLoad(false); hqLoadRemote(false);
-  clearInterval(PN.tm); PN.tm = setInterval(function(){ if (!document.hidden){ pnLoad(); dnLoad(false); hqLoadRemote(false); } }, 30000);
+  PN.who = ''; pnDraw(); pnLoad(); if (BG.on) dnLoad(false); hqLoadRemote(false);
+  clearInterval(PN.tm); PN.tm = setInterval(function(){ if (!document.hidden){ pnLoad(); if (BG.on) dnLoad(false); hqLoadRemote(false); } }, 30000);
 }
 function pnClose(){ var ov = $('#pnov'); if (ov) ov.hidden = true; clearInterval(PN.tm); document.documentElement.classList.remove('tgov-on'); dnClose(); hqClose(); }
 function pnLoad(){
-  var list = BG.list.filter(function(x){ return x.k; });
+  var list = pnStores();
   if (PN.busy && Date.now() - PN.t0 < 45000) return;
   PN.busy = true; PN.t0 = Date.now(); PN.got = 0; PN.want = list.length;
   if (!list.length){ PN.busy = false; pnDraw(); return; }
@@ -32698,7 +32726,7 @@ function pnLoad(){
     var o = { pk:{}, yo:{}, yl:{}, lg:null, err:false }, left = 3 + 4;
     function end(){
       if (--left) return;
-      if (!o.err || !PN.d[it.s]) PN.d[it.s] = o;
+      if (!o.err || !PN.d[it.s]) PN.d[it.s] = o; else PN.d[it.s].err = true;
       if (++PN.got >= PN.want){ PN.busy = false; pnDraw(); }
     }
     function get(path, set){ xhr('GET', bgUrl(it, path), null, function(st, j){ if (st === 200) set(j && typeof j === 'object' ? j : {}); else o.err = true; end(); }); }
@@ -32725,10 +32753,10 @@ function pnGone(d, ro){
 }
 /* kişiler: Excel'deki İletişim Danışmanları + uygulamayı açmış herkes (aynı kişinin iki telefonu birleşir) */
 function pnPeople(){
-  var out = [], now = Date.now(), from = pkDay(now - (PN.per - 1) * 86400000), today = pkDay(now);
-  BG.list.forEach(function(it){
+  var out = [], now = Date.now(), from = pkDay(now - (PN.per - 1) * 86400000), wk = pkDay(now - 6 * 86400000), today = pkDay(now);
+  pnStores().forEach(function(it){
     var d = PN.d[it.s], by = {}, ro = [], nm = bgName(it.s);
-    function get(n){ var key = pnUp(n), p = by[key]; if (!p){ p = by[key] = { slug:it.s, store:nm, n:n, r:'p', keys:{}, last:0, b:'', bt:0, sec:{}, tot:0, td:0 }; out.push(p); } return p; }
+    function get(n){ var key = pnUp(n), p = by[key]; if (!p){ p = by[key] = { slug:it.s, store:nm, n:n, r:'p', keys:{}, last:0, b:'', bt:0, sec:{}, sec7:{}, days:{}, f:'', tot:0, td:0 }; out.push(p); } return p; }
     if (!d) return;
     try { ro = yoRoster({ id:it.s }); } catch(e){}
     var gone = pnGone(d, ro);
@@ -32746,17 +32774,21 @@ function pnPeople(){
           if (s.charAt(0) === 'z') return;                                      /* 42. sürüm: zsurum / zhata / ztasma süre değil */
           v = +u[day][s] || 0;
           if (day >= from){ p.sec[s] = (p.sec[s] || 0) + v; p.tot += v; }
+          if (day >= wk) p.sec7[s] = (p.sec7[s] || 0) + v;
+          p.days[day] = (p.days[day] || 0) + v;
           if (day === today) p.td += v;
         });
       });
     });
+    var ps = (d.lg && d.lg.p) || {};
+    Object.keys(ps).forEach(function(id){ var x = ps[id]; if (!x || typeof x.n !== 'string' || lgBlocked(x)) return; var k = pnKey(x.n); Object.keys(by).forEach(function(n){ if (pnKey(by[n].n) === k){ by[n].f = x.f || ''; if (!by[n].last && PN_R[x.r]) by[n].r = x.r; } }); });
   });
   return out;
 }
 /* yayınlar: aynı başlıkla aynı gün şubelere giden kayıtlar tek satır */
 function pnPubs(){
   var map = {}, out = [];
-  BG.list.forEach(function(it){
+  pnStores().forEach(function(it){
     var d = PN.d[it.s];
     if (!d) return;
     Object.keys(PN_K).forEach(function(k){
@@ -32825,7 +32857,7 @@ function pnReadHTML(people, pubs){
 function pnBars(people){
   var sum = {}, tot = 0, keys, max;
   people.forEach(function(p){ var s; for (s in p.sec){ sum[s] = (sum[s] || 0) + p.sec[s]; tot += p.sec[s]; } });
-  keys = Object.keys(sum).filter(function(s){ return PK_SEC[s]; }).sort(function(a, b){ return sum[b] - sum[a]; });
+  keys = Object.keys(sum).filter(function(s){ return PK_SEC[s] && sum[s] > 0; }).sort(function(a, b){ return sum[b] - sum[a]; });
   if (!tot) return '<p class="pn-e">Bu süre için kullanım kaydı yok.</p>';
   max = sum[keys[0]];
   return '<p class="pn-h">Kimlerin girdiğini görmek için bölüme dokunun.</p>' + keys.map(function(s){
@@ -32834,63 +32866,179 @@ function pnBars(people){
       + (on ? '<div class="pn-sub">' + l.map(function(p){ return pnRow(p, pnDur(p.sec[s])); }).join('') + '</div>' : '');
   }).join('');
 }
-function pnUseHTML(people){
-  return pnChips([['1', 'Bugün'], ['7', '7 gün'], ['30', '30 gün']], String(PN.per), 'per') + '<h4>Bölümlere göre süre</h4>' + pnBars(people);
-}
-function pnBellHTML(people){
-  var c = { a:0, k:0, y:0, x:0, '':0 }, chg, off;
-  people.forEach(function(p){ c[p.b]++; });
-  chg = people.filter(function(p){ return p.b && Date.now() - p.bt < 7 * 86400000; }).sort(function(a, b){ return b.bt - a.bt; }).slice(0, 8);
-  off = people.filter(function(p){ return p.b && p.b !== 'a'; });
-  return '<div class="pn-cs">' + pnCard(c.a, 'açık', 'good') + pnCard(c.k, 'kapalı', 'bad') + pnCard(c.y + c.x, 'hiç açmadı', 'warn') + pnCard(c[''], 'bilgi yok') + '</div>'
-    + (off.length ? '<h4>Bildirimi açık olmayanlar</h4>' + off.map(function(p){ return pnRow(p, PN_B[p.b], p.b === 'k' ? 'bad' : 'warn'); }).join('') : '')
-    + (chg.length ? '<h4>Son değişiklikler</h4>' + chg.map(function(p){ return pnRow(p, (p.b === 'a' ? 'Açtı' : PN_B[p.b]) + ' · ' + pnAgo(p.bt).replace('şu an açık', 'şimdi'), p.b === 'a' ? 'good' : 'bad'); }).join('') : '')
-    + '<p class="pn-h">«Bilgi yok»: uygulamayı güncellemeden sonra henüz açmamış.</p>';
-}
 function pnPubHTML(people, pubs){
   return '<div class="pn-pb">' + [['sy', 'Yarışma'], ['tk', 'Çalışan kampanyası'], ['mk', 'Müşteri kampanyası'], ['pf', 'Fiyat listesi']].map(function(x){ return '<button type="button" class="pn-btn" data-pn="pub" data-v="' + x[0] + '">+ ' + x[1] + '</button>'; }).join('') + '</div>'
     + '<p class="pn-h">Yayın bütün şubelere gider.</p>'
     + (pubs.length ? '<h4>Son yayınlar</h4>' + pubs.map(function(x){ var s = pnSplit(x, people); return '<button type="button" class="pn-r pn-go" data-pn="go" data-v="' + esc(x.key) + '"><div class="pn-rl"><b>' + esc(x.b) + '</b><span>' + PN_K[x.k] + ' · ' + esc(hubWhen(x.t)) + ' · ' + Object.keys(x.ids).length + ' şube</span></div><em>' + s.yes.length + '/' + (s.yes.length + s.no.length) + ' okudu</em></button>'; }).join('') : '');
 }
-function pnWebHTML(people, pubs){
-  var un = {}, on = 0, off = 0, td = 0, tdn = 0, rows;
-  pubs.slice(0, 5).forEach(function(x){ pnSplit(x, people).no.forEach(function(p){ var k = p.slug + '|' + pnUp(p.n); un[k] = (un[k] || 0) + 1; }); });
-  people.forEach(function(p){ if (p.last && Date.now() - p.last < 180000) on++; if (p.b && p.b !== 'a') off++; if (p.td){ td += p.td; tdn++; } });
-  rows = people.slice().sort(function(a, b){ return b.last - a.last; }).map(function(p){
-    var u = un[p.slug + '|' + pnUp(p.n)] || 0;
-    return '<tr><th scope="row">' + esc(p.n) + '</th><td>' + esc(p.store) + '</td><td>' + PN_R[p.r] + '</td><td>' + esc(pnAgo(p.last)) + '</td><td class="' + (u ? 'bad' : '') + '">' + (u || '✓') + '</td><td>' + pnDur(p.td) + '</td><td>' + esc(pnTop(p.sec)) + '</td><td class="' + (p.b === 'a' ? 'good' : (p.b ? 'bad' : '')) + '">' + (PN_B[p.b] || '—') + '</td></tr>';
-  }).join('');
-  return '<div class="pn-cs">' + pnCard(on, 'şu an uygulamada', 'good') + pnCard(Object.keys(un).length, 'okunmamış yayını olan', 'bad') + pnCard(off, 'bildirimi açık değil', 'warn') + pnCard(tdn ? pnDur(td / tdn) : '0 dk', 'bugün ortalama süre') + '</div>'
-    + '<div class="pn-g"><section><h4>Kişiler</h4><div class="pn-tw"><table class="pn-t"><thead><tr><th>Ad</th><th>Şube</th><th>Görev</th><th>Son görülme</th><th>Okunmayan</th><th>Bugün</th><th>En çok</th><th>Bildirim</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>'
-    + '<aside><h4>Yayınla</h4>' + pnPubHTML(people, pubs.slice(0, 5)) + '<h4>Bölümlere göre süre</h4>' + pnChips([['1', 'Bugün'], ['7', '7 gün'], ['30', '30 gün']], String(PN.per), 'per') + pnBars(people) + '</aside></div>'
-    + (pubs.length ? '<section class="pn-oku"><h4>Kim okudu</h4>' + pnReadHTML(people, pubs) + '</section>' : '');
+/* 69. sürüm: yeni panel — Bölge: Özet · Şubeler · Kişiler · Sistem; müdür (yalnız kendi şubesi): Özet · Kişiler · Yayınlar */
+function pnMud(){ return !BG.on && !PRV && !!LG.sess && LG.sess.r === 'm'; }
+function pnStores(){
+  if (BG.on) return BG.list.filter(function(x){ return x.k; });
+  return pnMud() ? [{ s:LG.sess.s, k:LG.sess.k }] : [];
+}
+function pnDays(n){ var out = [], i; for (i = n - 1; i >= 0; i--) out.push(pkDay(Date.now() - i * 86400000)); return out; }
+function pnIn(p, days){ var n = 0; days.forEach(function(d){ if (p.days[d] > 0 || (p.last && pkDay(p.last) === d)) n++; }); return n; }
+function pnUnread(p, pubs){ return pubs.filter(function(x){ return pnRead(x, p) === false; }); }
+function pnStat(people, pubs){
+  var today = [pkDay()], week = pnDays(7), o = { n:people.length, today:0, week:0, off:0, known:0, on:0, read:0, sent:0, td:0, tdn:0 };
+  people.forEach(function(p){
+    if (pnIn(p, today)) o.today++;
+    if (pnIn(p, week)) o.week++;
+    if (p.b){ o.known++; if (p.b === 'a') o.on++; else o.off++; }
+    if (p.td){ o.td += p.td; o.tdn++; }
+    pubs.slice(0, 5).forEach(function(x){ var v = pnRead(x, p); if (v !== null){ o.sent++; if (v) o.read++; } });
+  });
+  return o;
+}
+function pnPct(a, b){ return b ? Math.round(a / b * 100) : null; }
+function pnPc(v){ return v === null ? '—' : '%' + v; }
+function pnTone(v){ return v === null ? '' : (v >= 80 ? 'good' : (v >= 60 ? 'warn' : 'bad')); }
+function pnCardB(n, t, cls, act, v){ return '<button type="button" class="pn-c ' + (cls || '') + '" data-pn="' + act + '" data-v="' + esc(v || '') + '"><b>' + esc(n) + '</b><span>' + esc(t) + '</span></button>'; }
+function pnChart(vals, labels, unit){
+  var max = Math.max.apply(null, vals.concat([1]));
+  return '<div class="pn-ct" role="img" aria-label="' + esc(vals.map(function(v, i){ return labels[i] + ': ' + v + ' ' + unit; }).join(', ')) + '">' + vals.map(function(v, i){
+    return '<div><em>' + (v || '') + '</em><i style="height:' + Math.max(3, Math.round(v / max * 60)) + 'px"></i><u>' + esc(labels[i]) + '</u></div>';
+  }).join('') + '</div>';
+}
+function pnLine(title, sub, right){ return '<div class="pn-r"><div class="pn-rl"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></div>' + (right || '') + '</div>'; }
+function pnAct(label, act, v){ return '<button type="button" class="pn-mini" data-pn="' + act + '" data-v="' + esc(v || '') + '">' + esc(label) + '</button>'; }
+function pnWa(p){ return p.f ? '<a class="pn-mini" target="_blank" rel="noopener" href="https://wa.me/90' + esc(p.f) + '">WhatsApp</a>' : ''; }
+function pnId(p){ return p.slug + '|' + pnUp(p.n); }
+function pnPerson(p, right, cls){
+  return '<button type="button" class="pn-r pn-go" data-pn="who" data-v="' + esc(pnId(p)) + '" data-q="' + esc(pnKey(p.n)) + '"><div class="pn-rl"><b>' + esc(p.n) + '</b><span>' + esc((BG.on ? p.store + ' · ' : '') + PN_R[p.r] + ' · ' + pnAgo(p.last)) + '</span></div>' + (right ? '<em class="' + (cls || '') + '">' + esc(right) + '</em>' : '') + '</button>';
+}
+function pnStamp(slug){ var s = BG.on ? BG.st[slug] : null, v = BG.on ? (s && s.v) : V; return v && v.meta && v.meta.src !== 'ornek' ? (+v.meta.stamp || 0) : 0; }
+function pnOzetHTML(people, pubs){
+  var s = pnStat(people, pubs), days = pnDays(14), pub = pubs[0], sp = pub ? pnSplit(pub, people) : null, todo = [], late, off, h;
+  h = '<div class="pn-cs pn-4">' + pnCardB(s.today + '/' + s.n, 'bugün uygulamaya girdi', 'good', 'flt', 'yok')
+    + pnCardB(sp ? sp.no.length : '—', 'son yayını okumadı', sp && sp.no.length ? 'bad' : '', 'yay', '')
+    + pnCardB(s.off, 'bildirimi kapalı', s.off ? 'warn' : '', 'flt', 'bil')
+    + pnCardB(s.tdn ? pnDur(s.td / s.tdn) : '0 dk', 'kişi başı bugün', '', 'flt', '') + '</div>';
+  late = people.filter(function(p){ return !p.last || Date.now() - p.last > 3 * 86400000; }).sort(function(a, b){ return a.last - b.last; });
+  off = people.filter(function(p){ return p.b && p.b !== 'a'; });
+  if (sp && sp.no.length) todo.push(pnLine(sp.no.length + ' kişi okumadı', PN_K[pub.k] + ' · ' + pub.b, pnAct('Gör', 'go', pub.key)));
+  late.slice(0, 5).forEach(function(p){ todo.push(pnLine(p.n, (p.last ? Math.floor((Date.now() - p.last) / 86400000) + ' gündür girmedi' : 'hiç girmedi') + (BG.on ? ' · ' + p.store : ''), pnWa(p) || pnAct('Gör', 'who', pnId(p)))); });
+  if (late.length > 5) todo.push(pnLine((late.length - 5) + ' kişi daha girmiyor', '3 günden uzun', pnAct('Hepsi', 'flt', 'uzun')));
+  off.slice(0, 3).forEach(function(p){ todo.push(pnLine(p.n, 'Bildirim: ' + PN_B[p.b].toLocaleLowerCase('tr-TR') + (BG.on ? ' · ' + p.store : ''), pnWa(p) || pnAct('Gör', 'who', pnId(p)))); });
+  pnStores().forEach(function(it){
+    var t = pnStamp(it.s), n = t ? Math.floor((Date.now() - t) / 86400000) : 0;
+    if (n >= 2) todo.push(pnLine(bgName(it.s), 'Satış verisi ' + n + ' gündür yenilenmedi', ''));
+  });
+  h += '<div class="pn-two"><section><h4>Son 14 gün · uygulamaya giren kişi</h4>' + pnChart(days.map(function(d){ return people.filter(function(p){ return pnIn(p, [d]); }).length; }), days.map(function(d){ return String(+d.slice(8)); }), 'kişi')
+    + (BG.on ? '' : '<h4>Neye bakıyorlar</h4>' + pnPerChips() + pnBars(people)) + '</section>'
+    + '<section><h4>Bugün ilgilenmen gerekenler</h4>' + (todo.length ? todo.join('') : '<p class="pn-e">Her şey yolunda ✓</p>') + '</section></div>';
+  return h;
+}
+function pnPerChips(){ return pnChips([['1', 'Bugün'], ['7', '7 gün'], ['30', '30 gün']], String(PN.per), 'per'); }
+function pnSubeHTML(people, pubs){
+  var rows = pnStores().map(function(it){
+    var l = people.filter(function(p){ return p.slug === it.s; }), s = pnStat(l, pubs), a = pnPct(s.week, s.n), b = pnPct(s.read, s.sent), c = pnPct(s.on, s.known), v = [a, b, c].filter(function(x){ return x !== null; });
+    return { s:it.s, n:bgName(it.s), a:a, b:b, c:c, p:v.length ? Math.round(v.reduce(function(x, y){ return x + y; }, 0) / v.length) : null };
+  }).sort(function(x, y){ return (y.p === null ? -1 : y.p) - (x.p === null ? -1 : x.p); });
+  return '<div class="pn-two"><section><h4>Şube sıralaması · 7 gün</h4><div class="pn-tw"><table class="pn-t pn-st"><thead><tr><th>Şube</th><th>Giren</th><th>Okuyan</th><th>Bildirim</th><th>Puan</th></tr></thead><tbody>'
+    + rows.map(function(r){ return '<tr><th scope="row"><button type="button" data-pn="st" data-v="' + esc(r.s) + '">' + esc(r.n) + '</button></th><td>' + pnPc(r.a) + '</td><td>' + pnPc(r.b) + '</td><td>' + pnPc(r.c) + '</td><td class="' + pnTone(r.p) + '"><b>' + (r.p === null ? '—' : r.p) + '</b></td></tr>'; }).join('')
+    + '</tbody></table></div><p class="pn-h">Puan: giren, okuyan ve bildirimi açık oranlarının ortalaması. Şubeye dokununca kişileri açılır.</p></section>'
+    + '<section><h4>Neye bakıyorlar</h4>' + pnPerChips() + pnBars(people) + '</section></div>';
+}
+function pnKisiHTML(people, pubs){
+  var l = people.slice(), f = PN.flt || '', h;
+  if (PN.fs) l = l.filter(function(p){ return p.slug === PN.fs; });
+  if (f === 'yok') l = l.filter(function(p){ return !pnIn(p, [pkDay()]); });
+  else if (f === 'uzun') l = l.filter(function(p){ return !p.last || Date.now() - p.last > 3 * 86400000; });
+  else if (f === 'bil') l = l.filter(function(p){ return p.b && p.b !== 'a'; });
+  else if (f === 'oku') l = l.filter(function(p){ return pubs.length && pnRead(pubs[0], p) === false; });
+  l.sort(function(a, b){ return b.last - a.last || a.n.localeCompare(b.n, 'tr'); });
+  h = '<input type="search" class="pn-sel" id="pnQ" placeholder="İsim ara" aria-label="İsim ara" value="' + esc(PN.q || '') + '">'
+    + (BG.on ? '<select class="pn-sel" id="pnFs" aria-label="Şube seç"><option value="">Bütün şubeler</option>' + pnStores().map(function(it){ return '<option value="' + esc(it.s) + '"' + (PN.fs === it.s ? ' selected' : '') + '>' + esc(bgName(it.s)) + '</option>'; }).join('') + '</select>' : '')
+    + pnChips([['', 'Hepsi'], ['yok', 'Bugün girmedi'], ['uzun', '3+ gün yok'], ['bil', 'Bildirim kapalı'], ['oku', 'Okumadı']], f, 'flt')
+    + '<p class="pn-h">' + l.length + ' kişi · ayrıntı için kişiye dokun</p><div class="pn-list">'
+    + l.map(function(p){ return pnPerson(p, pnIn(p, [pkDay()]) ? (p.td ? pnDur(p.td) : 'girdi') : 'bugün yok', pnIn(p, [pkDay()]) ? 'good' : 'bad'); }).join('') + '</div>';
+  return h;
+}
+function pnFind(){ var q = pnKey(PN.q || ''), w = $('#pnW'); if (!w) return; [].forEach.call(w.querySelectorAll('.pn-list>[data-q]'), function(e){ e.hidden = !!q && e.getAttribute('data-q').indexOf(q) < 0; }); }
+function pnKartHTML(p, pubs){
+  var week = pnDays(7), un = pnUnread(p, pubs.slice(0, 5)), sent = pubs.slice(0, 5).filter(function(x){ return pnRead(x, p) !== null; }).length, n = pnIn(p, week), keys, h;
+  keys = Object.keys(p.sec7).filter(function(s){ return PK_SEC[s] && p.sec7[s] > 0; }).sort(function(a, b){ return p.sec7[b] - p.sec7[a]; });
+  h = '<button type="button" class="pn-mini" data-pn="back">‹ Geri</button>'
+    + pnLine(p.n, p.store + ' · ' + PN_R[p.r] + ' · ' + pnAgo(p.last) + (p.f ? ' · ' + lgPhoneShow(p.f) : ''), '')
+    + '<div class="pn-cs">' + pnCard(n + '/7', 'gün girdi', n >= 5 ? 'good' : (n >= 3 ? 'warn' : 'bad')) + pnCard(pnPc(pnPct(sent - un.length, sent)), 'yayın okuma', pnTone(pnPct(sent - un.length, sent)))
+    + pnCard(p.b ? PN_B[p.b] : '—', 'bildirim', p.b === 'a' ? 'good' : (p.b ? 'bad' : '')) + pnCard(pnDur(p.td), 'bugün') + '</div>'
+    + '<div class="pn-two"><section><h4>Son 7 gün · dakika</h4>' + pnChart(week.map(function(d){ return Math.round((p.days[d] || 0) / 60); }), week.map(function(d){ return d.slice(8) + '.' + d.slice(5, 7); }), 'dakika')
+    + '<h4>Neye baktı · 7 gün</h4>' + (keys.length ? keys.map(function(s){ return pnLine(PK_SEC[s], pnDur(p.sec7[s]), ''); }).join('') : '<p class="pn-e">Kayıt yok.</p>') + '</section>'
+    + '<section><h4>Okumadığı yayınlar</h4>' + (un.length ? un.map(function(x){ return pnLine(x.b, PN_K[x.k] + ' · ' + hubWhen(x.t), RC.rk ? pnAct('Hatırlat', 'bir', x.key) : ''); }).join('') : '<p class="pn-e">Okumadığı yayın yok ✓</p>') + '<p class="pn-h" id="pnMsg" role="status"></p>'
+    + '<h4>İşlemler</h4><div class="pn-acts">' + pnWa(p) + (p.f ? '<a class="pn-mini" href="tel:0' + esc(p.f) + '">Ara</a>' : '') + (ksAllowed() ? pnAct('Eşleşme / silme', 'ks', '') : '') + '</div></section></div>';
+  return h;
+}
+/* sistem kontrolü: yalnız gerçekten ölçülebilen şeyler; her satır ✓ ya da ayrıntı listesi */
+function pnChecks(people){
+  var out = [], l, sm, err = 0, lay = 0, stores = pnStores(), now = Date.now();
+  function add(id, title, list, lvl, ok){ out.push({ id:id, t:title, l:list, lvl:list.length ? lvl : 'good', ok:ok }); }
+  add('veri', 'Veri bağlantısı', stores.filter(function(it){ var d = PN.d[it.s]; return !d || d.err; }).map(function(it){ return [bgName(it.s), 'okunamadı']; }), 'bad', 'Bütün şubeler okunuyor');
+  l = [];
+  stores.forEach(function(it){ var t = pnStamp(it.s), n = t ? Math.floor((now - t) / 86400000) : -1; if (n < 0) l.push([bgName(it.s), 'veri yok']); else if (n >= 2) l.push([bgName(it.s), n + ' gündür yenilenmedi']); });
+  add('excel', 'Satış verisi güncelliği', l, 'warn', 'Hepsi son 2 günde yenilenmiş');
+  l = [];
+  stores.forEach(function(it){
+    var pk = (PN.d[it.s] || {}).pk || {}, gone = pnGone(PN.d[it.s], []), seen = {};
+    Object.keys(pk).forEach(function(id){
+      var h = pk[id] && pk[id].h, u = (pk[id] && pk[id].u) || {}, days = Object.keys(u).sort(), b = 0, i;
+      if (!h || typeof h.n !== 'string' || now - h.t > 7 * 86400000 || gone(h.n, h.r)) return;
+      for (i = days.length - 1; i >= 0 && !b; i--) b = +(u[days[i]] || {}).zsurum || 0;
+      if (b && b < FUN_BUILD && !seen[h.n]){ seen[h.n] = 1; l.push([h.n, bgName(it.s) + ' · Sürüm ' + hqVer(b)]); }
+    });
+  });
+  add('surum', 'Uygulama sürümü', l, 'warn', 'Açılan telefonların hepsi Sürüm ' + FUN_VER);
+  add('bil', 'Bildirimler', people.filter(function(p){ return p.b && p.b !== 'a'; }).map(function(p){ return [p.n, p.store + ' · ' + PN_B[p.b]]; }), 'warn', 'Bilinen bütün telefonlarda açık');
+  l = [];
+  stores.forEach(function(it){ var ps = ((PN.d[it.s] || {}).lg || {}).p || {}; Object.keys(ps).forEach(function(id){ var x = ps[id]; if (x && x.n && !lgBlocked(x) && !lgDevKeys(x.dv).length) l.push([x.n, bgName(it.s) + ' · telefonu eşleşmemiş']); }); });
+  add('esl', 'Giriş eşleşmesi', l, 'warn', 'Kayıtlı herkesin telefonu eşleşmiş');
+  add('ac', 'Uygulamayı açma', people.filter(function(p){ return !p.last || now - p.last > 7 * 86400000; }).map(function(p){ return [p.n, p.store + ' · ' + pnAgo(p.last)]; }), 'warn', 'Herkes son 7 günde girmiş');
+  if (BG.on && !HQ.off){
+    try { sm = hqSum(); hqGroups(sm).forEach(function(g){ if (g.it.k === 'e') err++; else lay++; }); } catch(e){}
+    add('hata', 'Uygulama hataları', err ? [[err + ' farklı hata', 'ayrıntı «Sağlık» sekmesinde']] : [], 'bad', 'Hata kaydı yok');
+    add('tas', 'Ekran taşmaları', lay ? [[lay + ' farklı yer', 'ayrıntı «Sağlık» sekmesinde']] : [], 'warn', 'Taşma kaydı yok');
+  }
+  return out;
+}
+function pnKontrolHTML(people){
+  var c = pnChecks(people), bad = c.filter(function(x){ return x.lvl !== 'good'; }).length;
+  return '<div class="pn-cs">' + pnCard(c.length - bad, 'kontrol sorunsuz', 'good') + pnCard(bad, 'kontrol dikkat istiyor', bad ? 'warn' : '') + '</div><div class="pn-two">' + c.map(function(x){
+    var open = PN.chk === x.id;
+    return '<div class="pn-k ' + x.lvl + '"><button type="button" data-pn="chk" data-v="' + x.id + '" aria-expanded="' + open + '"' + (x.l.length ? '' : ' disabled') + '><i>' + (x.lvl === 'good' ? '✓' : '!') + '</i><div><b>' + esc(x.t) + '</b><span>' + esc(x.l.length ? (x.id === 'hata' || x.id === 'tas' ? x.l[0][0] : x.l.length + (x.id === 'veri' || x.id === 'excel' ? ' şube' : ' kişi')) : x.ok) + '</span></div>' + (x.l.length ? '<em>' + (open ? '▾' : '▸') + '</em>' : '') + '</button>'
+      + (open ? '<div>' + x.l.slice(0, 60).map(function(r){ return pnLine(r[0], r[1], ''); }).join('') + '</div>' : '') + '</div>';
+  }).join('') + '</div><p class="pn-h">30 saniyede bir kendiliğinden yenilenir.</p>';
 }
 function pnDraw(){
-  var w = $('#pnW'), ov = $('#pnov'), people = null, pubs = null, h = '', wide = window.innerWidth >= 900, any = false, s, sc, y, none, msg, nouse;
+  var w = $('#pnW'), ov = $('#pnov'), people, pubs, h, wide = window.innerWidth >= 900, s, sc, y, who = null, i, tabs, mud = !BG.on, ae = document.activeElement, none, sub;
   if (!w || !ov || ov.hidden) return;
-  if (document.activeElement && (document.activeElement.id === 'pnSel' || document.activeElement.id === 'dnQ' || document.activeElement.id === 'hqTa')) return;  /* açık seçim listesi ve yazılan soru yenilemede bozulmasın */
+  if (ae && (ae.id === 'pnSel' || ae.id === 'pnFs' || ae.id === 'pnQ' || ae.id === 'dnQ' || ae.id === 'hqTa')) return;  /* açık seçim listesi ve yazılan soru yenilemede bozulmasın */
   none = !Object.keys(PN.d).length;
-  msg = '<p class="pn-e">' + (BG.list.some(function(x){ return x.k; }) ? (PN.busy ? 'Yükleniyor…' : 'Veri alınamadı. İnterneti kontrol edin.') : 'Bölge bağlantısı yok.') + '</p>';
-  if (!none){
-    people = pnPeople(); pubs = pnPubs();
-    for (s in PN.d) if (Object.keys(PN.d[s].pk || {}).length) any = true;
-  }
-  nouse = any ? '' : '<p class="pn-warn">Henüz kullanım kaydı yok. Firebase kuralı yapıştırılmalı ve telefonlar uygulamayı bir kez açmalı.</p>';
-  if (wide) h = dnHTML() + hqHTML() + (none ? msg : nouse + pnWebHTML(people, pubs));
+  tabs = mud ? [['ozet', 'Özet'], ['kisi', 'Kişiler'], ['yay', 'Yayınlar']] : [['ozet', 'Özet'], ['sube', 'Şubeler'], ['kisi', 'Kişiler'], ['sis', 'Sistem']];
+  if (!tabs.some(function(t){ return t[0] === PN.tab; })) PN.tab = 'ozet';
+  sub = PN.sub || 'kon';
+  h = '<div class="pn-tabs" style="--n:' + tabs.length + '">' + tabs.map(function(t){ return '<button type="button" class="' + (PN.tab === t[0] ? 'on' : '') + '" data-pn="tab" data-v="' + t[0] + '" aria-pressed="' + (PN.tab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
+  if (PN.tab === 'sis') h += pnChips([['kon', 'Kontrol'], ['sag', 'Sağlık'], ['den', 'Denetim'], ['yay', 'Yayınlar']], sub, 'sub');
+  if (PN.tab === 'sis' && sub === 'sag') h += hqHTML();
+  else if (PN.tab === 'sis' && sub === 'den') h += dnHTML();
+  else if (none) h += '<p class="pn-e">' + (pnStores().length ? (PN.busy ? 'Yükleniyor…' : 'Veri alınamadı. İnterneti kontrol edin.') : 'Bağlantı yok.') + '</p>';
   else {
-    h = pnChips([['den', 'Denetim'], ['sag', 'Sağlık'], ['oku', 'Okuma'], ['kul', 'Kullanım'], ['bil', 'Bildirim'], ['yay', 'Yayınla']], PN.tab, 'tab');
-    if (PN.tab === 'den') h += dnHTML();
-    else if (PN.tab === 'sag') h += hqHTML();
-    else if (none) h += msg;
-    else h += nouse + (PN.tab === 'oku' ? pnReadHTML(people, pubs) : (PN.tab === 'kul' ? pnUseHTML(people) : (PN.tab === 'bil' ? pnBellHTML(people) : pnPubHTML(people, pubs))));
+    people = pnPeople(); pubs = pnPubs();
+    if (PN.who) for (i = 0; i < people.length; i++) if (pnId(people[i]) === PN.who) who = people[i];
+    if (who) h += pnKartHTML(who, pubs);
+    else if (PN.tab === 'ozet') h += pnOzetHTML(people, pubs);
+    else if (PN.tab === 'sube') h += pnSubeHTML(people, pubs);
+    else if (PN.tab === 'kisi') h += pnKisiHTML(people, pubs);
+    else if (PN.tab === 'sis' && sub === 'kon') h += pnKontrolHTML(people);
+    else h += '<div class="pn-two">' + (mud ? '' : '<section><h4>Yayınla</h4>' + pnPubHTML(people, pubs.slice(0, 5)) + '</section>') + '<section><h4>Kim okudu</h4>' + pnReadHTML(people, pubs) + '</section></div>';
   }
   sc = $('.tgov-b', ov); y = sc.scrollTop;
   w.className = 'pn-w' + (wide ? ' wide' : ''); w.innerHTML = h; sc.scrollTop = y;
-  s = $('#pnSel', w);
-  if (s) s.addEventListener('change', function(){ PN.sel = s.value; s.blur(); pnDraw(); });
-  dnWire(w);
-  if (wide || PN.tab === 'sag') hqMark();                                       /* ekranda gösterilen sağlık sorunları «görüldü» olur */
-  if (wide || PN.tab === 'den') dnMark();                                       /* ekranda gösterilen işaretler «görüldü» olur; Panel sekmesindeki nokta söner */
+  s = $('#pnSel', w); if (s) s.addEventListener('change', function(){ PN.sel = this.value; this.blur(); pnDraw(); });
+  s = $('#pnFs', w); if (s) s.addEventListener('change', function(){ PN.fs = this.value; this.blur(); pnDraw(); });
+  s = $('#pnQ', w); if (s){ s.addEventListener('input', function(){ PN.q = this.value; pnFind(); }); pnFind(); }
+  if (PN.tab === 'sis' && sub === 'den'){ dnWire(w); dnMark(); }
+  if (PN.tab === 'sis' && sub === 'sag') hqMark();                              /* ekranda gösterilen sağlık sorunları «görüldü» olur */
   dnDot();
 }
 function pnRemind(){
@@ -32901,7 +33049,7 @@ function pnRemind(){
   if (!left) return;
   if (b){ b.disabled = true; b.textContent = 'Gönderiliyor…'; }
   no.forEach(function(p){
-    ntfySend('Perakende Satış Yöneticisi', 'Okumadığın bir yayın var: «' + String(pub.b).slice(0, 60) + '». Uygulamayı açıp bakar mısın?', function(g){
+    ntfySend(BG.on ? 'Perakende Satış Yöneticisi' : 'Mağaza Müdürü', 'Okumadığın bir yayın var: «' + String(pub.b).slice(0, 60) + '». Uygulamayı açıp bakar mısın?', function(g){
       var m;
       if (g) ok++;
       if (--left) return;
@@ -32909,6 +33057,15 @@ function pnRemind(){
       pnDraw(); m = $('#pnMsg'); if (m) m.textContent = ok === no.length ? ok + ' kişiye gönderildi. Bildirimi kapalı olanlara ulaşmaz.' : ok + ' kişiye gitti, ' + (no.length - ok) + ' kişiye gitmedi.';
     }, false, pnDm(p));
   });
+}
+function pnRemindOne(key){
+  var people = pnPeople(), pubs = pnPubs(), p = null, pub = null, i;
+  for (i = 0; i < people.length; i++) if (pnId(people[i]) === PN.who) p = people[i];
+  for (i = 0; i < pubs.length; i++) if (pubs[i].key === key) pub = pubs[i];
+  if (!p || !pub || !RC.rk) return;
+  ntfySend(BG.on ? 'Perakende Satış Yöneticisi' : 'Mağaza Müdürü', 'Okumadığın bir yayın var: «' + String(pub.b).slice(0, 60) + '». Uygulamayı açıp bakar mısın?', function(g){
+    var m = $('#pnMsg'); if (m) m.textContent = g ? 'Gönderildi. Bildirimi kapalıysa ulaşmaz.' : 'Gönderilemedi.';
+  }, false, pnDm(p));
 }
 function pnPublish(k){
   var t = hubTargets()[0];
@@ -32924,10 +33081,18 @@ function pnClick(e){
   a = n.getAttribute('data-pn'); v = n.getAttribute('data-v');
   if (document.activeElement && document.activeElement.id === 'dnQ') document.activeElement.blur();
   if (a === 'x') pnClose();
-  else if (a === 'tab'){ PN.tab = v; pnDraw(); }
+  else if (a === 'tab'){ PN.tab = v; PN.who = ''; pnDraw(); $('.tgov-b', this).scrollTop = 0; }
+  else if (a === 'sub'){ PN.sub = v; pnDraw(); }
   else if (a === 'per'){ PN.per = +v || 1; pnDraw(); }
   else if (a === 'sec'){ PN.sec = PN.sec === v ? '' : v; pnDraw(); }
-  else if (a === 'go'){ PN.sel = v; PN.tab = 'oku'; pnDraw(); if (window.innerWidth >= 900){ var s = $('.pn-oku', this); if (s) s.scrollIntoView(); } }
+  else if (a === 'chk'){ PN.chk = PN.chk === v ? '' : v; pnDraw(); }
+  else if (a === 'flt'){ PN.flt = v; PN.fs = PN.tab === 'kisi' ? PN.fs : ''; PN.tab = 'kisi'; PN.who = ''; pnDraw(); }
+  else if (a === 'st'){ PN.fs = v; PN.flt = ''; PN.tab = 'kisi'; pnDraw(); $('.tgov-b', this).scrollTop = 0; }
+  else if (a === 'who'){ PN.who = v; pnDraw(); $('.tgov-b', this).scrollTop = 0; }
+  else if (a === 'back'){ PN.who = ''; pnDraw(); }
+  else if (a === 'go' || a === 'yay'){ if (a === 'go') PN.sel = v; if (BG.on){ PN.tab = 'sis'; PN.sub = 'yay'; } else PN.tab = 'yay'; pnDraw(); }
+  else if (a === 'bir') pnRemindOne(v);
+  else if (a === 'ks'){ pnClose(); ksOpen(); }
   else if (a === 'hat') pnRemind();
   else if (a === 'pub') pnPublish(v);
   else if (a.charAt(0) === 'd' && a.charAt(1) === 'n') dnClick(a, v);
@@ -34660,6 +34825,23 @@ function hqList(v) {
   return o;
 }
 
+/* 69. sürüm: bilinen yanlış alarmlar (eski telefonlardan gelen kayıtlar da ayıklanır) */
+function hqFalse(x) { return (x.ty === 'spill' && x.by > 40) || /chatBadge/.test(x.sig); }
+/* aynı sorun bütün telefonlarda tek satır: kaç telefonda, kimde */
+function hqGroups(sm) {
+  var map = {}, out = [];
+  function add(it, who) {
+    var x = it.x, k = it.k === 'e' ? 'e|' + x.m + '|' + x.w : 'l|' + x.ty + '|' + x.sig + '|' + x.sc, g = map[k];
+    if (!g) { g = map[k] = { it: it, who: [], t: 0 }; out.push(g); }
+    if (g.who.indexOf(who) < 0) g.who.push(who);
+    if (x.t > g.t) { g.t = x.t; g.it = it; }
+  }
+  sm.selfItems.forEach(function (it) { add(it, 'Bu cihaz'); });
+  sm.rows.forEach(function (r) { r.items.forEach(function (it) { add(it, r.d.store + ' · ' + r.d.n); }); });
+  out.sort(function (a, b) { return b.who.length - a.who.length || b.t - a.t; });
+  return out;
+}
+
 /* uzaktan gelen (güvenilmez) kayıtları temiz biçime sokar: [{k:'e'|'l', x:{…}}] */
 function hqItems(z, latest, base) {
   var out = [], a, i, x;
@@ -34678,6 +34860,7 @@ function hqItems(z, latest, base) {
     if (!x || typeof x !== 'object' || typeof x.ty !== 'string') continue;
     x = { ty: hqClean(x.ty, 20), sig: hqTail(hqClean(x.sig, 200), 60), tx: hqClean(x.tx, 24), sc: hqClean(x.sc, 20), w: hqNum(x.w), by: hqNum(x.by), c: hqNum(x.c, 1), b0: typeof x.b0 === 'number' ? x.b0 : 0, t: hqNum(x.t) };
     if (z.bt && x.t && x.t < z.bt) continue;
+    if (hqFalse(x)) continue;
     out.push({ k: 'l', x: x, fresh: hqIsNew(x, latest, base) });
   }
   out.sort(function (p, q) { return (q.fresh ? 1 : 0) - (p.fresh ? 1 : 0) || q.x.t - p.x.t; });
@@ -35132,7 +35315,7 @@ function hqScan(root){
           ox = Math.max(ar.left - q.left, q.right - ar.right); oy = Math.max(ar.top - q.top, q.bottom - ar.bottom);
           if ((clipX && ox > 2.2) || (clipY && oy > 2.6)){ clipped = { anc:anc, ac:ac, ox:ox, oy:oy, ar:ar }; break; }
           scX = ac.overflowX === 'auto' || ac.overflowX === 'scroll'; scY = ac.overflowY === 'auto' || ac.overflowY === 'scroll';
-          if (!spilled && depth > 0 && isBox(anc) && ((ox > 1.2 && !scX) || (oy > 1.5 && !scY))) spilled = { anc:anc, ox:ox, oy:oy, ar:ar };
+          if (!spilled && depth > 0 && isBox(anc) && ((ox > 1.2 && !scX) || (oy > 1.5 && oy <= 40 && !scY))) spilled = { anc:anc, ox:ox, oy:oy, ar:ar };
           if ((scX && ox > 1.2) || (scY && oy > 1.5)) break;                        /* 60. sürüm: kaydırılan listenin dışında kalan yazı kaydırma içeriğidir, taşma değil (dış kutulara bakılmaz) */
         }
         anc = anc.parentElement; depth++;
@@ -35201,7 +35384,7 @@ function hqScan(root){
       for (k = 0; k < runs.length; k++){
         a = runs[k];
         if (a.vb < s.r.top - 1 || a.vt > s.r.bottom + 1) continue;                 /* önce ucuz dikey eleme */
-        if (a.svg || a.layer !== s.layer || a.p.contains(s.ic) || s.ic.contains(a.p)) continue;
+        if (a.svg || a.layer !== s.layer || a.p.contains(s.ic) || s.ic.contains(a.p) || (a.p.closest && a.p.closest('#chatBadge,.cbadge,.tbd'))) continue;   /* rozet simgenin üstünde durmak için var */
         for (j = 0; j < a.vrects.length; j++){
           q = a.vrects[j];
           if (q.bottom < s.r.top - 1 || q.top > s.r.bottom + 1) continue;
@@ -35422,7 +35605,7 @@ function hqMark(){
 /* ----- ekran ----- */
 function hqSumHTML(sm, n){
   var p = [], b = [], i;
-  if (n) p.push('<b>Kayıtlı sorun: ' + n + '</b> · bu sürümde yeni: ' + (sm.fresh + sm.selfFresh) + ' · sorunlu cihaz: ' + (sm.sick + (sm.selfIssues ? 1 : 0)) + '.');
+  if (n) p.push('<b>Farklı sorun: ' + n + '</b> · sorunlu cihaz: ' + (sm.sick + (sm.selfIssues ? 1 : 0)) + '.');
   else p.push('<b>Sorun görünmüyor ✓</b> Hata ve taşma kaydı yok.');
   if (sm.total) p.push('Bekçi çalışan cihaz: ' + sm.active + ' / ' + sm.total + ' (son 24 saat).' + (sm.stale ? ' Son 24 saatte açılmayan: ' + sm.stale + '.' : '') + (sm.none ? ' Eski sürümde (bekçisiz): ' + sm.none + '.' : ''));
   else p.push('Henüz cihaz kaydı yok.');
@@ -35465,20 +35648,20 @@ function hqHTML(){
   if (HQ.off) return '<div class="dn-w"><p class="pn-e">Sağlık bekçisi kapalı (adreste <b class="hq-nb">?bekci=0</b> var).</p></div>';
   if (noStore && !(HQ.st && (HQ.st.e.length || HQ.st.l.length))) return '<div class="dn-w"><p class="pn-e">Bölge bağlantısı yok.</p></div>';
   try { sm = hqSum(); } catch(e){ return '<div class="dn-w"><p class="pn-e">Sağlık özeti hazırlanamadı.</p></div>'; }
-  n = sm.issues + sm.selfIssues; tm = HQ.remAt ? new Date(HQ.remAt) : null;
+  n = hqGroups(sm).length; tm = HQ.remAt ? new Date(HQ.remAt) : null;
   h = '<div class="dn-w"><div class="dn-l"><div class="dn-h"><div class="dn-t"><b>Uygulama sağlığı</b><small>Hata ve taşma kayıtları · son 7 gün' + (HQ.remBusy || PN.busy ? ' · yükleniyor' : (tm ? ' · ' + pad2(tm.getHours()) + ':' + pad2(tm.getMinutes()) : '')) + '</small></div>'
     + (n ? '<span class="dn-pill">' + n + ' sorun</span>' : '<span class="dn-pill ok">sorun yok</span>') + '</div>'
     + '<div class="dn-ai"><div class="dn-ai-t">✦ OTOMATİK ÖZET</div><p>' + hqSumHTML(sm, n) + '</p><small>Yalnız uygulamanın kendi kayıtlarına bakar; nedenini bilmez, düzeltmez. Raporu kopyalayıp Claude\'a yapıştırırsın.</small></div>'
     + '<p class="dn-n">Bu cihaz: Sürüm ' + FUN_VER + ' · ' + HQ.nScan + ' tarama' + (HQ.nScan ? ' · son tarama ' + HQ.lastMs + ' ms' : '') + '.</p>'
     + '</div><div class="dn-r"><h4 class="dn-sec">Kayıtlar</h4>';
-  if (sm.selfItems.length) list.push(hqGroupHTML('Bu cihaz (Bölge)', 'Sürüm ' + FUN_VER + ' · bu telefonda görülenler', sm.selfItems, now));
-  for (i = 0; i < sm.rows.length; i++){
-    self = sm.rows[i];
-    if (!self.items.length) continue;
-    list.push(hqGroupHTML(self.d.store + ' · ' + self.d.n, (HQ_ROLE[self.d.r] || '') + (self.b ? ' · Sürüm ' + hqVer(self.b) : '') + (self.t ? ' · son ' + hqWhen(self.t, now) : ''), self.items, now));
-  }
-  if (list.length) h += list.slice(0, 12).join('') + (list.length > 12 ? '<p class="dn-n">… ve ' + (list.length - 12) + ' cihaz daha.</p>' : '');
-  else h += '<div class="dn-ok">Dikkat çeken bir sorun yok ✓</div>';
+  (function(){
+    var g = hqGroups(sm), sure = [], maybe = [];
+    g.forEach(function(x){ (x.it.k === 'l' && (x.it.x.ty === 'spill' || x.it.x.ty === 'selfspill') ? maybe : sure).push(x); });
+    function row(x){ return hqItemHTML(x.it, now).replace(/<\/div>$/, '<div class="dn-cs hq-who"><b>' + x.who.length + ' telefon:</b> ' + esc(x.who.slice(0, 6).join(', ') + (x.who.length > 6 ? ' +' + (x.who.length - 6) : '')) + '</div></div>'); }
+    if (sure.length) h += '<p class="dn-n"><b>Kesin sorunlar (' + sure.length + ')</b></p>' + sure.slice(0, 20).map(row).join('');
+    if (maybe.length) h += '<p class="dn-n"><b>Olası taşmalar (' + maybe.length + ')</b></p>' + maybe.slice(0, 20).map(row).join('');
+    if (!g.length) h += '<div class="dn-ok">Dikkat çeken bir sorun yok ✓</div>';
+  })();
   h += '<p class="dn-f">İşaretleri yalnız sen görürsün; kişilere bildirim gitmez.</p>'
     + '<div class="dn-bs"><button type="button" class="pn-btn" data-pn="hqrep">Raporu kopyala</button>'
     + '<button type="button" class="pn-btn" data-pn="hqscan"' + (HQ.busy ? ' disabled' : '') + '>' + (HQ.busy ? 'Taranıyor…' : 'Şimdi tara') + '</button>'
@@ -35599,6 +35782,7 @@ function nmItems(){
   for (i = 0; i < MS.length; i++){ e = nmVis(MS[i][0]); if (e) main.push({ k:'t:' + MS[i][0], n:MS[i][1], ic:MS[i][2], on:e.getAttribute('aria-selected') === 'true', bd:nmBadge(e) }); }
   chat = BG.on ? nmVis('btnBm') : nmVis('btnChat');
   if (chat) sec.push({ k:'c:' + chat.id, n:'Sohbet', ic:'💬', bd:nmBadge(chat) });
+  if (pnMud()) sec.push({ k:'pn', n:'Panel', ic:'📊', bd:'' });
   ts = []; try { ts = hubTargets(); } catch(e1){ ts = []; }
   tiles = [];
   if (ts.length){
@@ -35656,7 +35840,8 @@ function nmRender(force){
 function nmGo(k){
   var p = k.split(':'), e, a, s;
   if (k === 'all'){ NM.forced = true; document.documentElement.classList.remove('nmc'); try { window.scrollTo(0, 0); } catch(x){} return; }
-  if (p[0] === 't' || p[0] === 'c'){ e = document.getElementById(p[1]); if (e) e.click(); }
+  if (k === 'pn') pnOpen();
+  else if (p[0] === 't' || p[0] === 'c'){ e = document.getElementById(p[1]); if (e) e.click(); }
   else if (p[0] === 'h'){
     a = p[1]; s = p[2] || '';
     if (a === 'sq'){ sqOpen(); }
