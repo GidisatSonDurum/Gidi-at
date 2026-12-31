@@ -28,7 +28,7 @@ async function phone(browser, BASE, db, opt = {}) {
       if (/\/(index_2|onizleme[\w-]*)\.html/.test(u.split('?')[0])) {
         const resp = await r.fetch(); let t = await resp.text();
         if (opt.fontScale && opt.fontScale !== 1) t = scaleFonts(t, opt.fontScale);
-        t = t.replace('init();\n})();', 'init();\nwindow.__T = { get V(){ return V; }, XGV: XGV, E: E, LG: LG, BG: BG, xgvSan: xgvSan, xgvBuild: xgvBuild, xgvAttach: xgvAttach, xgvNorm: xgvNorm, xgvShared: xgvShared, xgvLoad: xgvLoad, installData: installData, setGView: setGView, setTab: setTab, lgCanXl: lgCanXl, pollSnap: pollSnap, publishSnap: publishSnap, fetchSnap: fetchSnap, applyDeferred: applyDeferred, checkV: checkV, xgvApplyG: xgvApplyG, xgvPaint: xgvPaint, xgvShow: xgvShow, xgvEl: xgvEl, xgvApply: xgvApply, xgvFit: xgvFit, XL: window.XL, get GVIEW(){ return GVIEW; } };\n})();');
+        t = t.replace('\ninit();\n', '\ninit();\nwindow.__T = { get V(){ return V; }, XGV: XGV, E: E, LG: LG, BG: BG, xgvSan: xgvSan, xgvBuild: xgvBuild, xgvAttach: xgvAttach, xgvNorm: xgvNorm, xgvShared: xgvShared, xgvLoad: xgvLoad, installData: installData, setGView: setGView, setTab: setTab, lgCanXl: lgCanXl, pollSnap: pollSnap, publishSnap: publishSnap, fetchSnap: fetchSnap, applyDeferred: applyDeferred, checkV: checkV, xgvApplyG: xgvApplyG, xgvPaint: xgvPaint, xgvShow: xgvShow, xgvEl: xgvEl, xgvApply: xgvApply, xgvFit: xgvFit, XL: window.XL, hqScan: hqScan, HUB: HUB, get GVIEW(){ return GVIEW; } };\n');
         return r.fulfill({ status: 200, headers: { 'content-type': 'text/html; charset=utf-8' }, body: t });
       }
       return r.continue();

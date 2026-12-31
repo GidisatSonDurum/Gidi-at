@@ -1641,6 +1641,8 @@ html[data-theme="light"] .hb-em.er{color:#B3243F}
 .pl-hd{margin:2px 0 10px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line2)}
 .pl-hd b{display:block;font-size:calc(17px*var(--fz,1));font-weight:850;line-height:1.3}
 .pl-dt{display:inline-block;margin-top:7px;padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,var(--cy),var(--vi));color:var(--onacc);font-size:calc(14.5px*var(--fz,1));font-weight:850}
+.pl-hd,.pl-sc h4,.hb-meta,.sqnote{overflow-wrap:anywhere}
+.pl-dt{max-width:100%;box-sizing:border-box;white-space:normal}
 .pl-hd i{display:block;margin-top:7px;font-size:calc(13px*var(--fz,1));font-style:normal;color:var(--ink2)}
 .pl-q{margin:0 0 10px}
 .pl-ct{margin:0 4px 6px;font-size:calc(13px*var(--fz,1));color:var(--muted)}
@@ -20101,8 +20103,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 148;
-var FUN_VER = 69;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 149;
+var FUN_VER = 70;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -34826,7 +34828,7 @@ function hqList(v) {
 }
 
 /* 69. sürüm: bilinen yanlış alarmlar (eski telefonlardan gelen kayıtlar da ayıklanır) */
-function hqFalse(x) { return (x.ty === 'spill' && x.by > 40) || /chatBadge/.test(x.sig); }
+function hqFalse(x) { return (x.ty === 'spill' && x.by > 40) || /chatBadge/.test(x.sig) || (/span\.nm-i$/.test(x.sig) && x.by < 6); }   /* menü simgesi: birkaç px taşması yazı değil */
 /* aynı sorun bütün telefonlarda tek satır: kaç telefonda, kimde */
 function hqGroups(sm) {
   var map = {}, out = [];
@@ -34872,7 +34874,7 @@ function hqSummary(inp) {
   var now = hqNum(inp && inp.now), devs = (inp && inp.devs) || [], i, d, z, latest, base, sm, row, bmap = {}, k;
   latest = hqNum(inp && inp.build); base = hqNum(inp && inp.base);
   for (i = 0; i < devs.length; i++) { z = devs[i] && devs[i].z; if (z && typeof z === 'object' && typeof z.b === 'number' && z.b > latest) latest = z.b; }
-  sm = { total: devs.length, active: 0, stale: 0, none: 0, sick: 0, issues: 0, fresh: 0, selfIssues: 0, selfFresh: 0, latest: latest, builds: [], rows: [], selfItems: hqItems(inp && inp.self, latest, base) };
+  sm = { total: devs.length, active: 0, stale: 0, none: 0, sick: 0, issues: 0, fresh: 0, selfIssues: 0, selfFresh: 0, latest: latest, builds: [], oldSick: 0, oldIssues: 0, rows: [], selfItems: hqItems(inp && inp.self, latest, base) };
   sm.selfIssues = sm.selfItems.length;
   for (i = 0; i < sm.selfItems.length; i++) if (sm.selfItems[i].fresh) sm.selfFresh++;
   for (i = 0; i < devs.length; i++) {
@@ -34882,6 +34884,7 @@ function hqSummary(inp) {
     if (z) {
       row.st = (row.t && now - row.t <= HQ_DAY_MS) ? 'active' : 'stale';
       row.items = hqItems(z, latest, base);
+      if (row.b && row.b < latest && row.items.length) { sm.oldSick++; sm.oldIssues += row.items.length; row.items = []; }   /* 70. sürüm: güncellenince yeniden taranır */
     }
     sm[row.st]++;
     if (row.st === 'active' && row.b) bmap[row.b] = (bmap[row.b] || 0) + 1;
@@ -34942,6 +34945,7 @@ function hqReport(inp) {
     }
     if (auto) L.push('Kendiliğinden güncellenecek: ' + auto + ' cihaz (uygulamayı bir sonraki açışta)');
   })();
+  if (sm.oldIssues) L.push('Listeye alınmayan: eski sürümdeki ' + sm.oldSick + ' telefonda ' + sm.oldIssues + ' eski kayıt (telefon güncellenip yeniden taranınca belli olur).');
   if (!sm.selfIssues && !sm.issues) L.push('Sorun yok.');
   head = L.join('\n');
   foot = '\n\nBu raporu Claude\'a yapıştır ve «Bu sorunları incele, nedenini bul ve düzelt» de.';
@@ -35111,6 +35115,9 @@ function hqBuildDevs(inp) {
         var j, bt = 0; for (j = 0; j < a.length; j++) if (a[j] && a[j].z && a[j].z.b === b && typeof a[j].t === 'number' && (!bt || a[j].t < bt)) bt = a[j].t;
         if (bt) z.bt = bt - 900000;                                                  /* gönderim aralığı payı: 15 dk */
       })(s.reps[id], z.b);
+      if (z && z.b && !z.bt && hb && hb.b === z.b) (function () {                    /* 70. sürüm: tarama raporu henüz gelmemişse, bu sürümle ilk kullanım günü */
+        var j, x, bt; for (j = 0; j < days.length; j++) { x = u[days[j]]; if (x && x.zsurum === hb.b) { bt = Date.parse(days[j] + 'T00:00:00'); if (bt) z.bt = bt; return; } }
+      })();
       out.push({ store: s.name, n: h.n, r: typeof h.r === 'string' && /^[myp]$/.test(h.r) ? h.r : 'p', id: id, z: z });
     }
   }
@@ -35660,7 +35667,8 @@ function hqHTML(){
     function row(x){ return hqItemHTML(x.it, now).replace(/<\/div>$/, '<div class="dn-cs hq-who"><b>' + x.who.length + ' telefon:</b> ' + esc(x.who.slice(0, 6).join(', ') + (x.who.length > 6 ? ' +' + (x.who.length - 6) : '')) + '</div></div>'); }
     if (sure.length) h += '<p class="dn-n"><b>Kesin sorunlar (' + sure.length + ')</b></p>' + sure.slice(0, 20).map(row).join('');
     if (maybe.length) h += '<p class="dn-n"><b>Olası taşmalar (' + maybe.length + ')</b></p>' + maybe.slice(0, 20).map(row).join('');
-    if (!g.length) h += '<div class="dn-ok">Dikkat çeken bir sorun yok ✓</div>';
+    if (!g.length) h += '<div class="dn-ok">Güncel sürümde dikkat çeken bir sorun yok ✓</div>';
+    if (sm.oldIssues) h += '<p class="dn-n">Eski sürümde kalan ' + sm.oldSick + ' telefonun ' + sm.oldIssues + ' eski kaydı gösterilmiyor. Uygulamayı açınca güncellenir ve yeniden taranır.</p>';
   })();
   h += '<p class="dn-f">İşaretleri yalnız sen görürsün; kişilere bildirim gitmez.</p>'
     + '<div class="dn-bs"><button type="button" class="pn-btn" data-pn="hqrep">Raporu kopyala</button>'
@@ -35921,6 +35929,24 @@ function nmFit(){
     ok = fitShrink(t, c, c.classList.contains('nm-m') ? 0.86 : 0.68);
     if (ic && c.classList.contains('nm-m') && (!ok || fitOver(ic, c))){ ic.style.display = 'none'; fitShrink(t, c, 0.8); }
   }
+  var hs = document.querySelectorAll('.bgh .bh:not(.nm), .eab .eabt');        /* 70. sürüm: büyük yazıda «REKONT» başlığı ve «+ Ekle» */
+  for (i = 0; i < hs.length; i++){ t = hs[i]; c = t.classList.contains('eabt') ? t.parentNode : t; if (c.offsetParent !== null) fitShrink(t, c, 0.66); }
+}
+function tiFit(){                                                             /* 70. sürüm: büyük yazıda tik işareti rakamın üstüne binmesin */
+  var a = document.querySelectorAll('.t>.ti'), i, ti, tv, rg, r, q, fs, n, key;
+  function hit(){ var rs, j; rg.selectNodeContents(tv); rs = rg.getClientRects(); r = ti.getBoundingClientRect();
+    for (j = 0; j < rs.length; j++){ q = rs[j]; if (Math.min(q.right, r.right) - Math.max(q.left, r.left) > 1.2 && Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top) > 1.8) return true; }
+    return false; }
+  rg = document.createRange();
+  for (i = 0; i < a.length; i++){
+    ti = a[i]; if (ti.offsetParent === null || !ti.offsetWidth) continue;
+    tv = ti.parentNode.querySelector('.tv'); if (!tv) continue;
+    key = tv.textContent + '|' + ti.parentNode.clientWidth;
+    if (tv.getAttribute('data-ti') === key) continue;
+    tv.style.fontSize = '';
+    if (hit()){ fs = parseFloat(getComputedStyle(tv).fontSize) || 14; n = 0; while (hit() && n < 16){ fs -= 0.5; n++; tv.style.fontSize = fs + 'px'; } }
+    tv.setAttribute('data-ti', key);
+  }
 }
 function mkFit(){
   var a = document.querySelectorAll('.ts.mk'), i, el, tx;
@@ -35937,7 +35963,7 @@ function mkFit(){
 }
 function fitInit(){
   var t = 0;
-  function run(){ t = 0; try { nmFit(); } catch(e){} try { mkFit(); } catch(e2){} }
+  function run(){ t = 0; try { nmFit(); } catch(e){} try { mkFit(); } catch(e2){} try { tiFit(); } catch(e3){} }
   function soon(){ if (!t) t = setTimeout(run, 120); }
   window.addEventListener('resize', soon);
   try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon); } catch(e){}
