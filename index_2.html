@@ -3561,7 +3561,12 @@ html[data-theme="light"] .eal button{border-color:var(--line2);background:#fff}
 .pn-pb{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
 .pn-h,.pn-e{margin:8px 2px;font-size:calc(12.5px*var(--fz,1));color:var(--ink2);line-height:1.4}
 .pn-warn{margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,185,56,.45);background:rgba(255,185,56,.12);color:var(--ink);font-size:calc(13px*var(--fz,1))}
-.pn-bar{margin:0 0 8px}
+.pn-bar{display:block;width:100%;margin:0 0 6px;padding:5px 0;border:0;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+.pn-bar>div{flex-wrap:wrap;font-size:calc(14px*var(--fz,1))}
+.pn-bar>div b,.pn-bar>div span{font-size:inherit;line-height:1.35}
+.pn-bar u{text-decoration:none;color:var(--ink2)}
+.pn-bar.on b{color:var(--cy)}
+.pn-sub{margin:0 0 12px;padding-left:8px;border-left:3px solid var(--cy)}
 .pn-bar>div{display:flex;justify-content:space-between;gap:8px;font-size:calc(12.5px*var(--fz,1));color:var(--ink)}
 .pn-bar span{color:var(--ink2);white-space:nowrap}
 .pn-bar i{display:block;height:7px;margin-top:3px;border-radius:4px;background:var(--fill);overflow:hidden}
@@ -20067,8 +20072,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 145;
-var FUN_VER = 66;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 146;
+var FUN_VER = 67;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -32689,7 +32694,7 @@ function pnLoad(){
   PN.busy = true; PN.t0 = Date.now(); PN.got = 0; PN.want = list.length;
   if (!list.length){ PN.busy = false; pnDraw(); return; }
   list.forEach(function(it){
-    var o = { pk:{}, yo:{}, yl:{}, err:false }, left = 2 + 4;
+    var o = { pk:{}, yo:{}, yl:{}, lg:null, err:false }, left = 3 + 4;
     function end(){
       if (--left) return;
       if (!o.err || !PN.d[it.s]) PN.d[it.s] = o;
@@ -32697,11 +32702,26 @@ function pnLoad(){
     }
     function get(path, set){ xhr('GET', bgUrl(it, path), null, function(st, j){ if (st === 200) set(j && typeof j === 'object' ? j : {}); else o.err = true; end(); }); }
     get('/pk.json', function(j){ o.pk = j; });
+    xhr('GET', bgUrl(it, '/lg.json'), null, function(st, j){ if (st === 200 && j && typeof j === 'object') o.lg = j; else if (PN.d[it.s]) o.lg = PN.d[it.s].lg; end(); });   /* kişi listesi: ayrılanları ayıklamak için */
     get('/yo.json', function(j){ o.yo = j; });
     ['sy', 'tk', 'mk', 'pf'].forEach(function(k){ get('/yl/' + k + '.json?orderBy=%22%24key%22&limitToLast=8', function(j){ o.yl[k] = j; }); });
   });
 }
 function pnUp(s){ return String(s || '').toLocaleUpperCase('tr-TR').replace(/\s+/g, ' ').replace(/^ | $/g, ''); }
+/* 67. sürüm: işten ayrılan (silinen ya da girişi kapatılan) kişi hiçbir panel listesinde sayılmaz. Kayıt ad üzerinden eşlenir (ilk ad + soyad, Türkçe harf farkı yok sayılır).
+   Kişi listesi alınamadıysa ya da boşsa kimse ayıklanmaz. */
+function pnKey(s){ var a = pnUp(s).replace(/[ÇĞİÖŞÜÂÎÛ]/g, function(c){ return 'CGIOSUAIU'.charAt('ÇĞİÖŞÜÂÎÛ'.indexOf(c)); }).split(' '); return a.length > 2 ? a[0] + ' ' + a[a.length - 1] : a.join(' '); }
+function pnGone(d, ro){
+  var l = d && d.lg && d.lg.p, req = !!(d && d.lg && d.lg.cfg && d.lg.cfg.req === 1), act = {}, blk = {}, inRo = {}, n = 0, id, x;
+  for (id in l){ x = l[id]; if (!x || typeof x.n !== 'string') continue; n++; (lgBlocked(x) ? blk : act)[pnKey(x.n)] = 1; }
+  (ro || []).forEach(function(y){ inRo[pnKey(y[1])] = 1; });
+  return function(name, r){
+    var k = pnKey(name);
+    if (!n || act[k] === 1) return false;
+    if (blk[k] === 1 || req) return true;                                        /* giriş zorunluysa listede olmayan giremez */
+    return r === 'p' && !!ro && ro.length > 0 && inRo[k] !== 1;
+  };
+}
 /* kişiler: Excel'deki İletişim Danışmanları + uygulamayı açmış herkes (aynı kişinin iki telefonu birleşir) */
 function pnPeople(){
   var out = [], now = Date.now(), from = pkDay(now - (PN.per - 1) * 86400000), today = pkDay(now);
@@ -32710,10 +32730,11 @@ function pnPeople(){
     function get(n){ var key = pnUp(n), p = by[key]; if (!p){ p = by[key] = { slug:it.s, store:nm, n:n, r:'p', keys:{}, last:0, b:'', bt:0, sec:{}, tot:0, td:0 }; out.push(p); } return p; }
     if (!d) return;
     try { ro = yoRoster({ id:it.s }); } catch(e){}
-    ro.forEach(function(x){ get(x[1]).keys[x[0]] = 1; });
+    var gone = pnGone(d, ro);
+    ro.forEach(function(x){ if (!gone(x[1], 'p')) get(x[1]).keys[x[0]] = 1; });
     Object.keys(d.pk || {}).forEach(function(id){
       var rec = d.pk[id], h = rec && rec.h, p, u;
-      if (!h || typeof h.n !== 'string') return;
+      if (!h || typeof h.n !== 'string' || gone(h.n, PN_R[h.r] ? h.r : 'p')) return;
       p = get(h.n);
       if (h.k && h.k !== 'm') p.keys[h.k] = 1;
       if (h.t > p.last){ p.last = h.t; p.b = PN_B[h.b] ? h.b : ''; p.bt = +h.bt || 0; p.r = PN_R[h.r] ? h.r : 'p'; }
@@ -32806,13 +32827,14 @@ function pnBars(people){
   keys = Object.keys(sum).filter(function(s){ return PK_SEC[s]; }).sort(function(a, b){ return sum[b] - sum[a]; });
   if (!tot) return '<p class="pn-e">Bu süre için kullanım kaydı yok.</p>';
   max = sum[keys[0]];
-  return keys.map(function(s){ return '<div class="pn-bar"><div><b>' + PK_SEC[s] + '</b><span>' + pnDur(sum[s]) + ' · %' + Math.round(sum[s] / tot * 100) + '</span></div><i><s style="width:' + Math.max(2, Math.round(sum[s] / max * 100)) + '%"></s></i></div>'; }).join('');
+  return '<p class="pn-h">Kimlerin girdiğini görmek için bölüme dokunun.</p>' + keys.map(function(s){
+    var on = PN.sec === s, l = people.filter(function(p){ return p.sec[s] > 0; }).sort(function(a, b){ return b.sec[s] - a.sec[s]; });
+    return '<button type="button" class="pn-bar' + (on ? ' on' : '') + '" data-pn="sec" data-v="' + s + '" aria-expanded="' + on + '"><div><b>' + PK_SEC[s] + ' <u>' + (on ? '▾' : '▸') + '</u></b><span>' + l.length + ' kişi · ' + pnDur(sum[s]) + ' · %' + Math.round(sum[s] / tot * 100) + '</span></div><i><s style="width:' + Math.max(2, Math.round(sum[s] / max * 100)) + '%"></s></i></button>'
+      + (on ? '<div class="pn-sub">' + l.map(function(p){ return pnRow(p, pnDur(p.sec[s])); }).join('') + '</div>' : '');
+  }).join('');
 }
 function pnUseHTML(people){
-  var l = people.filter(function(p){ return p.tot > 0; }).sort(function(a, b){ return b.tot - a.tot; }), z = people.length - l.length;
-  return pnChips([['1', 'Bugün'], ['7', '7 gün'], ['30', '30 gün']], String(PN.per), 'per') + '<h4>Bölümlere göre süre</h4>' + pnBars(people)
-    + '<h4>Kişi kişi</h4>' + l.map(function(p){ return pnRow(p, pnDur(p.tot) + ' · ' + pnTop(p.sec)); }).join('')
-    + (z ? '<p class="pn-h">' + z + ' kişide bu süre için kayıt yok.</p>' : '');
+  return pnChips([['1', 'Bugün'], ['7', '7 gün'], ['30', '30 gün']], String(PN.per), 'per') + '<h4>Bölümlere göre süre</h4>' + pnBars(people);
 }
 function pnBellHTML(people){
   var c = { a:0, k:0, y:0, x:0, '':0 }, chg, off;
@@ -32903,6 +32925,7 @@ function pnClick(e){
   if (a === 'x') pnClose();
   else if (a === 'tab'){ PN.tab = v; pnDraw(); }
   else if (a === 'per'){ PN.per = +v || 1; pnDraw(); }
+  else if (a === 'sec'){ PN.sec = PN.sec === v ? '' : v; pnDraw(); }
   else if (a === 'go'){ PN.sel = v; PN.tab = 'oku'; pnDraw(); if (window.innerWidth >= 900){ var s = $('.pn-oku', this); if (s) s.scrollIntoView(); } }
   else if (a === 'hat') pnRemind();
   else if (a === 'pub') pnPublish(v);
@@ -35309,12 +35332,18 @@ function hqLoadRemote(force){
 function hqDevs(){
   var stores = [];
   BG.list.forEach(function(it){
-    var d, r, pk = {}, reps, id, t, i, a;
+    var d, r, pk = {}, reps, id, t, i, a, h, ro = [], gone, out = {};
     if (!it.k) return;
     d = PN.d[it.s]; r = HQ.rem[it.s];
-    if (d && d.pk) for (id in d.pk) if (d.pk.hasOwnProperty(id)) pk[id] = d.pk[id];
+    try { ro = yoRoster({ id:it.s }); } catch(e){}
+    gone = pnGone(d, ro);
+    if (d && d.pk) for (id in d.pk) if (d.pk.hasOwnProperty(id)){
+      h = d.pk[id] && d.pk[id].h;
+      if (h && typeof h.n === 'string' && gone(h.n, PN_R[h.r] ? h.r : 'p')) out[id] = 1;      /* ayrılan kişinin telefonu */
+      else pk[id] = d.pk[id];
+    }
     reps = r && r.reps ? r.reps : {};
-    for (id in reps) if (reps.hasOwnProperty(id) && !pk[id]){                  /* kullanım kaydı henüz yüklenmedi: cihazı raporun kendisinden kur */
+    for (id in reps) if (reps.hasOwnProperty(id) && !pk[id] && !out[id]){                  /* kullanım kaydı henüz yüklenmedi: cihazı raporun kendisinden kur */
       t = 0; a = reps[id]; for (i = 0; i < a.length; i++) if (a[i].t > t) t = a[i].t;
       pk[id] = { h:{ n:'Cihaz ' + id.slice(-4), r:'p', t:t }, u:{} };
     }
@@ -35389,6 +35418,7 @@ function hqHowHTML(){
     + '<li><b>Taşma / üst üste binme:</b> telefonda ekrandaki yazılar boştayken taranır; yazı kutusundan çıkıyor, kırpılıyor ya da başka yazının üstüne biniyorsa aynı yerde iki kez görülünce kaydedilir.</li>'
     + '<li><b>Bu sürümde yeni:</b> sorun ilk kez en yeni sürümde görüldüyse. İlk yayında (Sürüm 42) hiçbir şey «yeni» sayılmaz; çünkü öncesini bilmiyoruz.</li>'
     + '<li>Gönderilen: hata iletisi, ekran adı, sürüm ve taşan yazının ilk kelimeleri (rakamlar # olur; adres ve anahtarlar atılır). Telefon başına günde en çok 2 küçük kayıt; bildirim gitmez. Yedi günden eski kayıtlar silinir.</li>'
+    + '<li>Silinen ya da girişi kapatılan kişilerin telefonları sayılmaz. «Şimdi tara» yalnız bu telefonu tarar.</li>'
     + '<li>Yalnız uygulama açıkken ve o ekran görünürken çalışır; kimsenin açmadığı ekranı göremez. Nedenini söylemez, düzeltmez: «Raporu kopyala» ile Claude\'a yapıştırırsın.</li>'
     + '<li>Kapatmak için uygulamanın adresinin sonuna <b class="hq-nb">?bekci=0</b> eklenir.</li></ul></details>';
 }
