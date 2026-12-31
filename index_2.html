@@ -20067,8 +20067,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 144;
-var FUN_VER = 65;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 145;
+var FUN_VER = 66;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -21871,6 +21871,7 @@ function lgDevKeys(dv){ var r = [], k; if (dv && typeof dv === 'object') for (k 
 function lgDevOrder(dv){                                                      /* sunucu saatine göre; eşitlikte kimliğe göre */
   return lgDevKeys(dv).sort(function(a, b){ return dv[a].t !== dv[b].t ? dv[a].t - dv[b].t : (a < b ? -1 : 1); });
 }
+function lgBlocked(p){ return !!p && p.cs === 1; }                             /* eşleşmesi silindi: «Yeniden izin ver»e kadar giremez */
 function lgPersonOk(p){ return !!p && typeof p === 'object' && typeof p.n === 'string' && typeof p.f === 'string' && /^[myp]$/.test(p.r); }
 function lgHttp(st){ return st === 0 ? 'net' : (st === 401 || st === 403 ? 'rules' : 'http'); }
 function lgOnce(fn){ var done = false; return function(){ if (done) return; done = true; fn.apply(null, arguments); }; }
@@ -21996,10 +21997,19 @@ function lgReload(q){
 function lgKick(why){
   var pid = LG.sess ? LG.sess.p : '';
   try { stopNet(); } catch(e){}
-  lgWipe();
-  if (pid && (why === 'removed' || why === 'reset')) lgPairDel(pid);           /* kayıt ya da eşleşme silindi: bu telefondaki eşleşme de biter */
-  LS.set('gk_lgn', why);
-  lgReload(LG.sess && LG.sess.s ? '?s=' + LG.sess.s : (ikonOf() ? '?s=' + ikonOf().slug : ''));
+  var q = LG.sess && LG.sess.s ? '?s=' + LG.sess.s : (ikonOf() ? '?s=' + ikonOf().slug : ''), over = false;
+  if (LG.kick) return;
+  LG.kick = 1;
+  function fin(){
+    if (over) return;
+    over = true;
+    lgWipe();
+    if (pid && (why === 'removed' || why === 'reset')) lgPairDel(pid);         /* kayıt ya da eşleşme silindi: bu telefondaki eşleşme de biter */
+    LS.set('gk_lgn', why);
+    lgReload(q);
+  }
+  setTimeout(fin, 6500);                                                      /* ağ takılırsa da çıkış yapılır */
+  try { pushOff(fin); } catch(e){ fin(); }                                    /* çıkarılan telefona şube bildirimi gitmesin */
 }
 function lgNeed(){                                                            /* kapı gerekli mi? */
   if (PRV || !lgOn() || LG.sess) return false;                                /* önizleme: kapı yok */
@@ -22059,9 +22069,10 @@ function lgSetIdent(){                                                        /*
 var LG_MSG = {
   phone: ['bad', 'Telefon numarası anlaşılmadı', 'Başında 0 ile 11 hane yaz. Örnek: 0532 123 45 67'],
   nolist: ['bad', 'Bu numara listede yok', 'Numarayı kontrol et. Doğruysa müdürüne söyle, seni listeye eklesin.'],
-  bound: ['warn', 'Bu numara başka telefona bağlı', 'Telefonunu değiştirdiysen müdürüne söyle. Eşleşmeyi silince bu telefondan istek gönderebilirsin.'],
-  full: ['warn', 'Bu numara iki telefona bağlı', 'Yeni telefondan girmek için müdürüne (müdürsen Bölge\'ye) söyle. Eşleşmeyi silince bu telefondan istek gönderebilirsin.'],
+  bound: ['warn', 'Bu numara başka telefona bağlı', 'Telefonunu değiştirdiysen müdürüne söyle. Eşleşme silinip yeniden izin verilince bu telefondan istek gönderebilirsin.'],
+  full: ['warn', 'Bu numara iki telefona bağlı', 'Yeni telefondan girmek için müdürüne (müdürsen Bölge\'ye) söyle. Eşleşme silinip yeniden izin verilince bu telefondan istek gönderebilirsin.'],
   rej: ['bad', 'İstek reddedildi', 'Onaylayan bu isteği kabul etmedi. Girmek istiyorsan ona haber ver, sonra yeni istek gönder.'],
+  blk: ['bad', 'Girişin kapatıldı', 'Yeniden izin verilmeden giremezsin. Müdürüne (müdürsen Bölge\'ye) söyle.'],
   gone: ['bad', 'Kayıt bulunamadı', 'Numaran listeden çıkarılmış olabilir. Müdürüne söyle.'],
   prep: ['warn', 'Giriş hazırlanıyor', 'Bu numara için giriş henüz hazır değil. Müdürüne söyle; uygulamasını bir kez açsın, sonra tekrar dene.'],
   crypto: ['warn', 'Bu tarayıcı güvenli girişi desteklemiyor', 'Telefonunun tarayıcısını ya da sistemini güncelle, sonra tekrar dene.'],
@@ -22071,7 +22082,7 @@ var LG_MSG = {
 };
 var LG_NOTE = {
   removed: 'Girişin kapatıldı. Hâlâ çalışıyorsan müdürüne söyle.',
-  reset: 'Bu telefonun eşleşmesi silindi. Giriş isteği gönder; onaylanınca yeniden girersin.',
+  reset: 'Bu telefonun eşleşmesi silindi. Yeniden girmek için müdüründen (müdürsen Bölge\'den) izin iste.',
   need: 'Bu şube artık giriş onayı istiyor. Telefon numaranı yazıp onay iste.',
   out: 'Çıkış yaptın. Tekrar girmek için telefon numaranı yaz; müdürüne onay gider.',
   outm: 'Çıkış yaptın. Tekrar girmek için telefon numaranı yaz; Bölge\'ye onay gider.'
@@ -22086,7 +22097,7 @@ function lgWaitSub(rq){
 }
 function lgWaitHint(rq){
   if (rq.w === 'b') return 'Bölge müdürü telefonu yanında değilse ona haber ver. Süre dolarsa «Tekrar iste»ye dokun.';
-  if (rq.w === 's') return 'Diğer telefonun yanında değilse Bölge\'ye haber ver; eşleşmeyi silince bu telefondan istek gönderebilirsin.';
+  if (rq.w === 's') return 'Diğer telefonun yanında değilse Bölge\'ye haber ver; eşleşme silinip yeniden izin verilince bu telefondan istek gönderebilirsin.';
   return 'Müdürün telefonu yanında değilse ona haber ver. Süre dolarsa «Tekrar iste»ye dokun.';
 }
 function lgNoReply(rq){
@@ -22320,7 +22331,7 @@ function lgAnswer(rq, v){                                                     /*
   if (!a || a.i !== rq.i || rq.ans || rq.st === 'end') return;
   if (typeof a.no === 'string'){
     rq.ans = 1;
-    lgEnd(rq, a.no === 'full' ? lgFullKind(rq.r) : (a.no === 'rej' ? 'rej' : 'gone'));
+    lgEnd(rq, a.no === 'full' ? lgFullKind(rq.r) : (a.no === 'rej' || a.no === 'blk' ? a.no : 'gone'));
     return;
   }
   if (typeof a.e !== 'string' || typeof a.v !== 'string' || typeof a.c !== 'string') return;
@@ -22382,6 +22393,7 @@ function lgClaim(rq, k, s){                                                   /*
     if (LGD.rq !== rq || rq.st === 'end') return;
     if (st !== 200){ lgEnd(rq, lgHttp(st), st === 0 ? 0 : st); return; }
     if (!lgPersonOk(p) || p.f !== f || lgPid(p.f) !== pid){ lgEnd(rq, 'nolist'); return; }
+    if (lgBlocked(p)){ lgEnd(rq, 'blk'); return; }
     lim = LG_LIM[p.r] || 1; have = lgDevKeys(p.dv); isNew = have.indexOf(dev) < 0;
     if (isNew && have.length >= lim){ lgEnd(rq, lgFullKind(p.r)); return; }
     if (!isNew){ lgDone(rq, k, s, p); return; }                               /* aynı telefon: kayıt zaten bu cihazı içeriyor */
@@ -22437,12 +22449,13 @@ function lgSetHTML(){
   if (!s) return '';
   h += '<span class="shl">Giriş</span><div class="shro idrow"><b>' + esc(titleTR(s.n)) + '</b><span class="lgrole">' + esc(LG_ROLE[s.r]) + '</span></div>';
   if (s.r === 'm') h += '<button class="shb" type="button" data-act="kisi">Kişiler</button><p class="shs sm">Yardımcı ve iletişim danışmanı ekle, link gönder, eşleşmeyi sil. Giriş isteklerini bu telefondan onaylarsın.</p>';
-  h += '<p class="shs sm">Bu telefon sana bağlı. Telefonunu değiştirirsen ' + (s.r === 'm' ? 'Bölge\'ye' : 'müdürüne') + ' söyle; eşleşmeyi silince yeni telefondan giriş isteği gönderirsin.' + (s.r === 'm' ? ' İkinci telefonunu bağlamak için o telefondan istek gönder; onayı bu telefondan verirsin.' : '') + '</p>';
+  h += '<p class="shs sm">Bu telefon sana bağlı. Telefonunu değiştirirsen ' + (s.r === 'm' ? 'Bölge\'ye' : 'müdürüne') + ' söyle; eşleşmeyi silip yeniden izin verince yeni telefondan giriş isteği gönderirsin.' + (s.r === 'm' ? ' İkinci telefonunu bağlamak için o telefondan istek gönder; onayı bu telefondan verirsin.' : '') + '</p>';
   return h;
 }
 function lgBoot(){
   if (!lgOn()) return;
   if (LG.sess){ lgCheck(true); return; }
+  if (PF.push && /^(removed|reset)$/.test(LS.get('gk_lgn') || '')) pushOff(null);   /* eski sürümde çıkarılmış telefonda kalan bildirim kaydı */
   if (lgNeed()){ lgDoorShow(); return; }
   if (E.cfg) lgFlag();
 }
@@ -22592,6 +22605,7 @@ function apvDecide(o, pid, v){                                                /*
       self = true;
     }
   }
+  if (lgBlocked(p)) return { act:'blk' };
   if (isNew && dv.length >= lim) return { act:'full' };
   kind = !dv.length ? 'first' : (isNew ? 'second' : 'same');
   return { act:'show', kind:kind, quiet:BG.on ? !(p.r === 'm' && kind !== 'second') : false, self:self };
@@ -22604,7 +22618,7 @@ function apvJudge(pid, o, raw, t){
     if (v === undefined){ delete APV.it[pid]; return; }                       /* ağ hatası: sonraki turda yeniden denenir */
     if (!v){ cur.d = { act:'skip' }; return; }                                /* bu uygulamanın işi değil */
     cur.v = v; cur.d = apvDecide(o, pid, v);
-    if (cur.d.act === 'full') apvAuto(cur, 'full');
+    if (cur.d.act === 'full' || cur.d.act === 'blk') apvAuto(cur, cur.d.act);
     apvRender();
   });
 }
@@ -22660,6 +22674,7 @@ function apvAct(pid, yes){
       d2 = apvDecide(cur.o, pid, v2);
       if (d2.act !== 'show'){
         if (d2.act === 'full'){ apvAuto(cur, 'full'); apvFinish(cur, false, 'Cihaz sınırı dolu; istek reddedildi.'); }
+        else if (d2.act === 'blk'){ apvAuto(cur, 'blk'); apvFinish(cur, false, 'Girişi kapalı; istek reddedildi. Kişiler\'den «Yeniden izin ver».'); }
         else apvFinish(cur, false, 'Bu istek artık onaylanamaz.');
         return;
       }
@@ -23003,7 +23018,7 @@ function ksRow(it){
   inner = '<span class="ksav' + (p.r === 'm' ? ' m' : '') + (pd ? ' ph' : '') + '" aria-hidden="true">' + (pd ? phImg(pd) : esc(ksIni(p.n))) + '</span><span class="kstx"><b>' + esc(titleTR(p.n)) + '</b><span>' + sub.join(' · ') + '</span>' + hint + '</span>';
   return '<div class="ksr' + (on ? ' on' : '') + '">'
     + (may ? '<button type="button" class="ksmain" data-ks="opt" data-k="' + hh(it.k) + '" data-p="' + hh(it.pid) + '">' + inner + '</button>' : '<div class="ksmain ro">' + inner + '</div>')
-    + (on ? '<span class="ksok good">Eşleşti</span>' : (may ? '<button type="button" class="ksb" data-ks="send" data-k="' + hh(it.k) + '" data-p="' + hh(it.pid) + '">Link gönder</button>' : ''))
+    + (on ? '<span class="ksok good">Eşleşti</span>' : (lgBlocked(p) ? '<span class="ksok">Kapalı</span>' : (may ? '<button type="button" class="ksb" data-ks="send" data-k="' + hh(it.k) + '" data-p="' + hh(it.pid) + '">Link gönder</button>' : '')))
     + '</div>';
 }
 function ksHTML(){
@@ -23186,24 +23201,29 @@ function ksSendFor(it){
 
 /* ----- kişi seçenekleri ----- */
 function ksUnpairText(it){
-  return 'Telefonu değişti ya da kayboldu. Eski telefon çıkış yapar. Kişi yeni telefonundan giriş isteği gönderir; ' + (it.p.r === 'm' || !BG.on ? 'sen onaylarsın.' : 'müdürü onaylar (sen de onaylayabilirsin).');
+  return 'Telefon çıkış yapar ve sen yeniden izin verene kadar giremez. Telefon değiştiyse sildikten sonra «Yeniden izin ver»e dokun.';
 }
 function ksOptHTML(b){
   var it = ksFind(b.k, b.pid), p, dv, h, i;
   if (!it){ return ksSubHead('Kişi bulunamadı', '') + '<button class="shb g ksw1" type="button" data-ks="sclose">Kapat</button>'; }
   p = it.p; dv = lgDevKeys(p.dv).length;
   h = ksSubHead(titleTR(p.n), (BG.on ? it.sn + ' · ' : '') + KS_ROL[p.r] + ' · ' + lgPhoneShow(p.f));
+  if (lgBlocked(p)){
+    h += '<button class="shb ksw1" type="button" data-ks="allow">Yeniden izin ver</button>';
+    h += '<p class="shs sm">Girişi kapalı. İzin vermeden bu kişi giremez.</p>';
+  } else {
   h += '<button class="shb ksw1" type="button" data-ks="sendl">Link gönder</button>';
   h += '<p class="shs sm">' + (dv ? 'Giriş linkini yeniden gönderir. Bu kişi eşleşmiş; çıkış yaptıysa kendi telefonundan yeniden istek gönderir.' : 'Giriş linkini gönderir. Kişi numarasını yazar; onay bildirimi ' + (p.r === 'm' ? 'Bölge\'ye' : (BG.on ? it.sn + ' müdürüne' : 'sana')) + ' gider.') + '</p>';
   h += '<button class="shb g ksw1" type="button" data-ks="unpair">Eşleşmeyi sil</button>';
   h += '<p class="shs sm">' + esc(ksUnpairText(it)) + '</p>';
+  }
   if (BG.on){
     h += '<span class="shl" style="margin-top:14px">Görevi</span><div class="kschips ksrole" role="group" aria-label="Görevi">';
     for (i = 0; i < KS_ROLK.length; i++) h += '<button type="button" class="kschip' + (p.r === KS_ROLK[i] ? ' on' : '') + '" data-ks="role" data-v="' + KS_ROLK[i] + '" aria-pressed="' + (p.r === KS_ROLK[i]) + '">' + KS_ROLS[KS_ROLK[i]] + '</button>';
     h += '</div>';
   }
   h += '<button class="shb g r ksw1" type="button" data-ks="del" style="margin-top:14px">Kişiyi sil</button>';
-  h += '<p class="shs sm">İşten ayrıldı. Hemen çıkış yapar, bir daha giremez.</p>';
+  h += '<p class="shs sm">İşten ayrıldı. Uygulamayı açtığında çıkış yapar, bir daha giremez.</p>';
   h += '<div class="shmsg" id="ksMsg" role="status" aria-live="polite"></div>';
   h += '<button class="shb g ksw1" type="button" data-ks="sclose">Vazgeç</button>';
   return h;
@@ -23223,11 +23243,20 @@ function ksDelete(it){
 function ksUnpair(it){                                                        /* cihazları boşalt + numara «bağlı değil»: kişi yeni telefondan istek gönderebilir */
   var p = it.p, fns;
   if (!ksMay(p)) return;
-  fns = [ksPut(lgSt(it.k, '/p/' + it.pid + '/dv'), null), ksPut(lgUrl('/n/' + lgPh(p.f)), { b:0, t:Date.now() })];
+  fns = [ksPut(lgSt(it.k, '/p/' + it.pid + '/cs'), 1), ksPut(lgSt(it.k, '/p/' + it.pid + '/dv'), null), ksPut(lgUrl('/n/' + lgPh(p.f)), { b:0, t:Date.now() })];
   ksSeq(fns, function(ok, st){
     if (!ok){ ksMsgSet(ksWhyText(st), false); ksFail(st); return; }
-    p.dv = null;
+    p.dv = null; p.cs = 1;
     ksSubClose(); ksRefresh(true);
+  });
+}
+function ksAllow(it){                                                         /* yeniden izin: kişi giriş isteği gönderebilir */
+  var p = it.p;
+  if (!ksMay(p)) return;
+  ksSeq([ksPut(lgSt(it.k, '/p/' + it.pid + '/cs'), null)], function(ok, st){
+    if (!ok){ ksMsgSet(ksWhyText(st), false); ksFail(st); return; }
+    delete p.cs;
+    ksSubRender(); ksRender(); ksMsgSet('İzin verildi. «Link gönder» ile haber ver.', true);
   });
 }
 function ksSetRole(it, r){
@@ -23525,6 +23554,7 @@ function ksClick(e){
   else if (a === 'send'){ it = ksFind(k, pid); if (it) ksSendFor(it); }
   else if (a === 'sendl'){ it = KS.sub && ksFind(KS.sub.k, KS.sub.pid); if (it) ksSendFor(it); }
   else if (a === 'unpair'){ it = KS.sub && ksFind(KS.sub.k, KS.sub.pid); if (it && ksArm('unpair', b, 'Eşleşmeyi sil')) ksUnpair(it); }
+  else if (a === 'allow'){ it = KS.sub && ksFind(KS.sub.k, KS.sub.pid); if (it) ksAllow(it); }
   else if (a === 'del'){ it = KS.sub && ksFind(KS.sub.k, KS.sub.pid); if (it && ksArm('del', b, 'Kişiyi sil')) ksDelete(it); }
   else if (a === 'role'){ it = KS.sub && ksFind(KS.sub.k, KS.sub.pid); if (it) ksSetRole(it, b.getAttribute('data-v')); }
   else if (a === 'arole'){ if (KS.sub && KS.sub.t === 'add'){ p = b.getAttribute('data-v'); if (ksMayRole(p)){ KS.sub.r = p; ksSubRender(); } } }
