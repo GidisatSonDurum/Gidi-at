@@ -3561,6 +3561,7 @@ html[data-theme="light"] .eal button{border-color:var(--line2);background:#fff}
 .pn-pb{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
 .pn-h,.pn-e{margin:8px 2px;font-size:calc(12.5px*var(--fz,1));color:var(--ink2);line-height:1.4}
 .pn-warn{margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,185,56,.45);background:rgba(255,185,56,.12);color:var(--ink);font-size:calc(13px*var(--fz,1))}
+.dn-n b{font-size:inherit}
 .pn-bar{display:block;width:100%;margin:0 0 6px;padding:5px 0;border:0;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
 .pn-bar>div{flex-wrap:wrap;font-size:calc(14px*var(--fz,1))}
 .pn-bar>div b,.pn-bar>div span{font-size:inherit;line-height:1.35}
@@ -20072,8 +20073,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 146;
-var FUN_VER = 67;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 147;
+var FUN_VER = 68;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -34863,6 +34864,7 @@ function hqUnpack(m) {
   try { j = JSON.parse(m.slice(5)); } catch (e) { return null; }
   if (!j || typeof j !== 'object' || typeof j.b !== 'number' || !isFinite(j.b)) return null;
   out = { b: j.b, e: [], l: [] };
+  if (typeof j.a === 'number') out.a = j.a;
   a = hqList(j.e);
   for (i = 0; i < a.length && out.e.length < 10; i++) {
     x = a[i];
@@ -34944,7 +34946,7 @@ var HQ_TYU = { clip:'Yazı kırpılıyor', spill:'Yazı kutudan taşıyor', self
 var HQ_STATE = /^(good|bad|mid|warn|ok|on|open|me|ro|stg|r\d|x\d|cu|fxm|fxmw|has|done|hot|dim|lock|sel|act|cur|first|last|show|hide|anim|tmp|new|old|big|sm|nb|zero|neg|pos|up|dn|hi|lo|k\d|g\d|n\d|i\d)$/;
 var HQ = { off:false, soff:false, st:null, gen:0, t0:Date.now(), touch:Date.now(), dirty:true, lastScan:0, lastMs:0, nScan:0, gap:40000, per:{}, busy:false, fail:0, slow:0,
            lastFind:0, sending:false, lastSend:0, sfail:0, saveT:0, pz:{ day:'', he:-1, hl:-1 },
-           rem:{}, remAt:0, remBusy:false, remT0:0, msg:'', ta:'' };
+           rem:{}, remAt:0, remBusy:false, remT0:0, msg:'', ta:'', ask:0, askT:0, answering:false };
 
 /* ----- yerel kayıt (cihazda; 7 günden eski silinir) ----- */
 function hqLoadSt(){
@@ -34959,7 +34961,7 @@ function hqSave(){ clearTimeout(HQ.saveT); HQ.saveT = 0; if (HQ.st) jset(HQ_KEY,
 function hqSaveSoon(){ if (!HQ.saveT) HQ.saveT = setTimeout(hqSave, 1500); }
 function hqDn(){                                                              /* bugünün sayaçları: hata sayısı, gönderilen rapor sayısı */
   var day = pkDay(), dn = HQ.st.dn;
-  if (dn.d !== day){ dn.d = day; dn.he = 0; dn.sent = 0; }
+  if (dn.d !== day){ dn.d = day; dn.he = 0; dn.sent = 0; dn.ans = 0; }
   return dn;
 }
 function hqTodayN(){ var a = HQ.st.l, day = pkDay(), n = 0, i; for (i = 0; i < a.length; i++) if (pkDay(a[i].t) === day) n++; return Math.min(n, 90000); }
@@ -35261,10 +35263,45 @@ function hqRun(sg, manual, done){
     if (done) done({ n:keep.length, ms:r.ms, f:keep, cut:r.cut });
   }, 1300);
 }
+/* 68. sürüm: Bölge «Şimdi tara» deyince her şubeye fb/zzscan<zaman> isteği bırakır. Telefon açıksa en geç 1 dk içinde, kapalıysa açılınca tarar ve yanıt gönderir. */
+function hqAskId(id){ var m = /^zzscan([0-9a-z]{6,12})$/.exec(String(id)); return m ? parseInt(m[1], 36) : 0; }
+function hqAskPoll(now){
+  if (HQ.off || !HQ.st || PRV || BG.on || document.hidden || !E.cfg || HQ.ask || now - HQ.t0 < 8000 || now - HQ.askT < 60000 || !pkWho()) return;
+  HQ.askT = now;
+  xhr('GET', base() + '/fb.json?orderBy=%22%24key%22&startAt=%22zzscan%22&endAt=%22zzscan~%22', null, function(st, j){
+    var id, t, best = 0, done = +jget('gk_hqans', 0) || 0;
+    if (st !== 200 || !j || typeof j !== 'object') return;
+    for (id in j) if (j.hasOwnProperty(id)){ t = hqAskId(id); if (t > best) best = t; }
+    if (best > done && Date.now() - best < HQ_KEEP_MS) HQ.ask = best;
+  });
+}
+function hqAnswer(req){
+  var who = pkWho(), dn, pk, o, id;
+  if (!who){ HQ.answering = false; return; }
+  dn = hqDn();
+  if ((dn.ans || 0) >= 5){ HQ.answering = false; HQ.ask = 0; jset('gk_hqans', req); return; }
+  pk = hqPack(HQ.st, FUN_BUILD, Date.now());
+  o = pk ? JSON.parse(pk.m.slice(5)) : { b:FUN_BUILD, e:[], l:[] };
+  o.a = req;
+  id = hqRepId(who.id, pkDay(), 9 - (dn.ans || 0));
+  xhr('PUT', base() + '/fb/' + id + '.json?print=silent', '{"t":{".sv":"timestamp"},"k":"s","m":' + JSON.stringify('⚙OTO ' + JSON.stringify(o)) + '}', function(st){
+    HQ.answering = false;
+    if (st >= 200 && st < 300){ if (pk) hqMarkSent(HQ.st, pk.keys); dn.ans = (dn.ans || 0) + 1; HQ.ask = 0; jset('gk_hqans', req); hqSave(); }
+    else if (++HQ.sfail >= 3) HQ.ask = 0;
+  });
+}
 function hqTick(){
-  var now = Date.now(), sg;
+  var now = Date.now(), sg, req;
   try { hqSendTick(now); } catch(e){}
+  try { hqAskPoll(now); } catch(e){}
   try {
+    if (HQ.ask){
+      req = HQ.ask;
+      if (HQ.answering || document.hidden || (!HQ.soff && !hqCan(now))) return;
+      HQ.answering = true;
+      if (HQ.soff) hqAnswer(req); else hqRun(hqSigNow(), true, function(){ hqAnswer(req); });
+      return;
+    }
     if (!hqCan(now) || now - HQ.t0 < 20000 || now - HQ.lastScan < HQ.gap) return;
     sg = hqSigNow();
     if (!HQ.dirty && HQ.per[sg] && now - HQ.per[sg] < 300000) return;
@@ -35316,6 +35353,7 @@ function hqLoadRemote(force){
       if (st === 200 && (j === null || typeof j === 'object')){
         o.ok = true;
         if (j) for (id in j) if (j.hasOwnProperty(id)){
+          if (hqAskId(id)){ if (hqAskId(id) < now - HQ_KEEP_MS) o.old.push(id); continue; }
           dev = hqRepDev(id); e = j[id];
           if (!dev || !e || typeof e !== 'object' || typeof e.t !== 'number') continue;
           if (e.t < now - HQ_KEEP_MS){ o.old.push(id); continue; }
@@ -35418,7 +35456,7 @@ function hqHowHTML(){
     + '<li><b>Taşma / üst üste binme:</b> telefonda ekrandaki yazılar boştayken taranır; yazı kutusundan çıkıyor, kırpılıyor ya da başka yazının üstüne biniyorsa aynı yerde iki kez görülünce kaydedilir.</li>'
     + '<li><b>Bu sürümde yeni:</b> sorun ilk kez en yeni sürümde görüldüyse. İlk yayında (Sürüm 42) hiçbir şey «yeni» sayılmaz; çünkü öncesini bilmiyoruz.</li>'
     + '<li>Gönderilen: hata iletisi, ekran adı, sürüm ve taşan yazının ilk kelimeleri (rakamlar # olur; adres ve anahtarlar atılır). Telefon başına günde en çok 2 küçük kayıt; bildirim gitmez. Yedi günden eski kayıtlar silinir.</li>'
-    + '<li>Silinen ya da girişi kapatılan kişilerin telefonları sayılmaz. «Şimdi tara» yalnız bu telefonu tarar.</li>'
+    + '<li>Silinen ya da girişi kapatılan kişilerin telefonları sayılmaz. «Şimdi tara» bütün telefonlara tarama isteği gönderir; kapalı telefon açılınca taranır.</li>'
     + '<li>Yalnız uygulama açıkken ve o ekran görünürken çalışır; kimsenin açmadığı ekranı göremez. Nedenini söylemez, düzeltmez: «Raporu kopyala» ile Claude\'a yapıştırırsın.</li>'
     + '<li>Kapatmak için uygulamanın adresinin sonuna <b class="hq-nb">?bekci=0</b> eklenir.</li></ul></details>';
 }
@@ -35446,10 +35484,34 @@ function hqHTML(){
     + '<button type="button" class="pn-btn" data-pn="hqscan"' + (HQ.busy ? ' disabled' : '') + '>' + (HQ.busy ? 'Taranıyor…' : 'Şimdi tara') + '</button>'
     + '<button type="button" class="pn-btn" data-pn="hqrf"' + (HQ.remBusy || PN.busy ? ' disabled' : '') + '>' + (HQ.remBusy || PN.busy ? 'Yenileniyor…' : 'Yenile') + '</button>'
     + '<button type="button" class="pn-btn" data-pn="hqclr">Günlüğü temizle</button></div>'
+    + hqAskLine()
     + '<p class="dn-m" id="hqMsg" role="status" aria-live="polite">' + esc(HQ.msg) + '</p>'
     + (HQ.ta ? '<textarea class="dn-ta" id="hqTa" readonly rows="7" aria-label="Kopyalanacak metin">' + esc(HQ.ta) + '</textarea>' : '')
     + hqHowHTML() + '</div></div>';
   return h;
+}
+function hqReqT(){ var t = +jget('gk_hqreq', 0) || 0; return Date.now() - t < HQ_KEEP_MS ? t : 0; }
+function hqAskAll(){                                                          /* bütün şubelere tarama isteği */
+  var t = Date.now(), list = BG.list.filter(function(x){ return x.k; }), left = list.length, ok = 0;
+  if (PRV || !left) return;
+  jset('gk_hqreq', t);
+  list.forEach(function(it){
+    xhr('PUT', bgUrl(it, '/fb/zzscan' + t.toString(36) + '.json?print=silent'), '{"t":{".sv":"timestamp"},"k":"s","m":"⚙TARA"}', function(st){
+      if (st >= 200 && st < 300) ok++;
+      if (--left) return;
+      if (ok < list.length){ HQ.msg = 'İstek ' + ok + ' / ' + list.length + ' şubeye gitti. İnterneti kontrol edip yeniden deneyin.'; hqDraw(); }
+      [20000, 75000, 150000].forEach(function(ms){ setTimeout(function(){ var ov = $('#pnov'); if (ov && !ov.hidden) hqLoadRemote(true); }, ms); });
+    });
+  });
+}
+function hqAskLine(){                                                         /* kaç telefon yanıt verdi */
+  var t = hqReqT(), devs, ans = {}, s, id, n = 0, i, d;
+  if (!t) return '';
+  for (s in HQ.rem) for (id in HQ.rem[s].reps) if (HQ.rem[s].reps[id].some(function(r){ return r.z && r.z.a === t; })) ans[id] = 1;
+  devs = hqDevs();
+  for (i = 0; i < devs.length; i++) if (ans[devs[i].id]) n++;
+  d = new Date(t);
+  return '<p class="dn-n"><b>Tarama isteği ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ' · ' + n + ' / ' + devs.length + ' telefon yanıt verdi.</b> Açık olan telefon 1–2 dakikada, kapalı olan uygulamayı açınca yanıtlar. Her telefonda o an açık olan ekran taranır.</p>';
 }
 function hqDraw(){ var ov = $('#pnov'); if (ov && !ov.hidden) pnDraw(); }
 function hqReportText(){
@@ -35473,6 +35535,7 @@ function hqClick(a){
   else if (a === 'hqscan'){
     if (HQ.busy || HQ.off || !HQ.st) return;
     HQ.msg = ''; HQ.ta = ''; sg = hqSigNow();
+    hqAskAll();
     hqRun(sg, true, function(r){
       HQ.msg = !r ? 'Tarama yapılamadı.' : (r.skip ? 'Ekran değişti; tekrar dene.' : (r.n ? 'Tarandı: ' + r.n + ' sorun kaydedildi.' : 'Tarandı: sorun yok (' + r.ms + ' ms).' + (r.cut ? ' Süre doldu; ekranın bir kısmına bakılamadı.' : '')));
       pnDraw(); dnDot();
