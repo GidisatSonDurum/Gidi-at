@@ -7896,7 +7896,8 @@ function calcP(p){ return calc(E.vals[p] || {}); }
 function calcStore(){
   var s = {}, p;
   NEEDK.forEach(function(k){ s[k] = 0; });
-  for (p = 0; p < NP; p++){ var c = calcP(p); NEEDK.forEach(function(k){ s[k] += c[k]; }); }
+  s.sw = 0;
+  for (p = 0; p < NP; p++){ var c = calcP(p); NEEDK.forEach(function(k){ s[k] += c[k]; }); s.sw += c.sw; }
   s.aksesuar = Math.round(s.aksesuar * 100) / 100;
   return s;
 }
@@ -7953,7 +7954,7 @@ function gInfoOpen(){                                                         /*
     + '<li><b>Yeşil kutu</b> Bugün gereken adet girildi.</li>'
     + '<li><b>Ay sonu</b> Seçilince kutularda, ay sonuna kadar kalan adet görünür.</li>'
     + '<li><b>Altın çizgili kutular</b> Toplamları gösterir.</li>'
-    + '<li><b>SW kutusu</b> SWITCH satışı buradan girilmez; kutuda yalnızca gereken adet görünür.</li>'
+    + '<li><b>SW kutusu</b> «Switch&amp;Data» alanına girilen adetleri sayar.</li>'
     + '<li><b>Girişler</b> Her gün sıfırdan başlar.</li></ul>'
     + '<button type="button" class="mk-ok2" data-mk="x">Tamam</button></div>';
   document.body.appendChild(d);
@@ -8037,7 +8038,7 @@ function buildGrid(h){
 }
 function refreshGrid(h, cs, p, m, dg, o, aksN){
   NEEDK.forEach(function(k){ updTile(h.tiles[k], k, cs[k], needOf(p, k), m[k].nt, dg[k], k === 'aksesuar' ? aksN : null); });
-  if (h.sw && m.sw && dg.sw) updTile(h.sw, 'sw', 0, needOf(p, 'sw') || 0, m.sw.nt, dg.sw, null, true);
+  if (h.sw && m.sw && dg.sw) updTile(h.sw, 'sw', cs.sw || 0, needOf(p, 'sw') || 0, m.sw.nt, dg.sw, null);   /* 71. sürüm: Switch&Data girişi SW kutusuna sayılır */
   updPP(h.pp.post, o.post || 0); updPP(h.pp.prep, o.prep || 0);
   updTwo(h.two, o.tfs || 0, o.sol || 0);
 }
@@ -13236,9 +13237,10 @@ function bgPeople(s){
 function bgTotals(list){
   var s = {}, o = { post:0, prep:0, tfs:0, sol:0 }, an = 0;
   NEEDK.forEach(function(k){ s[k] = 0; });
+  s.sw = 0;
   list.forEach(function(q){
     var c = calc(q.vals);
-    NEEDK.forEach(function(k){ s[k] += c[k]; });
+    NEEDK.forEach(function(k){ s[k] += c[k]; }); s.sw += c.sw;
     o.post += q.vals.post || 0; o.prep += q.vals.prep || 0; o.tfs += q.vals.tfs || 0; o.sol += q.vals.sol || 0; an += q.vals.aksadet || 0;
   });
   s.aksesuar = Math.round(s.aksesuar * 100) / 100;
@@ -20103,8 +20105,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 149;
-var FUN_VER = 70;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 150;
+var FUN_VER = 71;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
