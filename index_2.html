@@ -5233,6 +5233,7 @@ html.pnl #main,html.pnl #sidew,html.pnl #segrow,html.pnl #esegrow{visibility:hid
 #pnseg[hidden]{display:none}
 .pnw{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;max-width:100%}
 .pnw .seg{flex:none;max-width:100%}
+@media (max-width:359px){ .pnw .seg button{padding:5px 6px;letter-spacing:-.2px;font-size:calc(11.5px*var(--fz,1))} .pnw .seg .hb-sdot{width:6px;height:6px;margin-left:3px} }
 .seg button .hb-sdot{display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#FF5C7A;vertical-align:middle}
 body.kpm #pnseg{padding-top:0;padding-bottom:3px;background:rgba(var(--bgRgb),.96)}
 body.kpm #pnseg .seg{padding:2px;border-radius:11px}
@@ -5296,6 +5297,14 @@ html[data-theme="light"] .sn-o.ok{border-color:rgba(10,128,86,.5);background:rgb
 .sn-tl h4{margin:0 0 4px;font-size:calc(14px*var(--fz,1));font-weight:850;line-height:1.3;color:var(--ink)}
 .sn-tl p{margin:0 0 8px;font-size:calc(12.5px*var(--fz,1));line-height:1.4;color:var(--ink2);overflow-wrap:anywhere}
 .sn-tl .sn-b{margin:2px 0 6px}
+.sn-pk{margin:0 0 8px;border-radius:14px;border:1px solid var(--line2);background:var(--card)}
+.sn-pk.on{border-color:var(--cy)}
+.sn-pkb{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 12px;border:0;background:none;color:var(--ink);font:inherit;font-size:calc(14px*var(--fz,1));font-weight:750;line-height:1.35;text-align:left;cursor:pointer}
+.sn-bx{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;border:2px solid var(--line2);font-size:15px;font-weight:900}
+.sn-pk.on .sn-bx{background:var(--cy);border-color:var(--cy);color:#041018}
+.sn-pkt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.sn-pks{margin:0;padding:0 12px 10px 46px;font-size:calc(12px*var(--fz,1));line-height:1.4;color:var(--ink2);overflow-wrap:anywhere}
+.sn-pk textarea{display:block;box-sizing:border-box;width:calc(100% - 24px);margin:0 12px 10px}
 .sn-ta{min-height:96px}
 /* kişi seç */
 .sn-h{margin:0 2px 8px;font-size:calc(14px*var(--fz,1));font-weight:850;color:var(--ink)}
@@ -5413,6 +5422,16 @@ html[data-theme="light"] .dn-ok{border-color:rgba(10,128,86,.4);background:rgba(
 .dn-how[open] summary::after{content:"▴"}
 .dn-how ul{margin:0 0 10px;padding-left:18px;font-size:calc(12.5px*var(--fz,1));line-height:1.45;color:var(--ink2)}
 .dn-how li{margin:0 0 6px;overflow-wrap:anywhere}
+.dn-yol{margin:0 0 8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-size:calc(12.5px*var(--fz,1));line-height:1.45;color:var(--ink2)}
+.dn-yol b{color:var(--ink)}
+.dn-yol ol{margin:4px 0 0;padding-left:18px}
+.dn-yb{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin-top:8px;border:1px solid var(--line2);border-radius:12px;background:var(--fill);color:var(--ink);font:inherit;font-size:calc(13px*var(--fz,1));font-weight:800;cursor:pointer}
+.dn-g{margin-top:6px;font-size:calc(13px*var(--fz,1));line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.dn-g h5{margin:10px 0 2px;font-size:calc(11.5px*var(--fz,1));font-weight:850;color:var(--cy)}
+.dn-g p{margin:0}
+.dn-g ul{margin:0;padding-left:18px}
+.dn-g li{margin:0 0 3px}
+.dn-g .dn-sor{padding:8px 10px;border-radius:10px;background:var(--fill);font-weight:750}
 @media (min-width:900px){
   .dn-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:18px}
 }
@@ -17425,18 +17444,19 @@ function hubLoad(tid, k){
       L.ls = id.join(',');
       L.got = true;
       if (hubShown(tid, k)) hubMark(tid, k);
-      if (plIs(k) && (hubShown(tid, k) || (k === 'mf' && hubShown(tid, 'pf')))) plEnsure(t, k);
+      if (plIs(k) && (hubShown(tid, k) || (k === 'mf' && hubShown(tid, 'pf')))) plEnsure(hubPlT(t, k), k);
       if (k === 'mf' && hubShown(tid, 'pf')) hubRefresh();
     } else L.err = 'Yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.';
     hubDot(); hubRefresh();
   }, 60000);
 }
-function hubShown(tid, k){ var t = hubCur(); return HUB.open && HUB.page === 'sec' && HUB.sec === k && !!t && t.id === tid; }
+function hubShown(tid, k){ var t = hubCur(); return HUB.open && HUB.page === 'sec' && HUB.sec === k && !!t && (t.id === tid || hubAll(k)); }
 function hubEnsure(force){                                                     /* açık sayfanın verisi eskiyse (ya da hiç yoksa) yükle */
   var t = hubCur(), k = HUB.sec, s, L;
   if (HUB.open && HUB.page === 'fb'){ fbEnsure(false); return; }
   if (!HUB.open || HUB.page !== 'sec' || !t) return;
   s = hubSt(t.id);
+  if (hubAll(k)){ hubEnsureAll(k, force); if (k === 'pf') hubEnsureAll('mf', force); return; }
   if (k === 'vd'){ L = s.vd; if (force || !L.ok || (typeof L.pt === 'number' && L.pt !== L.t)) hubLoad(t.id, 'vd'); }
   else {
     L = s[k];
@@ -17446,6 +17466,15 @@ function hubEnsure(force){                                                     /
   }
 }
 
+function hubEnsureAll(k, force){
+  var t;
+  hubTargets().forEach(function(x){
+    var L = hubSt(x.id)[k];
+    if (force && plIs(k)){ L.plid = ''; L.plerr = ''; }
+    if (force || !L.items || (L.ks && L.ks !== L.ls)) hubLoad(x.id, k);
+  });
+  if (plIs(k)){ t = hubPlT(hubCur(), k); if (hubSt(t.id)[k].items) plEnsure(t, k); }
+}
 /* ----- çizelge görünümü (Excel'deki gibi: renkler, kenarlıklar, birleştirilmiş hücreler) ----- */
 function hubCellCss(o, z){
   var s = 'background:' + (o.g || '#ffffff') + ';color:' + (o.f || '#000000') + ';font-size:' + (Math.round(o.z * 4 / 3 * z * 10) / 10) + 'px;', b = o.dw + 'px solid ' + o.dc;
@@ -17586,28 +17615,67 @@ function yoSplit(t, id){
   for (k in r) if (r.hasOwnProperty(k) && !seen[k] && r[k] && typeof r[k].n === 'string') yes.push(r[k].n);   /* listede olmayan okuyan (müdür vb.) */
   return { yes:yes, no:no };
 }
+function yoSum(t, it){                                                           /* birleşik listede bütün şubelerin okuyanları (adın yanında şube) */
+  var yes = [], no = [], got = false;
+  if (!it.tids) return YO.d[t.id] ? yoSplit(t, it.id) : null;
+  it.tids.forEach(function(id){
+    var x = hubTgt(id), s;
+    if (!x || !YO.d[id]) return;
+    got = true; s = yoSplit(x, it.id);
+    s.yes.forEach(function(n){ yes.push(n + ' (' + x.name + ')'); }); s.no.forEach(function(n){ no.push(n + ' (' + x.name + ')'); });
+  });
+  return got ? { yes:yes, no:no } : null;
+}
 function yoLine(t, it){
   var s;
-  if (!yoCan() || !t || !YO.d[t.id]) return '';
-  s = yoSplit(t, it.id);
+  if (!yoCan() || !t) return '';
+  s = yoSum(t, it);
+  if (!s) return '';
   return '<button type="button" class="hb-yo" data-hb="yo" data-id="' + it.id + '">👁 ' + s.yes.length + ' okudu' + (s.no.length ? ' · ' + s.no.length + ' okumadı' : '') + '</button>';
 }
 function yoSheet(id){
   var t = hubCur(), it = hubItem(id), s;
   if (!t || !it) return;
-  s = yoSplit(t, id);
+  s = yoSum(t, it) || { yes:[], no:[] };
   hubSheetOpen('<div class="cxs-bg" data-hb="sx"></div><div class="cxs-p" role="document"><h3 class="hb-sh">Kim okudu?</h3><p class="cxs-h">«' + esc(hubPubTi(it)) + '»</p>'
     + '<div class="yo-g"><b>Okudu (' + s.yes.length + ')</b><p>' + (s.yes.length ? esc(s.yes.join(', ')) : 'Henüz kimse açmadı.') + '</p></div>'
     + '<div class="yo-g no"><b>Okumadı (' + s.no.length + ')</b><p>' + (s.no.length ? esc(s.no.join(', ')) : 'Herkes okudu ✓') + '</p></div>'
     + '<p class="hb-hint">Yayını açan kişi «okudu» sayılır. Excel listesindeki İletişim Danışmanlarına göre.</p>'
     + '<button type="button" class="cxs-b g" data-hb="sx"><span>Kapat</span></button></div>');
 }
+/* 72. sürüm: Bölge'de kampanya ve fiyat listesi şube şube gösterilmez; tek liste, yükleme ve kaldırma bütün şubelere */
+function hubAll(k){ return !!BG.on && (kmpIs(k) || plIs(k)) && hubTargets().length > 1; }
+function hubMerged(k){                                                          /* aynı kimlikli yayın bir kez: src = okunacak şube, tids = yayının bulunduğu şubeler */
+  var ts = hubTargets(), map = {}, out = [], got = true, any = false, err = '', i, j, L, it, m, id;
+  for (i = 0; i < ts.length; i++){
+    L = hubSt(ts[i].id)[k];
+    if (L.err) err = L.err;
+    if (!L.items){ got = false; continue; }
+    any = true;
+    for (j = 0; j < L.items.length; j++){
+      it = L.items[j]; m = map[it.id];
+      if (!m){ m = map[it.id] = {}; for (id in it) m[id] = it[id]; m.src = ts[i].id; m.tids = []; out.push(m); }
+      m.tids.push(ts[i].id);
+    }
+  }
+  out.sort(function(x, y){ return y.t - x.t || (x.id < y.id ? 1 : x.id > y.id ? -1 : 0); });
+  return { items:any ? out : null, got:got, err:err };
+}
+function hubSrc(it){ return (it && it.src && hubTgt(it.src)) || hubCur(); }
+function hubPlT(t, k){                                                           /* fiyat / maliyet listesi: en son yüklenen hangi şubedeyse oradan okunur */
+  var ts, i, L, best = t, bt = -1;
+  if (!hubAll(k)) return t;
+  ts = hubTargets();
+  for (i = 0; i < ts.length; i++){ L = hubSt(ts[i].id)[k]; if (L.items && L.items.length && L.items[0].t > bt){ bt = L.items[0].t; best = ts[i]; } }
+  return best;
+}
 function hubPubView(t, k){
-  var L = hubSt(t.id)[k], h = '', i, it, th, sn, nw, sd = !!HUB.sd, list = [], newP = false, newS = false, can = hubCanPub(k);
+  var all = hubAll(k), L = all ? hubMerged(k) : hubSt(t.id)[k], h = '', i, it, th, sn, nw, sd = !!HUB.sd, list = [], newP = false, newS = false, can = hubCanPub(k);
   if (!L.items) return L.err ? '<p class="hb-em er">' + esc(L.err) + '</p><button type="button" class="shb" data-hb="retry">Tekrar dene</button>' : '<p class="hb-em">Yükleniyor…</p>';
   sn = HUB.cmp[t.id + ':' + k];                                                /* sayfa açılırken görülmüş olanlar: bunlar dışındakiler «Yeni» */
   for (i = 0; i < L.items.length; i++){
     it = L.items[i];
+    if (all) sn = HUB.cmp[it.src + ':' + k];
     nw = sn instanceof Array ? sn.indexOf(it.id) < 0 : true;
     if (hubIsSd(it.id)){ if (nw) newS = true; } else if (nw) newP = true;
     if (hubIsSd(it.id) === sd) list.push(it);
@@ -17621,19 +17689,20 @@ function hubPubView(t, k){
   }
   for (i = 0; i < list.length; i++){
     it = list[i];
+    if (all) sn = HUB.cmp[it.src + ':' + k];
     nw = sn instanceof Array ? sn.indexOf(it.id) < 0 : true;
     th = it.at === 'i' ? (it.th ? '<img class="hb-pth" src="' + esc(it.th) + '" alt="">' : '<span class="hb-pth f">' + IC.cam + '</span>')
        : (it.a ? '<span class="hb-pth f">' + (/\.html$/i.test(it.an || '') ? IC.mail + '<em>Mail</em>' : IC.clip + '<em>' + esc(hubExt(it.an)) + '</em>') + '</span>' : '');
     h += '<div class="hb-pc' + (nw ? ' nw' : '') + '"><button type="button" class="hb-po" data-hb="pub" data-id="' + it.id + '">' + th
       + '<span class="hb-px"><b>' + esc(hubPubTi(it)) + '</b>' + (it.s ? '<span class="hb-pn">' + esc(it.s) + '</span>' : '') + '<i>' + (sd && i === 0 ? '<u class="cur">Güncel</u> ' : '') + (nw ? '<u>Yeni</u> ' : '') + esc(it.n) + ' · ' + esc(hubWhen(it.t)) + '</i></span></button>'
-      + (hubCanRm(it) ? '<button type="button" class="hb-rm" data-hb="rm" data-id="' + it.id + '" aria-label="' + (sd ? 'Son durumu kaldır: ' : 'Yayını kaldır: ') + esc(hubPubTi(it)) + '">' + IC.xx + '</button>' : '') + yoLine(t, it) + snuRow(t, it, k) + '</div>';
+      + (hubCanRm(it) ? '<button type="button" class="hb-rm" data-hb="rm" data-id="' + it.id + '" aria-label="' + (sd ? 'Son durumu kaldır: ' : 'Yayını kaldır: ') + esc(hubPubTi(it)) + '">' + IC.xx + '</button>' : '') + yoLine(t, it) + snuRow(hubSrc(it), it, k) + '</div>';
   }
-  yoFetch(t);
+  if (all) hubTargets().forEach(yoFetch); else yoFetch(t);
   if (sd) h += '<p class="hb-hint">Son ' + HB_SDKEEP + ' durum saklanır; eskileri kendiliğinden silinir.</p>';
   return h;
 }
 function hubItem(id){
-  var t = hubCur(), L = t ? hubSt(t.id)[HUB.sec] : null, i;
+  var t = hubCur(), L = !t ? null : hubAll(HUB.sec) && kmpIs(HUB.sec) ? hubMerged(HUB.sec) : hubSt(hubPlT(t, HUB.sec).id)[HUB.sec], i;
   if (L && L.items) for (i = 0; i < L.items.length; i++) if (L.items[i].id === id) return L.items[i];
   return null;
 }
@@ -17961,7 +18030,7 @@ function kmpTile(ts){
 function kmpSeg(t){                                                          /* Kampanyalar sayfasının üstündeki tür seçici: Yarışmalar | Çalışan | Müşteri */
   var i, k, on, nw, h = '<div class="hb-vt kmw"><span class="hb-seg kmp" role="tablist" aria-label="Kampanya türü">';
   for (i = 0; i < KMP_K.length; i++){
-    k = KMP_K[i]; on = k === HUB.sec; nw = !on && hubIsNew(t.id, k);
+    k = KMP_K[i]; on = k === HUB.sec; nw = !on && (hubAll(k) ? hubTargets().some(function(x){ return hubIsNew(x.id, k); }) : hubIsNew(t.id, k));
     h += '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" class="' + (on ? 'on' : '') + '" data-hb="kmp" data-k="' + k + '">' + KMP_N[k] + (nw ? '<i class="hb-sdot" aria-label="yeni var"></i>' : '') + '</button>';
   }
   return h + '</span></div>';
@@ -17972,6 +18041,7 @@ function hubKmp(k){                                                          /* 
   hubNote('', true);
   HUB.sec = k; HUB.vi = 0; PL.q = '';
   nk = hubNewKinds(id, k);
+  if (hubAll(k)) hubTargets().forEach(function(x){ var q = hubNewKinds(x.id, k); nk = { p:nk.p || q.p, s:nk.s || q.s }; });
   HUB.sd = !!(nk.s && !nk.p);
   hubPickTid(id, true);
 }
@@ -18033,6 +18103,7 @@ function hubHome(ts){
   if (BG.on && hubRowOn('pl', ts)) g += hubWebTile('pl');                     /* Bölge'de Planogram «takip ve raporlar» grubunda */
   gt = g; g = '';                                                              /* yalın düzen (Bölge): «takip ve raporlar» ile «yayınlar» ayrı gruplar */
   if (BG.on && FEAT_GV) g += ozTile();
+  if (BG.on) g += '<button type="button" class="hb-tile" data-hb="snhub"><span class="hb-ti">📝</span><span class="hb-tx"><b>Sınav</b><i>Konuyu seç, 10 soru hazırla</i></span><span class="hb-go">' + IC.hchev + '</span></button>';
   for (i = 0; i < HB_SEC.length; i++){
     k = HB_SEC[i].k; any = false;
     if (!hubRowOn(k, ts)) continue;
@@ -18073,6 +18144,7 @@ function hubSig(){
   if (HUB.page === 'cs') a.push(csSig());
   if (t && HUB.page === 'sec' && k !== 'vd'){ s = hubSt(t.id)[k]; a.push(s.ls, s.err, s.items ? s.items.length : -1, hubMe(), s.plid, s.pl ? 1 : 0, s.plerr); }
   if (t && HUB.page === 'sec' && k === 'vd') a.push(hubMe());
+  if (HUB.page === 'sec' && hubAll(k)) ts.forEach(function(x){ (k === 'pf' ? ['pf', 'mf'] : [k]).forEach(function(q){ var l = hubSt(x.id)[q]; a.push(l.ls, l.err, l.items ? l.items.length : -1, l.plid, l.pl ? 1 : 0, l.plerr); }); });
   return a.join('|');
 }
 function hubRefresh(){ if (HUB.open && hubSig() !== HUB.sig) hubRender(); }
@@ -18113,7 +18185,8 @@ function hubRender(){
     h = BG.on ? fbView(ts) : '<p class="hb-em">Bu bölümü yalnız Bölge görür.</p>';
   } else {
     sp = hubSec(HUB.sec); title = yalin() && kmpIs(HUB.sec) ? 'Kampanyalar' : sp.n; sub = t.name;
-    tg.hidden = ts.length < 2; if (!tg.hidden) tg.innerHTML = hubChips(ts);
+    tg.hidden = ts.length < 2 || hubAll(HUB.sec); if (!tg.hidden) tg.innerHTML = hubChips(ts);
+    if (hubAll(HUB.sec)) sub = 'Bölge · ' + ts.length + ' şube';
     act.hidden = sp.pl ? !plCanPub(HUB.sec) : !hubCanPub(); act.textContent = HUB.sec === 'vd' || sp.pl ? 'Excel yükle' : (HUB.sd ? 'Durum ekle' : 'Yayınla');
     act.setAttribute('aria-label', HUB.sec === 'vd' ? 'Vardiya Excel\'i yükle' : (sp.pl ? sp.n + ' Excel\'ini yükle' : (HUB.sd ? 'Yeni son durum ekle' : 'Yeni yayın ekle')));
     h = (yalin() && kmpIs(HUB.sec) ? kmpSeg(t) : '') + (HUB.sec === 'vd' ? hubVdView(t) : (sp.pl ? plView(t, HUB.sec) : hubPubView(t, HUB.sec)));
@@ -18141,6 +18214,7 @@ function hubOpenSec(k){
     if (!pick) pick = ts[0].id;
   }
   nk = k === 'vd' || plIs(k) ? { p:false, s:false } : hubNewKinds(pick, k);
+  if (hubAll(k) && kmpIs(k)) for (i = 0; i < ts.length; i++){ j = hubNewKinds(ts[i].id, k); nk = { p:nk.p || j.p, s:nk.s || j.s }; }
   HUB.sd = !!(nk.s && !nk.p);                                                  /* yalnız yeni «son durum» varsa o sekme açılır */
   hubPickTid(pick, true);
 }
@@ -18150,8 +18224,10 @@ function hubPickTid(id, keep){
   HUB.tid = id; HUB.vi = keep ? HUB.vi : 0;
   s = hubSeenOf(id, k);
   HUB.cmp[id + ':' + k] = s instanceof Array ? s.slice() : [];                  /* «Yeni» işaretleri bu görülenlere göre */
+  if (hubAll(k)) hubTargets().forEach(function(x){ var q = hubSeenOf(x.id, k); HUB.cmp[x.id + ':' + k] = q instanceof Array ? q.slice() : []; });
   hubEnsure(false); hubRender();
-  if (k === 'vd' ? hubSt(id).vd.ok : !!hubSt(id)[k].items) hubMark(id, k);
+  if (hubAll(k)) hubTargets().forEach(function(x){ if (hubSt(x.id)[k].items) hubMark(x.id, k); });
+  else if (k === 'vd' ? hubSt(id).vd.ok : !!hubSt(id)[k].items) hubMark(id, k);
 }
 function hubNote(t, ok){
   var m = $('#hubMsg');
@@ -18218,7 +18294,7 @@ function hubCompose(){
   HUB.comp = { id:hubNewId(HUB.sd), aid:'', sref:null, blobOk:false, busy:false, tid:t.id, k:HUB.sec, sd:!!HUB.sd, ay:ay };
   hubSheetOpen('<div class="cxs-bg" data-hb="sx"></div><div class="cxs-p" role="document"><h3 class="hb-sh">' + (HUB.sd ? 'Son durum ekle' : 'Yayınla') + '</h3>'
     + '<p class="cxs-h">' + esc(sp.n) + '. ' + (HUB.sd ? 'Güncel son durum olarak görünür. ' : '') + 'Herkes görür, bildirim gider.</p>'
-    + (BG.on && hubTargets().length > 1 ? '<label class="pl-all"><input type="checkbox" id="hbAll" checked><span>Bütün şubelere gönder (' + hubTargets().length + ' şube). İşaret kalkarsa yalnız ' + esc(t.name) + '.</span></label>' : (BG.on ? '<p class="cxs-h">' + esc(t.name) + '</p>' : ''))
+    + (BG.on ? '<p class="cxs-h">' + (hubTargets().length > 1 ? 'Bütün şubelere gider (' + hubTargets().length + ' şube).' : esc(t.name)) + '</p>' : '')
     + (ay ? '<span class="hb-lb" id="hbAyL">Kampanya ayı</span><div class="hb-ay" role="group" aria-labelledby="hbAyL"><button type="button" data-hb="aym" aria-label="Önceki ay">‹</button><b id="hbAy" aria-live="polite">' + esc(hubAyStr(ay)) + '</b><button type="button" data-hb="ayp" aria-label="Sonraki ay">›</button></div>' : '')
     + '<label class="hb-lb" for="hbTi">Başlık</label><input type="text" id="hbTi" class="hb-in" maxlength="' + (ay ? HB_TITLE - HB_AYLEN : HB_TITLE) + '" autocomplete="off">'
     + '<label class="hb-lb" for="hbNo">Açıklama (isteğe bağlı)</label><textarea id="hbNo" class="hb-in" rows="3" maxlength="' + HB_NOTE + '"></textarea>'
@@ -18266,7 +18342,7 @@ function hubSend(){
   c.busy = true; sb = $('#hbSend'); if (sb) sb.disabled = true;
   cxNote(HBE, s ? 'Gönderiliyor… (dosya büyükse biraz sürebilir)' : 'Gönderiliyor…', true);
   /* 38. sürüm: Bölge'de tek dokunuşla bütün şubelere (aynı yayın kimliği); gidemeyen şube tekrar denenir, giden bir daha gönderilmez */
-  var ck = $('#hbAll'), ts = BG.on && ck && ck.checked ? hubTargets() : [t], n = 0, lastSt = 0, fails = [], pushed = { n:0, g:0 }, what = c.sd ? 'Son durum eklendi.' : 'Yayınlandı.';
+  var ts = BG.on ? hubTargets() : [t], n = 0, lastSt = 0, fails = [], pushed = { n:0, g:0 }, what = c.sd ? 'Son durum eklendi.' : 'Yayınlandı.';
   if (c.doneAid !== c.aid){ c.done = {}; c.doneAid = c.aid; }
   function end(){
     var b;
@@ -18791,19 +18867,19 @@ function plEnsure(t, k){                                                       /
   });
 }
 function plView(t, k){
-  var M = hubSt(t.id).mf, hasM = !!(M.items && M.items.length), tab;
-  if (k !== 'pf') return plView1(t, k);
+  var M = hubSt(hubPlT(t, 'mf').id).mf, hasM = !!(M.items && M.items.length), tab;
+  if (k !== 'pf') return plView1(hubPlT(t, k), k);
   tab = hasM && PL.tab === 'mf' ? 'mf' : 'pf';
-  if (!hasM) return plView1(t, 'pf');
+  if (!hasM) return plView1(hubPlT(t, 'pf'), 'pf');
   return '<div class="pl-tb" role="tablist"><button type="button" role="tab" class="pl-tbb' + (tab === 'pf' ? ' on' : '') + '" aria-selected="' + (tab === 'pf') + '" data-hb="pltab" data-k="pf">Perakende</button>'
-    + '<button type="button" role="tab" class="pl-tbb' + (tab === 'mf' ? ' on' : '') + '" aria-selected="' + (tab === 'mf') + '" data-hb="pltab" data-k="mf">Maliyet</button></div>' + plView1(t, tab);
+    + '<button type="button" role="tab" class="pl-tbb' + (tab === 'mf' ? ' on' : '') + '" aria-selected="' + (tab === 'mf') + '" data-hb="pltab" data-k="mf">Maliyet</button></div>' + plView1(hubPlT(t, tab), tab);
 }
-function plCurK(){ var t = hubCur(), M; if (HUB.sec !== 'pf' || !t) return HUB.sec; M = hubSt(t.id).mf; return M.items && M.items.length && PL.tab === 'mf' ? 'mf' : 'pf'; }
+function plCurK(){ var t = hubCur(), M; if (HUB.sec !== 'pf' || !t) return HUB.sec; M = hubSt(hubPlT(t, 'mf').id).mf; return M.items && M.items.length && PL.tab === 'mf' ? 'mf' : 'pf'; }
 function plView1(t, k){
   var L = hubSt(t.id)[k], it, h, can = plCanPub('pf');
   if (!plSee(k)) return '<p class="hb-em">Bu bölümü yalnız müdür, müdür yardımcısı ve Bölge görür.</p>';
   if (!L.items) return L.err ? '<p class="hb-em er">' + esc(L.err) + '</p><button type="button" class="shb" data-hb="retry">Tekrar dene</button>' : '<p class="hb-em">Yükleniyor…</p>';
-  if (!L.items.length) return '<p class="hb-em">' + (BG.on ? 'Bu şubede liste henüz yüklenmedi.' : 'Henüz liste yüklenmedi.') + '</p>'
+  if (!L.items.length) return '<p class="hb-em">' + (BG.on && !hubAll(k) ? 'Bu şubede liste henüz yüklenmedi.' : 'Henüz liste yüklenmedi.') + '</p>'
     + (can ? '<p class="hb-hint">Sağ üstteki «Excel yükle» ile fiyat Excel\'ini seç.' + (k === 'mf' ? ' Bu listeyi herkes görür; bildirim gitmez.' : ' Herkes görür, bildirim gider.') + '</p>' : '<p class="hb-hint">Bölge yükleyince burada görünür.</p>');
   it = L.items[0];
   h = '<div class="pl-hd"><b>' + esc(plName(k)) + '</b><span class="pl-dt">Eklenme tarihi: ' + esc(plDate(it.t)) + '</span><i>Yükleyen ' + esc(it.n) + ' · ' + esc(hubWhen(it.t)) + '</i></div>';
@@ -18817,7 +18893,7 @@ function plInput(e){
   var t = hubCur(), L, r;
   if (!e.target || e.target.id !== 'plQ' || !t || !plIs(HUB.sec)) return;
   PL.q = String(e.target.value || '').slice(0, 60);
-  L = hubSt(t.id)[plCurK()]; r = $('#plRes');
+  L = hubSt(hubPlT(t, plCurK()).id)[plCurK()]; r = $('#plRes');
   if (r && L.pl) r.innerHTML = plRows(L.pl, PL.q);
 }
 function plTileSub(k, ts){
@@ -18868,7 +18944,7 @@ function plPreview(D, t, k, M){
   hubSheetOpen('<div class="cxs-bg" data-hb="sx"></div><div class="cxs-p" role="document"><h3 class="hb-sh">Listeyi yayınla</h3>'
     + '<p class="cxs-h"><b>' + esc(plName(k)) + ' · ' + esc(plDate(Date.now())) + '</b><br>' + (k === 'mf' ? 'Maliyet: ' : 'Perakende: ') + D.s.length + ' bölüm, ' + plCount(D) + ' ürün okundu.' + (M ? '<br>Maliyet: ' + M.s.length + ' bölüm, ' + plCount(M) + ' ürün okundu.' : (k === 'pf' ? '<br>Maliyet sayfası bulunamadı; yalnız perakende yayınlanır.' : '')) + (plMasked(D) ? ' Not: ' + plMasked(D) + ' ürünün adında uygulamada gösterilmeyen bir sözcük var; adı «—» görünür.' : '') + '</p>'
     + '<div class="hb-pv pl-pv">' + plRows(D, '') + '</div>'
-    + (many ? '<label class="pl-all"><input type="checkbox" id="plAll" checked><span>Bütün şubelere ekle (' + ts.length + ' şube)</span></label>' : '')
+    + (many ? '<p class="cxs-h">Bütün şubelere eklenir (' + ts.length + ' şube).</p>' : '')
     + '<p class="cxs-h">' + (k === 'mf' ? 'Yayınlarsan herkes görür; bildirim gitmez.' : 'Yayınlarsan ' + (BG.on ? 'şubelerdeki' : 'şubedeki') + ' herkes görür, bildirim gider.') + ' Eski liste değişir.</p>'
     + '<div class="ch-msg" id="hbMsg" role="status" aria-live="polite"></div>'
     + '<button type="button" class="cxs-b hb-pub" id="hbOk" data-hb="plok"><span>Yayınla</span></button><button type="button" class="cxs-b g" data-hb="sx"><span>Vazgeç</span></button></div>');
@@ -18885,12 +18961,12 @@ function plPut(t, k, d, me, cb){
   }, 120000);
 }
 function plGo(){
-  var u = HUB.up, me = hubMe(), gen = HUB.gen, ck = $('#plAll'), ts = [], all, i, x, left, good = [], rules = false, d, b, k;
+  var u = HUB.up, me = hubMe(), gen = HUB.gen, ts = [], all, i, x, left, good = [], rules = false, d, b, k;
   if (!u || !u.pl || u.busy) return;
   if (!me){ cxNote(HBE, 'Önce adını seç (Ayarlar).', false); return; }
   k = u.k;
   all = hubTargets();
-  if (u.many && ck && ck.checked) ts = all; else { x = hubTgt(u.tid); if (x) ts = [x]; }
+  if (u.many) ts = all; else { x = hubTgt(u.tid); if (x) ts = [x]; }
   if (!ts.length) return;
   u.busy = true; b = $('#hbOk'); if (b) b.disabled = true;
   cxNote(HBE, 'Gönderiliyor…', true);
@@ -19889,15 +19965,52 @@ function hubVdGo(){
 function hubRmAsk(id){
   var it = hubItem(id), t = hubCur();
   if (!it || !t || !hubCanRm(it)) return;
-  HUB.rm = { tid:t.id, k:HUB.sec, id:id, a:it.a, big:hubBig(it), busy:false };
+  HUB.rm = { tid:t.id, k:HUB.sec, id:id, a:it.a, big:hubBig(it), busy:false, tids:hubAll(HUB.sec) ? (it.tids || hubTargets().map(function(x){ return x.id; })) : null };
   hubSheetOpen('<div class="cxs-bg" data-hb="sx"></div><div class="cxs-p" role="document"><h3 class="hb-sh">' + (hubIsSd(id) ? 'Son durumu kaldır' : 'Yayını kaldır') + '</h3>'
     + '<p class="cxs-h">«' + esc(hubPubTi(it)) + '» herkesten kalkar. Geri alınamaz.</p><div class="ch-msg" id="hbMsg" role="status" aria-live="polite"></div>'
     + '<button type="button" class="cxs-b er" id="hbOk" data-hb="rmok"><span>Evet, kaldır</span></button><button type="button" class="cxs-b g" data-hb="sx"><span>Vazgeç</span></button></div>');
   try { $('#hbOk').focus(); } catch(e){}
 }
+/* bir şubeden kaldır: cb(durum). Fiyat listesinde her şubenin kimliği ayrı olduğundan şubedeki liste(ler)in tümü kalkar */
+function hubRmOne(r, t, cb){
+  var L = hubSt(t.id)[r.k], list = r.k === 'pf' ? (L.items || []).slice() : [{ id:r.id, a:r.a, big:r.big }], left = list.length, last = 204;
+  function extra(){
+    if (kmpIs(r.k)) snuDel(t.id, r.id);
+    if (r.k === 'pf'){ var M = hubSt(t.id).mf; (M.items || []).forEach(function(x){ xhr('PUT', t.url('/yl/mf/' + x.id + '.json?print=silent'), 'null', function(){}); if (x.a) hubBlobDel(t, x.a); }); M.items = []; M.kl = []; M.n = 0; M.ks = ''; PL.tab = 'pf'; }
+  }
+  if (!left){ cb(204); return; }
+  list.forEach(function(x){
+    xhr('PUT', t.url('/yl/' + r.k + '/' + x.id + '.json?print=silent'), 'null', function(st){
+      if (st >= 200 && st < 300){
+        if (x.a) hubBlobDel(t, x.a, x.big !== undefined ? x.big : hubBig(x));
+        xhr('PUT', t.url('/yo/' + x.id + '.json?print=silent'), 'null', function(){});
+      } else last = st;
+      if (--left) return;
+      if (last >= 200 && last < 300) extra();
+      cb(last);
+    });
+  });
+}
+function hubRmAll(){
+  var r = HUB.rm, gen = HUB.gen, ts = r.tids.map(hubTgt).filter(Boolean), left = ts.length, fails = [], lastSt = 0, b;
+  if (!left) return;
+  r.busy = true; b = $('#hbOk'); if (b) b.disabled = true;
+  ts.forEach(function(t){
+    hubRmOne(r, t, function(st){
+      if (gen !== HUB.gen) return;
+      if (st >= 200 && st < 300) hubLoad(t.id, r.k); else { fails.push(t.name); lastSt = st; }
+      if (--left) return;
+      r.busy = false;
+      if (!fails.length){ hubSheetClose(true); hubNote('Yayın kaldırıldı.', true); return; }
+      b = $('#hbOk'); if (b) b.disabled = false;
+      cxNote(HBE, lastSt === 400 || lastSt === 401 || lastSt === 403 ? hubRules() : 'Kaldırılamayan şube: ' + fails.join(', ') + '. Tekrar dokun.', false);
+    });
+  });
+}
 function hubRmDo(){
   var r = HUB.rm, t = r ? hubTgt(r.tid) : null, gen = HUB.gen, b;
   if (!r || r.busy || !t) return;
+  if (r.tids){ hubRmAll(); return; }
   r.busy = true; b = $('#hbOk'); if (b) b.disabled = true;
   xhr('PUT', t.url('/yl/' + r.k + '/' + r.id + '.json?print=silent'), 'null', function(st){
     if (gen !== HUB.gen) return;
@@ -19920,7 +20033,7 @@ function hubInfoHtml(it){
   return '<p class="cxv-n hb-vn">' + (it.s ? esc(it.s).replace(/\n/g, '<br>') + '<br>' : '') + '<i>' + esc(it.n) + ' · ' + esc(hubWhen(it.t)) + '</i></p>';
 }
 function hubPubOpen(id){
-  var it = hubItem(id), t = hubCur();
+  var it = hubItem(id), t = it ? hubSrc(it) : null;
   if (!it || !t) return;
   yoMark(t, it);
   if (it.a) hubAttOpen(t, it); else hubTextOpen(it);
@@ -20105,8 +20218,8 @@ function hubInit(){
    Hareket seviyesi, yazı boyutu, kart sıklığı, açılış sekmesi, renk körlüğü / yüksek kontrast, sessiz saatler, ses paketi,
    kişisel simge, "beni en üstte göster", kutlama (konfeti), sıra haberi, rozetler, günün sözü, özel gün süsleri, "Güncelle" bandı.
    Hepsi bu cihazda çalışır; ortak kayda yeni bir şey yazılmaz. Rozet geçmişi (hs) Excel verisinin içinde taşınır. */
-var FUN_BUILD = 150;
-var FUN_VER = 71;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
+var FUN_BUILD = 151;
+var FUN_VER = 72;                                                       /* ekranda görünen sürüm: 79. derlemede sıfırlandı; sonraki her yayında FUN_VER ve FUN_BUILD birer artar */
 function funVerHTML(){ return '<p class="shs sm fver">' + (shMe() ? 'Ayarlar · ' : '') + 'Sürüm ' + FUN_VER + '</p>'; }
 var FUN_URLCALM = calm;                                                      /* adreste #sakin varsa her zaman sakin */
 var FUN = { star:{}, champ:{}, q:[], qT:0, upd:0, updAt:0, updHide:0, snowT:0, wkDay:'' };
@@ -33171,6 +33284,8 @@ function snPlain(h) {
   s = s.replace(/<!\[[^\]]*\]>/g, ' ');
   s = s.replace(/<(head|style|script|title|xml|template)\b[\s\S]*?<\/\1\s*>/gi, ' ');
   s = s.replace(/<(div|span|p|td|th|tr|table|a)\b[^>]*display\s*:\s*none[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
+  s = s.replace(/<(s|strike|del)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
+  s = s.replace(/<(span|div|p|font|b|i|td)\b[^>]*line-through[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
   s = s.replace(/<br\b[^>]*>/gi, '\n');
   s = s.replace(/<li\b[^>]*>/gi, '\n• ');
   s = s.replace(/<\/(td|th)\s*>/gi, ' | ');
@@ -33445,31 +33560,6 @@ function snSynth(f) {
   for (i = 0; i < a.length; i++) a[i] = snShow({ ty: f.ty, n: a[i], u: f.u, st: f.st });
   return a;
 }
-function snNearby(f, g) {
-  if (f.ty === 'tarih') return Math.abs(snDayMs(g) - snDayMs(f)) <= 120 * 86400000;
-  if (f.ty === 'aralik') return Math.abs(snDayMs(g.a) - snDayMs(f.a)) <= 120 * 86400000;
-  return Math.max(g.n / f.n, f.n / g.n) <= 10;
-}
-function snDis(f, pool, bad, rnd) {
-  var out = [], P = [], i, g, s, S;
-  function take(arr) {
-    var k;
-    for (k = 0; k < arr.length && out.length < 3; k++) if (bad.indexOf(arr[k]) < 0 && out.indexOf(arr[k]) < 0) out.push(arr[k]);
-  }
-  for (i = 0; i < pool.length; i++) {
-    g = pool[i];
-    if (g.ty !== f.ty || (g.u && f.u && g.u !== f.u)) continue;
-    if (!snNearby(f, g)) continue;
-    s = snShow(g);
-    if (P.indexOf(s) < 0) P.push(s);
-  }
-  take(snShuf(P, rnd).slice(0, 2));
-  S = snSynth(f);
-  take(snShuf(S.slice(0, 8), rnd));
-  take(S.slice(8));
-  return out;
-}
-
 /* ---------- Soru kurma ---------- */
 function snKv(t, facts) {
   var m = /^([^:|]{2,48}?)\s*:\s*(.+)$/.exec(t), off, f, rest;
@@ -33481,72 +33571,210 @@ function snKv(t, facts) {
   if (rest.length > 12) return null;
   return { f: f, label: m[1].replace(/\s+/g, ' ').replace(/[*_]+/g, '').trim() };
 }
-function snCrop(t, f) {
-  var a = 0, b = t.length, pre = '', suf = '', x;
-  if (t.length > 220) {
-    a = Math.max(0, f.i - 100); b = Math.min(t.length, f.j + 100);
-    if (a > 0) { x = t.indexOf(' ', a); a = x < 0 || x > f.i ? a : x + 1; pre = '\u2026 '; }
-    if (b < t.length) { x = t.lastIndexOf(' ', b); b = x < f.j ? b : x; suf = ' \u2026'; }
+/* ---------- Soru kurma (72. sürüm): yalnız metinde aynen yazan bilgiden, belirsiz olan elenir ---------- */
+/* Bir değerin karşılaştırma anahtarları: aynı şeyi farklı yazımlar (1 yıl = 12 ay, 1 GB = 1024 ya da 1000 MB, yılı yazılmayan tarih) eşit sayılır */
+function snCanon(f) {
+  var n = f.n, u = f.u;
+  function dm(o) { return o.d + '.' + o.m; }
+  if (f.ty === 'tarih') return ['t' + dm(f)];
+  if (f.ty === 'aralik') return ['a' + dm(f.a) + '-' + dm(f.b)];
+  if (f.ty === 'sure') {
+    if (u === 'yıl') return ['say' + n * 12, 'sg' + n * 365];
+    if (u === 'ay') return ['say' + n, 'sg' + n * 30];
+    if (u === 'hafta') return ['sg' + n * 7];
+    if (u === 'gün') return ['sg' + n, 'ssa' + n * 24];
+    if (u === 'saat') return ['ssa' + n];
+    return ['sdk' + n, 'ssa' + n / 60];
   }
-  return { a: a, b: b, pre: pre, suf: suf };
+  if (f.ty === 'kota') {
+    if (u === 'GB') return ['kmb' + n * 1000, 'kmb' + n * 1024];
+    if (u === 'MB') return ['kmb' + n];
+    return ['k' + u + n];
+  }
+  return [f.ty + n + (f.ty === 'adet' ? u : '')];
 }
-function snBuild(c, t, pool, rnd) {
-  var f = c.f, correct = snShow(f), bad = [correct], i, g, dis, opts, stem, cr, src;
-  for (i = 0; i < c.facts.length; i++) {
-    g = c.facts[i];
-    if (g !== f && g.ty === f.ty && (!g.u || !f.u || g.u === f.u)) bad.push(snShow(g));
+function snCanonStr(s) { var f = snFacts(s); return f.length === 1 ? snCanon(f[0]) : []; }
+function snTaken(map, keys) { var i; for (i = 0; i < keys.length; i++) if (map[keys[i]]) return true; return false; }
+
+/* Metinde olmayan 3 yanlış değer: yayında yazan hiçbir değer çeldirici olmaz, böylece çeldirici «o da doğru» olamaz */
+function snWrong(f, doc, rnd, n) {
+  var S = snSynth(f), ok = [], i, k;
+  for (i = 0; i < S.length; i++) {
+    k = snCanonStr(S[i]);
+    if (!k.length || snTaken(doc, k) || ok.indexOf(S[i]) >= 0 || S[i] === snShow(f)) continue;
+    ok.push(S[i]);
   }
-  dis = snDis(f, pool, bad, rnd);
-  if (dis.length < 3) return null;
-  cr = snCrop(t, f);
-  src = t.slice(cr.a, cr.b);
-  if (c.form === 'kv') stem = '\u00ab' + c.label + '\u00bb nedir?';
-  else stem = cr.pre + t.slice(cr.a, f.i) + '_____' + t.slice(f.j, cr.b) + cr.suf;
-  if (c.form !== 'kv' && stem.indexOf(correct) >= 0) return null;
-  opts = snShuf([correct].concat(dis), rnd);
-  return { k: c.form === 'kv' ? c.label.slice(0, 40) : SN_KONU[f.ty], q: stem, o: opts, d: opts.indexOf(correct),
-    e: 'Doğru cevap: ' + correct + '.', s: src, y: f.ty, f: c.form === 'kv' ? 'kv' : 'cz' };
+  if (ok.length < n) return null;
+  return snShuf(ok.slice(0, Math.max(6, n)), rnd).slice(0, n);
 }
 
-function snMake(src, opt) {
-  src = src || {}; opt = opt || {};
-  var max = opt.max > 0 ? Math.min(opt.max | 0, 12) : 10, seed = opt.seed | 0,
-    text = String(src.note || '') + '\n' + String(src.text || ''),
-    units = snUnits(text), rnd = snRng(snHash(text) ^ Math.imul(seed + 1, 0x9E3779B1)),
-    cand = [], pool = [], used = {}, cnt = {}, pick = [], ex, i, j, fs, kv, base, c, q, pass, stems = {};
-  for (i = 0; i < units.length; i++) {
-    fs = snFacts(units[i]).filter(function (f) { return f.ty === 'tarih' || f.ty === 'aralik' || f.n > 0; });
-    units[i] = { t: units[i], facts: fs };
-    for (j = 0; j < fs.length; j++) pool.push(fs[j]);
+/* Tek başına anlaşılmayan ya da yanıltabilecek cümleler soru olmaz */
+var SN_BAGLAM = /^(bu|bunlar|buna|bunun|bunda|burada|böylece|ayrıca|ancak|fakat|aksi|diğer|söz konusu|yukarı|aşağı|yani|ise|ve|ile|de|da)(?![a-zçğıöşü])/;
+var SN_KACIN = /örneğin|örnek\s*:|örnek olarak|eski |önceki |geçen (ay|yıl|dönem)|yerine|iptal edilmiştir|yürürlükten|\byukarıdaki|\başağıdaki|yandaki|ekteki/;
+function snSafe(t) {
+  var low = snLow(t);
+  return !SN_BAGLAM.test(low) && !SN_KACIN.test(low) && !/[:,;]$/.test(t) && !/^[a-zçğıöşü]/.test(t);
+}
+/* cümlenin değerleri çıkarılmış iskeleti: aynı iskelet farklı değerle geçiyorsa soru belirsizdir */
+function snBones(t, facts) {
+  var s = t, i, w, out = {}, n = 0;
+  for (i = facts.length - 1; i >= 0; i--) s = s.slice(0, facts[i].i) + ' ' + s.slice(facts[i].j);
+  w = snLow(s).split(/[^a-zçğıöşüâîû]+/);
+  for (i = 0; i < w.length; i++) if (w[i].length > 1 && !out[w[i]]) { out[w[i]] = 1; n++; }
+  return { w: out, n: n };
+}
+function snLike(a, b) {
+  var k, ortak = 0;
+  if (!a.n || !b.n) return a.n === b.n ? 1 : 0;
+  for (k in a.w) if (b.w[k]) ortak++;
+  return ortak / (a.n + b.n - ortak);
+}
+
+function snDoc(d, di) {
+  var text = String(d.note || '') + '\n' + String(d.text || ''), raw = snUnits(text), U = [], vals = {}, i, j, k, fs, u, kv;
+  for (i = 0; i < raw.length; i++) {
+    fs = snFacts(raw[i]).filter(function (f) { return f.ty === 'tarih' || f.ty === 'aralik' || f.n > 0; });
+    u = { t: raw[i], facts: fs, di: di, bad: false };
+    u.bones = snBones(raw[i], fs);
+    kv = snKv(raw[i], fs);
+    u.kv = kv && kv.label.length >= 3 ? kv : null;
+    for (j = 0; j < fs.length; j++) { k = snCanon(fs[j]); for (var x = 0; x < k.length; x++) vals[k[x]] = 1; }
+    U.push(u);
   }
-  for (i = 0; i < units.length; i++) {
-    fs = units[i].facts;
-    if (!fs.length || fs.length > 4) continue;
-    base = 1 + Math.min(3, SN_KEY.filter(function (k) { return snLow(units[i].t).indexOf(k) >= 0; }).length);
-    kv = snKv(units[i].t, fs);
-    if (kv) cand.push({ ui: i, f: kv.f, facts: fs, form: 'kv', label: kv.label, sc: base + 2 });
-    for (j = 0; j < fs.length; j++) cand.push({ ui: i, f: fs[j], facts: fs, form: 'cz', sc: base });
+  function sig(u) { return u.facts.map(function (f) { return snCanon(f)[0]; }).join('|'); }
+  for (i = 0; i < U.length; i++) for (j = i + 1; j < U.length; j++) {
+    if (!U[i].facts.length || !U[j].facts.length || sig(U[i]) === sig(U[j])) continue;
+    if ((U[i].kv && U[j].kv && snLow(U[i].kv.label) === snLow(U[j].kv.label)) || snLike(U[i].bones, U[j].bones) >= 0.7) U[i].bad = U[j].bad = true;
   }
-  cand.sort(function (a, b) { return b.sc - a.sc || a.ui - b.ui; });
-  for (pass = 0; pass < 2 && pick.length < max; pass++) {
-    for (i = 0; i < cand.length && pick.length < max; i++) {
-      c = cand[i];
-      if (c.done) continue;
-      if (used[c.ui]) continue;
-      if (pass === 0 && (cnt[c.f.ty] || 0) >= 3) continue;
-      q = snBuild(c, units[c.ui].t, pool, rnd);
-      c.done = true;
-      if (!q || stems[q.q]) continue;
-      stems[q.q] = 1; used[c.ui] = 1; cnt[c.f.ty] = (cnt[c.f.ty] || 0) + 1;
-      pick.push({ ui: c.ui, q: q });
+  return { title: String(d.title || '').replace(/\s+/g, ' ').trim(), units: U, vals: vals };
+}
+function snKisa(t, n) { return t.length <= n ? t : t.slice(0, n - 1).trim() + '\u2026'; }
+function snInTitle(D, f) {
+  var a = snFacts(D.title), i, k = snCanon(f);
+  for (i = 0; i < a.length; i++) if (snCanon(a[i]).join() === k.join()) return true;
+  return false;
+}
+function snMkQ(D, multi, konu, stem, correct, wrong, why, src, ty, form, rnd) {
+  var opts = snShuf([correct].concat(wrong), rnd), i, seen = {};
+  for (i = 0; i < 4; i++) { if (!opts[i] || opts[i].length > 160 || seen[snLow(opts[i])]) return null; seen[snLow(opts[i])] = 1; }
+  if (multi && D.title) stem = '\u00ab' + snKisa(D.title, 50) + '\u00bb \u2014 ' + stem;
+  if (stem.length > 298) return null;
+  return { k: snKisa(konu, 40), q: stem, o: opts, d: opts.indexOf(correct), e: why, s: snKisa(src, 298), y: ty, f: form };
+}
+/* boşluk doldurma ve «etiket: değer» soruları */
+function snFill(D, u, f, multi, rnd) {
+  var correct = snShow(f), wrong, stem, kv = u.kv && u.kv.f === f, why;
+  if (u.bad || snInTitle(D, f) || u.t.length > 220) return null;
+  if (!kv && (!snSafe(u.t) || u.t.indexOf('|') >= 0 || u.t.length < 25 || u.bones.n < 3)) return null;
+  if (kv && (!snSafe(u.kv.label) || u.kv.label.indexOf('|') >= 0)) return null;
+  wrong = snWrong(f, D.vals, rnd, 3);
+  if (!wrong) return null;
+  stem = kv ? '\u00ab' + u.kv.label + '\u00bb nedir?' : u.t.slice(0, f.i) + '_____' + u.t.slice(f.j);
+  if (!kv && stem.indexOf(correct) >= 0) return null;
+  why = 'Metinde aynen şöyle yazıyor: ' + u.t;
+  return snMkQ(D, multi, SN_KONU[f.ty], stem, correct, wrong, why, u.t, f.ty, kv ? 'kv' : 'cz', rnd);
+}
+/* cümlede tek değer varsa, o değeri metinde olmayan bir değerle değiştirir (ek ve birim yazımı korunur); olmazsa '' */
+function snTwist(D, u, rnd, used) {
+  var f, raw, w, g, yeni, out, i;
+  if (u.bad || u.facts.length !== 1 || !snSafe(u.t) || u.t.indexOf('|') >= 0 || u.t.length < 25 || u.t.length > 150 || u.bones.n < 3) return '';
+  f = u.facts[0]; raw = f.raw;
+  if (snInTitle(D, f)) return '';
+  w = snWrong(f, D.vals, rnd, 3);
+  if (!w) return '';
+  for (i = 0; i < w.length && !yeni; i++) {
+    g = snFacts(w[i])[0];
+    if (f.ty === 'tarih' || f.ty === 'aralik') {
+      if (/['\u2019]/.test(raw)) return '';
+      yeni = w[i];
+    } else {
+      if (/['\u2019]/.test(raw) || !g || (raw.match(/\d[\d.]*(,\d+)?/g) || []).length !== 1) return '';
+      yeni = raw.replace(/\d[\d.]*(,\d+)?/, snFmtNum(g.n));
     }
+    out = u.t.slice(0, f.i) + yeni + u.t.slice(f.j);
+    if (used[out] || out === u.t) yeni = '';
   }
-  pick.sort(function (a, b) { return a.ui - b.ui; });
-  ex = { v: 1, m: 'oto', r: seed, u: '', k: pick.map(function (p) { return p.q; }) };
-  if (!ex.k.length) ex.u = 'Metinde sınav sorusuna dönüşecek net bilgi (tarih, süre, tutar, yüzde, adet) bulunamadı.';
-  else if (ex.k.length < 5) ex.u = 'Metinden yalnızca ' + ex.k.length + ' soru çıkarılabildi.';
+  return yeni ? out : '';
+}
+/* «hangisi doğrudur / yanlıştır» soruları */
+function snTruth(D, multi, rnd, used, yanlisSor) {
+  var pool = snShuf(D.units.filter(function (u) { return !u.bad && u.facts.length && snSafe(u.t) && u.t.indexOf('|') < 0 && u.t.length >= 25 && u.t.length <= 150 && u.bones.n >= 3 && !used[u.t]; }), rnd),
+    tw = [], tr = [], i, t, u, why, q, bad;
+  if (yanlisSor) {
+    for (i = 0; i < pool.length && !tw.length; i++) { t = snTwist(D, pool[i], rnd, used); if (t) tw.push({ u: pool[i], t: t }); }
+    if (!tw.length) return null;
+    for (i = 0; i < pool.length && tr.length < 3; i++) if (pool[i] !== tw[0].u) tr.push(pool[i]);
+    if (tr.length < 3) return null;
+    why = 'Yanlış olan cümlenin metindeki doğrusu: ' + tw[0].u.t;
+    q = snMkQ(D, multi, 'Yanlışı bul', 'hangisi YANLIŞTIR?', tw[0].t, [tr[0].t, tr[1].t, tr[2].t], why, tw[0].u.t, tw[0].u.facts[0].ty, '', rnd);
+    bad = [tw[0].u].concat(tr);
+  } else {
+    for (i = 0; i < pool.length && tw.length < 3; i++) { t = snTwist(D, pool[i], rnd, used); if (t) tw.push({ u: pool[i], t: t }); }
+    if (tw.length < 3) return null;
+    for (i = 0; i < pool.length && !u; i++) if (pool[i] !== tw[0].u && pool[i] !== tw[1].u && pool[i] !== tw[2].u) u = pool[i];
+    if (!u) return null;
+    why = 'Doğru cümle metinde aynen geçiyor. Diğer üç şıkta rakam ya da tarih değiştirildi.';
+    q = snMkQ(D, multi, 'Doğruyu bul', 'hangisi DOĞRUDUR?', u.t, [tw[0].t, tw[1].t, tw[2].t], why, u.t, u.facts[0].ty, '', rnd);
+    bad = [u, tw[0].u, tw[1].u, tw[2].u];
+  }
+  if (!q) return null;
+  if (!multi) q.q = q.q.charAt(0).toUpperCase() + q.q.slice(1);
+  for (i = 0; i < bad.length; i++) used[bad[i].t] = 1;
+  return q;
+}
+/* docs: [{ title, note, text }] → sınav; sorular yayınlar arasında sırayla dağıtılır, türler karışır */
+function snSet(docs, opt) {
+  opt = opt || {};
+  var max = opt.max > 0 ? Math.min(opt.max | 0, 12) : 10, seed = opt.seed | 0, D, rnd, used = {}, stems = {}, out = [], multi,
+    i, round, moved, q, tries, cnt = { t: 0 }, ex, hsh = '';
+  docs = (docs || []).filter(Boolean);
+  for (i = 0; i < docs.length; i++) hsh += String(docs[i].title) + String(docs[i].note) + String(docs[i].text);
+  rnd = snRng(snHash(hsh) ^ Math.imul(seed + 1, 0x9E3779B1));
+  D = docs.map(snDoc);
+  multi = D.length > 1;
+  D.forEach(function (d) {
+    var c = [], k;
+    d.units.forEach(function (u) {
+      var sc = 1 + Math.min(3, SN_KEY.filter(function (x) { return snLow(u.t).indexOf(x) >= 0; }).length);
+      if (u.kv) c.push({ u: u, f: u.kv.f, sc: sc + 2 });
+      for (k = 0; k < u.facts.length; k++) if (u.facts.length <= 4 && !(u.kv && u.kv.f === u.facts[k])) c.push({ u: u, f: u.facts[k], sc: sc });
+    });
+    d.cand = snShuf(c, rnd).sort(function (a, b) { return b.sc - a.sc; });
+    d.used = {};
+    d.turn = 0;
+  });
+  function fill(d) {
+    var j, c, q;
+    for (j = 0; j < d.cand.length; j++) {
+      c = d.cand[j];
+      if (c.done || used[c.u.t]) continue;
+      c.done = true;
+      q = snFill(d, c.u, c.f, multi, rnd);
+      if (q && !stems[q.q]) { used[c.u.t] = 1; return q; }
+    }
+    return null;
+  }
+  for (round = 0; out.length < max; round++) {
+    moved = false;
+    for (i = 0; i < D.length && out.length < max; i++) {
+      /* her üç sorudan biri «doğruyu / yanlışı bul» */
+      tries = cnt.t % 3 === 2 ? [cnt.t % 6 === 2, cnt.t % 6 !== 2] : null;
+      q = null;
+      if (tries) q = snTruth(D[i], multi, rnd, used, tries[0]) || snTruth(D[i], multi, rnd, used, tries[1]);
+      if (!q || stems[q.q + q.o[q.d]]) q = fill(D[i]);
+      if (!q) q = snTruth(D[i], multi, rnd, used, true) || snTruth(D[i], multi, rnd, used, false);
+      if (!q) continue;
+      stems[q.f ? q.q : q.q + q.o[q.d]] = 1;
+      out.push(q); cnt.t++; moved = true;
+    }
+    if (!moved) break;
+  }
+  ex = { v: 1, m: 'oto', r: seed, u: '', k: snShuf(out, rnd) };
+  if (!out.length) ex.u = 'Seçilen yayınlarda hatasız soru kurmaya yetecek net bilgi (tarih, süre, tutar, yüzde, adet) bulunamadı.';
+  else if (out.length < max) ex.u = 'Yanlış olabilecek soru koymadım: seçilenlerden ' + out.length + ' sağlam soru çıktı. Daha çok konu seç ya da metin ekle.';
   return ex;
 }
+function snMake(src, opt) { return snSet([src || {}], opt); }
 
 /* ---------- Dışarıdan gelen sınavı (Firebase ya da yapıştırılan) doğrulama ---------- */
 var SN_TY = ['tarih', 'aralik', 'para', 'yuzde', 'sure', 'kota', 'adet'];
@@ -33682,7 +33910,7 @@ function snPrompt(src) {
    Kayıt: g/<kod>/yp/<yayın kimliği>q = { t: sunucu saati, d: sınav (JSON metni), y: 'application/x-sinav+json' }  (şube başına ayrı sınav; yp kuralı zaten izin verir, kural değişmedi)
    SONUÇLAR Firebase'e HİÇ gitmez: bu telefonda gk_sn (son 400 sonuç). gk_snx: bu telefonun sınavı var bildiği yayınlar. */
 var SNU_TY = 'application/x-sinav+json', SNU_AUTO = 3, SNU_KEEP = 400, SNU_TXT = 60000, SNU_MAXD = 14000000;
-var SNU = { on:false, sc:'', tid:'', id:'', k:'', it:null, ti:'', ex:null, ok:false, src:null, warn:'', bad:false, berr:'', bm:'', run:null, res:null, who:null, nm:'', ro:[], ask:-1, rg:false, out:false,
+var SNU = { on:false, multi:false, sel:{}, rd:{}, docs:[], pubs:[], seed:0, hsig:'', pv:0, sc:'', tid:'', id:'', k:'', it:null, ti:'', ex:null, ok:false, src:null, warn:'', bad:false, berr:'', bm:'', run:null, res:null, who:null, nm:'', ro:[], ask:-1, rg:false, out:false,
   kn:null, pend:{}, exm:{}, iv:0, mt:0, gen:0, from:'', ps:'', tx:'' };
 
 function snuKey(tid, id){ return tid + ':' + id; }
@@ -33766,6 +33994,112 @@ function snuBuild(src, seed){
   try { ex = snMake(src, { seed:seed }); } catch(e){ ex = { v:1, m:'oto', r:seed, u:'Sınav hazırlanamadı.', k:[] }; }
   ex.t = SNU.ti;
   return ex;
+}
+
+/* ===== 72. sürüm: «Sınav» kutusu — konuları Bölge her seferinde kendisi seçer, seçilen yayınlardan 10 karışık soru ===== */
+var SNU_BOS = 'Bu yayından metin okunamadı (fotoğraf, PDF, Excel ya da ek yok). Metni aşağıya yapıştırırsan buradan da soru sorarım.';
+function snuLs(k){ var o = jget(k, null); return o && typeof o === 'object' ? o : null; }
+function snuSaved(){ var o = snuLs('gk_snm'), ex; if (!o) return null; ex = snValid(o.ex); return ex ? { ex:ex, docs:o.docs instanceof Array ? o.docs : [], t:o.t || 0 } : null; }
+function snuKeep(){ jset('gk_snm', { ex:SNU.ex, docs:SNU.docs, t:Date.now() }); SNU.ok = true; }
+function snuPasted(){ var o = snuLs('gk_snt'); return o && !(o instanceof Array) ? o : {}; }
+function snuPubs(){ return SNU.pubs = KMP_K.map(function(k){ var m = hubMerged(k); return { k:k, got:m.got, err:m.err, items:(m.items || []).filter(function(x){ return !hubIsSd(x.id); }) }; }); }
+function snuPub(id){
+  var i, j, L = SNU.pubs;
+  for (i = 0; i < L.length; i++) for (j = 0; j < L[i].items.length; j++) if (L[i].items[j].id === id) return { k:L[i].k, it:L[i].items[j] };
+  return null;
+}
+function snuPubTi(k, it){ var d; if (hubAyHas(it.b)) return it.b; d = new Date(it.t); return HB_AYAD[d.getMonth()] + ' ' + d.getFullYear() + ' · ' + it.b; }
+function snuHubSig(){ return snuPubs().map(function(g){ return g.k + g.got + g.err + g.items.map(function(x){ return x.id; }).join(); }).join('|'); }
+function snuHub(){
+  var ts = hubTargets();
+  if (SNU.on || !BG.on || !ts.length || !snuEnsure()) return;
+  SNU.gen++;
+  SNU.on = true; SNU.multi = true; SNU.tid = ts[0].id; SNU.id = 'karma'; SNU.k = 'sy'; SNU.it = null; SNU.ti = 'Sınav';
+  SNU.ex = null; SNU.ok = false; SNU.src = null; SNU.warn = ''; SNU.bad = false; SNU.run = null; SNU.res = null; SNU.who = null; SNU.nm = ''; SNU.who0 = ''; SNU.ask = -1; SNU.rg = false; SNU.out = false; SNU.from = ''; SNU.ps = ''; SNU.tx = '';
+  SNU.sel = {}; SNU.rd = {}; SNU.docs = []; SNU.seed = 0;
+  ts.forEach(function(t){ KMP_K.forEach(function(k){ hubLoad(t.id, k); }); yoFetch(t); });
+  snuPubs(); SNU.hsig = snuHubSig(); snuShow('pick');
+  clearInterval(SNU.pv); SNU.pv = setInterval(function(){
+    var s, a = document.activeElement;
+    if (!SNU.on || !SNU.multi){ clearInterval(SNU.pv); return; }
+    if (SNU.sc !== 'pick' || (a && a.tagName === 'TEXTAREA')) return;
+    s = snuHubSig();
+    if (s !== SNU.hsig){ SNU.hsig = s; snuDraw(true); }
+  }, 600);
+  try { $('#snV .sn-bk').focus(); } catch(e){}
+}
+/* seçilen yayının metnini oku (bir kez) */
+function snuRead(id){
+  var p = snuPub(id), gen = SNU.gen, t;
+  if (!p || (SNU.rd[id] && !SNU.rd[id].bad)) return;
+  t = hubTgt(p.it.src) || hubCur();
+  SNU.rd[id] = { busy:true, text:'' };
+  snuSource(t, p.it, p.k, function(src){
+    if (gen !== SNU.gen) return;
+    SNU.rd[id] = { busy:false, bad:src.bad, text:src.text };
+    if (SNU.sc === 'pick') snuDraw(true);
+  });
+}
+function snuDocOf(id){
+  var p = snuPub(id), r = SNU.rd[id] || {}, paste = snuPasted()[id] || '';
+  return p ? { title:snuPubTi(p.k, p.it), note:p.it.s || '', text:snuClip((r.text || '') + (paste ? '\n' + paste : '')) } : null;
+}
+function snuSelIds(){ return Object.keys(SNU.sel).filter(function(id){ return SNU.sel[id] && snuPub(id); }); }
+function snuPickHtml(){
+  var old = snuSaved(), h = '', i, j, g, it, r, on, d, n, paste = snuPasted(), total = 0, wait = false, err = false, D;
+  if (old) h += '<div class="sn-tl"><h4>Son hazırlanan sınav</h4><p>' + old.ex.k.length + ' soru · ' + esc(hubWhen(old.t)) + '</p><button type="button" class="sn-b p" data-hb="snold" data-i="1">Başlat</button> <button type="button" class="sn-b" data-hb="snold" data-i="0">Gözden geçir</button></div>';
+  h += '<p class="sn-h">Konuları seç</p><p class="sn-n">Hangi yayınlardan soru istiyorsan dokun. 10 soru, seçtiklerine dağıtılır.</p>';
+  for (i = 0; i < SNU.pubs.length; i++){
+    g = SNU.pubs[i]; total += g.items.length; if (!g.got && !g.err) wait = true; if (g.err) err = true;
+    if (!g.items.length) continue;
+    h += '<p class="sn-h2">' + esc(KMP_N[g.k]) + ' (' + g.items.length + ')</p>';
+    for (j = 0; j < g.items.length; j++){
+      it = g.items[j]; on = !!SNU.sel[it.id]; r = SNU.rd[it.id];
+      h += '<div class="sn-pk' + (on ? ' on' : '') + '"><button type="button" class="sn-pkb" data-hb="snpk" data-id="' + it.id + '" aria-pressed="' + on + '"><span class="sn-bx" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="sn-pkt">' + esc(snuPubTi(g.k, it)) + '</span></button>';
+      if (on){
+        if (!r || r.busy) h += '<p class="sn-pks">Metin okunuyor…</p>';
+        else {
+          D = snuDocOf(it.id); n = snFacts(D.note + '\n' + D.text).length;
+          h += '<p class="sn-pks' + (n ? ' ok' : ' er') + '">' + (r.bad ? 'Ek okunamadı; interneti kontrol edip konuyu kapatıp yeniden seç.' : n ? '✓ Okundu: ' + n + ' net bilgi (tarih, tutar, oran, adet…)' : (D.text ? 'Metinde rakam ya da tarih bulunamadı.' : SNU_BOS)) + '</p>';
+          if (!r.text) h += '<textarea class="hb-in sn-ta" rows="3" data-tx="' + it.id + '" aria-label="Yayının metni" placeholder="Metni buraya yapıştır">' + esc(paste[it.id] || '') + '</textarea>';
+        }
+      }
+      h += '</div>';
+    }
+  }
+  if (wait) h += '<p class="sn-n">Yayınlar yükleniyor…</p>';
+  else if (err) h += '<p class="sn-n">Bazı yayınlar yüklenemedi. İnterneti kontrol edip sınavı yeniden aç.</p>';
+  else if (!total) h += '<p class="sn-n">Henüz yarışma ya da kampanya yayını yok.</p>';
+  return h;
+}
+function snuPickFoot(){
+  var n = snuSelIds().length;
+  return '<button type="button" class="sn-b p" data-hb="sngen"' + (n ? '' : ' disabled') + '>' + (n ? '10 soru hazırla (' + n + ' konu)' : 'Önce konu seç') + '</button>';
+}
+function snuGen(){
+  var ids = snuSelIds(), docs, ex, i;
+  if (!ids.length) return;
+  for (i = 0; i < ids.length; i++) if (!SNU.rd[ids[i]] || SNU.rd[ids[i]].busy){ snuMsg('Metinler okunuyor, birkaç saniye sonra tekrar dokun.', false); return; }
+  docs = ids.map(snuDocOf);
+  ex = snuBuildSet(docs, SNU.seed);
+  if (!ex.k.length){ snuMsg(ex.u || 'Soru çıkarılamadı.', false); return; }
+  SNU.docs = docs; SNU.ex = ex; SNU.warn = ''; SNU.bad = false; SNU.ask = -1; SNU.rg = false;
+  SNU.src = snuMultiSrc(); snuKeep(); snuShow('rev');
+}
+function snuBuildSet(docs, seed){
+  var ex;
+  try { ex = snSet(docs, { seed:seed }); } catch(e){ ex = { v:1, m:'oto', r:seed, u:'Sınav hazırlanamadı.', k:[] }; }
+  ex.t = 'Sınav';
+  return ex;
+}
+function snuMultiSrc(){
+  return { title:'Karma sınav', kind:'sy', note:'', text:snuClip(SNU.docs.map(function(d){ return '### ' + d.title + '\n' + d.note + '\n' + d.text; }).join('\n\n')), warn:'', bad:false };
+}
+function snuOld(go){
+  var o = snuSaved();
+  if (!o) return;
+  SNU.ex = o.ex; SNU.docs = o.docs; SNU.src = snuMultiSrc(); SNU.ok = true; SNU.warn = ''; SNU.ask = -1; SNU.rg = false;
+  if (go) snuToStart('pick'); else snuShow('rev');
 }
 
 /* ----- Firebase: sınavı oku / yaz / sil ----- */
@@ -33859,9 +34193,9 @@ function snuToolsHtml(){
     + '<button type="button" class="sn-b" data-hb="sncp">İstemi kopyala</button>'
     + '<label class="hb-lb" for="snPs">Yapay zekânın yanıtı</label><textarea id="snPs" class="hb-in sn-ta" rows="4" placeholder="Yanıtı buraya yapıştır" autocomplete="off">' + esc(SNU.ps) + '</textarea>'
     + '<button type="button" class="sn-b" data-hb="snapply">Uygula</button></div>'
-    + '<div class="sn-tl"><h4>Metni kendin yapıştır</h4><p>Mailden ya da PDF\'ten kopyaladığın kampanya metnini yapıştır; sınavı ondan hazırlayayım.</p>'
+    + (SNU.multi ? '' : '<div class="sn-tl"><h4>Metni kendin yapıştır</h4><p>Mailden ya da PDF\'ten kopyaladığın kampanya metnini yapıştır; sınavı ondan hazırlayayım.</p>'
     + '<label class="hb-lb" for="snTx">Kampanya metni</label><textarea id="snTx" class="hb-in sn-ta" rows="4" placeholder="Metni buraya yapıştır" autocomplete="off">' + esc(SNU.tx) + '</textarea>'
-    + '<button type="button" class="sn-b" data-hb="sntx">Bu metinden hazırla</button></div>';
+    + '<button type="button" class="sn-b" data-hb="sntx">Bu metinden hazırla</button></div>');
 }
 function snuRevHtml(){
   var ex = SNU.ex, n = ex ? ex.k.length : 0, ai = !!ex && ex.m === 'ai', h = '', w = [], i, j, q;
@@ -33896,7 +34230,9 @@ function snuCanGo(){ return SNU.who !== null && (SNU.who >= 0 ? !!SNU.ro[SNU.who
 function snuStartHtml(){
   var n = SNU.ex.k.length, key = snuKey(SNU.tid, SNU.id), h, i, nm, p, pc;
   SNU.ro = snuRoster();
-  h = '<p class="sn-h">Kim çözecek?</p><div class="sn-chips" role="group" aria-label="Kişi">';
+  h = '';
+  if (SNU.multi && hubTargets().length > 1) h += '<p class="sn-h">Hangi şube?</p><div class="sn-chips" role="group" aria-label="Şube">' + hubTargets().map(function(x){ return '<button type="button" class="sn-ch' + (x.id === SNU.tid ? ' on' : '') + '" data-hb="snst" data-id="' + esc(x.id) + '" aria-pressed="' + (x.id === SNU.tid) + '"><span class="sn-cn">' + esc(x.name) + '</span></button>'; }).join('') + '</div>';
+  h += '<p class="sn-h">Kim çözecek?</p><div class="sn-chips" role="group" aria-label="Kişi">';
   for (i = 0; i < SNU.ro.length; i++){
     nm = SNU.ro[i][1]; p = snuLast(key, nm); pc = p && p.n > 0 ? Math.round(p.s / p.n * 100) : 0;
     h += '<button type="button" class="sn-ch' + (SNU.who === i ? ' on' : '') + '" data-hb="snwho" data-i="' + i + '" aria-pressed="' + (SNU.who === i) + '"><span class="sn-cn">' + esc(nm) + '</span>'
@@ -33957,6 +34293,8 @@ function snuDraw(keep){
     sub = 'Sınav';
     h = '<div class="sn-bsy">' + (SNU.berr ? '' : '<i class="sn-spn" aria-hidden="true"></i>') + '<p>' + esc(SNU.berr || SNU.bm || 'Sınav hazırlanıyor…') + '</p></div>';
     if (SNU.berr) ft = '<button type="button" class="sn-b p" data-hb="snclose">Kapat</button>';
+  } else if (sc === 'pick'){
+    sub = 'Konuları sen seç'; h = snuPickHtml(); ft = snuPickFoot();
   } else if (sc === 'rev'){
     sub = SNU.ex && SNU.ex.k.length ? SNU.ex.k.length + ' soru · ' + (SNU.ex.m === 'ai' ? 'yapay zekâ' : 'otomatik') : 'Sınav';
     h = snuRevHtml(); ft = snuRevFoot();
@@ -33982,10 +34320,11 @@ function snuTick(){
 }
 function snuClose(quiet){
   var v = $('#snV');
-  SNU.gen++; clearInterval(SNU.iv); SNU.iv = 0; clearTimeout(SNU.mt);
+  SNU.gen++; clearInterval(SNU.iv); SNU.iv = 0; clearInterval(SNU.pv); SNU.pv = 0; clearTimeout(SNU.mt);
   SNU.on = false; SNU.sc = ''; SNU.run = null; SNU.res = null; SNU.ex = null; SNU.src = null; SNU.it = null; SNU.out = false; SNU.rg = false; SNU.ask = -1; SNU.who = null; SNU.nm = ''; SNU.ps = ''; SNU.tx = '';
   if (v){ v.hidden = true; v.setAttribute('data-sc', ''); }
-  if (!quiet){ snuSoft(); try { $('#hubBody').focus(); } catch(e){} }
+  if (!quiet){ if (SNU.multi && HUB.nmd){ HUB.nmd = false; SNU.multi = false; hubClose(); return; } snuSoft(); try { $('#hubBody').focus(); } catch(e){} }
+  SNU.multi = false;
 }
 
 /* ----- açma ve akış ----- */
@@ -33993,7 +34332,7 @@ function snuOpen(a, id){
   var t = hubCur(), it = t ? hubItem(id) : null, k = HUB.sec, gen;
   if (SNU.on || !t || !it || !snuCan(k, id) || !snuEnsure()) return;
   SNU.gen++; gen = SNU.gen;
-  SNU.on = true; SNU.tid = t.id; SNU.id = id; SNU.k = k; SNU.it = it; SNU.ti = hubPubTi(it);
+  SNU.on = true; SNU.multi = false; SNU.tid = t.id; SNU.id = id; SNU.k = k; SNU.it = it; SNU.ti = hubPubTi(it);
   SNU.ex = null; SNU.ok = false; SNU.src = null; SNU.warn = ''; SNU.bad = false; SNU.run = null; SNU.res = null; SNU.who = null; SNU.nm = ''; SNU.who0 = ''; SNU.ask = -1; SNU.rg = false; SNU.out = false; SNU.from = ''; SNU.ps = ''; SNU.tx = '';
   snuBusy(a === 'snmk' ? 'Sınav hazırlanıyor…' : 'Sınav yükleniyor…');
   try { $('#snV .sn-bk').focus(); } catch(e){}
@@ -34028,6 +34367,7 @@ function snuMake(seed){                                                         
 function snuSave(msg){
   var gen = SNU.gen, ex = SNU.ex, key = snuKey(SNU.tid, SNU.id);
   if (!ex || !ex.k.length) return;
+  if (SNU.multi){ snuKeep(); if (SNU.sc === 'rev') snuDraw(true); if (msg) snuMsg(msg, true); return; }
   SNU.ok = false; SNU.pend[key] = true; snuSoft();
   snuPut(SNU.tid, SNU.id, ex, function(ok, st){
     delete SNU.pend[key]; snuSoft();
@@ -34071,7 +34411,13 @@ function snuFinish(){
   SNU.out = false; snuShow('res');
 }
 function snuRegen(){
-  var t = hubTgt(SNU.tid), gen = SNU.gen, seed = ((SNU.ex && SNU.ex.r) | 0) + 1;
+  var t = hubTgt(SNU.tid), gen = SNU.gen, seed = ((SNU.ex && SNU.ex.r) | 0) + 1, mx;
+  if (SNU.multi){
+    SNU.rg = false;
+    mx = snuBuildSet(SNU.docs, seed);
+    if (!mx.k.length){ snuDraw(true); snuMsg('Bu konulardan başka soru çıkarılamadı.', false); return; }
+    SNU.ex = mx; SNU.seed = seed; SNU.ask = -1; snuKeep(); snuShow('rev'); snuMsg('Sınav yeniden hazırlandı.', true); return;
+  }
   function go(){
     var ex = snuBuild(SNU.src, seed);
     if (!ex.k.length){ SNU.sc = 'rev'; snuDraw(true); snuMsg('Bu metinden başka soru çıkarılamadı.', false); return; }
@@ -34123,10 +34469,17 @@ function snuBack(){
   var sc = SNU.sc;
   if (sc === 'q'){ SNU.out = !SNU.out; snuDraw(true); return; }
   if (sc === 'start' && SNU.from === 'rev'){ snuShow('rev'); return; }
+  if (SNU.multi && (sc === 'rev' || sc === 'start')){ SNU.ex = null; snuShow('pick'); return; }
   snuClose(false);
 }
 function snuInput(e){
   var t = e.target, b;
+  var id, o, ks;
+  if (t && SNU.on && (id = t.getAttribute && t.getAttribute('data-tx'))){
+    o = snuPasted(); delete o[id]; if (t.value.trim()) o[id] = snuClip(t.value).slice(0, 20000);
+    ks = Object.keys(o); while (ks.length > 20) delete o[ks.shift()];
+    jset('gk_snt', o); return;
+  }
   if (!t || t.id !== 'snNm' || !SNU.on) return;
   SNU.nm = t.value;
   b = $('#snV [data-hb="snstart"]');
@@ -34135,10 +34488,15 @@ function snuInput(e){
 function snuClick(a, b){
   var id = b.getAttribute('data-id'), i = parseInt(b.getAttribute('data-i'), 10), r = SNU.run, q;
   if (a === 'snmk' || a === 'sngo' || a === 'snrv'){ snuOpen(a, id); return; }
+  if (a === 'snhub'){ snuHub(); return; }
   if (!SNU.on) return;
   if (a === 'snback') snuBack();
   else if (a === 'snclose') snuClose(false);
   else if (a === 'snto') snuToStart('rev');
+  else if (a === 'snpk'){ SNU.sel[id] = !SNU.sel[id]; if (SNU.sel[id]) snuRead(id); snuDraw(true); }
+  else if (a === 'sngen') snuGen();
+  else if (a === 'snold') snuOld(i === 1);
+  else if (a === 'snst'){ SNU.tid = id; SNU.who = null; snuDraw(true); }
   else if (a === 'snregen'){ if (SNU.ex && SNU.ex.m === 'ai'){ SNU.rg = true; snuDraw(true); } else snuRegen(); }
   else if (a === 'snregenok') snuRegen();
   else if (a === 'snregenno'){ SNU.rg = false; snuDraw(true); }
@@ -34149,7 +34507,7 @@ function snuClick(a, b){
   else if (a === 'sndelok'){
     if (!SNU.ex || !(i >= 0 && i < SNU.ex.k.length)) return;
     SNU.ex.k.splice(i, 1); SNU.ask = -1;
-    if (!SNU.ex.k.length){ snuDel(SNU.tid, SNU.id); SNU.ok = false; SNU.ex.u = 'Hiç soru kalmadı. Aşağıdan yeniden hazırlayabilirsin.'; snuSoft(); snuDraw(true); return; }
+    if (!SNU.ex.k.length){ if (SNU.multi) jset('gk_snm', null); else snuDel(SNU.tid, SNU.id); SNU.ok = false; SNU.ex.u = 'Hiç soru kalmadı. Aşağıdan yeniden hazırlayabilirsin.'; snuSoft(); snuDraw(true); return; }
     snuDraw(true); snuSave('Soru silindi.');
   }
   else if (a === 'sncp') snuCopyPrompt();
@@ -34289,7 +34647,7 @@ function dnFark(s, today) {
   for (i = 0; i < cand.length && i < 2; i++) {
     k = cand[i].k;
     out.push({
-      t: 'fark', sev: 'k', id: 'fark:' + s.id + ':' + k, sid: s.id, store: s.name, key: k, label: DN_LBL[k], mag: cand[i].mag,
+      t: 'fark', gun: ex.gun, mo: ex.mo, sev: 'k', id: 'fark:' + s.id + ':' + k, sid: s.id, store: s.name, key: k, label: DN_LBL[k], mag: cand[i].mag,
       title: 'Excel ile fark', tag: dnFmt(k, cand[i].diff) + (k === 'aksesuar' ? '' : ' adet'), sub: s.name + ' · ' + DN_LBL[k],
       l1: 'Satış girişleri', v1: dnFmt(k, cand[i].S), op: '≠', l2: 'Excel', v2: dnFmt(k, cand[i].E)
     });
@@ -34312,7 +34670,7 @@ function dnYogun(s, today) {
   }
   if (!hits.length) return [];
   return [{
-    t: 'yogun', sev: 's', id: 'yogun:' + s.id + ':' + hits[0].d, sid: s.id, store: s.name, day: hits[0].d, vis: hits[0].v, n: hits.length, mag: hits[0].v,
+    t: 'yogun', thr: Math.round(thr), sev: 's', id: 'yogun:' + s.id + ':' + hits[0].d, sid: s.id, store: s.name, day: hits[0].d, vis: hits[0].v, n: hits.length, mag: hits[0].v,
     title: 'Yoğun gün, satış girişi yok', tag: hits.length > 1 ? hits.length + ' gün' : '', sub: s.name + ' · ' + dnDayLabel(hits[0].d, today),
     l1: 'Giren kişi', v1: dnNum(hits[0].v), op: '→', l2: 'Satış girişi', v2: '0'
   }];
@@ -34410,6 +34768,33 @@ function dnAsk(f, today) {
   if (f.t === 'yogun') return f.store + ': Yoğun günde (' + dnDayLabel(f.day, today) + ') girişler neden yapılmadı?';
   u = f.key === 'aksesuar' ? dnFmt(f.key, f.val) + ' tutarındaki' : f.key === 'aktPuan' ? dnNum(f.val) + ' puanlık' : dnNum(f.val) + ' adetlik';
   return f.person + ': ' + u + ' günü anlatır mısın?';
+}
+
+/* 72. sürüm: her işaret için sade yol gösterme: ne oldu, neden işaretlendi, önce neye bak, ne sor, sonra ne yap. Sebep uydurmaz. */
+function dnGuide(f, today) {
+  var g;
+  if (f.t === 'fark') g = {
+    ne: f.store + ' şubesinde uygulamaya ' + f.v1 + ' ' + f.label + ' girilmiş, Excel\u2019de ise ' + f.v2 + ' görünüyor.',
+    neden: 'Ayın 1\u2019inden ' + f.gun + ' ' + DN_MON[f.mo - 1] + '\u2019a kadar girilen, Excel\u2019den hem en az ' + (f.key === 'aksesuar' ? '\u20ba500' : '3 adet') + ' hem de en az %5 fazla.',
+    bak: ['Uygulamada bu şubenin ' + f.label + ' girişlerini gün gün aç.', 'Aynı satış iki kez girilmiş mi bak.', 'İptal ya da iade olup uygulamadan silinmemiş satış var mı bak.', 'Excel\u2019i yükleyen raporun hangi güne kadar olduğunu doğrula.'],
+    sor: 'Müdüre: «' + f.label + ' tarafında uygulama ' + f.v1 + ', Excel ' + f.v2 + '. Aradaki satışları birlikte gösterebilir misin?»',
+    sonra: ['Çift ya da iptal giriş çıkarsa: sildir, ertesi gün bu işarete tekrar bak.', 'Satış gerçek ama Excel\u2019de yoksa: sistem kaydını (aktivasyon / fatura) kontrol et.', 'Açıklanamıyorsa: not al, bir sonraki Excel\u2019de yeniden karşılaştır.']
+  };
+  else if (f.t === 'yogun') g = {
+    ne: f.store + ' şubesinde ' + dnDayLabel(f.day, today) + ' kapıdan ' + f.v1 + ' kişi girmiş, uygulamada hiç satış girişi yok.' + (f.n > 1 ? ' Son 7 günde böyle ' + f.n + ' gün var.' : ''),
+    neden: 'O gün giren sayısı şubenin son 4 haftadaki olağan gününden (' + dnNum(f.thr) + ' kişi) az değil.',
+    bak: ['O gün vardiyada kim vardı bak.', 'Sistemde o güne ait satış ya da fatura var mı bak.', 'Kapı sayacı doğru mu, sayım iki kat görünüyor mu bak.'],
+    sor: 'Müdüre: «' + dnDayLabel(f.day, today) + ' ' + f.v1 + ' kişi girmiş ama giriş yok. Satış mı olmadı, girilmedi mi?»',
+    sonra: ['Girilmediyse: o günün satışlarını girdirt ve kimin gireceğini netleştir.', 'Gerçekten satış olmadıysa: o günkü karşılama ve teklif düzenini mağazada konuş.', 'Sayaç yanlışsa: sayım girişini düzelttir.']
+  };
+  else g = {
+    ne: f.person + ' (' + f.store + '), ' + dnDayLabel(f.day, today) + ' ' + f.v1 + ' ' + f.label + ' girmiş. Günlük ortalaması ' + f.v2 + '.',
+    neden: 'Girilen, ortalamanın en az 4 katı. Ortalama, izin günleri de sayıldığı için düşük çıkabilir.',
+    bak: ['O günün girişini aç: adet doğru mu, fazladan sıfır ya da yanlış kalem var mı bak.', 'Birkaç günün satışı tek güne mi girilmiş bak.', 'Toplu satış (kurumsal, aile) ya da kampanya günü mü bak.'],
+    sor: f.person + ' için: «' + dnDayLabel(f.day, today) + ' ' + f.label + ' satışın iyi görünüyor, o günü anlatır mısın?»',
+    sonra: ['Yanlış girişse: düzelttir.', 'Gerçek satışsa: tebrik et, nasıl yaptığını ekiple paylaşsın.', 'Birikmiş girişse: satışın aynı gün girilmesini iste.']
+  };
+  return g;
 }
 
 /* inp = { today:'YYYY-MM-DD', stores:[{ id, name, np, ex, ff, days }] } → { flags, sum (HTML cümleleri), ask, cmp } */
@@ -34627,11 +35012,18 @@ function dnCover(r){
   if (!r.cmp.ff) t += ' Yoğun gün kontrolü için Kişi Sayım verisi gerekir.';
   return t;
 }
-function dnCardHTML(f){
-  var nw = DN.fresh[f.id] ? '<u>yeni</u>' : '';
-  return '<div class="dn-c ' + f.sev + '"><div class="dn-ch"><b>' + esc(f.title) + '</b>' + (f.tag ? '<em>' + esc(f.tag) + '</em>' : '') + nw + '</div>'
+function dnGuideHTML(f){
+  var g = dnGuide(f, DN.inp.today);
+  function li(a){ return a.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join(''); }
+  return '<div class="dn-g"><h5>Ne oldu?</h5><p>' + esc(g.ne) + '</p><h5>Neden işaretlendi?</h5><p>' + esc(g.neden) + '</p>'
+    + '<h5>1 · Önce kontrol et</h5><ul>' + li(g.bak) + '</ul><h5>2 · Sonra sor</h5><p class="dn-sor">' + esc(g.sor) + '</p><h5>3 · Cevaba göre</h5><ul>' + li(g.sonra) + '</ul></div>';
+}
+function dnCardHTML(f, no){
+  var op = DN.open === f.id, nw = DN.fresh[f.id] ? '<u>yeni</u>' : '';
+  return '<div class="dn-c ' + f.sev + '"><div class="dn-ch"><b>' + (no ? no + '. ' : '') + esc(f.title) + '</b>' + (f.tag ? '<em>' + esc(f.tag) + '</em>' : '') + nw + '</div>'
     + '<div class="dn-cs">' + esc(f.sub) + (f.t === 'sira' ? ' · ' + esc(f.store) : '') + '</div>'
-    + '<div class="dn-cv"><span>' + esc(f.l1) + '</span><b>' + esc(f.v1) + '</b><i>' + esc(f.op) + '</i><span>' + esc(f.l2) + '</span><b>' + esc(f.v2) + '</b></div></div>';
+    + '<div class="dn-cv"><span>' + esc(f.l1) + '</span><b>' + esc(f.v1) + '</b><i>' + esc(f.op) + '</i><span>' + esc(f.l2) + '</span><b>' + esc(f.v2) + '</b></div>'
+    + '<button type="button" class="dn-yb" data-pn="dno" data-v="' + esc(f.id) + '" aria-expanded="' + op + '">' + (op ? 'Kapat ▴' : 'Ne yapmalıyım? ▾') + '</button>' + (op ? dnGuideHTML(f) : '') + '</div>';
 }
 function dnHowHTML(){
   return '<details class="dn-how"><summary>Nasıl hesaplanıyor?</summary><ul>'
@@ -34652,20 +35044,20 @@ function dnHTML(){
     + (n ? '<span class="dn-pill">' + n + ' işaret</span>' : '<span class="dn-pill ok">işaret yok</span>') + '</div>'
     + '<div class="dn-ai"><div class="dn-ai-t">✦ OTOMATİK ÖZET</div><p>' + r.sum.join(' ') + '</p><small>Yalnız uygulamadaki sayılara bakar; nedenini bilmez, sen sorarsın.</small></div>'
     + '<p class="dn-n">' + esc(dnCover(r)) + '</p>';
-  if (r.ask.length) h += '<h4 class="dn-sec">Ziyarette sor</h4><ol class="dn-q">' + r.ask.map(function(q, k){ return '<li><i>' + (k + 1) + '</i><span>' + esc(q) + '</span></li>'; }).join('') + '</ol>';
-  h += '<div class="dn-in"><input id="dnQ" type="text" maxlength="300" autocomplete="off" enterkeyhint="done" placeholder="Bu hafta hangi şube geriledi?" aria-label="Yapay zekâya sorulacak soru"><button type="button" class="dn-go" data-pn="dnask" aria-label="Soruyu rakamlarla birlikte kopyala">↑</button></div>'
-    + '<p class="dn-n">↑ soruyu ve bu rakamları kopyalar; Claude ya da Gemini uygulamasında yapıştırırsın. Ücretsiz.</p>'
-    + '<p class="dn-m" id="dnMsg" role="status" aria-live="polite">' + esc(DN.msg) + '</p>'
-    + (DN.ta ? '<textarea class="dn-ta" id="dnTa" readonly rows="7" aria-label="Kopyalanacak metin">' + esc(DN.ta) + '</textarea>' : '')
-    + '</div><div class="dn-r"><h4 class="dn-sec">Radar</h4>';
+  h += '<div class="dn-yol"><b>Nasıl kullanırım?</b><ol><li>Aşağıdaki işaretlere sırayla bak; en önemlisi 1 numara.</li><li>«Ne yapmalıyım?»a dokun: önce kontrol et, sonra sor.</li><li>Bu işaretler hata demek değildir; yalnız bakılacak yeri gösterir.</li></ol></div>'
+    + '</div><div class="dn-r"><h4 class="dn-sec">Sırayla bak</h4>';
   if (n){
     h += '<div class="pn-ch">' + [['all', 'Tümü', n], ['fark', 'Fark', cnt.fark], ['yogun', 'Yoğun gün', cnt.yogun], ['sira', 'Sıra dışı', cnt.sira]].filter(function(x){ return x[0] === 'all' || x[2]; }).map(function(x){
       return '<button type="button" class="bgchip' + (DN.flt === x[0] ? ' on' : '') + '" data-pn="dnf" data-v="' + x[0] + '">' + x[1] + '<i class="yn">' + x[2] + '</i></button>';
     }).join('') + '</div>';
-    for (i = 0; i < shown.length && i < 12; i++) h += dnCardHTML(shown[i]);
+    for (i = 0; i < shown.length && i < 12; i++) h += dnCardHTML(shown[i], r.flags.indexOf(shown[i]) + 1);
     if (shown.length > 12) h += '<p class="dn-n">… ve ' + (shown.length - 12) + ' işaret daha; hepsi kopyalanan raporda var.</p>';
   } else h += '<div class="dn-ok">Dikkat çeken bir işaret yok ✓</div>';
-  h += '<p class="dn-f">Sebep söylemez; yalnız «buraya bak» der. İşaretleri yalnız sen görürsün; kişilere bildirim gitmez.</p>'
+  h += '<details class="dn-how"><summary>İsteğe bağlı: yapay zekâya sor</summary><p class="dn-n">Sorunu yaz, ok düğmesine dokun: soru ve rakamlar kopyalanır. Claude ya da Gemini uygulamasını açıp yapıştır.</p>'
+    + '<div class="dn-in"><input id="dnQ" type="text" maxlength="300" autocomplete="off" enterkeyhint="done" placeholder="Örn: Bu hafta hangi şube geriledi?" aria-label="Yapay zekâya sorulacak soru"><button type="button" class="dn-go" data-pn="dnask" aria-label="Soruyu rakamlarla birlikte kopyala">↑</button></div></details>'
+    + '<p class="dn-m" id="dnMsg" role="status" aria-live="polite">' + esc(DN.msg) + '</p>'
+    + (DN.ta ? '<textarea class="dn-ta" id="dnTa" readonly rows="7" aria-label="Kopyalanacak metin">' + esc(DN.ta) + '</textarea>' : '')
+    + '<p class="dn-f">İşaretleri yalnız sen görürsün; kişilere bildirim gitmez.</p>'
     + '<div class="dn-bs"><button type="button" class="pn-btn" data-pn="dnrep">Raporu kopyala</button>'
     + '<button type="button" class="pn-btn" data-pn="dnrf"' + (DN.busy ? ' disabled' : '') + '>' + (DN.busy ? 'Yenileniyor…' : 'Yenile') + '</button></div>'
     + dnHowHTML() + '</div></div>';
@@ -34693,12 +35085,13 @@ function dnCopy(t, okMsg){
 function dnClick(a, v){
   var q;
   if (!DN.res) return;
-  if (a === 'dnf'){ DN.flt = v; DN.msg = ''; DN.ta = ''; pnDraw(); }
+  if (a === 'dno'){ DN.open = DN.open === v ? '' : v; pnDraw(); }
+  else if (a === 'dnf'){ DN.flt = v; DN.msg = ''; DN.ta = ''; pnDraw(); }
   else if (a === 'dnask'){ q = $('#dnQ'); dnCopy(dnPrompt(DN.inp, DN.res, q ? q.value : DN.q), 'Kopyalandı. Şimdi Claude ya da Gemini uygulamasını açıp yapıştır.'); }
   else if (a === 'dnrep') dnCopy(dnReport(DN.inp, DN.res), 'Rapor kopyalandı.');
   else if (a === 'dnrf'){ DN.msg = ''; DN.ta = ''; dnLoad(true); pnDraw(); }
 }
-function dnClose(){ DN.fresh = {}; DN.msg = ''; DN.ta = ''; dnDot(); }
+function dnClose(){ DN.open = ''; DN.fresh = {}; DN.msg = ''; DN.ta = ''; dnDot(); }
 /*DNU-END*/
 /*HQ-CORE-BEGIN*/
 /* ===== Sağlık bekçisi çekirdeği (ücretsiz, cihaz içi): hata / taşma kaydı, gürültü süzgeci, özet ve kopyalanacak rapor ===== */
@@ -35865,6 +36258,7 @@ function nmGo(k){
       else if (a === 'cs') csOpen();
       else if (a === 'oz') ozOpen();
       else if (a === 'fb') fbOpen();
+      else if (a === 'snhub') snuHub();
     }
   }
   setTimeout(function(){ nmRender(true); }, 60);
